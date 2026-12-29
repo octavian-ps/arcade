@@ -82,6 +82,9 @@ fn look(into) then
   show("Words", 30, 15, 8)
   show_bar(3, 88, 24, 3, 0.6)
   draw_game()
+  if AO_STRONG > 0 then             # dark corners come from the picture before
+    draw_game()
+  end
   gl_ii("glPixelStorei", 3333, 1)
   call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 6407, 5121, into])
 end
@@ -90,7 +93,9 @@ fn differs() then
 end
 # A value that is as far as possible from the usual one.
 fn other_value(s) then
-  if s.kind == "bool" then
+  if s.key == "max_lights" then
+    return "0"
+  elif s.kind == "bool" then
     return ["true", "false"][s.usual == "true"]
   elif s.kind == "slider" then
     if to_float(s.usual) == s.options[1] then
@@ -112,9 +117,9 @@ fn back_to_usual() then
   end
 end
 # settings that need another one to be seen
-var TOGETHER = [["corner_color", "corners", "1"], ["corner_size", "corners", "0.6"], ["grain_size", "grain", "0.5"], ["miniature_at", "miniature", "1"], ["line_ink", "drawn_lines", "1"], ["halftone_size", "halftone", "1"], ["scan_count", "scanlines", "1"], ["scan_roll", "scanlines", "1"], ["ink_dark", "two_inks", "1"], ["ink_light", "two_inks", "1"], ["underwater_speed", "underwater", "1"], ["fog_height", "fog_ground", "1"], ["fog_color", "fog_own", "true"], ["edge_color", "edge_light", "2"], ["cloud_size", "clouds", "1"], ["cloud_speed", "clouds", "1"], ["cross_kind", "cross_color", "1,0,0"], ["cross_size", "cross_kind", "circle"], ["cross_color", "cross_kind", "dot"], ["facts_at", "clock_on", "true"], ["title_secs", "title_words", "Hello"], ["pixel_look", "render_scale", "0.3"], ["dust_on", "beam_times", "2"], ["tiny_out", "bloom_on", "false"]]
+var TOGETHER = [["corner_color", "corners", "1"], ["corner_size", "corners", "0.6"], ["grain_size", "grain", "0.5"], ["miniature_at", "miniature", "1"], ["line_ink", "drawn_lines", "1"], ["halftone_size", "halftone", "1"], ["scan_count", "scanlines", "1"], ["scan_roll", "scanlines", "1"], ["ink_dark", "two_inks", "1"], ["ink_light", "two_inks", "1"], ["underwater_speed", "underwater", "1"], ["fog_height", "fog_ground", "1"], ["fog_color", "fog_own", "true"], ["edge_color", "edge_light", "2"], ["cloud_size", "clouds", "1"], ["cloud_speed", "clouds", "1"], ["cross_kind", "cross_color", "1,0,0"], ["cross_size", "cross_kind", "circle"], ["cross_color", "cross_kind", "dot"], ["facts_at", "clock_on", "true"], ["title_secs", "title_words", "Hello"], ["pixel_look", "render_scale", "0.3"], ["dust_on", "beam_times", "2"], ["tiny_out", "bloom_on", "false"], ["air_sun", "air_light", "1"], ["air_lamps", "air_light", "1"], ["air_color", "air_light", "1"], ["air_forward", "air_light", "1"], ["air_far", "air_light", "0.2"], ["air_steps", "air_light", "1"], ["air_height", "air_light", "1"], ["air_uneven", "air_light", "1"], ["air_flow", "air_uneven", "1"], ["air_scale", "air_uneven", "1"], ["ao_reach", "ao_strong", "1"], ["ao_direct", "ao_strong", "1"]]
 # seen by other checks further down, or only while something moves
-var NOT_HERE = ["shadow_every", "bits_max", "anisotropic", "smooth_pics", "effects_on", "msaa", "fade_in", "fade_color", "say_size", "say_high", "say_box", "hud_font", "shadow_size", "view_far", "title_secs"]
+var NOT_HERE = ["shadow_every", "bits_max", "anisotropic", "smooth_pics", "effects_on", "msaa", "fade_in", "fade_color", "say_size", "say_high", "say_box", "hud_font", "shadow_size", "view_far", "title_secs", "lamp_renew"]
 var turned = 0
 game_time = 7.3
 back_to_usual()
@@ -122,13 +127,16 @@ apply_project()
 look(before)
 look(after_it)
 expect(not differs(), "the same settings give the same picture")
-for page in ["Graphics", "Light and Sky", "Surfaces", "Colors", "Filters", "Display"] then
+for page in ["Graphics", "Light and Sky", "Volumetric Light", "Shadows and Shading", "Surfaces", "Colors", "Filters", "Display"] then
   for s in all_settings then
     if s.page == page and s.own and not contains(NOT_HERE, s.key) then
       back_to_usual()
       for t in TOGETHER then
         if t[0] == s.key then
           setting_named(t[1]).now = t[2]
+          if t[1] == "air_uneven" then
+            setting_named("air_light").now = "1"
+          end
         end
       end
       apply_project()

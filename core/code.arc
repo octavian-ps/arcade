@@ -31,6 +31,12 @@ var HELP = [
   ["if looking_at(me, 3) then", "the camera points at it, reach 3"],
   ["if can_use(me, 2) then", "looked at more than anything else"],
   ["animate(me, \"walk\", 1)", "movement of a Blender model, speed"],
+  ["play_clip(me, \"open\")", "plays a clip from the Animation panel"],
+  ["play_back(me)", "the clip runs backwards"],
+  ["if clip_done(me) then", "a clip that plays once has ended"],
+  ["set_anim(me, \"jump\", 1)", "changes a param of the Animator"],
+  ["anim_state(me)", "the state the Animator is in"],
+  ["glide(me, \"y\", 3, 0.5, \"bounce\")", "softly to a goal: what, where, secs, how"],
   ["give(\"Key\", 1)", "put into the bag"],
   ["if take(\"Key\", 1) then", "take out, has(name) counts"],
   ["after(2, \"Door\", \"on\", 1)", "send a signal later: secs, object"],
@@ -81,7 +87,7 @@ var HELP = [
   ["quit_game()", "end the game"],
   ["print(\"Hello\")", "write to the Console"]
 ]
-var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "to_string", "to_int", "len_of", "append_list", "range", "me", "self", "other", "dt"]
+var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "to_string", "to_int", "len_of", "append_list", "range", "me", "self", "other", "dt"]
 
 var code_file = ""             # path of the open script
 var lines = [""]
@@ -110,13 +116,6 @@ var CODE_WHEEL = 3
 var CODE_BACK = [0.122, 0.122, 0.122]
 var code_selecting = false
 
-fn copy_list(l) then
-  var out = []
-  for x in l then
-    append_list(out, x)
-  end
-  return out
-end
 # Remembers the text before a change. Letters typed in a row count as one change.
 fn remember(kind) then
   if kind != undo_kind or kind == "" then

@@ -1,4 +1,4 @@
-Seven projects to start from. Each one is a copy: take it apart, nothing can break.
+Nine projects to start from. Each one is a copy: take it apart, nothing can break.
 
 ## Empty
 
@@ -55,3 +55,23 @@ A small platformer. Its scripts are short and full of comments, so it is the bes
 ![Physics Playground](playground.webp)
 
 Ropes, magnets, water, a conveyor belt, a seesaw and more, all without a script. Walk up to a sign to read which component does the work.
+
+## Motion Workshop
+
+![Motion Workshop](motion-workshop.webp)
+
+A robot in a hall full of moving things: sliding doors, a chest, a lift, a pendulum, a lamp and an opening film. Everything is [animated](animation.html) in Arcade, without a script.
+
+- **Keys:** WASD, mouse, Shift to run, Space to jump, E to use, Enter to skip the film.
+- **Look at:** select Player and open the panel Animator. Double-click a state to see its clip. The doors are one clip on the object Gate.
+- **Try this:** open `robot_wave` and let the robot wave with both arms.
+
+## Light Studio
+
+![Light Studio](light-studio.webp)
+
+A hall with sun rays and a dark room with patterned spotlights, a shining panel and coloured walls. It shows what the panel [Lighting](lighting.html) can do.
+
+- **Keys:** WASD, mouse, Shift to run.
+- **Look at:** open Lighting with Ctrl+8 and switch between the moods. Select a spotlight and change its Pattern.
+- **Try this:** paint a wall in another colour and press Bake Light.

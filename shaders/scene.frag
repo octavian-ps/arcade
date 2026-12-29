@@ -1,21 +1,44 @@
 #version 130
+#extension GL_ARB_texture_cube_map_array : enable
 in vec3 vPos, vNormal, vLocal, vColor, vFlat;
 in vec2 vUv;
 flat in vec2 vMat;
-uniform vec3 uEye, uSunDir, uSunRight, uSunUp, uCenter, uSky;
-uniform float uSun, uAmbient, uFog, uReach, uTime;
-uniform vec3 uLightPos[8], uLightCol[8], uLightDir[8], uLightCone[8];   // cone: fade with distance, edge, softness
+uniform vec3 uEye, uSunDir, uSunRight, uSunUp, uSky;
+uniform float uSun, uAmbient, uFog, uTime;
+uniform vec3 uCenters[3], uReaches;          // the shadow pictures of the sun, side by side: near, middle, far
+uniform float uCascades;
+uniform float uLights;                       // how many lamps there are
+uniform vec3 uLightPos[32], uLightCol[32], uLightDir[32], uLightCone[32];   // cone: fade with distance, edge, softness
+uniform vec3 uLightRight[32], uLightUp[32];
+uniform vec3 uLightMore[32];                 // its first shadow picture or -1, how wide that sees, size of the lamp
+uniform vec3 uLightKind[32];                 // pattern, and half the sides of a panel
+uniform float uLightAir[32];                 // how much of it shows in the air
+uniform float uGrid;                         // shadow pictures of lamps per row
+uniform float uPass;                         // 0 the picture, 1 what a light probe sees, 2 the light in the air
 uniform sampler2DShadow uShadow, uSpotShadow;
+uniform sampler2D uShadowDeep, uSpotDeep;    // the same two, to read how deep they are
+uniform sampler2D uDepth, uCorner;           // depth of this picture, dark corners of the last one
+uniform vec3 uCorners, uOldEye, uOldRight, uOldUp, uOldBack;   // strength, and how wide that picture opened
+uniform vec3 uViewRight, uViewUp, uViewBack, uOpen;            // the camera of this picture; uOpen: wide, high, size of this pass
+uniform sampler3D uGiR, uGiG, uGiB, uGiDeep; // light probes
+uniform vec3 uGiMin, uGiStep, uGiCount;
+uniform float uGi;                           // strength, 0 = no probes
+#ifdef GL_ARB_texture_cube_map_array
+uniform samplerCubeArray uMirror;
+#endif
+uniform vec3 uMirrorAt[8], uMirrorHalf[8];
+uniform float uMirrors;
 uniform sampler2D uPic, uBump, uKind;       // colour, normals, and roughness + metal + where it shines
 uniform vec3 uSoft, uTraits;                 // softness of shadows; bumps, roughness, metal of a model, or metres, shine, metal of a picture
 uniform float uPics;                         // 0 none, 1 a model with pictures, 2 one picture laid over any shape
-uniform vec3 uSpotRight, uSpotUp;            // the spot light with a shadow
-uniform float uSpot, uSpotTan, uBeam;        // its number or -1, how wide it is, how dusty the air is
+uniform float uSpot, uBeam;                  // the lamp whose beam a script shows, or -1, and how dusty its air is
 
 // project settings with the same names, see LIGHT_NAMES in render.arc
 uniform float tone_curve, exposure, shadow_dark, glow_times, shine_times, mirror_times, cartoon, edge_light, fog_from, fog_most, fog_ground, fog_height, fog_own;
 uniform float sky_deep, sun_size, sun_halo, stars, clouds, cloud_size, cloud_speed, snow, wet, moss, pattern_size, pattern_strong, one_color, water_speed, water_waves, water_clear, glass_clear;
-uniform vec3 sun_color, edge_color, fog_color;
+uniform float shading, shadow_kind, bounce_glow, gi_guard, ao_direct;
+uniform float air_light, air_sun, air_lamps, air_far, air_steps, air_forward, air_height, air_uneven, air_flow, air_scale;
+uniform vec3 sun_color, edge_color, fog_color, air_color;
 
 float hash(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise(vec3 x) {
@@ -58,26 +81,186 @@ vec3 stones(vec2 q, vec2 size, float shift, float joint) {
   vec2 w = fwidth(q) * size + 0.002; vec2 e = smoothstep(size * 0.5 - joint - w, size * 0.5 - joint + w, f);
   return vec3(max(e.x, e.y), n);
 }
+// something in front of the lamp: 1 blinds, 2 a window, 3 leaves, 4 water, 5 a fan. q: the place in its cone, -1 to 1
+float pattern(int kind, vec2 q) {
+  if (kind == 1) return smoothstep(0.28, 0.40, abs(fract(q.y * 5.0) - 0.5) * 1.35);
+  if (kind == 2) { vec2 a = abs(q); vec2 e = smoothstep(0.03, 0.06, a) * smoothstep(0.62, 0.58, a); return e.x * e.y * smoothstep(0.02, 0.05, abs(a.y - 0.33)); }
+  if (kind == 3) return smoothstep(0.40, 0.56, fbm(vec3(q * 3.2 + 0.15 * sin(uTime * vec2(0.7, 0.9)), uTime * 0.12)) * 1.07);
+  if (kind == 4) { vec2 p = q * 5.0; float n = 0.0; for (int i = 0; i < 3; i++) { p += 0.7 * vec2(sin(p.y * 1.3 + uTime * 0.9), cos(p.x * 1.1 - uTime * 0.8)); n += abs(sin(p.x + p.y)); } return 0.25 + 2.2 * pow(1.0 - n / 3.0, 3.0); }
+  if (kind == 5) { float a = atan(q.y, q.x) + uTime * 2.0; return max(smoothstep(-0.12, 0.12, sin(a * 4.0)), 0.0) * smoothstep(0.10, 0.14, length(q)); }
+  return 1.0;
+}
 // light of one lamp at a place, without the surface
 vec3 lamp(int i, vec3 at, out vec3 L) {
   vec3 d = uLightPos[i] - at; float r2 = dot(d, d); L = d / sqrt(r2 + 0.0001);
   float k = uLightCone[i].x, end = clamp(1.0 - r2 * r2 * k * k * 0.02, 0.0, 1.0);        // ends for good at about 4.5 times its reach
+  if (end <= 0.0) return vec3(0.0);
   vec3 c = uLightCol[i] / (1.0 + r2 * k) * end * end;
-  if (uLightCone[i].y > -1.5) { float q = max((dot(L, uLightDir[i]) - uLightCone[i].y) * uLightCone[i].z, 0.0), a = min(q, 1.0); c *= a * a * (0.35 + 0.65 * q * q * 0.16); }   // brightest in the middle
+  if (uLightCone[i].y > -1.5) {
+    if (uLightKind[i].y > 0.0) c *= smoothstep(0.0, 0.12, dot(L, uLightDir[i]));
+    else { float q = max((dot(L, uLightDir[i]) - uLightCone[i].y) * uLightCone[i].z, 0.0), a = min(q, 1.0); c *= a * a * (0.35 + 0.65 * q * q * 0.16); }   // brightest in the middle
+    if (uLightKind[i].x > 0.5) { float z = max(dot(d, uLightDir[i]), 0.001); c *= pattern(int(uLightKind[i].x + 0.5), -vec2(dot(d, uLightRight[i]), dot(d, uLightUp[i])) / (z * uLightMore[i].y)); }
+  }
   return c;
 }
 const float NEAR = 0.12, FAR = 45.0;
-vec3 spotPlace(vec3 at, int i) {
-  vec3 rel = at - uLightPos[i]; float z = -dot(rel, uLightDir[i]);
-  if (z < NEAR) return vec3(0.0, 0.0, -1.0);
-  vec2 q = vec2(dot(rel, uSpotRight), dot(rel, uSpotUp)) / (z * uSpotTan);
-  return vec3(q, (FAR + NEAR) / (FAR - NEAR) - 2.0 * FAR * NEAR / (FAR - NEAR) / z) * 0.5 + 0.5;
+// where a place is in the shadow pictures of a lamp: xy in one of them, z its depth, w the number of the picture. z < 0: no shadow there
+vec4 lampPlace(int i, vec3 at) {
+  vec3 rel = at - uLightPos[i], r = uLightRight[i], u = uLightUp[i], b = uLightDir[i]; float tile = uLightMore[i].x, tan = uLightMore[i].y;
+  if (uLightCone[i].y < -1.5) {                      // a point light looks into six directions, see POINT_WAYS in light.arc
+    vec3 a = abs(rel); tan = 1.03;
+    if (a.x >= a.y && a.x >= a.z) { float s = sign(rel.x); b = vec3(-s, 0, 0); r = vec3(0, 0, s); u = vec3(0, 1, 0); tile += s > 0.0 ? 0.0 : 1.0; }
+    else if (a.y >= a.z) { float s = sign(rel.y); b = vec3(0, -s, 0); r = vec3(1, 0, 0); u = vec3(0, 0, s); tile += s > 0.0 ? 2.0 : 3.0; }
+    else { float s = sign(rel.z); b = vec3(0, 0, -s); r = vec3(-s, 0, 0); u = vec3(0, 1, 0); tile += s > 0.0 ? 4.0 : 5.0; }
+  }
+  float z = -dot(rel, b);
+  if (z < NEAR) return vec4(0.0, 0.0, -1.0, tile);
+  vec2 q = vec2(dot(rel, r), dot(rel, u)) / (z * tan);
+  if (max(abs(q.x), abs(q.y)) > 1.0) return vec4(0.0, 0.0, -1.0, tile);
+  return vec4(vec3(q, (FAR + NEAR) / (FAR - NEAR) - 2.0 * FAR * NEAR / (FAR - NEAR) / z) * 0.5 + 0.5, tile);
+}
+vec2 inTile(vec2 q, float tile) { float m = uGrid * 1.5 * uSoft.z; return (clamp(q, m, 1.0 - m) + vec2(mod(tile, uGrid), floor(tile / uGrid + 0.001))) / uGrid; }
+float realDepth(float z) { return 2.0 * FAR * NEAR / (FAR + NEAR - (z * 2.0 - 1.0) * (FAR - NEAR)); }
+// 16 places on a spiral, turned differently from pixel to pixel
+float dice(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+vec2 spiral(int i, float n, float turn) { float a = 2.39996 * float(i) + turn * 6.2832; return vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / n); }
+float lampOpen(int i, vec3 at, float dist) {
+  if (uLightMore[i].x < -0.5) return 1.0;
+  vec4 q = lampPlace(i, at); if (q.z < 0.0) return 1.0;
+  float open = 0.0;
+  if (shadow_kind > 1.5) {                           // hard where they touch, soft further away
+    float turn = dice(gl_FragCoord.xy), here = realDepth(q.z), wide = uLightMore[i].z / (here * uLightMore[i].y), sum = 0.0, n = 0.0;
+    float first = clamp(wide * 0.5, 0.004, 0.10);
+    for (int k = 0; k < 12; k++) { float z = realDepth(texture2D(uSpotDeep, inTile(q.xy + spiral(k, 12.0, turn) * first, q.w)).r); if (z < here - 0.03) { sum += z; n += 1.0; } }
+    if (n < 0.5) return 1.0;
+    float soft = clamp(wide * (here - sum / n) / (sum / n) * 0.5, uSoft.y * 0.7, 0.12);
+    for (int k = 0; k < 20; k++) open += shadow2D(uSpotShadow, vec3(inTile(q.xy + spiral(k, 20.0, turn) * soft, q.w), q.z)).r / 20.0;
+  } else if (shadow_kind > 0.5) for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) open += shadow2D(uSpotShadow, vec3(inTile(q.xy + vec2(x, y) * uSoft.y, q.w), q.z)).r / 25.0;
+  else for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) open += shadow2D(uSpotShadow, vec3(inTile(q.xy + vec2(x, y) * uSoft.y, q.w), q.z)).r / 9.0;
+  return open;
+}
+// the finest shadow picture of the sun that holds a place: xyz there, w its number, -1 = none
+vec4 sunPlace(vec3 at) {
+  for (int k = 0; k < 3; k++) {
+    if (float(k) >= uCascades) break;
+    vec3 rel = at - uCenters[k]; vec3 s = vec3(dot(rel, uSunRight), dot(rel, uSunUp), -dot(rel, uSunDir)) / uReaches[k];
+    if (max(abs(s.x), max(abs(s.y), abs(s.z))) < 0.98) return vec4(s * 0.5 + 0.5, float(k));
+  }
+  return vec4(0.0, 0.0, 0.0, -1.0);
+}
+vec2 inSun(vec2 q, float k) { return vec2((clamp(q.x, 0.001, 0.999) + k) / uCascades, q.y); }
+float sunOpen(vec3 at, float facing) {
+  vec4 t = sunPlace(at); if (t.w < -0.5) return 1.0;
+  float open = 0.0; int k = int(t.w + 0.5); float finer = uReaches[2] / uReaches[k];       // the same softness in metres in all of them
+  t.z -= 0.0011 + 0.0016 * (1.0 - clamp(facing, 0.0, 1.0));
+  if (shadow_kind > 1.5) {
+    float turn = dice(gl_FragCoord.xy), sum = 0.0, n = 0.0, first = min(0.6 / uReaches[k], 0.05);
+    for (int i = 0; i < 12; i++) { float z = texture2D(uShadowDeep, inSun(t.xy + spiral(i, 12.0, turn) * first, t.w)).r; if (z < t.z - 0.0005) { sum += z; n += 1.0; } }
+    if (n < 0.5) return 1.0;
+    float soft = clamp((t.z - sum / n) * 0.035 * uSoft.x * 2048.0, uSoft.x * 0.8, 0.04);
+    for (int i = 0; i < 20; i++) open += shadow2D(uShadow, vec3(inSun(t.xy + spiral(i, 20.0, turn) * soft, t.w), t.z)).r / 20.0;
+  } else {
+    float wide = uSoft.x * min(finer, 2.5);
+    if (shadow_kind > 0.5) for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) open += shadow2D(uShadow, vec3(inSun(t.xy + vec2(x, y) * wide, t.w), t.z)).r / 25.0;
+    else for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) open += shadow2D(uShadow, vec3(inSun(t.xy + vec2(x, y) * uSoft.x, t.w), t.z)).r / 9.0;
+  }
+  return open;
+}
+// a shining panel: how much of what a surface sees is filled by it
+float panel(int i, vec3 at, vec3 N) {
+  vec3 r = uLightRight[i] * uLightKind[i].y, u = uLightUp[i] * uLightKind[i].z, p = uLightPos[i] - at, sum = vec3(0.0);
+  vec3 a = normalize(p - r - u), b = normalize(p + r - u), c = normalize(p + r + u), d = normalize(p - r + u);
+  sum += cross(a, b) * acos(clamp(dot(a, b), -0.9999, 0.9999)) / max(length(cross(a, b)), 0.0001); sum += cross(b, c) * acos(clamp(dot(b, c), -0.9999, 0.9999)) / max(length(cross(b, c)), 0.0001);
+  sum += cross(c, d) * acos(clamp(dot(c, d), -0.9999, 0.9999)) / max(length(cross(c, d)), 0.0001); sum += cross(d, a) * acos(clamp(dot(d, a), -0.9999, 0.9999)) / max(length(cross(d, a)), 0.0001);
+  sum /= 6.2832; float len = length(sum); vec3 way = dot(sum, p) < 0.0 ? -sum : sum;
+  return max((len * len + dot(way, N)) / (len + 1.0), 0.0);          // the part below the horizon counts as a ball would
+}
+
+// ---- light probes ----
+vec2 fold(vec3 d) { d /= abs(d.x) + abs(d.y) + abs(d.z); vec2 q = d.xy; if (d.z < 0.0) q = (1.0 - abs(d.yx)) * vec2(d.x < 0.0 ? -1.0 : 1.0, d.y < 0.0 ? -1.0 : 1.0); return q * 0.5 + 0.5; }
+float fromBall(vec4 m, vec3 N) {                     // the light on a surface from the average and the main direction
+  if (m.x <= 0.0) return 0.0;
+  float len = length(m.yzw); if (len < 0.00001) return m.x;
+  float r = min(len / m.x, 1.0), q = 0.5 + 0.5 * dot(m.yzw / len, N), p = 1.0 + 2.0 * r, a = (1.0 - r) / (1.0 + r);
+  return m.x * (a + (1.0 - a) * (p + 1.0) * pow(q, p));
+}
+bool probes(vec3 at, vec3 N, vec3 V, out vec4 R, out vec4 G, out vec4 B, out float inside) {
+  R = G = B = vec4(0.0); inside = 0.0;
+  if (uGi <= 0.0) return false;
+  float least = min(uGiStep.x, min(uGiStep.y, uGiStep.z)); vec3 from = at + (N * 0.42 + V * 0.12) * least, g = (from - uGiMin) / uGiStep, e = min(g + 1.0, uGiCount - g);
+  inside = clamp(min(e.x, min(e.y, e.z)), 0.0, 1.0); if (inside <= 0.0) return false;
+  g = clamp(g, vec3(0.0), uGiCount - 1.001); vec3 base = floor(g), f = g - base; float all = 0.0;
+  for (int n = 0; n < 8; n++) {
+    vec3 o = vec3(float(n / 4), mod(float(n / 2), 2.0), mod(float(n), 2.0)), c = base + o, t = mix(1.0 - f, f, o), d = uGiMin + c * uGiStep - at;
+    float w = 1.0; vec3 way = normalize(d + 0.0001); float face = dot(way, N) * 0.5 + 0.5; w *= face * face + 0.2;
+    vec3 back = from - (uGiMin + c * uGiStep); float far = length(back);
+    vec2 q = clamp(fold(back / max(far, 0.0001)) * 8.0, 0.5, 7.5); vec4 m = texture3D(uGiDeep, vec3((c.xy * 8.0 + q) / (uGiCount.xy * 8.0), (c.z + 0.5) / uGiCount.z));
+    if (gi_guard > 0.5 && far > m.x) { float v = max(abs(m.y - m.x * m.x), 0.0004), k = v / (v + (far - m.x) * (far - m.x)); w *= max(k * k * k, 0.0); }
+    w = max(w * m.z, 0.00001); if (w < 0.2) w *= w * w / 0.04;
+    w *= t.x * t.y * t.z; ivec3 i = ivec3(c + 0.5); all += w; R += w * texelFetch(uGiR, i, 0); G += w * texelFetch(uGiG, i, 0); B += w * texelFetch(uGiB, i, 0);
+  }
+  if (all <= 0.0) { inside = 0.0; return false; }
+  R /= all; G /= all; B /= all; return true;
+}
+// what a surface mirrors: a captured surrounding, else the light probes, else the sky
+vec3 mirrored(vec3 at, vec3 R, float rough, vec3 plain) {
+#ifdef GL_ARB_texture_cube_map_array
+  for (int i = 0; i < 8; i++) {
+    if (float(i) >= uMirrors) break;
+    vec3 rel = at - uMirrorAt[i], e = uMirrorHalf[i] - abs(rel); float in_it = min(e.x, min(e.y, e.z));
+    if (in_it > 0.0) {
+      vec3 far = (sign(R) * uMirrorHalf[i] - rel) / (R + vec3(equal(R, vec3(0.0))) * 0.00001); vec3 way = rel + R * min(far.x, min(far.y, far.z));
+      return mix(plain, textureLod(uMirror, vec4(way, float(i)), rough * 5.0).rgb, clamp(in_it / 0.5, 0.0, 1.0));
+    }
+  }
+#endif
+  return plain;
+}
+// how much a place is tucked away in a corner, taken from the picture before this one
+float tucked(vec3 at) {
+  if (uCorners.x <= 0.0) return 1.0;
+  vec3 rel = at - uOldEye; float z = -dot(rel, uOldBack); if (z < 0.05) return 1.0;
+  vec2 q = vec2(dot(rel, uOldRight) / (z * uCorners.y), dot(rel, uOldUp) / (z * uCorners.z)) * 0.5 + 0.5;
+  if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return 1.0;
+  vec2 t = texture2D(uCorner, q).rg; return mix(1.0, t.r, uCorners.x * smoothstep(0.12, 0.04, abs(t.g - z) / z));
+}
+// ---- light in the air ----
+float phase(float c, float g) { return (1.0 - g * g) / pow(max(1.0 + g * g - 2.0 * g * c, 0.001), 1.5); }
+// 16 different steps in every square of 4 x 4 pixels: averaging such a square later leaves no pattern
+float square(vec2 p) { ivec2 i = ivec2(p) & 3; ivec2 a = i & 1, b = i >> 1; return (float(((a.x ^ a.y) << 3) | (a.y << 2) | ((b.x ^ b.y) << 1) | b.y) + 0.5) / 16.0; }
+vec3 airLight(vec3 eye, vec3 way, float far, float start) {
+  float steps = clamp(air_steps, 4.0, 96.0), last = min(far, air_far); vec3 sum = vec3(0.0), L; float clear = 1.0, before = 0.0;
+  vec3 sun = sun_color * uSun * 0.6 * air_sun * phase(dot(way, uSunDir), air_forward);
+  for (int n = 0; n < 96; n++) {
+    if (float(n) >= steps) break;
+    float t = (float(n) + start) / steps; t = last * t * mix(t, 1.0, 0.35); float one = t - before; before = t;             // short steps near the eye
+    vec3 at = eye + way * t; float thick = air_light * 0.03;
+    if (air_height > 0.0) thick *= exp(-max(at.y, 0.0) / air_height);
+    if (air_uneven > 0.0) thick *= mix(1.0, 2.6 * smoothstep(0.25, 0.85, fbm(at * 0.55 / air_scale + uTime * air_flow * vec3(0.11, -0.03, 0.07)) * 1.07), air_uneven);
+    vec3 c = vec3(0.0);
+    if (uSun > 0.0 && air_sun > 0.0) { vec4 q = sunPlace(at); c += sun * (q.w < -0.5 ? 1.0 : shadow2D(uShadow, vec3(inSun(q.xy, q.w), q.z - 0.001)).r); }
+    for (int i = 0; i < 32; i++) {
+      if (float(i) >= uLights) break;
+      if (uLightAir[i] <= 0.0) continue;
+      vec3 k = lamp(i, at, L); if (max(k.r, max(k.g, k.b)) < 0.002) continue;
+      if (uLightMore[i].x > -0.5) { vec4 q = lampPlace(i, at); if (q.z > 0.0) k *= shadow2D(uSpotShadow, vec3(inTile(q.xy, q.w), q.z)).r; }
+      c += k * uLightAir[i] * air_lamps * 0.8 * phase(dot(way, L), air_forward * 0.6);
+    }
+    float seen = clear * exp(-thick * one); sum += c * air_color * (clear - seen); clear = seen;
+  }
+  return sum;
 }
 
 void main() {
   vec3 toEye = uEye - vPos; float dist = length(toEye); vec3 V = toEye / dist;
   int look = int(vMat.y + 0.5);
   if (look == 98) { gl_FragColor = vec4(vColor, vMat.x * smoothstep(1.0, 0.45, length(vNormal))); return; }   // particles: a soft dot
+  if (uPass > 1.5) {                                  // the light in the air, on a sheet over the whole picture
+    vec2 q = gl_FragCoord.xy / (vec2(textureSize(uDepth, 0)) * uOpen.z); float z = texture2D(uDepth, q).r; vec2 k = (q * 2.0 - 1.0) * uOpen.xy;
+    vec3 way = uViewRight * k.x + uViewUp * k.y - uViewBack; float len = length(way), far = 60.0 / (600.05 - (z * 2.0 - 1.0) * 599.95);
+    gl_FragColor = vec4(airLight(uEye, way / len, far * len, square(gl_FragCoord.xy)), far); return;
+  }
+  if (look == 99 && uPass > 0.5) { gl_FragColor = vec4(sky(-V) * uAmbient, 1000.0); return; }
   if (look == 99) { gl_FragColor = vec4(tone(heaven(-V)), 1.0); return; }
   vec3 N = normalize(vNormal);
   if (dot(N, V) < 0.0) N = -N;
@@ -120,33 +303,55 @@ void main() {
   if (wet > 0.0) { col *= 1.0 - 0.45 * wet; spec = mix(spec, 0.9, wet * (0.35 + 0.65 * max(N.y, 0.0))); gloss = mix(gloss, 180.0, wet); }
   if (snow > 0.0) { float k = smoothstep(0.75 - 0.6 * snow, 1.0 - 0.6 * snow, N.y + 0.25 * (fbm(vPos * 2.3) - 0.45)) * min(snow * 3.0, 1.0); col = mix(col, vec3(0.55, 0.59, 0.66), k); spec = mix(spec, 0.08, k); metal *= 1.0 - k; }
   if (one_color > 0.0) { col = mix(col, vec3(0.42), one_color); metal *= 1.0 - one_color; spec = mix(spec, 0.05, one_color); }
-  vec3 rel = vPos - uCenter;
-  vec3 s = vec3(dot(rel, uSunRight), dot(rel, uSunUp), -dot(rel, uSunDir)) / uReach;
-  float lit = 1.0, facing = dot(N, uSunDir);
-  if (uSun > 0.0 && max(abs(s.x), max(abs(s.y), abs(s.z))) < 0.98) {
-    lit = 0.0; vec3 t = s * 0.5 + 0.5; t.z -= 0.0011 + 0.0016 * (1.0 - clamp(facing, 0.0, 1.0));
-    for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) lit += shadow2D(uShadow, vec3(t.xy + vec2(x, y) * uSoft.x, t.z)).r / 9.0;
+  float facing = dot(N, uSunDir), lit = uSun > 0.0 ? mix(1.0, sunOpen(vPos, facing), shadow_dark) : 1.0, corner = uPass > 0.5 ? 1.0 : tucked(vPos);
+  vec3 sunCol = sun_color * uSun * 1.7, R = reflect(-V, N), flatN = normalize(vNormal); flatN *= sign(dot(flatN, V) + 0.00001);
+  vec3 around = uAmbient * mix(uSky * vec3(0.35, 0.32, 0.30), uSky, 0.5 + 0.5 * N.y), heavens = sky(R) * uAmbient;
+  if (uPass > 0.5) around = vec3(0.0);               // light from nowhere must not get into the probes
+  vec4 pr, pg, pb; float inside, rough = sqrt(2.0 / (gloss + 2.0)); rough = sqrt(rough);
+  if (probes(vPos, flatN, V, pr, pg, pb, inside)) {
+    around = mix(around, uGi * vec3(fromBall(pr, N), fromBall(pg, N), fromBall(pb, N)), inside);
+    heavens = mix(heavens, uGi * vec3(fromBall(pr, R), fromBall(pg, R), fromBall(pb, R)), inside);
   }
-  lit = mix(1.0, lit, shadow_dark);
-  vec3 sunCol = sun_color * uSun * 1.7;
-  vec3 light = uAmbient * mix(uSky * vec3(0.35, 0.32, 0.30), uSky, 0.5 + 0.5 * N.y);
-  vec3 shine = vec3(0.0), beam = vec3(0.0), L;
-  light += sunCol * max(facing, 0.0) * lit;
-  shine += sunCol * lit * step(0.0, facing) * pow(max(dot(N, normalize(uSunDir + V)), 0.0), gloss);
-  for (int i = 0; i < 8; i++) {
+  around *= corner; heavens = mirrored(vPos, R, rough, heavens) * mix(1.0, corner, 0.7);
+  float shaded = mix(1.0, corner, ao_direct); bool real = shading > 0.5;
+  vec3 light = around, shine = vec3(0.0), beam = vec3(0.0), L, F0 = mix(vec3(0.04 * min(spec * 10.0, 1.0)), col, metal);
+  float nv = max(dot(N, V), 0.001), a2 = max(rough * rough, 0.03); a2 *= a2;
+  light += sunCol * max(facing, 0.0) * lit * shaded;
+  if (!real) shine += sunCol * lit * step(0.0, facing) * pow(max(dot(N, normalize(uSunDir + V)), 0.0), gloss);
+  else if (facing > 0.0) { vec3 H = normalize(uSunDir + V); float nh = max(dot(N, H), 0.0), k = (nh * a2 - nh) * nh + 1.0, g = 0.5 / (facing * sqrt(nv * nv * (1.0 - a2) + a2) + nv * sqrt(facing * facing * (1.0 - a2) + a2));
+    shine += sunCol * lit * facing * min(a2 / (k * k) * g, 60.0) * (F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0)); }
+  for (int i = 0; i < 32; i++) {
+    if (float(i) >= uLights) break;
     vec3 c = lamp(i, vPos, L);
     if (max(c.r, max(c.g, c.b)) < 0.0004) continue;
-    if (i == int(uSpot)) {
-      vec3 q = spotPlace(vPos + normalize(vNormal) * sign(dot(vNormal, V)) * (0.012 + 0.0022 * dist), i); float open = 0.0;
-      for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) open += shadow2D(uSpotShadow, vec3(q.xy + vec2(x, y) * uSoft.y, q.z)).r / 9.0;
-      c *= q.z < 0.0 ? 1.0 : mix(1.0, open, shadow_dark);
+    float nl = max(dot(N, L), 0.0);
+    if (uLightKind[i].y > 0.0) {                                                  // a panel
+      nl = panel(i, vPos, N) * 3.0;
+      vec3 rel = uLightPos[i] - vPos, hit = R * dot(rel, uLightDir[i]) / max(dot(R, uLightDir[i]), 0.001) - rel;      // where the mirrored view meets it
+      vec2 on = clamp(vec2(dot(hit, uLightRight[i]), dot(hit, uLightUp[i])), -uLightKind[i].yz, uLightKind[i].yz);
+      L = normalize(rel + uLightRight[i] * on.x + uLightUp[i] * on.y);
     }
-    light += c * max(dot(N, L), 0.0); shine += c * pow(max(dot(N, normalize(L + V)), 0.0), gloss) * step(0.0, dot(N, L));
+    if (nl <= 0.0) continue;
+    c *= mix(1.0, lampOpen(i, vPos + flatN * (0.012 + 0.0022 * dist), dist), shadow_dark) * shaded;
+    light += c * nl;
+    if (!real) shine += c * pow(max(dot(N, normalize(L + V)), 0.0), gloss) * step(0.0, dot(N, L));
+    else { float n2 = max(dot(N, L), 0.0); if (n2 > 0.0) { vec3 H = normalize(L + V); float nh = max(dot(N, H), 0.0), k = (nh * a2 - nh) * nh + 1.0, g = 0.5 / (n2 * sqrt(nv * nv * (1.0 - a2) + a2) + nv * sqrt(n2 * n2 * (1.0 - a2) + a2));
+      shine += c * n2 * min(a2 / (k * k) * g, 60.0) * (F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0)); } }
+  }
+  if (uPass > 0.5) {                                  // a light probe or a mirror looks at this place
+    float back = dot(vNormal, V) < 0.0 ? -1.0 : 1.0;
+    gl_FragColor = vec4(back < 0.0 ? vec3(0.0) : min(mix(col, F0, metal), 0.92) * light + col * glow * 3.0 * glow_times * bounce_glow, dist * back); return;
   }
   if (cartoon > 0.5) { float top = max(light.r, max(light.g, light.b)) + 0.0001; light *= (floor(sqrt(top) * cartoon) + 0.5) / cartoon * (floor(sqrt(top) * cartoon) + 0.5) / cartoon / top; shine = step(0.5, shine) * 1.5; }
   shine *= shine_times;
-  vec3 bounce = mirror_times * sky(reflect(-V, N)) * uAmbient * (0.04 + 0.5 * pow(1.0 - max(dot(N, V), 0.0), 5.0));
-  vec3 c = col * light * (1.0 - 0.6 * metal) + shine * spec * mix(vec3(1.0), col, metal) + bounce * mix(0.35, 1.0, metal) + metal * col * sky(reflect(-V, N)) * uAmbient * 0.7 * mirror_times;
+  vec3 c;
+  if (real) {                                         // what is mirrored is missing in the colour below, as on real things
+    vec4 k = rough * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); vec2 e = vec2(-1.04, 1.04) * (min(k.x * k.x, exp2(-9.28 * nv)) * k.x + k.y) + k.zw;
+    c = col * light * (1.0 - metal) + shine + heavens * (F0 * e.x + e.y) * mirror_times;
+  } else {
+    vec3 bounce = mirror_times * heavens * (0.04 + 0.5 * pow(1.0 - max(dot(N, V), 0.0), 5.0));
+    c = col * light * (1.0 - 0.6 * metal) + shine * spec * mix(vec3(1.0), col, metal) + bounce * mix(0.35, 1.0, metal) + metal * col * heavens * 0.7 * mirror_times;
+  }
   c += col * glow * 3.0 * glow_times + edge_color * edge_light * pow(1.0 - max(dot(N, V), 0.0), 3.0);
   float air = max(dist - fog_from, 0.0), veil = 1.0 - exp(-air * air * uFog * uFog);
   if (fog_ground > 0.0) veil = 1.0 - (1.0 - veil) * exp(-fog_ground * min(dist, 60.0) * 0.12 * exp(-max(vPos.y, 0.0) / fog_height));
@@ -154,8 +359,8 @@ void main() {
   if (uBeam > 0.0 && uSpot > -0.5) {                 // dust in the light of the torch: a few steps through the air
     int i = int(uSpot); float far = min(dist, 13.0), one = far / 14.0, start = hash(vec3(gl_FragCoord.xy, uTime));
     for (int n = 0; n < 14; n++) {
-      vec3 at = uEye - V * one * (float(n) + start); vec3 q = spotPlace(at, i);
-      if (q.z > 0.0) beam += lamp(i, at, L) * shadow2D(uSpotShadow, q).r * one * (0.35 + 1.3 * noise(at * 1.9 + vec3(0.0, -uTime * 0.09, uTime * 0.05)));
+      vec3 at = uEye - V * one * (float(n) + start); vec4 q = lampPlace(i, at);
+      if (q.z > 0.0) beam += lamp(i, at, L) * shadow2D(uSpotShadow, vec3(inTile(q.xy, q.w), q.z)).r * one * (0.35 + 1.3 * noise(at * 1.9 + vec3(0.0, -uTime * 0.09, uTime * 0.05)));
     }
     c += beam * uBeam;
   }

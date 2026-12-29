@@ -1,0 +1,14 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	checkmotion;1
+thing	Camera	camera	0	3	12	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Gate	box	5	1	0	0	90	0	1	2	0.2	1	1	1	plain	0	none	-	0	-	1	-	animation;1;clip=gate;by_itself=false;tell=Trial;send_signal=opened
+thing	Knob	ball	5	1	0	0	0	0	0.1	0.1	0.1	1	1	1	plain	0	none	-	3	-	1	-	-
+thing	Body	box	10	2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	animation;1;clip=arm
+thing	Arm	box	11	2	0	0	0	0	0.2	1	0.2	1	1	1	plain	0	none	-	5	-	1	-	-
+thing	Hand	ball	11	1.5	0	0	0	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	6	-	1	-	-
+thing	Man	capsule	0	1	-5	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	animator;1;states=legs
+thing	Glider	box	-4	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Flicker	light	3	3	3	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	flicker;1;strength=3.0|animation;1;clip=faster
+thing	Stage	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	cutscene;1;view=Film Camera;clip=film;at_start=false;player=Player;tell=Trial;send_signal=after
+thing	Film Camera	camera	0	9	9	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Player	capsule	-8	1	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	walker;1

@@ -1,0 +1,19 @@
+first	Stand
+any	36	228
+param	speed	speed	0
+param	ground	ground	1
+param	wave	signal	0
+state	Stand	robot_stand	1	36	36
+state	Walk	robot_walk	1	300	36
+state	Run	robot_run	1	300	132
+state	Jump	robot_jump	1	300	228
+state	Wave	robot_wave	1	36	132
+way	Stand	Walk	0.15	0	speed > 0.5
+way	Walk	Stand	0.2	0	speed < 0.5
+way	Walk	Run	0.2	0	speed > 6
+way	Run	Walk	0.2	0	speed < 6
+way	*	Jump	0.08	0	ground off 0
+way	Jump	Stand	0.12	0	ground on 0
+way	Stand	Wave	0.1	0	wave on 0
+way	Wave	Stand	0.2	1
+way	Wave	Walk	0.15	0	speed > 0.5

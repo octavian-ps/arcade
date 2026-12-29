@@ -1,0 +1,59 @@
+world	52	40	1.1	0.55	0.72	0.9	0.7	0.006	20	0.35
+thing	Floor	box	0	-0.5	-6	0	0	0	26	1	40	0.62	0.55	0.45	wood	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	-13.25	1.5	-6	0	0	0	0.5	3	40	0.92	0.88	0.78	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	13.25	1.5	-6	0	0	0	0.5	3	40	0.92	0.88	0.78	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Back Wall	box	0	1.5	-26.25	0	0	0	27	3	0.5	0.92	0.88	0.78	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Front Wall	box	0	1.5	14.25	0	0	0	27	3	0.5	0.92	0.88	0.78	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Player	empty	0	0.95	10	0	0	0	0.8	1.8	0.8	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|physics_body;1|third_person;1;jumps=2|fall_limit;1|animator;1;states=robot
+thing	Body	empty	0	1.05	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	6	-	1	-	-
+thing	Torso	box	0	1.12	10	0	0	0	0.62	0.62	0.4	0.93	0.47	0.16	metal	0	none	-	7	-	1	-	-
+thing	Head	box	0	1.65	10	0	0	0	0.46	0.34	0.4	0.92	0.88	0.78	metal	0	none	-	7	-	1	-	-
+thing	Eye	ball	-0.11	1.68	9.8	0	0	0	0.1	0.1	0.06	0.3	0.9	1	plain	1	none	-	9	-	1	-	-
+thing	Eye	ball	0.11	1.68	9.8	0	0	0	0.1	0.1	0.06	0.3	0.9	1	plain	1	none	-	9	-	1	-	-
+thing	Antenna	cylinder	0	1.9	10	0	0	0	0.03	0.18	0.03	0.16	0.18	0.22	metal	0	none	-	9	-	1	-	-
+thing	Arm Left	empty	-0.42	1.36	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	7	-	1	-	-
+thing	Limb	capsule	-0.42	1.08	10	0	0	0	0.17	0.6	0.17	0.16	0.18	0.22	metal	0	none	-	13	-	1	-	-
+thing	Arm Right	empty	0.42	1.36	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	7	-	1	-	-
+thing	Limb	capsule	0.42	1.08	10	0	0	0	0.17	0.6	0.17	0.16	0.18	0.22	metal	0	none	-	15	-	1	-	-
+thing	Leg Left	empty	-0.18	0.8	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	6	-	1	-	-
+thing	Limb	capsule	-0.18	0.45	10	0	0	0	0.2	0.76	0.2	0.16	0.18	0.22	metal	0	none	-	17	-	1	-	-
+thing	Foot	box	-0.18	0.11	9.93	0	0	0	0.24	0.13	0.42	0.93	0.47	0.16	metal	0	none	-	17	-	1	-	-
+thing	Leg Right	empty	0.18	0.8	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	6	-	1	-	-
+thing	Limb	capsule	0.18	0.45	10	0	0	0	0.2	0.76	0.2	0.16	0.18	0.22	metal	0	none	-	20	-	1	-	-
+thing	Foot	box	0.18	0.11	9.93	0	0	0	0.24	0.13	0.42	0.93	0.47	0.16	metal	0	none	-	20	-	1	-	-
+thing	Main Camera	camera	0	3.6	15.5	-14	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	follow_camera;1;distance_back=5.6;height=2.7
+thing	Intro	empty	0	1	13	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	cutscene;1;view=Film Camera;clip=film;player=Player
+thing	Film Camera	camera	-7	5	-14	-20	-150	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	24	-	1	-	-
+thing	Partition	box	-8	1.5	4	0	0	0	10	3	0.4	0.16	0.55	0.53	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Partition	box	8	1.5	4	0	0	0	10	3	0.4	0.16	0.55	0.53	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Gate	empty	0	1.5	4	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	animation;1;clip=gate;by_itself=false
+thing	Door Left	box	-1.5	1.4	4	0	0	0	3	2.8	0.2	0.55	0.6	0.66	metal	0	none	-	28	-	1	-	box_collider;1
+thing	Door Right	box	1.5	1.4	4	0	0	0	3	2.8	0.2	0.55	0.6	0.66	metal	0	none	-	28	-	1	-	box_collider;1
+thing	Door Sensor	empty	0	1.5	4	0	0	0	5	3	5	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	box_collider;1;trigger=true|touch_signal;1;tell=Gate;on_touch=on;on_leave=off
+thing	Sign	box	3.2	1.7	4.3	0	0	0	1.4	0.7	0.06	0.16	0.18	0.22	plain	0	none	-	0	-	1	-	sign;1;words=One clip opens both doors. Leaving plays it backwards.
+thing	Pedestal	cylinder	-10.5	0.4	-0.5	0	0	0	1.6	0.8	1.6	0.92	0.88	0.78	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Floating	ball	-10.5	1.5	-0.5	0	0	0	0.9	0.9	0.9	0.16	0.55	0.53	marble	0	none	-	0	-	1	-	animation;1;clip=float
+thing	Pedestal	cylinder	-10.5	0.4	-4.5	0	0	0	1.6	0.8	1.6	0.92	0.88	0.78	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Spinning	box	-10.5	1.5	-4.5	0	0	0	0.9	0.9	0.9	1	0.74	0.2	metal	0	none	-	0	-	1	-	animation;1;clip=spin
+thing	Pedestal	cylinder	-10.5	0.4	-8.5	0	0	0	1.6	0.8	1.6	0.92	0.88	0.78	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Heart	ball	-10.5	1.5	-8.5	0	0	0	0.9	0.9	0.9	0.8	0.2	0.18	plain	0	none	-	0	-	1	-	animation;1;clip=heartbeat
+thing	Pedestal	cylinder	-10.5	0.4	-12.5	0	0	0	1.6	0.8	1.6	0.92	0.88	0.78	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Squashy	ball	-10.5	1.3	-12.5	0	0	0	0.9	0.9	0.9	0.93	0.47	0.16	plain	0	none	-	0	-	1	-	animation;1;clip=squash
+thing	Beam	box	9.5	4.6	-2	0	0	0	3	0.2	0.3	0.16	0.18	0.22	wood	0	none	-	0	-	1	-	-
+thing	Post	box	8.1	2.3	-2	0	0	0	0.2	4.6	0.3	0.16	0.18	0.22	wood	0	none	-	0	-	1	-	box_collider;1
+thing	Post	box	10.9	2.3	-2	0	0	0	0.2	4.6	0.3	0.16	0.18	0.22	wood	0	none	-	0	-	1	-	box_collider;1
+thing	Pendulum	empty	9.5	4.5	-2	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	animation;1;clip=swing
+thing	Rod	cylinder	9.5	3.1	-2	0	0	0	0.07	2.8	0.07	0.16	0.18	0.22	metal	0	none	-	44	-	1	-	-
+thing	Weight	ball	9.5	1.6	-2	0	0	0	0.8	0.8	0.8	1	0.74	0.2	metal	0	none	-	44	-	1	-	-
+thing	Chest	box	0	0.4	-5	0	0	0	1.6	0.8	1	0.5	0.3	0.15	wood	0	none	-	0	-	1	-	box_collider;1|use_button;1;words=Press E to open the chest;tell=Lid
+thing	Lid	empty	0	0.8	-5.5	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	animation;1;clip=chest;by_itself=false
+thing	Lid Board	box	0	0.92	-5	0	0	0	1.7	0.24	1.1	0.58	0.36	0.18	wood	0	none	-	48	-	1	-	-
+thing	Lid Band	box	0	0.93	-5	0	0	0	0.2	0.27	1.14	1	0.74	0.2	metal	0	none	-	48	-	1	-	-
+thing	Treasure	ball	0	0.5	-5	0	0	0	0.36	0.36	0.36	0.3	0.9	1	plain	0.8	none	-	0	-	1	-	animation;1;clip=treasure;by_itself=false
+thing	Platform	box	9.5	1.25	-14	0	0	0	6	2.5	5	0.16	0.55	0.53	concrete	0	none	-	0	-	1	-	box_collider;1
+thing	Lift	box	5	0.1	-14	0	0	0	2.6	0.2	2.6	1	0.74	0.2	metal	0	none	-	0	-	1	-	box_collider;1|animation;1;clip=lift
+thing	Star	cone	10.5	3.3	-14	0	0	0	0.7	0.9	0.7	1	0.74	0.2	plain	0.6	none	-	0	-	1	-	animation;1;clip=spin
+thing	Lamp	light	-6	2.6	-20	0	0	0	0.9	2	1	1	0.3	0.3	plain	0	none	-	0	-	1	-	animation;1;clip=disco
+thing	Lamp Ball	ball	-6	3.1	-20	0	0	0	0.5	0.5	0.5	0.92	0.88	0.78	plain	0.7	none	-	0	-	1	-	-
+thing	Button	cylinder	-3	0.55	-20	0	0	0	0.9	1.1	0.9	0.8	0.2	0.18	plain	0	none	-	0	-	1	-	box_collider;1|use_button;1;words=Press E to wave;tell=Player;send_signal=wave
+thing	Hint	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	screen_text;1;words=WASD walk   Space jump   E use;seconds=9

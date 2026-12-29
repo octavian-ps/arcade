@@ -1,0 +1,5 @@
+clip	0.5	loop
+track		rz
+key	0	-5	smooth
+key	0.25	5	smooth
+key	0.5	-5	smooth

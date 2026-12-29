@@ -24,7 +24,7 @@ fn hub_picture(name) then
   end
 end
 open_hub()
-expect(len_of(templates) == 7, "seven templates")
+expect(len_of(templates) == 9, "nine templates")
 for t in templates then
   expect(t[4] != 0 and t[3] != "", "picture and description of " + t[0])
 end

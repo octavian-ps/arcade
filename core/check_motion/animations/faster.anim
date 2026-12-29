@@ -1,0 +1,4 @@
+clip	1	once
+track		part:flicker:strength:n
+key	0	3	line
+key	1	9	line

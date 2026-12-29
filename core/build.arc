@@ -15,8 +15,8 @@ fn class_name(code) then
 end
 # The variables of a script's class that the inspector can show: [name, kind, value, tip, options]
 # The comment behind a variable becomes its tip. A note in brackets at the end chooses the field:
-#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)
-var VAR_KINDS = ["object", "prefab", "sound", "scene", "key"]
+#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)
+var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator"]
 fn class_vars(code) then
   var out = []
   var inside = false

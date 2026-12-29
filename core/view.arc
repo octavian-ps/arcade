@@ -609,12 +609,34 @@ fn reach_lines(t) then
       var w = u * 16 / 9.0
       lines_3d([[0, 0, 0, w, u, 0 - far], [0, 0, 0, 0 - w, u, 0 - far], [0, 0, 0, w, 0 - u, 0 - far], [0, 0, 0, 0 - w, 0 - u, 0 - far], [w, u, 0 - far, 0 - w, u, 0 - far], [w, 0 - u, 0 - far, 0 - w, 0 - u, 0 - far], [w, u, 0 - far, w, 0 - u, 0 - far], [0 - w, u, 0 - far, 0 - w, 0 - u, 0 - far]])
     else
-      var half = t.sz * 22.5 * PI / 180
+      var half = clamp(cone_of(t), 1, 70) * PI / 180
       var r = sin(half) / cos(half) * far
       hoop(2, r, 0, 0, 0 - far, 0, 360)
       lines_3d([[0, 0, 0, r, 0, 0 - far], [0, 0, 0, 0 - r, 0, 0 - far], [0, 0, 0, 0, r, 0 - far], [0, 0, 0, 0, 0 - r, 0 - far]])
     end
     pop()
+  end
+  for kind in ["reflection_probe", "light_volume", "light_settings"] then      # rooms and shining panels
+    var p = part_of(t, kind)
+    if p != null then
+      var usual = [["10", "5", "10"], ["20", "6", "20"], ["0", "0", "0"]][index_in(["reflection_probe", "light_volume", "light_settings"], kind)]
+      var a = to_float(val_of(p, "width", usual[0])) / 2
+      var b = to_float(val_of(p, "height", usual[1])) / 2
+      var c = to_float(val_of(p, "depth", usual[2])) / 2
+      push()
+      if kind == "light_settings" then
+        a = to_float(val_of(p, "panel_width", "0")) / 2
+        b = to_float(val_of(p, "panel_height", "0")) / 2
+        place_thing(t)
+      else
+        translate(t.x, t.y, t.z)
+      end
+      ink([1, 0.9, 0.6], 0.8)
+      for s in [-1, 1] then
+        lines_3d([[0 - a, s * b, c, a, s * b, c], [0 - a, s * b, 0 - c, a, s * b, 0 - c], [s * a, 0 - b, c, s * a, b, c], [s * a, 0 - b, 0 - c, s * a, b, 0 - c], [a, s * b, 0 - c, a, s * b, c], [0 - a, s * b, 0 - c, 0 - a, s * b, c]])
+      end
+      pop()
+    end
   end
 end
 fn draw_ghost(t) then
@@ -733,7 +755,11 @@ fn draw_lit(x, y, w, h) then     # the scene as it is, or under the work light
     SUN_SHADOWS = 0
     LAMP_SHADOWS = 0
   end
+  gi_show = not work_light and inside_prefab == ""
+  draw_extra = draw_probes
   draw_scene(cam, x, y, w, h)
+  draw_extra = null
+  gi_show = inside_prefab == ""
   LOOK_ALL = 0
   world.bloom = shine
   SUN_SHADOWS = shades[0]
@@ -973,6 +999,7 @@ fn scene_panel(x, y, w, h, dt) then
       if REACH_ON then
         reach_lines(t)
       end
+      motion_path()
     end
   end
   gl_i("glDisable", 2929)
@@ -1052,12 +1079,16 @@ fn scene_panel(x, y, w, h, dt) then
     end
   end
   # things dropped from the project browser
-  for kind in ["prefab", "model", "script"] then
+  for kind in ["prefab", "model", "script", "clip", "animator"] then
     if dropped_on(kind, x, y, w, h) then
-      if kind == "script" then
+      if kind == "script" or kind == "clip" or kind == "animator" then
         var under = thing_under_mouse(m)
         if under[0] != null then
-          give_component(under[0], carry[1])
+          if kind == "script" then
+            give_component(under[0], carry[1])
+          else
+            give_film(under[0], kind, carry[1])
+          end
           sel = under[0].id
         end
       else

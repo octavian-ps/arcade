@@ -1,0 +1,16 @@
+clip	6	once
+track	Film Camera	x
+key	0	0	smooth
+key	3	3	smooth
+key	6	7	smooth
+track	Film Camera	z
+key	0	0	smooth
+key	3	10	smooth
+key	6	31	smooth
+track	Film Camera	y
+key	0	1	smooth
+key	3	0.4	smooth
+key	6	-1.2	smooth
+track	Film Camera	ry
+key	0	0	smooth
+key	6	0	smooth

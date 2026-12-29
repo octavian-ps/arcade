@@ -1,0 +1,6 @@
+clip	3	back
+track		y
+key	0	0	smooth
+key	0.6	0	smooth
+key	2.4	2.3	smooth
+key	3	2.3	smooth

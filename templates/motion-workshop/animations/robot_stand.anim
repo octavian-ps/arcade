@@ -1,0 +1,18 @@
+clip	2.4	loop
+track	Body	y
+key	0	0	smooth
+key	1.2	0.025	smooth
+key	2.4	0	smooth
+track	Body|Head	ry
+key	0	0	smooth
+key	0.7	14	smooth
+key	1.4	-14	smooth
+key	2.4	0	smooth
+track	Body|Arm Left	rz
+key	0	-4	smooth
+key	1.2	-8	smooth
+key	2.4	-4	smooth
+track	Body|Arm Right	rz
+key	0	4	smooth
+key	1.2	8	smooth
+key	2.4	4	smooth

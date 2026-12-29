@@ -4,7 +4,7 @@
 import glob, html, os, re, subprocess, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.dirname(HERE); ROOT = os.path.dirname(DOCS)
 PAGES = [('getting-started', 'Getting started'), ('editor', 'The editor'), ('settings', 'Settings'), ('arc-language', 'The Arc language'), ('scripting', 'Scripting reference'),
-         ('components', 'All components'), ('physics', 'Physics and colliders'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
+         ('components', 'All components'), ('physics', 'Physics and colliders'), ('animation', 'Animation'), ('lighting', 'Lighting'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
 WORDS = 'var fn then end if elif else while for in return class and or not null true false try catch break continue import do'.split()
 samples = []       # (page, kind, code, expected output)
 
@@ -80,7 +80,7 @@ def components():
             m = re.match(r'  var (\w+) = ("[^"]*"|\[[^]]*\]|[^#]*?)\s*(?:#\s*(.*))?$', l)
             if m and m.group(3) : vals.append(m.groups())
         groups.setdefault(tag('group'), []).append((os.path.basename(f)[:-4], note[0], ' '.join(l for l in note[1:] if l[0] != '@'), tag('needs'), vals))
-    order = ['Physics', 'Colliders', 'Joints', 'Movement', 'Player', 'Enemies', 'Game', 'Camera', 'Look', 'Sound', 'Screen']
+    order = ['Physics', 'Colliders', 'Joints', 'Movement', 'Animation', 'Player', 'Enemies', 'Game', 'Camera', 'Look', 'Sound', 'Screen']
     out, heads = [], []
     for g in order + sorted(set(groups) - set(order)):
         heads.append((2, g, slug(g))); out.append('<section class="group"><h2 id="%s">%s</h2>' % (slug(g), g))
@@ -90,7 +90,7 @@ def components():
             if vals:
                 rows = ''
                 for v, d, tip in vals:
-                    tip = re.sub(r'\((object|prefab|sound|scene|key)\)$', lambda m: {'object': 'The name of an object.', 'prefab': 'The name of a prefab.', 'sound': 'A sound.', 'scene': 'A scene.', 'key': 'A key.'}[m.group(1)], tip)
+                    tip = re.sub(r'\((object|prefab|sound|scene|key|clip|animator)\)$', lambda m: {'object': 'The name of an object.', 'prefab': 'The name of a prefab.', 'sound': 'A sound.', 'scene': 'A scene.', 'key': 'A key.', 'clip': 'A clip.', 'animator': 'An Animator file.'}[m.group(1)], tip)
                     tip = re.sub(r'\((-?[\d.]+) to (-?[\d.]+)\)$', r'From \1 to \2.', tip); tip = re.sub(r'\(one of: (.*)\)$', r'One of: \1.', tip)
                     rows += '<tr><td><code>%s</code></td><td><code>%s</code></td><td>%s</td></tr>' % (v, esc(d), inline(tip))
                 out.append('<div class="wide"><table><thead><tr><th scope="col">Value</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody>%s</tbody></table></div>' % rows)
@@ -156,6 +156,7 @@ def check():
             count += 1
             if kind == 'hook': code = 'class Sample%d\n%s\nend' % (count, code)
             code = re.sub(r'^class \w+', 'class Sample%d' % count, code, flags=re.M)
+            os.makedirs(game + '/scripts', exist_ok=True)       # git leaves empty folders out
             open('%s/scripts/sample%d.arc' % (game, count), 'w').write(code + '\n')
             scene.write('thing\tSample\tball\t%d\t3\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tball_collider;1|physics_body;1|health;1|sample%d;1\n' % (count * 2 - 12, count))
     scene.write('thing\tPlayer\tcapsule\t0\t1\t5\t0\t0\t0\t1\t2\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcapsule_collider;1|physics_body;1|health;1\n'); scene.close()

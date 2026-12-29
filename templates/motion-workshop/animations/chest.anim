@@ -1,0 +1,5 @@
+clip	0.8	once
+track		rx
+key	0	0	back
+key	0.8	-112	back
+event	0.3	on	1	Treasure

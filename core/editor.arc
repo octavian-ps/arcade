@@ -3,6 +3,7 @@ import "./addons.arc"
 import "./extras.arc"
 import "./sound.arc"
 import "./assets.arc"
+import "./lighting.arc"
 
 var saved = ""                  # the scene as it is on disk
 var snapshot = null             # [text, ids] after the last finished change, for undo
@@ -51,6 +52,8 @@ fn refresh_files() then
   end
   prefabs = with_addons("prefabs", ".prefab")
   sounds_list = with_addons("sounds", ".wav")
+  clips = with_addons("animations", ".anim")
+  animators = with_addons("animations", ".states")
   portraits = []
   load_catalog(ROOT, PROJECT)
   read_addons()
@@ -79,6 +82,8 @@ fn ids_now() then
   return out
 end
 fn open_scene_file(name) then
+  pose_off()
+  anim_stop()
   if inside_prefab != "" then
     back_to_scene()
     save_all()
@@ -86,9 +91,10 @@ fn open_scene_file(name) then
   scene_file = name
   write_text(PROJECT + "/.last", name)
   scene_from(read_text(PROJECT + "/" + name + ".scene"), null)
+  load_light(name)
   saved = scene_text()
   scene_text_now = saved
-  snapshot = [saved, ids_now()]
+  snapshot = [saved, ids_now(), films()]
   undo = []
   redo = []
   sel = 0
@@ -131,6 +137,9 @@ fn take_portrait() then          # the picture the Hub shows
   end
 end
 fn save_all() then
+  pose_off()
+  keep_clip()
+  keep_plan()
   save_code()
   if inside_prefab != "" then
     save_prefab()
@@ -161,6 +170,10 @@ fn check_code() then
   log_size = -1
 end
 fn restore(state) then
+  pose_off()
+  if len_of(state) > 2 then
+    put_films(state[2])
+  end
   var keep = sel
   scene_from(state[0], state[1])
   snapshot = state
@@ -174,7 +187,10 @@ end
 fn checkpoint() then
   guard_prefab()                     # before it is remembered: a prefab without its top object could not be restored
   var now = scene_text()
-  if now != snapshot[0] then
+  var film = films()
+  if now != snapshot[0] or films_changed(snapshot, film) then
+    keep_clip()
+    keep_plan()
     append_list(undo, snapshot)
     var most = clamp(setting("undo_steps"), 1, 100000)
     if len_of(undo) > most then
@@ -185,7 +201,67 @@ fn checkpoint() then
       undo = kept
     end
     redo = []
-    snapshot = [now, ids_now()]
+    snapshot = [now, ids_now(), film]
+  else
+    snapshot = [snapshot[0], snapshot[1], film]        # another clip was opened: nothing to undo
+  end
+end
+# The open clip and Animator, for undo: [name, text, name, text]
+fn films() then
+  var out = ["", "", "", ""]
+  if anim != null then
+    out[0] = anim.name
+    out[1] = clip_text(anim)
+  end
+  if plan != null then
+    out[2] = plan.name
+    out[3] = states_text(plan)
+  end
+  return out
+end
+fn films_changed(before, now) then
+  if len_of(before) < 3 then
+    return 0
+  end
+  var b = before[2]
+  return (b[0] == now[0] and b[1] != now[1]) or (b[2] == now[2] and b[3] != now[3])
+end
+fn put_films(f) then
+  if f[0] != "" then
+    var now = ""
+    if anim != null then
+      now = clip_text(anim)
+    end
+    if now != f[1] then
+      var at = anim_at
+      if anim == null then
+        open_clip(f[0])
+      elif anim.name != f[0] then
+        open_clip(f[0])
+      end
+      anim = clip_from(f[0], f[1])
+      anim_at = at
+      anim_track = -1
+      tl_drag = null
+      keep_clip()
+    end
+  end
+  if f[2] != "" then
+    var now = ""
+    if plan != null then
+      now = states_text(plan)
+    end
+    if now != f[3] then
+      if plan == null then
+        open_plan(f[2])
+      elif plan.name != f[2] then
+        open_plan(f[2])
+      end
+      plan = states_from(f[2], f[3])
+      plan_sel = null
+      plan_drag = null
+      keep_plan()
+    end
   end
 end
 fn undo_scene(from, to) then
@@ -471,6 +547,19 @@ fn add_kit(what) then
     end
     add_part(t, "fall_limit")
     add_part(t, "footsteps")
+  elif what == "area" then
+    var t = add_thing("spot")
+    t.name = free_name("Area Light")
+    t.sz = 1.4
+    var p = add_part(t, "light_settings")
+    set_val(p, "panel_width", "2.0")
+    set_val(p, "panel_height", "1.0")
+  elif what == "mirror" or what == "volume" then
+    var t = add_thing("empty")
+    t.name = free_name(["Reflection Probe", "Light Volume"][what == "volume"])
+    t.y = 2.5
+    add_part(t, ["reflection_probe", "light_volume"][what == "volume"])
+    say("Set the size of the room, then press Bake Light in the Lighting panel.")
   elif what == "crate" then
     var t = add_thing("box")
     t.name = free_name("Crate")
@@ -661,6 +750,7 @@ fn file_name(words) then
   return out
 end
 fn write_prefab(t, name) then
+  pose_off()
   call(libc, "mkdir", [I, S, I], [PROJECT + "/prefabs", 493])
   var kept = t.prefab
   t.prefab = "-"
@@ -731,7 +821,13 @@ fn double_asset(a) then
   var from = asset_path(a)
   var ending = base_name(from)
   ending = cut(ending, find_in(ending, "."), len_of(ending))
-  var dir = PROJECT + ["/" + a[0] + "s", ["/textures", ""][a[0] == "scene"]][a[0] == "picture" or a[0] == "scene"]
+  var place = a[0] + "s"
+  if a[0] == "clip" or a[0] == "animator" then
+    place = "animations"
+    keep_clip()
+    keep_plan()
+  end
+  var dir = PROJECT + ["/" + place, ["/textures", ""][a[0] == "scene"]][a[0] == "picture" or a[0] == "scene"]
   var n = 2
   while exists(dir + "/" + a[2] + "_" + to_string(n) + ending) then
     n = n + 1
@@ -807,6 +903,8 @@ fn file_action(what) then
     say(to_string(len_of(ids)) + " copies of " + a[2] + " in this scene.")
   elif what == "use asset" and t == null then
     say("Select an object first.")
+  elif what == "use asset" and (a[0] == "clip" or a[0] == "animator") then
+    give_film(t, a[0], a[1])
   elif what == "use asset" and a[0] == "script" then
     give_component(t, a[1])
     say("Added " + a[2] + " to " + t.name + ".")
@@ -969,6 +1067,10 @@ fn create_file(kind, name) then
     start_prefab(prefab_start, name)
     return 0
   end
+  if kind == "clip" or kind == "animator" then
+    create_film(kind, name)
+    return 0
+  end
   if kind == "script" then
     var path = PROJECT + "/scripts/" + name + ".arc"
     if not exists(path) then
@@ -1030,6 +1132,18 @@ fn open_asset(a) then
     listen(a)
   elif a[0] == "prefab" then
     enter_prefab(a[1])
+  elif a[0] == "clip" then
+    if follow_selection() == null then
+      look_file = a
+      say("Select an object with an Animation to edit this clip, or drop the clip onto one.")
+    else
+      open_clip(a[1])
+      show_tab("Animation")
+    end
+  elif a[0] == "animator" then
+    follow_plan()
+    open_plan(a[1])
+    show_tab("Animator")
   else
     open_viewer(a)
   end
@@ -1044,6 +1158,10 @@ fn asset_path(a) then
   end
   if a[0] == "picture" then
     return PROJECT + "/textures/" + a[1]
+  elif a[0] == "clip" then
+    return clip_path(a[1])
+  elif a[0] == "animator" then
+    return states_path(a[1])
   end
   return asset_file(a[0] + "s", a[1])
 end
@@ -1056,6 +1174,17 @@ fn trash_asset(a) then
   if find_in(asset_path(a), "/addons/") >= 0 then
     complain(a[2] + " belongs to an add-on. Switch the add-on off in the Add-ons panel instead.")
     return 0
+  end
+  if a[0] == "clip" and anim != null then
+    keep_clip()
+    if anim.name == a[1] then
+      anim = null                    # or it would be written again
+      anim_stop()
+    end
+  elif a[0] == "animator" and plan != null then
+    if plan.name == a[1] then
+      plan = null
+    end
   end
   if asset_path(a) == code_file then
     save_code()
@@ -1076,7 +1205,7 @@ fn rename_asset(a, name) then
     complain("Names may only use letters, numbers and _.")
     return 0
   end
-  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav"][index_in(["script", "prefab", "scene", "model", "sound"], a[0])]
+  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav", ".anim", ".states"][index_in(["script", "prefab", "scene", "model", "sound", "clip", "animator"], a[0])]
   if ends_with(a[1], ".mesh") then
     ending = ".mesh"
   elif a[0] == "picture" then
@@ -1125,11 +1254,31 @@ fn rename_asset(a, name) then
       write_text(f, out)
     end
   end
+  if a[0] == "clip" then               # Animators name their clips
+    for f in list_files(PROJECT + "/animations", ".states") then
+      var s = states_from("", read_text(PROJECT + "/animations/" + f))
+      for one in s.states then
+        if one[1] == old then
+          one[1] = new
+        end
+      end
+      write_text(PROJECT + "/animations/" + f, states_text(s))
+    end
+  end
+  if a[0] == "clip" or a[0] == "animator" then
+    anim = null
+    plan = null
+    anim_root = 0
+    plan_of = 0
+  end
   for f in file_marks then             # its own settings move along
     if f[0] == mark_key(a) and contains(["model", "sound", "picture"], a[0]) then
       f[0] = mark_key([a[0], new, ""])
       mark_dirty(4)
     end
+  end
+  if a[0] == "scene" then
+    call(libc, "rename", [I, S, S], [light_path(old), light_path(new)])
   end
   if a[0] == "scene" and setting("start_scene") == old then
     put_setting("start_scene", new)
@@ -1249,7 +1398,75 @@ fn name_new_prefab(start, name) then
   end
   focus_on("new name", name)
 end
+# A new clip or Animator, given to the chosen object at once.
+fn create_film(kind, name) then
+  var ending = [".anim", ".states"][kind == "animator"]
+  if exists(PROJECT + "/animations/" + name + ending) then
+    complain("There is already a file named " + name + ending + ".")
+    return 0
+  end
+  system("mkdir -p \"$ENGINE_PROJECT/animations\"")
+  var t = thing_by_id(sel)
+  if kind == "clip" then
+    write_text(PROJECT + "/animations/" + name + ending, clip_text(Clip()))
+    if t != null then
+      if anim_thing(t) == null then
+        give_film(t, kind, name)
+      elif value_of_clip(anim_thing(t)) == "" then
+        give_film(anim_thing(t), kind, name)
+      end
+      anim_root = anim_thing(t).id
+    end
+    refresh_files()
+    open_clip(name)
+    anim_on = t != null
+    show_tab("Animation")
+  else
+    var s = States()
+    if t != null then                  # what the object plays already becomes the first state
+      var p = part_of(t, "animation")
+      if p != null then
+        if value_of(p, "clip", "") != "" then
+          s.states = [[nice_name(value_of(p, "clip", "")), value_of(p, "clip", ""), 1.0, 240.0, 60.0]]
+          s.first = s.states[0][0]
+        end
+        var left = []
+        for q in t.parts then
+          if q.kind != "animation" then
+            append_list(left, q)
+          end
+        end
+        t.parts = left
+      end
+      plan_of = t.id
+    end
+    write_text(PROJECT + "/animations/" + name + ending, states_text(s))
+    if t != null then
+      give_film(t, kind, name)
+    end
+    refresh_files()
+    open_plan(name)
+    show_tab("Animator")
+  end
+  save_layout()
+end
+fn value_of_clip(t) then         # what its Animation plays; an Animator chooses its clips itself
+  if part_of(t, "animation") == null then
+    return "-"
+  end
+  return value_of(part_of(t, "animation"), "clip", "")
+end
+fn give_film(t, kind, name) then
+  var part = ["animation", "animator"][kind == "animator"]
+  var p = part_of(t, part)
+  if p == null then
+    p = add_part(t, part)
+  end
+  set_val(p, ["clip", "states"][kind == "animator"], name)
+  say(t.name + " plays " + name + " now.")
+end
 fn do_action(what) then
+  pose_off()
   var w = split_string(what + " -", " ")
   var t = thing_by_id(sel)
   var rest = cut(what, len_of(w[0]) + 1, len_of(what))
@@ -1301,6 +1518,23 @@ fn do_action(what) then
   elif what == "new script" or what == "new scene" or what == "new addon" then
     naming = w[1]
     focus_on("new name", ["new_scene", "new_script", "my_addon"][(naming == "script") + (naming == "addon") * 2])
+  elif what == "new clip" or what == "new animator" then
+    naming = w[1]
+    var word = "my_" + naming
+    if t != null then
+      word = lower(file_name(t.name)) + ["", "_states"][naming == "animator"]
+    end
+    var name = word
+    var n = 1
+    while exists(PROJECT + "/animations/" + name + [".anim", ".states"][naming == "animator"]) then
+      n = n + 1
+      name = word + "_" + to_string(n)
+    end
+    focus_on("new name", name)
+  elif w[0] == "anim" then
+    anim_action(rest)
+  elif w[0] == "plan" then
+    plan_action(rest)
   elif what == "new prefab" then
     open_menu("action", prefab_menu(), mouse_x, mouse_y, 170)
   elif w[0] == "start" then
@@ -1415,6 +1649,8 @@ fn do_action(what) then
     add_thing(w[1])
   elif what == "make prefab" then
     make_prefab(t)
+  elif contains(["bake", "stop bake", "delete light"], what) then
+    light_action(what)
   elif what == "wire" then
     wireframe = not wireframe
   elif what == "large" then
@@ -1565,7 +1801,7 @@ fn menu_entries(name) then
   elif name == "Edit" then
     return [["undo", "Undo"], ["redo", "Redo"], ["-", ""], ["rename", "Rename"], ["copy", "Copy"], ["paste", "Paste"], ["double", "Duplicate"], ["delete", "Delete"], ["select all", "Select All"], ["repeat", "Repeat in a Row..."], ["find", "Search Everything"], ["-", ""], ["settings", "Preferences..."], ["project settings", "Project Settings..."], ["-", ""], ["frame", "Frame Selected"], ["hide", "Hide in Editor"], ["isolate", "Show Only This"], ["show all", "Show All"], ["from front", "View from Front"], ["from side", "View from Side"], ["from top", "View from Top"], ["-", ""], ["play", "Play"], ["pause", "Pause"], ["step", "Step"]]
   elif name == "Assets" then
-    return [["new script", "Create Script..."], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
+    return [["new script", "Create Script..."], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["new clip", "Create Animation Clip..."], ["new animator", "Create Animator..."], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
   elif name == "GameObject" then
     var list = copy_list(ADD_MENU)
     append_list(list, ["-", ""])
@@ -1704,7 +1940,7 @@ fn name_window() then
   rect(0, 0, ui_w, ui_h)
   plate(shade("111111"), x - 1, y - 1, 342, 122)
   plate(shade("3C3C3C"), x, y, 340, 120)
-  bold(["New Scene", "New Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab"], naming)], x + 16, y + 26, C_WHITE)
+  bold(["New Scene", "New Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab", "New Animation Clip", "New Animator"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab", "clip", "animator"], naming)], x + 16, y + 26, C_WHITE)
   var sure = ui_button(["Create", "Rename"][naming == "rename"], x + 236, y + 82, 88, 24)
   if ui_button("Cancel", x + 140, y + 82, 88, 24) then
     naming = ""
@@ -1740,11 +1976,12 @@ fn shortcuts() then
   if catching != "" or (len_of(hits) == 0 and len_of(fresh) == 0) then
     return 0
   end
-  var free = not contains(["Script", "Settings", "Viewer"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
+  var free = not contains(["Script", "Settings", "Viewer", "Animation", "Animator", "Lighting"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
+  var film = contains(["Animation", "Animator"], active_tab) and focus == "" and menu == null and naming == "" and not finder
   for s in all_settings then
     if s.kind == "keys" then
       var o = s.options
-      if o[1] or free then
+      if o[1] or free or (film and contains(["undo", "redo"], o[0])) then
         if combo_hit(s.now, [fresh, hits][o[2]]) and (not tap or contains(["play", "pause", "step"], o[0])) and (naming == "" and not finder) then
           run_shortcut(o[0])
           if focus != "" then            # a field opened: the key must not land in it
@@ -1844,13 +2081,16 @@ fn editor_frame(dt) then
   place_docks()
   menu_row()
   play_row()
+  bake_tick()
   # every panel, the 3D ones first: they clear their part of the picture
+  pose_on()
   for i in [1, 0, 2, 3] then
     if docks[i].w > 0 and len_of(docks[i].tabs) > 0 then
       var p = dock_frame(i)
       draw_panel(p[0], p[1], p[2], p[3], p[4], dt)
     end
   end
+  pose_off()
   status_row()
   drop_tabs()
   draw_color_window()
@@ -1908,6 +2148,12 @@ fn draw_panel(name, x, y, w, h, dt) then
     addons_panel(x, y, w, h)
   elif name == "Commands" then
     commands_panel(x, y, w, h)
+  elif name == "Animation" then
+    animation_panel(x, y, w, h, dt)
+  elif name == "Animator" then
+    animator_panel(x, y, w, h)
+  elif name == "Lighting" then
+    lighting_panel(x, y, w, h)
   elif name == "Project" then
     project_panel(x, y, w, h)
   else

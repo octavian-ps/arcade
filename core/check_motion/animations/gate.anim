@@ -1,0 +1,8 @@
+clip	1	once
+track		x
+key	0	0	smooth
+key	1	2	smooth
+track		glow
+key	0	0	line
+key	1	0.5	line
+event	0.5	half	1	Trial

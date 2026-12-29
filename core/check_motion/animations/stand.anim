@@ -1,0 +1,5 @@
+clip	2	loop
+track		sy
+key	0	1	smooth
+key	1	1.1	smooth
+key	2	1	smooth

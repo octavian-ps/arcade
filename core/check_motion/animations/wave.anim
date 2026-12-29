@@ -1,0 +1,4 @@
+clip	0.6	once
+track		ry
+key	0	0	line
+key	0.6	360	line

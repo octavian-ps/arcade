@@ -1,0 +1,13 @@
+shading	real
+shadow_kind	real
+sun_parts	3
+lamp_pictures	25
+lamp_renew	6
+max_lights	16
+ao_strong	0.8
+air_light	2
+air_uneven	0.35
+air_sun	1.6
+air_forward	0.45
+gi_strong	2.5
+exposure	1.2

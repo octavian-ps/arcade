@@ -36,7 +36,7 @@ Run it yourself. It takes about 15 seconds:
 ## Limits
 
 - **Falling crates.** Around 200 bodies touching each other at once is the most for 60 pictures per second. Bodies at rest cost almost nothing.
-- **Lights.** The 8 nearest are drawn. One spot light casts shadows.
+- **Lights.** The 8 nearest are drawn, up to 32 if you want. Lamps set to Baked cost nothing. See [Lighting](lighting.html).
 - **Scripts.** Arc makes about 28 million function calls per second. That is plenty for hundreds of objects, but not for a loop over all objects in each of them.
 
 ## Make a game faster

@@ -1,0 +1,23 @@
+clip	0.92	loop
+track		y
+key	0	-0.1	smooth
+key	0.46	1.3	smooth
+key	0.92	-0.1	smooth
+track		sy
+key	0	0.72	smooth
+key	0.12	1.12	smooth
+key	0.45	1	smooth
+key	0.8	1.12	smooth
+key	0.92	0.72	smooth
+track		sx
+key	0	1.2	smooth
+key	0.12	0.94	smooth
+key	0.45	1	smooth
+key	0.8	0.94	smooth
+key	0.92	1.2	smooth
+track		sz
+key	0	1.2	smooth
+key	0.12	0.94	smooth
+key	0.45	1	smooth
+key	0.8	0.94	smooth
+key	0.92	1.2	smooth

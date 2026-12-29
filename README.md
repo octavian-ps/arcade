@@ -6,10 +6,12 @@ A free 3D game engine for Linux. The engine, its editor and your scripts are all
 
 > **Made with AI, and honest about it.** Arcade was built with Claude. The language Arc was not: that is the work of Void. [More about this](#who-made-what)
 
-- **Hub** with seven templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, and an empty project
+- **Hub** with nine templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, and an empty project
 - **Editor** with movable panels, prefabs, undo, a code editor and a live game view
-- **471 settings** for the editor and your game, 82 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
-- **96 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
+- **Animation** with a timeline, recording, curves, signals and ready moves, an Animator with states and blending, and cutscenes
+- **Lighting** with volumetric light, baked light that bounces, soft shadows, area lights and reflections
+- **505 settings** for the editor and your game, 87 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
+- **103 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
 - **Physics** with stacking, ropes, hinges, springs and magnets
 - **Blender**: drop `.blend`, `.glb` or `.fbx` files onto the editor, textures and movements included
 - **Add-ons** that install straight from GitHub

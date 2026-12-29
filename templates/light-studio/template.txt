@@ -1,0 +1,4 @@
+name = Light Studio
+kind = Lighting
+order = 8
+description = Sun rays through tall windows, patterned spotlights in the haze, a shining panel and walls that colour the light. Walk through it and play with the Lighting panel.

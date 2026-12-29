@@ -1,5 +1,6 @@
 # Everything that is seen: shapes, models with pictures, light, shadows and the last touch to the picture.
 import "./scene.arc"
+import "./light.arc"
 
 # ---- pictures for models and surfaces: .webp and .png ----
 var pictures = []                # [path, texture]
@@ -518,7 +519,6 @@ var scene_prog = 0
 var shadow_prog = 0
 var u_scene = []
 var u_shadow = []
-var u_lights = []
 var u_pics = 0
 var u_blend = 0
 var u_blend2 = 0
@@ -526,6 +526,7 @@ var u_tan = 0
 var u_spot = []
 var shadow_fb = 0
 var shadow_tex = 0
+var CASCADES = 1                 # shadow pictures of the sun: near, middle, far
 var spot_fb = 0
 var spot_tex = 0
 var SHADOW_SIZE = 2048
@@ -545,7 +546,7 @@ var EFFECTS_ON = 1
 var LOOK = null                  # [brightness, contrast, colour, tint, corners, grain, fringe], null when nothing is changed
 # Settings the shaders read under their own names: a new one only needs its line in settings.arc and its use there.
 var POST_NAMES = ["picture_gamma", "warmth", "hue_turn", "vibrance", "lift", "dark_tint", "light_tint", "sepia", "negative", "two_inks", "ink_dark", "ink_light", "color_steps", "corner_color", "corner_size", "grain_size", "sharpen", "soft_focus", "miniature", "miniature_at", "speed_blur", "mosaic", "drawn_lines", "line_ink", "halftone", "halftone_size", "dither", "scanlines", "scan_count", "scan_roll", "tube_dots", "tube_curve", "lens_bulge", "underwater", "underwater_speed", "interference", "film_flicker", "film_dirt", "night_vision", "cinema_bars", "mirror_x"]
-var LIGHT_NAMES = ["tone_curve", "exposure", "sun_color", "shadow_dark", "glow_times", "shine_times", "mirror_times", "cartoon", "edge_light", "edge_color", "fog_from", "fog_most", "fog_ground", "fog_height", "fog_own", "fog_color", "sky_deep", "sun_size", "sun_halo", "stars", "clouds", "cloud_size", "cloud_speed", "snow", "wet", "moss", "pattern_size", "pattern_strong", "one_color", "water_speed", "water_waves", "water_clear", "glass_clear"]
+var LIGHT_NAMES = ["tone_curve", "exposure", "sun_color", "shadow_dark", "glow_times", "shine_times", "mirror_times", "cartoon", "edge_light", "edge_color", "fog_from", "fog_most", "fog_ground", "fog_height", "fog_own", "fog_color", "sky_deep", "sun_size", "sun_halo", "stars", "clouds", "cloud_size", "cloud_speed", "snow", "wet", "moss", "pattern_size", "pattern_strong", "one_color", "water_speed", "water_waves", "water_clear", "glass_clear", "shading", "shadow_kind", "bounce_glow", "gi_guard", "ao_direct", "air_light", "air_sun", "air_lamps", "air_color", "air_forward", "air_far", "air_steps", "air_height", "air_uneven", "air_flow", "air_scale"]
 var post_sent = 0                # the shaders keep their values: they are only sent after a change
 var light_sent = 0
 fn send_settings(prog, names) then
@@ -601,6 +602,18 @@ fn apply_graphics() then
   BLOOM_WIDE = setting("bloom_wide")
   BLOOM_TINT = setting("bloom_tint")
   DUST_ON = DUST_ON * setting("beam_times")
+  AIR_LIGHT = setting("air_light")
+  AO_STRONG = setting("ao_strong")
+  AO_REACH = setting("ao_reach")
+  LAMP_RENEW = to_int(setting("lamp_renew"))
+  GI_STRONG = setting("gi_strong")
+  GI_SPEED = setting("gi_speed")
+  if setting("gi_mode") != GI_MODE then
+    GI_MODE = setting("gi_mode")
+    if light_scene != "" then
+      load_light(light_scene)
+    end
+  end
   post_sent = 0
   light_sent = 0
   sun_kept = null
@@ -614,12 +627,18 @@ fn apply_graphics() then
     LOOK = null
   end
   var size = to_int(setting("shadow_size"))
-  if size != SHADOW_SIZE then
+  var parts = to_int(setting("sun_parts"))
+  var grid = to_int(to_int(setting("lamp_pictures")) ^ 0.5 + 0.5)
+  if size != SHADOW_SIZE or parts != CASCADES or grid != LAMP_GRID then
     SHADOW_SIZE = size
+    CASCADES = parts
+    LAMP_GRID = grid
+    lamp_size = clamp(size * grid, size, clamp(size, 4096, 8192))
+    lamp_homes = []
     if shadow_tex > 0 then
       gl_i("glActiveTexture", 33984)
-      tex_image(shadow_tex, 33190, size, size, 6402, 5126, null)
-      tex_image(spot_tex, 33190, size, size, 6402, 5126, null)
+      tex_image(shadow_tex, 33190, size * parts, size, 6402, 5126, null)
+      tex_image(spot_tex, 33190, lamp_size, lamp_size, 6402, 5126, null)
     end
   end
   ANISO = to_int(setting("anisotropic"))
@@ -633,10 +652,10 @@ fn apply_graphics() then
 end
 var beam = 0.0                   # how well the light of the shadow-casting lamp shows in the air
 
-fn make_shadow_map() then        # [framebuffer, texture]
+fn make_shadow_map(w, h) then    # [framebuffer, texture]
   var tex = gen("glGenTextures")
   gl_ii("glBindTexture", 3553, tex)
-  tex_image(tex, 33190, SHADOW_SIZE, SHADOW_SIZE, 6402, 5126, null)
+  tex_image(tex, 33190, w, h, 6402, 5126, null)
   tex_filter(9729, 9729)
   call(gl, "glTexParameteri", [V, I, I, I], [3553, 34892, 34894])       # let the card compare depths
   var fb = gen("glGenFramebuffers")
@@ -657,11 +676,7 @@ fn setup_scene_drawing() then
   for name in ["uEye", "uSky", "uSun", "uAmbient", "uFog", "uTime"] then
     append_list(u_scene, uniform(scene_prog, name))
   end
-  for i in range(0, 8) then
-    var n = "[" + to_string(i) + "]"
-    append_list(u_lights, [uniform(scene_prog, "uLightPos" + n), uniform(scene_prog, "uLightCol" + n), uniform(scene_prog, "uLightDir" + n), uniform(scene_prog, "uLightCone" + n)])
-  end
-  for name in ["uSpot", "uSpotTan", "uSpotRight", "uSpotUp", "uBeam"] then
+  for name in ["uSpot", "uBeam"] then
     append_list(u_spot, uniform(scene_prog, name))
   end
   u_pics = uniform(scene_prog, "uPics")
@@ -679,14 +694,14 @@ fn setup_scene_drawing() then
     gl_ii("glUniform1i", uniform(scene_prog, name), unit)
     unit = unit + 1
   end
-  var map = make_shadow_map()
+  var map = make_shadow_map(SHADOW_SIZE * CASCADES, SHADOW_SIZE)
   shadow_fb = map[0]
   shadow_tex = map[1]
-  map = make_shadow_map()
+  map = make_shadow_map(lamp_size, lamp_size)
   spot_fb = map[0]
   spot_tex = map[1]
-  bind_texture(1, shadow_tex)
-  bind_texture(2, spot_tex)
+  setup_light()
+  shadow_units(shadow_tex, spot_tex)
   gl_i("glActiveTexture", 33984)
   make_meshes()
 end
@@ -897,8 +912,8 @@ fn seen_from_here(x, y, z, m, wide, high, far) then
   end
   return out
 end
-# The same for the sun: a box with sides of 2 * REACH around the middle.
-fn lit_by_sun(c, m) then
+# The same for the sun: a box with sides of 2 * reach around the middle. tall: also what is far above it.
+fn lit_by_sun(c, m, reach, tall) then
   var out = []
   var ax = m[0][0]
   var ay = m[0][1]
@@ -921,7 +936,7 @@ fn lit_by_sun(c, m) then
         var x = t.sx
         var y = t.sy
         var z = t.sz
-        var r = (x * x + y * y + z * z) ^ 0.5 * 0.5 + REACH
+        var r = (x * x + y * y + z * z) ^ 0.5 * 0.5 + reach
         x = t.x
         y = t.y
         z = t.z
@@ -930,7 +945,7 @@ fn lit_by_sun(c, m) then
           far = bx * x + by * y + bz * z - b
           if far < r and far > -r then
             far = cx * x + cy * y + cz * z - d
-            if far < r and far > -r then
+            if far < r + tall and far > -r then
               append_list(out, t)
             end
           end
@@ -941,42 +956,64 @@ fn lit_by_sun(c, m) then
   return out
 end
 var wireframe = false
-# The nearest eight lamps whose light can be seen: [distance, lamp, how far its light goes]
+# The nearest lamps whose light can be seen. Those that are only baked are already in the probes.
 fn choose_lights(x, y, z, m, wide, high, cam) then
   var all = []
-  for l in things then
-    if (l.shape == "light" or l.shape == "spot") and l.visible and l.on and l.sx > 0 then
-      var far = clamp(l.sy * LAMP_REACH, 0.05, 100) * 4.6
-      if l.shape == "spot" then
+  for t in things then
+    if (t.shape == "light" or t.shape == "spot") and t.visible and t.on and t.sx > 0 then
+      var far = clamp(t.sy * LAMP_REACH, 0.05, 100) * 4.6
+      if t.shape == "spot" then
         far = far * 1.9
       end
-      var a = l.x - cam.x
-      var b = l.y - cam.y
-      var c = l.z - cam.z
+      var a = t.x - cam.x
+      var b = t.y - cam.y
+      var c = t.z - cam.z
       var deep = 0 - a * m[2][0] - b * m[2][1] - c * m[2][2]
       if deep > 0 - far and (world.fog * FOG_TIMES == 0 or not FOG_FULL or deep - far - FOG_FROM < 2.8 / (world.fog * FOG_TIMES + 0.000001)) then
         if abs(a * m[0][0] + b * m[0][1] + c * m[0][2]) < deep * wide + far * (1 + wide * wide) ^ 0.5 then
-          append_list(all, [(l.x - x) ^ 2 + (l.y - y) ^ 2 + (l.z - z) ^ 2, l, far])
+          var l = lamp_of(t)
+          l.far = far
+          l.near = (t.x - x) ^ 2 + (t.y - y) ^ 2 + (t.z - z) ^ 2
+          if l.mode != "baked" or not probes_on() then
+            append_list(all, l)
+          end
         end
       end
     end
   end
-  var out = []
-  while len_of(out) < MAX_LIGHTS and len_of(out) < len_of(all) then
-    var best = null
-    for l in all then
-      if l[0] >= 0 then
-        if best == null then
-          best = l
-        elif l[0] < best[0] then
-          best = l
-        end
-      end
-    end
-    append_list(out, [best[0], best[1], best[2]])
-    best[0] = -1
+  return nearest_lamps(all, MAX_LIGHTS)
+end
+fn probes_on() then
+  if gi == null or not gi_show or GI_MODE != "baked" then
+    return false
   end
-  return out
+  return gi.ready
+end
+# One shadow picture of the sun. tall: things far above the box still throw their shadow into it.
+fn draw_sun_shadow(fb, x, size, sun, c, reach, tall) then
+  set_sun(u_shadow, sun, c)
+  set1(u_shadow[4], reach)
+  set1(u_tan, 0)
+  gl_ii("glBindFramebuffer", 36160, fb)
+  call(gl, "glViewport", [V, I, I, I, I], [x, 0, size, size])
+  call(gl, "glScissor", [V, I, I, I, I], [x, 0, size, size])
+  gl_i("glEnable", 3089)
+  if tall then
+    gl_i("glEnable", 34383)
+  end
+  gl_i("glClear", 256)
+  for t in lit_by_sun(c, sun, reach, tall * 300) then
+    draw_shape(t, t.model, u_blend2)
+    drawn = drawn + 1
+  end
+  gl_i("glDisable", 34383)
+  gl_i("glDisable", 3089)
+end
+fn send_sky() then
+  set3(u_scene[6], world.r ^ 2.2, world.g ^ 2.2, world.b ^ 2.2)
+  set1(u_scene[7], world.sun * SUN_TIMES)
+  set1(u_scene[8], world.ambient * AMBIENT_TIMES)
+  set1(u_scene[10], scene_time)
 end
 fn cone_of(l) then               # half the angle of a spot light, in degrees
   return clamp(l.sz, 0.05, 1.9) * 45
@@ -986,21 +1023,27 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   draw_turn = draw_turn + 1
   var m = axes(cam.rx, cam.ry, cam.rz)
   var sun = axes(-world.sun_height, world.sun_turn, 0)
-  var cx = cam.x - m[2][0] * REACH * 0.55
-  var cy = cam.y - m[2][1] * REACH * 0.55
-  var cz = cam.z - m[2][2] * REACH * 0.55
   var open = VIEW_TAN
   if cam.shape == "camera" then
     open = HALF_TAN * cam.sx
   end
   var wide = open * vw / (vh + 0.0)
-  # move the shadow picture in whole pixels, or the edges would shimmer
-  var grain = REACH * 2 / SHADOW_SIZE
-  var c = [cx, cy, cz]
-  var a = round_to(dot(c, sun[0]), grain)
-  var b = round_to(dot(c, sun[1]), grain)
-  var d = dot(c, sun[2])
-  c = [sun[0][0] * a + sun[1][0] * b + sun[2][0] * d, sun[0][1] * a + sun[1][1] * b + sun[2][1] * d, sun[0][2] * a + sun[1][2] * b + sun[2][2] * d]
+  # The sun has up to three shadow pictures, the nearest one the sharpest. They move in whole pixels, or the edges would shimmer.
+  var reaches = [REACH, REACH, REACH]
+  if CASCADES == 2 then
+    reaches[0] = REACH * 0.25
+  elif CASCADES == 3 then
+    reaches = [REACH * 0.13, REACH * 0.38, REACH]
+  end
+  var c = []
+  for reach in reaches then
+    var grain = reach * 2 / SHADOW_SIZE
+    var p = [cam.x - m[2][0] * reach * 0.55, cam.y - m[2][1] * reach * 0.55, cam.z - m[2][2] * reach * 0.55]
+    var a = round_to(dot(p, sun[0]), grain)
+    var b = round_to(dot(p, sun[1]), grain)
+    var d = dot(p, sun[2])
+    append_list(c, [sun[0][0] * a + sun[1][0] * b + sun[2][0] * d, sun[0][1] * a + sun[1][1] * b + sun[2][1] * d, sun[0][2] * a + sun[1][2] * b + sun[2][2] * d])
+  end
   gl_i("glEnable", 2929)
   gl_i("glDisable", 3042)
   gl_i("glDisable", 3089)
@@ -1022,55 +1065,63 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   elif world.sun > 0 and SUN_SHADOWS then
     sun_age = 0
     sun_kept = [c, sun]
-    set_sun(u_shadow, sun, c)
-    set1(u_tan, 0)
-    bind_framebuffer(shadow_fb, SHADOW_SIZE, SHADOW_SIZE)
-    gl_i("glClear", 256)
-    for t in lit_by_sun(c, sun) then
-      draw_shape(t, t.model, u_blend2)
-      drawn = drawn + 1
+    for i in range(0, CASCADES) then
+      draw_sun_shadow(shadow_fb, i * SHADOW_SIZE, SHADOW_SIZE, sun, c[i], reaches[i], CASCADES > 1)
     end
   end
-  # shadows of the nearest spot light
-  var spot = -1
+  # shadows of lamps
+  if LAMP_SHADOWS then
+    give_squares(lights)
+    gl_ii("glBindFramebuffer", 36160, spot_fb)
+    draw_lamp_shadows(lights, false)
+  end
+  var spot = -1                  # the lamp whose beam a script may show
   for i in range(0, len_of(lights)) then
-    if spot < 0 and lights[i][1].shape == "spot" and LAMP_SHADOWS then
+    if spot < 0 and lights[i].t.shape == "spot" and lights[i].tile >= 0 then
       spot = i
     end
   end
-  var spot_way = null
-  var spot_tan = 1.0
-  if spot >= 0 then
-    var l = lights[spot][1]
-    spot_way = axes(l.rx, l.ry, l.rz)
-    var half = clamp(cone_of(l), 1, 78) * PI / 180
-    spot_tan = sin(half) / cos(half) * 1.03
-    set_sun(u_shadow, spot_way, [l.x, l.y, l.z])
-    set1(u_tan, spot_tan)
-    bind_framebuffer(spot_fb, SHADOW_SIZE, SHADOW_SIZE)
-    gl_i("glClear", 256)
-    for t in seen_from_here(l.x, l.y, l.z, spot_way, spot_tan, spot_tan, clamp(lights[spot][2], 1, 45)) then
-      if t.look_n != 12 then
-        draw_shape(t, t.model, u_blend2)
-        drawn = drawn + 1
-      end
+  use_program(scene_prog)
+  if light_sent == 0 then
+    light_sent = send_settings(scene_prog, LIGHT_NAMES)
+  end
+  set_sun(u_scene, sun, c[0])
+  set1(at_u("uCascades"), CASCADES * SUN_SHADOWS)
+  for i in [0, 1, 2] then
+    set_v(LIGHT_U[i], c[i])
+  end
+  set_v(at_u("uReaches"), reaches)
+  set1(at_u("uGrid"), LAMP_GRID)
+  set3(u_soft, SHADOW_SOFT / SHADOW_SIZE, SHADOW_SOFT * 0.0011 * [1.0, 2.2][LAMP_GRID > 1], 1.0 / lamp_size)
+  send_sky()
+  set1(u_scene[9], fog)
+  set1(u_spot[0], spot)
+  set1(u_spot[1], beam * DUST_ON)
+  send_lamps(lights, false)
+  set3(at_u("uCorners"), 0, 0, 0)
+  if GI_MODE == "realtime" and gi_show and not wireframe then
+    live_step(lights)
+  end
+  send_probes(gi, gi_show and GI_MODE != "off")
+  var sheet = null
+  if (AO_STRONG > 0 or AIR_LIGHT > 0) and not wireframe then
+    sheet = sheet_for(vw, vh, cam.shape == "camera")
+    if sheet.cam != null and AO_STRONG > 0 then
+      var o = sheet.cam
+      bind_texture(9, sheet.small[1])
+      gl_i("glActiveTexture", 33984)
+      set3(at_u("uCorners"), AO_STRONG, o[2], o[3])
+      set_v(at_u("uOldEye"), o[0])
+      set_v(at_u("uOldRight"), o[1][0])
+      set_v(at_u("uOldUp"), o[1][1])
+      set_v(at_u("uOldBack"), o[1][2])
     end
   end
-
   gl_ii("glBindFramebuffer", 36160, 0)
   call(gl, "glViewport", [V, I, I, I, I], [vx, vy, vw, vh])
   gl_i("glEnable", 3089)
   call(gl, "glScissor", [V, I, I, I, I], [vx, vy, vw, vh])
   gl_i("glClear", 256)
-  use_program(scene_prog)
-  if light_sent == 0 then
-    light_sent = send_settings(scene_prog, LIGHT_NAMES)
-  end
-  set_sun(u_scene, sun, c)
-  if not SUN_SHADOWS then
-    set1(u_scene[4], 0.0001)
-  end
-  set3(u_soft, SHADOW_SOFT / SHADOW_SIZE, SHADOW_SOFT * 0.0011, 0)
   matrix_mode(5889)
   var t0 = open * 0.05
   call(gl, "glFrustum", [V, D, D, D, D, D, D], [0 - wide * 0.05, wide * 0.05, 0 - t0, t0, 0.05, 600])
@@ -1080,38 +1131,6 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   translate(-cam.x, -cam.y, -cam.z)
   matrix_mode(5888)
   set3(u_scene[5], cam.x, cam.y, cam.z)
-  set3(u_scene[6], world.r ^ 2.2, world.g ^ 2.2, world.b ^ 2.2)
-  set1(u_scene[7], world.sun * SUN_TIMES)
-  set1(u_scene[8], world.ambient * AMBIENT_TIMES)
-  set1(u_scene[9], fog)
-  set1(u_scene[10], scene_time)
-  set1(u_spot[0], spot)
-  set1(u_spot[4], beam * DUST_ON)
-  if spot >= 0 then
-    set1(u_spot[1], spot_tan)
-    set3(u_spot[2], spot_way[0][0], spot_way[0][1], spot_way[0][2])
-    set3(u_spot[3], spot_way[1][0], spot_way[1][1], spot_way[1][2])
-  end
-  for i in range(0, 8) then
-    var slot = u_lights[i]
-    if i >= len_of(lights) then
-      set3(slot[1], 0, 0, 0)
-    else
-      var l = lights[i][1]
-      var power = l.sx * 6.0 * LAMP_TIMES
-      var reach = clamp(l.sy * LAMP_REACH, 0.05, 100)
-      set3(slot[0], l.x, l.y, l.z)
-      set3(slot[1], l.r ^ 2.2 * power, l.g ^ 2.2 * power, l.b ^ 2.2 * power)
-      if l.shape == "spot" then
-        var way = axes(l.rx, l.ry, l.rz)[2]
-        set3(slot[2], way[0], way[1], way[2])
-        var edge = cos(cone_of(l) * PI / 180)
-        set3(slot[3], 0.35 / reach ^ 2 * 0.3, edge, 1 / (1.0001 - edge) * 2.5)
-      else
-        set3(slot[3], 0.35 / reach ^ 2, -2, 1)
-      end
-    end
-  end
   pics_now = -1
   pic_now = 0
   # the sky is a ball around the camera, drawn without depth
@@ -1157,6 +1176,9 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   gl_i("glActiveTexture", 33984)
   if draw_extra != null then
     draw_extra()
+  end
+  if sheet != null then
+    draw_sheets(sheet, cam, m, wide, open, vx, vy)
   end
   if world.bloom * BLOOM_TIMES > 0 and BLOOM_ON and not wireframe then
     bloom(vx, vy, vw, vh)
@@ -1368,17 +1390,17 @@ fn draw_portrait(list, vx, vy, vw, vh) then
   pics_now = -1
   pic_now = 0
   set1(u_spot[0], -1)
-  set1(u_spot[4], 0)
+  set1(u_spot[1], 0)
   set3(u_scene[0], 0.45, 0.75, 0.5)
-  set1(u_scene[4], 0.0001)
+  set1(at_u("uCascades"), 0)
+  set3(at_u("uCorners"), 0, 0, 0)
+  send_probes(null, false)
   set3(u_scene[5], eye[0], eye[1], eye[2])
   set3(u_scene[6], 0.45, 0.5, 0.58)
   set1(u_scene[7], 0.9)
   set1(u_scene[8], 0.8)
   set1(u_scene[9], 0)
-  for slot in u_lights then
-    set3(slot[1], 0, 0, 0)
-  end
+  set1(u_lamps, 0)
   matrix_mode(5889)
   var t0 = size * 0.02 * 0.36
   call(gl, "glFrustum", [V, D, D, D, D, D, D], [-t0 * vw / (vh + 0.0), t0 * vw / (vh + 0.0), -t0, t0, size * 0.02, size * 10])

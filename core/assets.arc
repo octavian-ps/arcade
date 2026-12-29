@@ -15,6 +15,8 @@ fn enter_prefab(name) then
     complain("The prefab file " + name + " is missing.")
     return 0
   end
+  pose_off()
+  anim_stop()
   back_to_scene()
   checkpoint()
   outside = [snapshot, undo, redo, saved, sel, [cam.x, cam.y, cam.z, cam.rx, cam.ry, cam_dist], world, work_light, folded]
@@ -85,6 +87,8 @@ fn leave_prefab(keep) then
   if inside_prefab == "" then
     return 0
   end
+  pose_off()
+  anim_stop()
   if keep then
     save_prefab()
   end
@@ -325,7 +329,7 @@ fn file_cards(a) then
     look_file = null
     return 0
   end
-  icon(["cube", a[0]][contains(["script", "scene", "model", "sound"], a[0])], ins_x + 10, ins_y + 9, 22, C_TEXT)
+  icon(file_icon(a[0]), ins_x + 10, ins_y + 9, 22, C_TEXT)
   bold(fit(a[2], ins_w - 80), ins_x + 42, ins_y + 17, C_WHITE)
   ink(C_DIM, 1)
   text(f_small, ["Texture", capital(a[0])][a[0] != "picture"] + ", " + size_words(bytes_of(path)), ins_x + 42, ins_y + 32)
@@ -341,6 +345,8 @@ fn file_cards(a) then
     model_cards(a)
   elif a[0] == "prefab" then
     prefab_cards(a)
+  elif a[0] == "clip" or a[0] == "animator" then
+    film_cards(a, path)
   elif a[0] == "script" then
     script_cards(a, path)
   else
@@ -648,6 +654,27 @@ fn script_cards(a, path) then
     label(to_string(len_of(rows)) + " lines", ins_x + 14, ins_y + 16, C_DIM)
     ins_y = ins_y + 24
   end
+end
+fn film_cards(a, path) then
+  if ui_button(["Edit", "Open"][a[0] == "animator"], ins_x + 12, ins_y, 90, 21) then
+    open_asset(a)
+    return 0
+  end
+  ins_y = ins_y + 30
+  if card(["About This Clip", "About This Animator"][a[0] == "animator"], "info", null, null, "") then
+    if a[0] == "clip" then
+      var c = clip_from("", read_text(path))
+      fact("Length", num(c.long) + " s, " + word_for(MODES, c.mode))
+      fact("Properties", to_string(len_of(c.tracks)))
+      fact("Signals", to_string(len_of(c.events)))
+    else
+      var s = states_from("", read_text(path))
+      fact("States", to_string(len_of(s.states)))
+      fact("First", s.first)
+      fact("Transitions", to_string(len_of(s.ways)))
+    end
+  end
+  paragraph("Drag it onto an object to use it there.", ins_x + 18, ins_y + 8, ins_w - 30, C_DIM)
 end
 fn scene_cards(a, path) then
   if ui_button("Open", ins_x + 12, ins_y, 90, 21) then

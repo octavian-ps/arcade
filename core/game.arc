@@ -2,6 +2,8 @@
 # The functions further down are the commands a script can use.
 import "./input.arc"
 import "./physics.arc"
+import "./motion.arc"
+MOTION_LIVE = true
 
 var game_time = 0.0
 var frame_time = 0.0
@@ -1064,6 +1066,7 @@ fn open_scene(name) then
   scene_count = scene_count + 1
   crowd = -1
   scene_from(read_text(path), null)
+  load_light(name)
   world.gravity = world.gravity * GRAVITY_TIMES
   camera = null
   clear_physics()
@@ -1071,6 +1074,8 @@ fn open_scene(name) then
   way_cell = 1.0
   way_width = 0.35
   actors = []
+  motions = []
+  glides = []
   alarms = []
   taken_places = []
   spoken = ["", 0.0]
@@ -1356,6 +1361,7 @@ fn step_game(real_dt) then
   ring_alarms(dt)
   run_hook(1, dt)
   survey()
+  move_motions(dt)
   follow_roots()
   if dt > 0 then
     var steps = to_int(dt * PHYSICS_RATE * 0.917) + 1

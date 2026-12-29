@@ -291,6 +291,8 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 | `time_scale = 0.3` | slow motion. 1 is normal |
 | `camera` | the camera is an object like any other |
 | `animate(me, "walk", 1)` | plays a movement of a [Blender model](blender.html) |
+| `play_clip(me, "open")` | plays a clip from the [Animation](animation.html#from-a-script) panel |
+| `glide(me, "y", 3, 0.5, "bounce")` | one value softly to a goal |
 | `fade(0, 0, 0, 1, 2)` | covers the screen: colour, how much, seconds |
 | `fade_to_scene("level2", 1)` | dark, then the next scene |
 | `screen_effects().grain = 0.1` | also `corners`, `fringe`, `tear`, `contrast`, `colour` |

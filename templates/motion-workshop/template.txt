@@ -1,0 +1,4 @@
+name = Motion Workshop
+kind = Animation
+order = 7
+description = A robot that walks, runs, jumps and waves, sliding doors, a chest, a lift and an opening film. Everything is animated in Arcade, without a single line of code.

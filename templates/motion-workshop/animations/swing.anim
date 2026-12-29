@@ -1,0 +1,5 @@
+clip	2.4	loop
+track		rz
+key	0	-32	smooth
+key	1.2	32	smooth
+key	2.4	-32	smooth

@@ -1,0 +1,16 @@
+clip	1.4	once
+track		y
+key	0	0	elastic
+key	1.4	1.7	elastic
+track		ry
+key	0	0	smooth
+key	1.4	540	smooth
+track		sx
+key	0	1	back
+key	0.8	1.7	back
+track		sy
+key	0	1	back
+key	0.8	1.7	back
+track		sz
+key	0	1	back
+key	0.8	1.7	back

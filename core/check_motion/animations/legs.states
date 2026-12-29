@@ -1,0 +1,10 @@
+first	stand
+param	speed	speed	0
+param	wave	signal	0
+state	stand	stand	1	40	40
+state	walk	walk	1	240	40
+state	wave	wave	1	140	140
+way	stand	walk	0.2	0	speed > 0.5
+way	walk	stand	0.2	0	speed < 0.5
+way	*	wave	0.1	0	wave on 0
+way	wave	stand	0.2	1

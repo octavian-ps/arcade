@@ -11,8 +11,10 @@ A tour through the window: what each panel is for, how to move around in 3D, and
 | Script | The code editor. |
 | Inspector | Everything about the selected object: place, look, and its components. Or the settings of a file you clicked in the Project panel. |
 | Commands | A list of commands for scripts. A click puts one into your code. |
-| Project | The files of your project: scenes, prefabs, scripts, models, textures and sounds. |
+| Project | The files of your project: scenes, prefabs, scripts, models, textures, sounds and animations. |
 | Console | Messages, warnings and errors. Click an error to go to its line. |
+| Animation | Keys over time: moves, turns and changes objects. See [Animation](animation.html). |
+| Animator | States and the ways between them: stand, walk, jump. |
 | Add-ons | Install more components from GitHub. |
 | Viewer | A model or texture alone, from all sides. Opens with a double-click on the file. |
 | Settings | Everything that can be set, for the editor and for your game. See [Settings](settings.html). |
@@ -143,6 +145,7 @@ All of them can be changed, and there are more: see the page **Shortcuts** in th
 | F7 | One picture further, while paused |
 | Ctrl+K | Search commands, objects, components, scripts and settings |
 | Ctrl+, | Settings |
+| Ctrl+6 | Animation |
 | Ctrl+S | Save |
 | Ctrl+Z, Ctrl+Y | Undo, redo |
 | Ctrl+C, Ctrl+V | Copy and paste the object |

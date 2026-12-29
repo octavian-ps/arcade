@@ -1,0 +1,5 @@
+clip	1	back
+track	Arm	rx
+key	0	0	line
+key	0.5	90	free	10	-20.5
+key	1	90	line

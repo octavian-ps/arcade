@@ -1,0 +1,90 @@
+world	118	37	1.7	0.55	0.68	0.9	1	0	20	0.45
+thing	Hall Floor	box	0	-0.2	2.4	0	0	0	14.8	0.4	29.6	0.55	0.45	0.36	tiles	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Roof	box	0	8.2	2.4	0	0	0	14.8	0.4	29.6	0.62	0.56	0.48	concrete	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Left Wall	box	-7.2	4	2.4	0	0	0	0.4	8	29.6	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Front Wall	box	0	4	17	0	0	0	14.8	8	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Back Wall	box	-4.3	4	-12.2	0	0	0	6.2	8	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Back Wall	box	4.3	4	-12.2	0	0	0	6.2	8	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Lintel	box	0	5.4	-12.2	0	0	0	2.4	5.2	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	-11.55	0	0	0	0.4	8	1.7	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	-9.6	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	-9.6	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	-9.6	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	-9.6	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	-7.2	0	0	0	0.4	8	2.6	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	-4.8	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	-4.8	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	-4.8	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	-4.8	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	-2.4	0	0	0	0.4	8	2.6	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	0	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	0	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	0	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	0	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	2.4	0	0	0	0.4	8	2.6	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	4.8	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	4.8	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	4.8	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	4.8	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	7.2	0	0	0	0.4	8	2.6	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	9.6	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	9.6	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	9.6	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	9.6	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	12	0	0	0	0.4	8	2.6	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Sill	box	7.2	0.6	14.4	0	0	0	0.4	1.2	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Top	box	7.2	7.5	14.4	0	0	0	0.4	1	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.1	14.4	0	0	0	0.1	5.8	0.1	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Window Bar	box	7.2	4.05	14.4	0	0	0	0.1	0.1	2.2	0.13	0.14	0.16	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hall Right Wall	box	7.2	4	16.35	0	0	0	0.4	8	1.7	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	-4	4	-7.2	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	-4	0.175	-7.2	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	4	4	-7.2	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	4	0.175	-7.2	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	-4	4	-2.4	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	-4	0.175	-2.4	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	4	4	-2.4	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	4	0.175	-2.4	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	-4	4	2.4	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	-4	0.175	2.4	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	4	4	2.4	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	4	0.175	2.4	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	-4	4	7.2	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	-4	0.175	7.2	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	4	4	7.2	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	4	0.175	7.2	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	-4	4	12	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	-4	0.175	12	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Column	cylinder	4	4	12	0	0	0	0.9	8	0.9	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	drum_collider;1
+thing	Column Foot	box	4	0.175	12	0	0	0	1.3	0.35	1.3	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Red Cloth	box	-6.94	4	-4	0	0	0	0.08	6	4.8	0.75	0.06	0.04	plain	0	none	-	0	-	1	-	-
+thing	Green Cloth	box	-6.94	4	4	0	0	0	0.08	6	4.8	0.08	0.5	0.12	plain	0	none	-	0	-	1	-	-
+thing	Pedestal	box	0	0.5	-1	0	0	0	1.6	1	1.6	0.74	0.72	0.68	marble	0	none	-	0	-	1	-	box_collider;1
+thing	Golden Ball	ball	0	1.7	-1	0	0	0	1.4	1.4	1.4	1	0.72	0.28	metal	0	none	-	0	-	1	-	ball_collider;1
+thing	Hall Mirror Box	empty	0	4	2.4	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	reflection_probe;1;width=14;height=8;depth=28.8
+thing	Studio Floor	box	0	-0.2	-22.4	0	0	0	14.8	0.4	20	0.3	0.3	0.33	concrete	0	none	-	0	-	1	-	box_collider;1
+thing	Studio Roof	box	0	5.2	-22.4	0	0	0	14.8	0.4	20	0.13	0.14	0.16	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Studio Wall	box	-7.2	2.5	-22.4	0	0	0	0.4	5	20	0.42	0.42	0.46	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Studio Wall	box	7.2	2.5	-22.4	0	0	0	0.4	5	20	0.42	0.42	0.46	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Studio Back Wall	box	0	2.5	-32.2	0	0	0	14.8	5	0.4	0.42	0.42	0.46	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Blinds Spot	spot	-4.6	4.5	-15.5	-58	90	0	1.6	2.2	0.62	1	0.78	0.5	plain	0	none	-	0	-	1	-	light_settings;1;pattern=blinds;air=2
+thing	Leaves Spot	spot	4.6	4.7	-15.5	-70	-60	0	1.5	2.2	0.7	0.7	1	0.6	plain	0	none	-	0	-	1	-	light_settings;1;pattern=leaves;air=2
+thing	Fan Spot	spot	-4.4	4.8	-21	-88	0	0	1.7	2.4	0.62	0.45	0.65	1	plain	0	none	-	0	-	1	-	light_settings;1;pattern=fan;air=2.5
+thing	Fan Cube	box	-4.4	0.6	-21	0	0	0	1.2	1.2	1.2	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Turning Cone	cone	-4.4	1.9	-21	0	0	0	0.9	1.3	0.9	0.75	0.06	0.04	plain	0	none	-	0	-	1	-	spinner;1
+thing	Water Spot	spot	4.4	4.8	-21	-88	0	0	1.3	2.2	0.75	0.3	0.9	1	plain	0	none	-	0	-	1	-	light_settings;1;pattern=water;air=1.5
+thing	Chrome Ball	ball	4.4	1	-21	0	0	0	1.6	1.6	1.6	0.92	0.93	0.95	metal	0	none	-	0	-	1	-	ball_collider;1
+thing	Box Red Wall	box	-2.9	1.8	-29	0	0	0	0.2	3.6	4	0.75	0.06	0.04	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Box Green Wall	box	2.9	1.8	-29	0	0	0	0.2	3.6	4	0.08	0.5	0.12	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Box Back	box	0	1.8	-31.1	0	0	0	6	3.6	0.2	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Box Roof	box	0	3.7	-29.1	0	0	0	6	0.2	4.2	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Box Floor	box	0	0.06	-29	0	0	0	6	0.12	4	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Box Panel	spot	0	3.52	-29	-90	0	0	0.55	2.2	1.4	1	0.93	0.82	plain	0	none	-	0	-	1	-	light_settings;1;panel_width=1.6;panel_height=1.6;air=0
+thing	Box Panel Glass	box	0	3.575	-29	0	0	0	1.6	0.05	1.6	1	0.95	0.85	plain	1	none	-	0	-	1	-	-
+thing	Tall Block	box	-1.1	1.12	-29.8	0	20	0	1.2	2	1.2	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Small Block	box	1.1	0.62	-28.6	0	-18	0	1.2	1	1.2	0.74	0.72	0.68	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Neon Pink	box	6.91	1.05	-27.5	0	0	0	0.1	0.1	7	1	0.1	0.45	plain	1.2	none	-	0	-	1	-	-
+thing	Neon Blue	box	-6.91	1.05	-27.5	0	0	0	0.1	0.1	7	0.1	0.35	1	plain	1.2	none	-	0	-	1	-	-
+thing	Door Bulb	light	0	3.6	-13.4	0	0	0	0.3	1	1	1	1	1	plain	0	none	-	0	-	1	-	light_settings;1;temperature=2700;air=0.25
+thing	Player	empty	0	1	10.5	0	0	0	0.8	1.8	0.8	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|physics_body;1;stay_upright=true|first_person;1|fall_limit;1
+thing	Main Camera	camera	0	1.7	10.5	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-

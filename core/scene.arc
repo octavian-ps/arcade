@@ -64,6 +64,7 @@ class Thing
   var still = 0
   var baked = 0                    # display list that draws it completely, 0 = none
   var moves = null                 # animated models: [movement, pose, speed, seconds, pose before], see animate()
+  var motion = null                # a clip that plays on it, see motion.arc
   var pose = null                  # animated models: [pose, next pose, how far between them]
 end
 # One component of a thing. kind is the name of its file without .arc

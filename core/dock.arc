@@ -11,8 +11,8 @@ class Dock
 end
 var docks = [Dock(), Dock(), Dock(), Dock()]     # left, center, right, bottom
 var sizes = [270, 0, 320, 270]                   # width of left, -, width of right, height of bottom
-var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings"]
-var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear"]
+var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings", "Animation", "Animator", "Lighting"]
+var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear", "film", "states", "light"]
 var active_tab = "Scene"        # the panel that was clicked last gets the keyboard
 var maximized = -1
 var gap_drag = -1
@@ -26,8 +26,8 @@ var TAB_PICS = 1
 fn standard_layout() then
   docks[0].tabs = ["Hierarchy"]
   docks[1].tabs = ["Scene", "Game", "Script"]
-  docks[2].tabs = ["Inspector", "Commands"]
-  docks[3].tabs = ["Project", "Console", "Add-ons"]
+  docks[2].tabs = ["Inspector", "Commands", "Lighting"]
+  docks[3].tabs = ["Project", "Console", "Animation", "Add-ons"]
   sizes = [270, 0, 320, 270]
   maximized = -1
   for d in docks then
@@ -43,7 +43,7 @@ fn save_layout() then
     end
     s = s + "\n"
   end
-  write_text(LAYOUT_FILE, s)
+  write_text(LAYOUT_FILE, s + "known Animation\nknown Lighting\n")
 end
 fn load_layout() then
   standard_layout()
@@ -67,6 +67,12 @@ fn load_layout() then
   end
   if not contains(seen, "Scene") then
     standard_layout()
+  else                                   # a layout from before there were these panels
+    for p in [["Animation", 3], ["Lighting", 2]] then
+      if not contains(rows, "known " + p[0]) and not contains(seen, p[0]) then
+        append_list(docks[p[1]].tabs, p[0])
+      end
+    end
   end
 end
 fn is_whole(s) then
@@ -97,7 +103,7 @@ end
 fn show_tab(name) then
   var i = tab_dock(name)
   if i < 0 then
-    i = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1][tab_index_of_all(name)]
+    i = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 3, 1, 2][tab_index_of_all(name)]
     append_list(docks[i].tabs, name)
   end
   docks[i].at = tab_index(docks[i], name)

@@ -1,0 +1,8 @@
+clip	2.5	loop
+track		ry
+key	0	0	line
+key	2.5	360	line
+track		y
+key	0	0	smooth
+key	1.25	0.15	smooth
+key	2.5	0	smooth

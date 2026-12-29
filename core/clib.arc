@@ -153,6 +153,13 @@ fn lower(s) then
   end
   return string_finish(out)
 end
+fn copy_list(l) then
+  var out = []
+  for x in l then
+    append_list(out, x)
+  end
+  return out
+end
 fn index_in(list, x) then
   for i in range(0, len_of(list)) then
     if list[i] == x then

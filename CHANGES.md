@@ -140,3 +140,31 @@
 106. The Weeper has a figure that may be passed on freely
 107. One press uses only the thing you look at. Pulling the lever in Dead Circuit opened a letter as well
 108. Arc: lists and blocks with exactly 64 entries lost their first one
+
+## Animation
+
+109. A panel Animation with a timeline: record in the scene, move keys, copy, paste, undo
+110. Clips move, turn, scale, colour and switch objects and their children, and change the values of components
+111. Nine ways from key to key, and free curves with handles
+112. A clip only says how far something is from where it was built, so it fits every copy and never changes the scene
+113. Signals inside a clip
+114. 16 ready moves, from a door to a heartbeat
+115. A panel Animator: states, arrows, conditions and blending. It measures speed and ground by itself
+116. States can play the movements of Blender models too
+117. The way of an animated object is drawn in the scene
+118. Three components: Animation, Animator and Cutscene
+119. Scripts: `play_clip`, `play_back`, `stop_clip`, `clip_done`, `set_anim`, `anim_state` and `glide`
+120. A template, Motion Workshop
+
+## Lighting
+
+121. Volumetric light: rays of the sun and beams of lamps in the haze, with swirls, height and colour
+122. Baked light that bounces and takes on the colour of walls, saved with the project. Realtime as a choice
+123. Shadows for many lamps at once, soft with distance, and up to 4 cascades for the sun
+124. Up to 32 lamps at once instead of 8
+125. Area lights, patterns such as blinds and water, and warm or cold light in Kelvin
+126. Reflection probes, dark corners and true highlights
+127. A panel Lighting with five moods, baking with progress, and a view of the probes
+128. Four components: Light Settings, Reflection Probe, Light Volume and Bake Options
+129. A template, Light Studio
+130. Games look the same as before until you switch the new light on

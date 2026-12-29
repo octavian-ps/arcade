@@ -29,7 +29,7 @@ Open a terminal in the engine folder and type:
 
 The first start builds the Arc language, which takes a few seconds. Then the **Hub** opens. Press **Add to App Menu** at the bottom left, and from now on you find Arcade next to your other programs.
 
-![The Hub with seven templates to choose from](hub.webp)
+![The Hub with templates to choose from](hub.webp)
 
 ## Create a project
 

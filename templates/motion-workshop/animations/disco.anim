@@ -1,0 +1,16 @@
+clip	3	loop
+track		r
+key	0	1	smooth
+key	1	0.2	smooth
+key	2	0.3	smooth
+key	3	1	smooth
+track		g
+key	0	0.3	smooth
+key	1	1	smooth
+key	2	0.4	smooth
+key	3	0.3	smooth
+track		b
+key	0	0.3	smooth
+key	1	0.4	smooth
+key	2	1	smooth
+key	3	0.3	smooth

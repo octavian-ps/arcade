@@ -1,0 +1,33 @@
+clip	0.5	loop
+track	Body|Arm Left	rx
+key	0	0	smooth
+key	0.125	66	smooth
+key	0.25	0	smooth
+key	0.375	-66	smooth
+key	0.5	0	smooth
+track	Body|Arm Right	rx
+key	0	0	smooth
+key	0.125	-66	smooth
+key	0.25	0	smooth
+key	0.375	66	smooth
+key	0.5	0	smooth
+track	Leg Left	rx
+key	0	0	smooth
+key	0.125	-52.8	smooth
+key	0.25	0	smooth
+key	0.375	52.8	smooth
+key	0.5	0	smooth
+track	Leg Right	rx
+key	0	0	smooth
+key	0.125	52.8	smooth
+key	0.25	0	smooth
+key	0.375	-52.8	smooth
+key	0.5	0	smooth
+track	Body	y
+key	0	0	smooth
+key	0.125	0.03	smooth
+key	0.25	0	smooth
+key	0.375	0.03	smooth
+key	0.5	0	smooth
+track	Body	rx
+key	0	-9	smooth
