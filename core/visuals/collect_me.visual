@@ -1,0 +1,16 @@
+visual	1
+about	Turns, and gives points when the player touches it. For coins, gems and stars.
+var	points	number	1	What it is worth.
+node	1	note	0	-120	Put this on a coin. The points go into the shared value score, which every script can read. Points On Screen shows it.	420	74
+node	2	update	0	0
+node	3	turn	240	0	me	120 * dt
+node	4	touch_name	0	110	Player
+node	5	shared_change	240	110	score	points
+node	6	sound	480	110	coin
+node	7	burst	720	110	me.x	me.y	me.z	16	4	1	0.8	0.2
+node	8	remove	960	110	me
+flow	2	0	3
+flow	4	0	5
+flow	5	0	6
+flow	6	0	7
+flow	7	0	8

@@ -90,11 +90,18 @@ var HELP = [
   ["sound(\"coin\")", "built-in sound, or a .wav from Sounds"],
   ["random(0, 10)", "random number"],
   ["camera.x", "the camera is an object too"],
+  ["share(\"score\", 5)", "all scripts know it, shared(\"score\", 0) reads"],
+  ["nearest(\"Enemy\", me)", "the closest one, or null"],
+  ["walk_towards(me, goal, 3, 1.5, dt)", "speed, how near. Around walls: hunt_towards"],
+  ["face_object(me, goal, 180 * dt)", "turns towards an object"],
+  ["spawn_ahead(\"Ball\", me, 1, 20)", "shoots a prefab: distance, speed"],
+  ["push_away(other, me, 8)", "throws it back"],
+  ["random_of(list)", "also shuffled, sorted, sum_of"],
   ["load_scene(\"main\")", "open or restart a scene"],
   ["quit_game()", "end the game"],
   ["print(\"Hello\")", "write to the Console"]
 ]
-var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "to_string", "to_int", "len_of", "append_list", "range", "me", "self", "other", "dt"]
+var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "to_string", "to_int", "len_of", "append_list", "range", "share", "shared", "nearest", "walk_towards", "hunt_towards", "face_object", "angle_to", "spawn_ahead", "push_away", "sees", "usable", "random_whole", "random_of", "shuffled", "sorted", "sum_of", "smaller", "larger", "remainder", "mixed", "wave", "rounded", "entry_in", "put_entry", "take_out", "place_of", "words_of", "list_words", "me", "self", "other", "dt"]
 
 var code_file = ""             # path of the open script
 var lines = [""]

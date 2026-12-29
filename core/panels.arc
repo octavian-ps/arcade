@@ -71,6 +71,7 @@ fn with_keys(list) then
   return out
 end
 var ADD_MENU = [["add empty", "Create Empty"], ["-", ""], ["", "3D Object"], ["add box", "Cube"], ["add ball", "Sphere"], ["add capsule", "Capsule"], ["add cylinder", "Cylinder"], ["add cone", "Cone"], ["add ramp", "Ramp"], ["add pyramid", "Pyramid"], ["add ring", "Ring"], ["kit terrain", "Terrain"], ["-", ""], ["", "Effects and UI"], ["effect fire", "Particle Effect"], ["window Particles", "Effects..."], ["window UI", "UI Screens..."], ["-", ""], ["", "Light and Camera"], ["add light", "Point Light"], ["add spot", "Spot Light"], ["kit area", "Area Light"], ["kit mirror", "Reflection Probe"], ["kit volume", "Light Volume"], ["add camera", "Camera"], ["-", ""], ["", "Ready to Play"], ["kit third", "Third Person Player"], ["kit first", "First Person Player"], ["kit crate", "Crate"], ["kit zone", "Trigger Zone"], ["kit fire", "Fire"]]
+var tree_seen = 0               # what was chosen when the list was drawn last
 fn hierarchy_panel(x, y, w, h) then
   if icon_button("plus", x + 4, y + 4, 22, 20, false, "Create") then
     open_menu("action", ADD_MENU, x + 4, y + 26, 170)
@@ -97,6 +98,14 @@ fn hierarchy_panel(x, y, w, h) then
   y = y + 21
   h = h - 21
   var rows = []
+  var chosen = thing_by_id(sel)
+  if sel != tree_seen and chosen != null then       # chosen somewhere else: open the groups around it
+    var above = thing_by_id(chosen.parent)
+    while above != null then
+      folded = without(folded, above.id)
+      above = thing_by_id(above.parent)
+    end
+  end
   if tree_find == "" then
     var roots = []
     for t in things then
@@ -112,19 +121,20 @@ fn hierarchy_panel(x, y, w, h) then
       end
     end
   end
-  var fits = to_int(h / 19)
+  var fits = to_int(h / ROW_H)
   if over(x, y, w, h) then
     tree_top = tree_top - wheel * 3
   end
   tree_top = clamp(tree_top, 0, clamp(len_of(rows) - fits, 0, 99999))
-  if renaming != 0 and renaming == sel then            # never rename something that is out of sight
+  if (renaming != 0 and renaming == sel) or sel != tree_seen then      # what is chosen or renamed is in sight
     for i in range(0, len_of(rows)) then
-      if rows[i][0].id == renaming then
+      if rows[i][0].id == sel then
         tree_top = clamp(tree_top, clamp(i - fits + 1, 0, 99999), i)
       end
     end
+    tree_seen = sel
   end
-  tree_top = to_int(scrollbar("tree bar", x + w - BAR_W, y, h, len_of(rows) * 19 + h - fits * 19, tree_top * 19) / 19 + 0.5)
+  tree_top = to_int(scrollbar("tree bar", x + w - BAR_W, y, h, len_of(rows) * ROW_H + h - fits * ROW_H, tree_top * ROW_H) / ROW_H + 0.5)
   w = w - BAR_W * (len_of(rows) > fits)
   window_clip(x, y, w, h)
   var on_row = false
@@ -132,12 +142,12 @@ fn hierarchy_panel(x, y, w, h) then
     if tree_top + r < len_of(rows) then
       var t = rows[tree_top + r][0]
       var left = x + 16 + rows[tree_top + r][1] * 14
-      var ry = y + r * 19
-      var hot = over(x, ry, w, 19)
+      var ry = y + r * ROW_H
+      var hot = over(x, ry, w, ROW_H)
       if is_picked(t.id) then
-        fill(C_SELECT, x, ry, w, 19)
+        fill(C_SELECT, x, ry, w, ROW_H)
       elif hot then
-        fill(C_ROW, x, ry, w, 19)
+        fill(C_ROW, x, ry, w, ROW_H)
       end
       var c = C_TEXT
       if prefab_root(t) != null then
@@ -151,8 +161,8 @@ fn hierarchy_panel(x, y, w, h) then
         if contains(folded, t.id) then
           mark = "right"
         end
-        icon(mark, left - 1, ry + 4, 11, C_DIM)
-        if over(left - 4, ry, 16, 19) and clicked[1] then
+        icon(mark, left - 1, ry + 6, 11, C_DIM)
+        if over(left - 4, ry, 16, ROW_H) and clicked[1] then
           if contains(folded, t.id) then
             folded = without(folded, t.id)
           else
@@ -161,9 +171,15 @@ fn hierarchy_panel(x, y, w, h) then
           clicked[1] = 0
         end
       end
-      icon(thing_icon(t), left + 13, ry + 2, 14, c)
+      var ic = c
+      if t.on and prefab_root(t) == null and thing_icon(t) != "cube" then
+        ic = icon_ink(thing_icon(t))
+      elif t.on and prefab_root(t) == null then
+        ic = C_DIM
+      end
+      icon(thing_icon(t), left + 13, ry + 4, 14, ic)
       if renaming == t.id then
-        var name = ui_text("rename", t.name, left + 30, ry, w - (left + 34 - x), 19)
+        var name = ui_text("rename", t.name, left + 30, ry, w - (left + 34 - x), 21)
         if focus != "rename" then
           renaming = 0
           if name != "" then
@@ -171,7 +187,7 @@ fn hierarchy_panel(x, y, w, h) then
           end
         end
       else
-        label(fit(t.name, w - (left - x) - 40), left + 31, ry + 14, c)
+        label(fit(t.name, w - (left - x) - 40), left + 31, ry + 16, c)
       end
       if hot then
         on_row = true
@@ -196,21 +212,21 @@ fn hierarchy_panel(x, y, w, h) then
         end
       end
       # dropping onto a row
-      if carried_over("thing", x, ry, w, 19) or carried_over("prefab", x, ry, w, 19) or carried_over("script", x, ry, w, 19) then
+      if carried_over("thing", x, ry, w, ROW_H) or carried_over("prefab", x, ry, w, ROW_H) or carried_over("script", x, ry, w, ROW_H) then
         on_row = true
         ink(C_ACCENT, 0.45)
-        rect(x, ry, w, 19)
+        rect(x, ry, w, ROW_H)
       end
-      if dropped_on("thing", x, ry, w, 19) then
+      if dropped_on("thing", x, ry, w, ROW_H) then
         hang_on(carry[1], t.id)
-      elif dropped_on("prefab", x, ry, w, 19) then
+      elif dropped_on("prefab", x, ry, w, ROW_H) then
         put_asset("prefab", carry[1], [t.x, t.y, t.z])
         thing_by_id(sel).parent = t.id
         link_things()
-      elif dropped_on("script", x, ry, w, 19) then
+      elif dropped_on("script", x, ry, w, ROW_H) then
         give_component(t, carry[1])
         sel = t.id
-      elif dropped_on("clip", x, ry, w, 19) or dropped_on("animator", x, ry, w, 19) or dropped_on("effect", x, ry, w, 19) or dropped_on("screen", x, ry, w, 19) then
+      elif dropped_on("clip", x, ry, w, ROW_H) or dropped_on("animator", x, ry, w, ROW_H) or dropped_on("effect", x, ry, w, ROW_H) or dropped_on("screen", x, ry, w, ROW_H) then
         give_film(t, carry[0], carry[1])
         sel = t.id
       end
@@ -247,7 +263,7 @@ fn card(title, icon_name, menu_items, part, about) then
     mark = "right"
   end
   icon(mark, ins_x + 6, ins_y + 7, 11, C_TEXT)
-  icon(icon_name, ins_x + 22, ins_y + 4, 16, C_TEXT)
+  icon(icon_name, ins_x + 22, ins_y + 4, 16, icon_ink(icon_name))
   var left = ins_x + 45
   if part != null then
     var was = part.on
@@ -393,7 +409,7 @@ fn world_cards() then
 end
 fn thing_cards(t) then
   # name and switch
-  icon(thing_icon(t), ins_x + 9, ins_y + 9, 24, C_TEXT)
+  icon(thing_icon(t), ins_x + 9, ins_y + 9, 24, icon_ink(thing_icon(t)))
   t.active = 0 + (ui_check(t.active, ins_x + 42, ins_y + 10) == true)
   t.name = ui_text("name", t.name, ins_x + 63, ins_y + 7, ins_w - 73, 21)
   if t.name == "" then
@@ -524,6 +540,8 @@ fn part_menu(t, p, i) then
   end
   return list
 end
+var FEW = 4                     # so many values of a component are shown at first
+var long_cards = []             # the kinds that show all of them
 var part_clip = null            # [kind, values]
 fn part_card(t, p, i) then
   var e = entry_of(p.kind)
@@ -550,17 +568,44 @@ fn part_card(t, p, i) then
   if e.from == "project" then
     var q = row("Script", "")
     field_plate(q[0], q[1], q[2] - 50, 19)
-    label(fit(p.kind + ".arc", q[2] - 62), q[0] + 5, q[1] + 14, C_TEXT)
+    label(fit(p.kind + [".arc", ".visual"][e.icon == "visual"], q[2] - 62), q[0] + 5, q[1] + 14, C_TEXT)
     if ui_button("Edit", q[0] + q[2] - 46, q[1], 46, 19) then
       do_action("part edit " + to_string(i))
     end
   end
-  var shown = 0
+  var list = []
   for v in e.vars then
     if v[3] != "" or e.from == "project" then       # without a comment it is for the script itself
-      var_row(t, p, v, "var " + to_string(i) + " " + v[0])
-      shown = shown + 1
+      append_list(list, v)
     end
+  end
+  # The first few values and those that were changed. The rest waits behind one row.
+  var shown = 0
+  var rest = 0
+  var all = contains(long_cards, p.kind) or e.from == "project" or len_of(list) <= FEW + 1
+  for v in list then
+    var id = "var " + to_string(i) + " " + v[0]
+    if all or shown < FEW or value_of(p, v[0], v[2]) != v[2] or focus == id or drag_id == id then
+      var_row(t, p, v, id)
+      shown = shown + 1
+    else
+      rest = rest + 1
+    end
+  end
+  if rest > 0 or (contains(long_cards, p.kind) and len_of(list) > FEW + 1) then
+    var words = to_string(rest) + " more"
+    if rest == 0 then
+      words = "Show less"
+    end
+    if list_button(["right", "down"][rest == 0], words, ins_x + 10, ins_y, ins_w - 20) then
+      if rest == 0 then
+        long_cards = without(long_cards, p.kind)
+      else
+        append_list(long_cards, p.kind)
+      end
+      clicked[1] = 0
+    end
+    ins_y = ins_y + ROW_H + 2
   end
   if shown == 0 then
     ins_y = ins_y + 4 + paragraph(e.about, ins_x + 18, ins_y, ins_w - 30, C_DIM)
@@ -858,7 +903,8 @@ fn adder_window() then
     end
   end
   if adder[2] == "Scripts" or need != "" then
-    append_list(rows, ["new", "", "New Script...", "plus", "Write a component of your own in Arc.", ""])
+    append_list(rows, ["new visual", "", "New Visual Script...", "plus", "Put a component of your own together from blocks.", ""])
+    append_list(rows, ["new", "", "New Arc Script...", "plus", "Write a component of your own in Arc.", ""])
   end
   y = y + 37
   fill(C_HEAD, x, y, w, 24)
@@ -905,7 +951,7 @@ fn adder_window() then
         fill(C_SELECT, x + 3, ry, w - BAR_W - 5, 24)
         about = r[4]
       end
-      icon(r[3], x + 14, ry + 4, 16, C_TEXT)
+      icon(r[3], x + 14, ry + 4, 16, icon_ink(r[3]))
       label(r[2], x + 40, ry + 16, C_TEXT)
       if r[0] == "group" then
         icon("right", x + w - BAR_W - 20, ry + 7, 10, C_DIM)
@@ -931,7 +977,9 @@ fn adder_window() then
     else
       adder = null
       focus = ""
-      if chosen[0] == "new" then
+      if chosen[0] == "new visual" then
+        do_action("new visual")
+      elif chosen[0] == "new" then
         do_action("new script")
       else
         give_component(thing_by_id(sel), chosen[1])
@@ -943,22 +991,101 @@ fn adder_window() then
   wheel = 0
 end
 
-# ---- Project ----
-var FOLDERS = ["Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds", "Animations", "Effects", "Screens"]
+# ---- Project: a file manager. Folders are what people make of them, files are found by their names anywhere ----
+var all_assets = []             # [kind, name, words, folder]
 var own_scripts = []            # without those of add-ons
-var folder = "Assets"
+var folder = ""                 # the open one: "" the project itself, "enemies/bats", or "@addons"
+var open_folders = []           # unfolded in the tree
+var asset_many = []             # chosen with Ctrl, for moving them together
+var asset_pick = null           # the file or folder clicked last
 var asset_find = ""
 var asset_sel = ""
 var thumb = 76.0
 var asset_top = 0
+var asset_tree = 0
 var scripts = []
+var visuals = []                # .visual files: scripts made of blocks
 var scenes = []
 var models = []
 var prefabs = []
 var sounds_list = []
-var clips = []                  # .anim files in the folder animations
-var screens_list = []           # .ui files in the folder screens
+var clips = []                  # .anim files
+var screens_list = []           # .ui files
 var animators = []              # and .states files
+var ENDINGS = [[".scene", "scene"], [".prefab", "prefab"], [".visual", "visual"], [".arc", "script"], [".mesh", "model"], [".obj", "model"], [".land", "model"], [".webp", "picture"], [".png", "picture"], [".wav", "sound"], [".anim", "clip"], [".states", "animator"], [".fx", "effect"], [".ui", "screen"], [".light", "light"]]
+fn asset_of(path) then          # "enemies/Bat.prefab" -> ["prefab", "Bat", "Bat", "enemies"], or null for what stays hidden
+  var file = last_name(path)
+  var place = cut(path, 0, clamp(len_of(path) - len_of(file) - 1, 0, 9999))
+  for e in ENDINGS then
+    if ends_with(file, e[0]) then
+      var word = cut(file, 0, len_of(file) - len_of(e[0]))
+      if e[0] == ".webp" then       # the pictures of a model are part of it
+        var base = word
+        if ends_with(word, "_n") or ends_with(word, "_k") then
+          base = cut(word, 0, len_of(word) - 2)
+        end
+        for w in [word, base] then
+          if exists(PROJECT + "/" + cut(path, 0, len_of(path) - len_of(file)) + w + ".mesh") then
+            return null
+          end
+        end
+      end
+      if contains(["model", "picture", "sound"], e[1]) then
+        return [e[1], file, word, place]
+      end
+      return [e[1], word, word, place]
+    end
+  end
+  if place == "" and contains(["project.txt", "template.txt", "thumb.rgb"], file) then
+    return null
+  end
+  return ["other", file, file, place]
+end
+fn read_assets() then
+  all_assets = []
+  for f in project_files then
+    var a = asset_of(f)
+    if a != null then
+      append_list(all_assets, a)
+    end
+  end
+  if addon_files then
+    var own = copy_list(all_assets)
+    for name in addon_folders(PROJECT) then
+      for place in ["models", "prefabs", "sounds", "animations", "effects", "screens"] then
+        for f in list_files(PROJECT + "/addons/" + name + "/" + place, "") then
+          var a = asset_of(f)
+          var mine = a == null
+          if not mine then
+            mine = a[0] == "other" or (ends_with(f, ".webp") and place == "models")
+          end
+          if not mine then
+            for o in own then
+              mine = mine or (o[0] == a[0] and o[1] == a[1])
+            end
+          end
+          if not mine then
+            a[3] = "@addons"
+            append_list(all_assets, a)
+          end
+        end
+      end
+    end
+  end
+  if folder != "" and folder != "@addons" and not contains(project_folders, folder) then
+    folder = ""                 # it is gone
+    new_folder = ""
+  end
+end
+fn asset_names(kind, ending) then
+  var out = []
+  for a in all_assets then
+    if a[0] == kind then
+      append_list(out, a[1] + ending)
+    end
+  end
+  return out
+end
 fn file_icon(kind) then
   if kind == "clip" then
     return "film"
@@ -966,23 +1093,62 @@ fn file_icon(kind) then
     return "states"
   elif kind == "effect" then
     return "burst"
-  elif contains(["script", "scene", "model", "sound", "screen"], kind) then
+  elif kind == "other" then
+    return "list"
+  elif contains(["script", "scene", "model", "sound", "screen", "visual", "light"], kind) then
     return kind
   end
   return "cube"
 end
+fn file_color(kind) then
+  if kind == "visual" then
+    return shade("8FD18A")
+  elif kind == "script" then
+    return shade("7FB8B0")
+  elif kind == "sound" then
+    return shade("E0A458")
+  elif contains(["clip", "animator", "screen"], kind) then
+    return shade("8FB7EC")
+  elif kind == "effect" or kind == "light" then
+    return shade("F0B45A")
+  end
+  return shade("CFCFCF")
+end
 var portraits = []              # [name, things]
 var THUMB_BACK = [0.176, 0.176, 0.176]
-fn assets_in(place) then        # [kind, name, words]
+fn folders_in(place) then
   var out = []
-  for s in [["Scenes", "scene", scenes, 6], ["Prefabs", "prefab", prefabs, 7], ["Scripts", "script", scripts, 4], ["Models", "model", models, 0], ["Textures", "picture", texture_files, 0], ["Sounds", "sound", sounds_list, 0], ["Animations", "clip", clips, 5], ["Animations", "animator", animators, 7], ["Effects", "effect", effects_list, 3], ["Screens", "screen", screens_list, 3]] then
-    if place == s[0] or place == "" then
-      for f in s[2] then
-        append_list(out, [s[1], cut(f, 0, len_of(f) - s[3]), split_string(f, ".")[0]])
-      end
+  for f in project_folders then
+    if cut(f, 0, clamp(len_of(f) - len_of(last_name(f)) - 1, 0, 9999)) == place then
+      append_list(out, ["folder", f, last_name(f), place])
     end
   end
   return out
+end
+fn assets_in(place) then
+  var out = []
+  for a in all_assets then
+    if a[3] == place then
+      append_list(out, a)
+    end
+  end
+  return out
+end
+fn has_addon_files() then
+  for a in all_assets then
+    if a[3] == "@addons" then
+      return true
+    end
+  end
+  return false
+end
+fn is_many(a) then
+  for m in asset_many then
+    if m[0] == a[0] and m[1] == a[1] then
+      return true
+    end
+  end
+  return false
 end
 fn read_prefab(name) then       # its things, without putting them into the scene
   var keep = [things, next_id]
@@ -1017,68 +1183,169 @@ fn portrait_of(kind, name) then
   append_list(portraits, [name, list])
   return list
 end
+fn tree_lines(place, depth, out) then       # [folder, words, depth, has folders inside]
+  for f in folders_in(place) then
+    var inside = len_of(folders_in(f[1])) > 0
+    append_list(out, [f[1], f[2], depth, inside])
+    if inside and contains(open_folders, f[1]) then
+      tree_lines(f[1], depth + 1, out)
+    end
+  end
+  return out
+end
+fn carried_file() then          # is a file or a folder of the project in the hand?
+  if carry == null then
+    return false
+  end
+  if not carry[3] then
+    return false
+  end
+  return contains(["folder", "scene", "prefab", "visual", "script", "model", "picture", "sound", "clip", "animator", "effect", "screen", "light", "other"], carry[0])
+end
+fn takes_files(place, x, y, w, h) then      # this place is a folder one can drop files on
+  if not carried_file() or place == "@addons" or not in_box([x, y, w, h]) then
+    return false
+  end
+  if carry[0] == "folder" and carry[1] == place then
+    return false
+  end
+  ink(C_ACCENT, 0.4)
+  rect(x, y, w, h)
+  if released[1] then
+    var list = [[carry[0], carry[1], carry[2]]]
+    if is_many(list[0]) then
+      list = copy_list(asset_many)
+    end
+    carry = null
+    move_assets(list, place)
+    return true
+  end
+  return false
+end
 fn project_panel(x, y, w, h) then
   if icon_button("plus", x + 4, y + 4, 22, 20, false, "Create") then
-    open_menu("action", create_menu(folder), x + 4, y + 26, 150)
+    open_menu("action", create_menu(), x + 4, y + 26, 170)
+  end
+  if ui_button("New Folder", x + 30, y + 4, 82, 20) then
+    do_action("new folder")
   end
   var sw = clamp(w * 0.35, 90, 320)
   asset_find = ui_search("asset find", asset_find, x + w - sw - 8, y + 4, sw, 20)
   fill(C_LINE, x, y + 28, w, 1)
   y = y + 29
   h = h - 29
-  # folders on the left
-  var left = clamp(floor(w * 0.22), 110, 210)
+  # the tree of folders on the left
+  var left = clamp(floor(w * 0.24), 110, 260)
   fill(C_LINE, x + left, y, 1, h)
-  window_clip(x, y, left, h)
-  var ry = y + 4
-  for f in with_first(["Assets"], FOLDERS) then
-    var inset = 0
-    if f != "Assets" then
-      inset = 14
-    end
-    if folder == f and asset_find == "" then
-      fill(C_SELECT, x, ry, left, 19)
-    elif over(x, ry, left, 19) then
-      fill(C_ROW, x, ry, left, 19)
-    end
-    if inset == 0 then
-      icon("down", x + 5, ry + 4, 11, C_DIM)
-    end
-    icon("folder", x + 20 + inset, ry + 2, 15, shade("C2C2C2"))
-    label(f, x + 40 + inset, ry + 14, C_TEXT)
-    if over(x, ry, left, 19) and (clicked[1] or clicked[3]) then
-      folder = f
-      asset_find = ""
-      asset_top = 0
-      if clicked[3] then
-        open_menu("action", create_menu(f), mouse_x, mouse_y, 150)
+  var tree = tree_lines("", 1, [["", last_name(PROJECT), 0, false]])
+  if has_addon_files() then
+    append_list(tree, ["@addons", "Add-ons", 0, false])
+  end
+  if over(x, y, left, h) then
+    asset_tree = asset_tree - wheel * 40
+  end
+  var long = len_of(tree) * ROW_H + 8
+  asset_tree = clamp(asset_tree, 0, clamp(long - h, 0, 99999))
+  asset_tree = scrollbar("asset tree", x + left - BAR_W, y, h, long, asset_tree)
+  var lw = left - BAR_W * (long > h)
+  window_clip(x, y, lw, h)
+  var ry = y + 4 - asset_tree
+  for f in tree then
+    if ry > y - ROW_H and ry < y + h then
+      var inset = f[2] * 13
+      if folder == f[0] and asset_find == "" then
+        fill(C_SELECT, x, ry, lw, ROW_H)
+      elif over(x, ry, lw, ROW_H) then
+        fill(C_ROW, x, ry, lw, ROW_H)
+      end
+      if f[3] then
+        icon(["right", "down"][contains(open_folders, f[0]) != 0], x + 5 + inset, ry + 6, 11, C_DIM)
+      end
+      icon(["folder", "puzzle"][f[0] == "@addons"], x + 19 + inset, ry + 4, 15, icon_ink(["folder", "puzzle"][f[0] == "@addons"]))
+      label(fit(f[1], lw - 44 - inset), x + 38 + inset, ry + 16, C_TEXT)
+      if takes_files(f[0], x, ry, lw, ROW_H) then
+        window_unclip()
+        return 0
+      end
+      if over(x, ry, lw, ROW_H) and (clicked[1] or clicked[3]) then
+        if f[3] and mouse_x < x + 18 + inset and clicked[1] then
+          if contains(open_folders, f[0]) then
+            open_folders = without(open_folders, f[0])
+          else
+            append_list(open_folders, f[0])
+          end
+        else
+          go_folder(f[0])
+          if f[2] > 0 then
+            asset_pick = ["folder", f[0], f[1]]
+            if clicked[3] then
+              asset_menu = asset_pick
+              open_menu("action", folder_menu(), mouse_x, mouse_y, 170)
+            else
+              pick_up("folder", f[0], f[1])
+            end
+          elif clicked[3] and f[0] == "" then
+            open_menu("action", create_menu(), mouse_x, mouse_y, 170)
+          end
+        end
       end
     end
-    ry = ry + 19
+    ry = ry + ROW_H
   end
   window_unclip()
-  # where we are, and the size of the pictures
+  # where we are, every part of the way can be clicked and dropped on; and the size of the pictures
   x = x + left + 1
   w = w - left - 1
-  var path = "Assets"
+  fill(C_ROW, x, y, w, 21)
   var list = []
   if asset_find != "" then
-    path = "Search: " + asset_find
-    for a in assets_in("") then
+    label("Search: " + asset_find, x + 8, y + 15, C_TEXT)
+    for f in project_folders then
+      if find_in(lower(last_name(f)), lower(asset_find)) >= 0 then
+        append_list(list, ["folder", f, last_name(f), ""])
+      end
+    end
+    for a in all_assets then
       if find_in(lower(a[2]), lower(asset_find)) >= 0 then
         append_list(list, a)
       end
     end
-  elif folder == "Assets" then
-    for f in FOLDERS then
-      append_list(list, ["folder", f, f])
-    end
-  else
-    path = "Assets / " + folder
+  elif folder == "@addons" then
+    label("Add-ons", x + 8, y + 15, C_TEXT)
     list = assets_in(folder)
+  else
+    var px = x + 8
+    var steps = [["", last_name(PROJECT)]]
+    var way = ""
+    if folder != "" then
+      for p in split_string(folder, "/") then
+        way = way + ["/", ""][way == ""] + p
+        append_list(steps, [way, p])
+      end
+    end
+    for i in range(0, len_of(steps)) then
+      var word = fit(steps[i][1], 130)
+      var ww = text_width(f_ui, word)
+      var hot = over(px - 3, y, ww + 6, 21)
+      label(word, px, y + 15, [C_TEXT, C_WHITE][hot or i == len_of(steps) - 1])
+      if takes_files(steps[i][0], px - 3, y, ww + 6, 21) then
+        return 0
+      end
+      if hot and clicked[1] then
+        go_folder(steps[i][0])
+        return 0
+      end
+      px = px + ww + 8
+      if i < len_of(steps) - 1 then
+        label("/", px, y + 15, C_DIM)
+        px = px + 12
+      end
+    end
+    list = folders_in(folder)
+    for a in assets_in(folder) then
+      append_list(list, a)
+    end
   end
-  fill(C_ROW, x, y, w, 21)
-  label(path, x + 8, y + 15, C_TEXT)
   if w > 260 then
     var sx = x + w - 96
     fill(shade("6A6A6A"), sx, y + 10, 80, 2)
@@ -1098,8 +1365,9 @@ fn project_panel(x, y, w, h) then
   h = h - 21
   if over(x, y, w, h) then
     asset_top = asset_top - wheel * 40
-    if clicked[1] then
+    if clicked[1] and not held[352] and not held[353] then
       asset_sel = ""
+      asset_pick = null
     end
   end
   if carried_over("thing", x, y, w, h) then
@@ -1119,6 +1387,7 @@ fn project_panel(x, y, w, h) then
   window_clip(x, y, w, h)
   var pictures = []
   var opened = null
+  var hit = false
   for i in range(0, len_of(list)) then
     var a = list[i]
     var line = to_int(i / across)
@@ -1126,14 +1395,20 @@ fn project_panel(x, y, w, h) then
     var ay = y + 8 + line * ch - asset_top
     if ay > y - ch and ay < y + h then
       var hot = over(ax, ay, cw - 4, ch - 4)
-      if asset_sel == a[1] then
+      if asset_sel == a[1] or is_many(a) then
         plate(C_SELECT, ax, ay, cw - 4, ch - 4)
       elif hot then
         plate(C_ROW, ax, ay, cw - 4, ch - 4)
       end
+      if a[0] == "folder" then
+        if takes_files(a[1], ax, ay, cw - 4, ch - 4) then
+          window_unclip()
+          return 0
+        end
+      end
       var px = ax + 7
       if a[0] == "folder" then
-        icon("folder", px + thumb * 0.08, ay + thumb * 0.08, thumb * 0.84, shade("C2C2C2"))
+        icon("folder", px + thumb * 0.08, ay + thumb * 0.08, thumb * 0.84, icon_ink("folder"))
       else
         plate(THUMB_BACK, px, ay + 5, thumb, thumb - 6)
         if a[0] == "prefab" or a[0] == "model" then
@@ -1141,45 +1416,70 @@ fn project_panel(x, y, w, h) then
         elif a[0] == "picture" then
           image_2d(picture_named(asset_path(a)), px, ay + 5, thumb, thumb - 6, [1, 1, 1])
         else
-          var c = shade("CFCFCF")
-          if a[0] == "script" then
-            c = shade("8CC7A0")
-          elif a[0] == "sound" then
-            c = shade("E0A458")
-          elif a[0] == "clip" or a[0] == "animator" or a[0] == "screen" then
-            c = shade("8FB7EC")
-          elif a[0] == "effect" then
-            c = shade("F0B45A")
-          end
-          icon(file_icon(a[0]), px + thumb * 0.22, ay + 2 + thumb * 0.20, thumb * 0.56, c)
+          icon(file_icon(a[0]), px + thumb * 0.22, ay + 2 + thumb * 0.20, thumb * 0.56, file_color(a[0]))
         end
       end
       var words = fit(a[2], cw - 8)
       ink(C_TEXT, 1)
       text(f_small, words, floor(ax + (cw - 4 - text_width(f_small, words)) / 2), ay + floor(thumb) + 15)
       if hot then
-        if released[1] and asset_sel == a[1] and a[0] != "folder" and carry != null and opened == null then
+        if released[1] and asset_sel == a[1] and a[0] != "folder" and a[0] != "other" and carry != null and opened == null then
           if carry[1] == a[1] and carry[3] == 0 then       # a click, not a drag: its settings
             look_file = a
             look_down = 0.0
+            asset_many = []
           end
         end
-        if clicked[1] then
+        if clicked[1] or clicked[3] then
+          hit = true
+        end
+        if clicked[1] and (held[352] or held[353]) then     # several at once
+          if len_of(asset_many) == 0 and asset_pick != null then
+            append_list(asset_many, asset_pick)
+          end
+          if is_many(a) then
+            var rest = []
+            for m in asset_many then
+              if m[0] != a[0] or m[1] != a[1] then
+                append_list(rest, m)
+              end
+            end
+            asset_many = rest
+          else
+            append_list(asset_many, a)
+          end
+          asset_pick = a
+          asset_sel = ""
+        elif clicked[1] then
+          if not is_many(a) then
+            asset_many = []
+          end
           asset_sel = a[1]
-          if clicks == 2 or a[0] == "folder" then
+          asset_pick = a
+          if clicks == 2 then
             opened = a
           else
             pick_up(a[0], a[1], a[2])
           end
-        elif clicked[3] and a[0] == "folder" then
-          asset_sel = a[1]
-          open_menu("action", with_first([["folder " + a[1], "Open"], ["-", ""]], create_menu(a[1])), mouse_x, mouse_y, 150)
         elif clicked[3] then
           asset_sel = a[1]
+          asset_pick = a
           asset_menu = a
-          open_menu("action", file_menu(a), mouse_x, mouse_y, 170)
+          if is_many(a) and len_of(asset_many) > 1 then
+            open_menu("action", [["", to_string(len_of(asset_many)) + " chosen"], ["trash many", "Move Them to Trash"], ["-", ""], ["", "Drag them onto a folder to move them"]], mouse_x, mouse_y, 170)
+          elif a[0] == "folder" then
+            asset_many = []
+            open_menu("action", folder_menu(), mouse_x, mouse_y, 170)
+          else
+            asset_many = []
+            open_menu("action", file_menu(a), mouse_x, mouse_y, 170)
+          end
         end
-        if a[0] == "prefab" or a[0] == "model" then
+        if a[0] == "folder" then
+          hint(a[1], "Double-click to open it, drop files onto it to put them in")
+        elif a[0] == "visual" then
+          hint(a[1], "Double-click to change its blocks, drag onto an object to use")
+        elif a[0] == "prefab" or a[0] == "model" then
           hint(a[1], "Double-click to open it alone, drag it into the Scene")
         elif a[0] == "script" then
           hint(a[1], "Double-click to edit, drag onto an object to use")
@@ -1189,12 +1489,20 @@ fn project_panel(x, y, w, h) then
           hint(a[1], "Double-click to edit, drag onto an object to use")
         elif a[0] == "sound" then
           hint(a[1], "Click for its settings, double-click to listen")
+        elif a[0] == "light" then
+          hint(a[1], "The baked light of the scene " + a[1])
         end
       end
     end
   end
+  if over(x, y, w, h) and clicked[1] and not hit then
+    asset_many = []
+  end
   if len_of(list) == 0 then
-    label(empty_words(), x + 16, y + 26, C_DIM)
+    label(["This folder is empty.", "Nothing found."][asset_find != ""], x + 16, y + 26, C_DIM)
+    if asset_find == "" then
+      label("Right-click to create something here, or drop files onto the window.", x + 16, y + 46, C_DIM)
+    end
   end
   var k = win_w / (ui_w + 0.0)
   for p in pictures then
@@ -1215,7 +1523,7 @@ fn project_panel(x, y, w, h) then
     open_asset(opened)
   end
   if over(x, y, w, h) and clicked[3] and menu == null then
-    open_menu("action", create_menu(folder), mouse_x, mouse_y, 150)
+    open_menu("action", create_menu(), mouse_x, mouse_y, 170)
   end
 end
 var asset_menu = null
@@ -1226,28 +1534,32 @@ fn with_first(a, b) then
   end
   return out
 end
-# What a right click offers in a folder: first what belongs there, then everything else.
-fn create_menu(place) then
-  var out = []
-  if place == "Models" or place == "Textures" or place == "Sounds" then
-    out = [["import", "Import " + place + "..."], ["-", ""]]
+fn folder_menu() then           # a right click on a folder
+  return [["open asset", "Open"], ["rename asset", "Rename..."], ["show asset", "Show in Files"], ["trash asset", "Move to Trash"]]
+end
+# A right click on an empty place. What is made lands in the open folder.
+fn create_menu() then
+  var out = [["new folder", "New Folder..."]]
+  if folder != "" and folder != "@addons" then
+    append_list(out, ["go up", "Go Up One Folder"])
   end
+  append_list(out, ["-", ""])
   append_list(out, ["", "Create"])
+  append_list(out, ["new visual", "Visual Script..."])
   append_list(out, ["new prefab", "Prefab..."])
   if thing_by_id(sel) != null then
     append_list(out, ["make prefab", "Prefab from " + fit(thing_by_id(sel).name, 130)])
   end
-  append_list(out, ["new script", "Script..."])
   append_list(out, ["new scene", "Scene..."])
   append_list(out, ["new clip", "Animation Clip..."])
   append_list(out, ["new animator", "Animator..."])
   append_list(out, ["new effect", "Particle Effect..."])
   append_list(out, ["new screen", "UI Screen..."])
+  append_list(out, ["new script", "Arc Script..."])
+  append_list(out, ["own blocks", "Own Blocks in Arc"])
   append_list(out, ["-", ""])
-  if place != "Models" and place != "Textures" and place != "Sounds" then
-    append_list(out, ["import", "Import Files..."])
-  end
-  append_list(out, ["show folder " + place, "Show in Files"])
+  append_list(out, ["import", "Import Files..."])
+  append_list(out, ["show folder", "Show in Files"])
   append_list(out, ["refresh", "Refresh"])
   return out
 end
@@ -1259,8 +1571,14 @@ fn file_menu(a) then
     out = [["open asset", "Open Prefab"], ["place asset", "Place in Scene"], ["pick copies", "Select Copies in Scene"]]
   elif kind == "model" then
     out = [["open asset", "Open in Viewer"], ["place asset", "Place in Scene"], ["model prefab", "Create Prefab from This..."]]
+  elif kind == "visual" then
+    out = [["open asset", "Edit Blocks"], ["use asset", "Add to Selection"], ["visual code", "Show as Arc Code"]]
   elif kind == "script" then
     out = [["open asset", "Edit"], ["use asset", "Add to Selection"]]
+  elif kind == "light" then
+    out = [["open asset", "Open the Lighting Panel"]]
+  elif kind == "other" then
+    out = [["open asset", "Open with Its Program"]]
   elif kind == "scene" then
     out = [["open asset", "Open"], ["first scene", "Start the Game Here"]]
   elif kind == "effect" or kind == "screen" then
@@ -1274,17 +1592,15 @@ fn file_menu(a) then
   end
   append_list(out, ["-", ""])
   append_list(out, ["rename asset", "Rename..."])
-  if kind != "model" then
+  if kind != "model" and kind != "light" and kind != "other" then
     append_list(out, ["double asset", "Duplicate"])
   end
-  append_list(out, ["look asset", "Settings in the Inspector"])
+  if kind != "other" and kind != "light" then
+    append_list(out, ["look asset", "Settings in the Inspector"])
+  end
   append_list(out, ["copy name", "Copy Name"])
   append_list(out, ["show asset", "Show in Files"])
   append_list(out, ["trash asset", "Move to Trash"])
-  append_list(out, ["-", ""])
-  append_list(out, ["new prefab", "Create Prefab..."])
-  append_list(out, ["new script", "Create Script..."])
-  append_list(out, ["new scene", "Create Scene..."])
   return out
 end
 # What a new prefab can start with: [name of the shape or kit, words]
@@ -1300,25 +1616,6 @@ fn prefab_menu() then
   end
   return out
 end
-fn empty_words() then
-  if folder == "Prefabs" then
-    return "Right-click here and choose Prefab, or drag an object from the Hierarchy in here."
-  elif folder == "Models" then
-    return "Drop .blend, .glb, .fbx or .obj files onto the window to import them."
-  elif folder == "Textures" then
-    return "Drop .png or .webp files onto the window, then choose them as a Material."
-  elif folder == "Sounds" then
-    return "Drop .wav files onto the window to import them."
-  elif folder == "Animations" then
-    return "Select an object and create a clip in the Animation panel."
-  elif folder == "Effects" then
-    return "Right-click here and choose Particle Effect, or open a ready one in the Particles panel."
-  elif folder == "Screens" then
-    return "Right-click here and choose UI Screen, or begin with a ready one in the UI panel."
-  end
-  return "Nothing here."
-end
-
 # ---- Console ----
 var log_lines = []              # [text, script file or "", line number, is an error, notes]
 var log_sel = -1               # the message whose notes are shown below
@@ -1357,7 +1654,7 @@ fn console_notes(l, x, y, w, h) then          # why it went wrong, below the lis
     do_action("error help")
   end
   if l[1] != "" then
-    if ui_button("Open Line", bx - 98, at, 92, 20) then
+    if ui_button(["Open Line", "Show Block"][find_in(l[1], "/.visual/") >= 0], bx - 98, at, 92, 20) then
       show_place([l[1], l[2], split_string(l[0], "   (")[0]])
     end
   end
@@ -1468,7 +1765,7 @@ end
 fn script_panel(x, y, w, h) then
   fill(C_PANEL, x, y, w, 27)
   if code_file == "" then
-    label("Double-click a script in the Project panel, or create one with Assets > Create Script.", x + 14, y + 50, C_DIM)
+    label("Double-click a script in the Project panel, or create one with Assets > Create Arc Script.", x + 14, y + 50, C_DIM)
     return 0
   end
   var parts = split_string(code_file, "/")

@@ -1,0 +1,20 @@
+visual	1
+about	Says its sentences one after the other, a new one with every E.
+var	lines	list	"Hello!", "Nice weather.", "Beware of the dark."	What it says, in quotes, divided by commas.
+var	number	number	0	(hidden)
+node	1	note	0	-120	Put this on a person. Click on lines on the left to write your own.	420	74
+node	2	used	0	0	e	3	Press E to talk
+node	3	list_get	960	108	lines	number
+node	4	say	1190	94		3
+node	5	if	480	0	number >= len_of(lines)
+node	6	face	240	0	me	Player
+node	7	set	720	0	number	0
+node	8	change	720	94	number	1
+node	9	beep	1430	94	300	420	0.1	0.3
+flow	2	0	6
+flow	6	0	5
+flow	5	0	7
+flow	5	2	8
+flow	8	0	4
+flow	4	0	9
+wire	3	0	4	0

@@ -3,6 +3,7 @@
 import "./input.arc"
 import "./physics.arc"
 import "./motion.arc"
+import "./helpers.arc"
 MOTION_LIVE = true
 
 var game_time = 0.0
@@ -445,16 +446,16 @@ fn save_number(name, value) then
 end
 fn save_line(name, value) then
   var out = []
-  for l in split_string(read_text(PROJECT + "/.save"), "\n") then
+  for l in split_string(read_text(SAVES + "/.save"), "\n") then
     if l != "" and split_string(l, "=")[0] != name then
       append_list(out, l)
     end
   end
   append_list(out, name + "=" + value)
-  write_text(PROJECT + "/.save", join(out, "\n") + "\n")
+  write_text(SAVES + "/.save", join(out, "\n") + "\n")
 end
 fn load_number(name, usual) then
-  for l in split_string(read_text(PROJECT + "/.save"), "\n") then
+  for l in split_string(read_text(SAVES + "/.save"), "\n") then
     var p = split_string(l, "=")
     if p[0] == name and len_of(p) == 2 then
       return to_float(p[1])
@@ -1034,7 +1035,7 @@ fn save_text(name, words) then
   save_line(name, pack(words))
 end
 fn load_text(name, usual) then
-  for l in split_string(read_text(PROJECT + "/.save"), "\n") then
+  for l in split_string(read_text(SAVES + "/.save"), "\n") then
     if cut(l, 0, len_of(name) + 1) == name + "=" then
       return unpack(cut(l, len_of(name) + 1, len_of(l)))
     end
@@ -1126,7 +1127,7 @@ fn is_builtin(kind) then
   return exists(ROOT + "/core/components/" + kind + ".arc")
 end
 fn open_scene(name) then
-  var path = PROJECT + "/" + name + ".scene"
+  var path = scene_path(name)
   if not exists(path) then
     RuntimeError("Scene not found: " + name)
   end
@@ -1565,12 +1566,12 @@ fn save_png() then
   if png == null then
     png = dl_open("libpng16.so.16")
   end
-  call(libc, "mkdir", [I, S, I], [PROJECT + "/pictures", 493])
+  call(libc, "mkdir", [I, S, I], [SAVES + "/pictures", 493])
   var n = 1
-  while exists(PROJECT + "/pictures/picture" + to_string(n) + ".png") then
+  while exists(SAVES + "/pictures/picture" + to_string(n) + ".png") then
     n = n + 1
   end
-  var path = PROJECT + "/pictures/picture" + to_string(n) + ".png"
+  var path = SAVES + "/pictures/picture" + to_string(n) + ".png"
   var pixels = alloc(win_w * win_h * 3)
   gl_ii("glPixelStorei", 3333, 1)
   call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 6407, 5121, pixels])

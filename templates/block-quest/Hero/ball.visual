@@ -1,0 +1,18 @@
+visual	1
+about	Hurts what it hits, and is gone after a while.
+var	damage	number	25	What one hit costs.
+node	1	note	0	-120	The prefab Ball wears this.	420	74
+node	2	start	0	0
+node	3	wait	240	0	4
+node	4	remove	480	0	me
+node	5	touch	0	110
+node	6	if	240	110	other.name != "Player"
+node	7	hurt	480	110	other	damage
+node	8	burst	720	110	me.x	me.y	me.z	12	4	1	0.8	0.3
+node	9	remove	960	110	me
+flow	2	0	3
+flow	3	0	4
+flow	5	0	6
+flow	6	0	7
+flow	7	0	8
+flow	8	0	9

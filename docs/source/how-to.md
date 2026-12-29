@@ -1057,7 +1057,7 @@ The colour, how much of it, and the seconds.
 
 ### Play a sound
 find: audio effect sfx wav noise
-Built in are coin, jump, hurt, shot, boom, click, win, lose, laser, power, step and door. Your own `.wav` files go into the folder Sounds.
+Built in are coin, jump, hurt, shot, boom, click, win, lose, laser, power, step and door. Drop your own `.wav` files onto the window.
 
 ```hook
   fn touch(self, me, other) then

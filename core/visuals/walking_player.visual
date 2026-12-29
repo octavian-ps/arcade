@@ -1,0 +1,32 @@
+visual	1
+about	Walk with W A S D, look with the mouse, jump with space.
+var	speed	slider	5	Metres in a second. (1 to 20)
+var	jump_power	slider	8	How high. (1 to 20)
+node	1	note	0	-120	Put this on a capsule named Player with a Physics Body and make the Main Camera its child. Switch on Stay Upright in the body. The First Person component can do the same and more.	420	74
+node	2	start	0	0
+node	3	grab_mouse	240	0	true
+node	4	update	0	89
+node	5	mouse_moved	240	103
+node	6	math	470	103	0	*	-0.15
+node	7	math	940	103	0	*	-0.15
+node	8	turn	700	89	me	90 * dt
+node	9	change_of	1170	89	camera	rx	90 * dt
+node	10	set_of	1410	89	camera	rx	clamp(camera.rx, -60, 60)
+node	11	wasd	1650	89	me	speed
+node	12	key_down	0	269	space
+node	13	jump_ground	240	269	me	jump_power
+node	14	sound_at	480	269	jump	me	0.6	20
+node	15	key_down	0	421	esc
+node	16	grab_mouse	240	421	false
+flow	2	0	3
+flow	4	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	11
+flow	12	0	13
+flow	13	0	14
+flow	15	0	16
+wire	5	0	6	0
+wire	5	1	7	0
+wire	6	0	8	1
+wire	7	0	9	2

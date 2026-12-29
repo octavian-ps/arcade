@@ -1,4 +1,4 @@
-Light that you can see in the air, soft shadows, and light that bounces off the walls. All of it is in the panel **Lighting**.
+Light that you can see in the air, soft shadows, and light that bounces off the walls. All of it is in the panel **Lighting**, behind the **+** beside the Inspector.
 
 ![The Lighting panel beside a hall with sun rays](lighting.webp)
 

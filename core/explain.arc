@@ -370,12 +370,21 @@ fn why_short(v) then               # the same for the list of values
   elif kind == "int" or kind == "float" then
     return num(v)
   elif kind == "list" then
-    if len_of(v) == 3 and typeof(v[0]) != "list" and typeof(v[0]) != "object" and typeof(v[0]) != "string" then
-      return "[" + why_short(v[0]) + ", " + why_short(v[1]) + ", " + why_short(v[2]) + "]"
+    if len_of(v) == 3 then
+      if not contains(["list", "object", "string"], typeof(v[0])) then
+        return "[" + why_short(v[0]) + ", " + why_short(v[1]) + ", " + why_short(v[2]) + "]"
+      end
     end
     return why_tell(v)
   end
   return why_tell(v)
+end
+
+fn why_kept(name) then             # o12_1 and k7_1 are what blocks remember for themselves
+  if len_of(name) < 4 then
+    return false
+  end
+  return contains(["o", "k"], name[0]) and find_in("0123456789", name[1]) >= 0 and find_in(name, "_") > 0
 end
 
 # ---- words that are nearly the same ----
@@ -909,9 +918,11 @@ fn explain_error(message, code, at) then
     if folder == "scenes" or folder == "screens" or folder == "prefabs" or folder == "sounds" then
       var there = []
       var ending = [".scene", ".ui", ".prefab", ""][index_in(["scenes", "screens", "prefabs", "sounds"], folder)]
-      var place = PROJECT + ["/" + folder, ""][folder == "scenes"]
-      for f in list_files(place, ending) then
-        append_list(there, cut(f, 0, len_of(f) - len_of(ending)))
+      read_files(PROJECT)
+      for f in project_files then
+        if ends_with(f, [ending, ".wav"][ending == ""]) then
+          append_list(there, cut(last_name(f), 0, len_of(last_name(f)) - len_of(ending)))
+        end
       end
       var near = why_near(p[1], there)
       if near != "" then
@@ -919,7 +930,7 @@ fn explain_error(message, code, at) then
       elif len_of(there) > 0 and len_of(there) < 15 then
         why_note(w, "why", "This project has: " + join(there, ", "))
       else
-        why_note(w, "fix", "Look into the folder " + capital(folder) + " of the Project panel for the right name.")
+        why_note(w, "fix", "Look into the Project panel for the right name.")
       end
     end
   elif why_grammar(w, message, lines, at) == 0 then
@@ -1252,7 +1263,11 @@ fn dbg_tell(problem) then
     end
   end
   for l in why_fields then
-    why_note(w, "value", "self." + l[0] + " = " + why_short(l[1]))
+    if find_in(f[0], "/.visual/") < 0 then
+      why_note(w, "value", "self." + l[0] + " = " + why_short(l[1]))
+    elif not contains(["other", "value", "signal_name", "result", "halt", "waiting", "todo"], l[0]) and not why_kept(l[0]) then
+      why_note(w, "value", l[0] + " = " + why_short(l[1]))      # as it is called in the blocks
+    end
   end
   dbg_print(w.says, w.notes, f[0], line, w.page)
   return 1

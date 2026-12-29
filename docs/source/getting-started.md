@@ -1,4 +1,4 @@
-Install the engine, start from a template, and make your first small game. It takes about ten minutes.
+Install the engine, start from a template, and make your first small game out of blocks. It takes about ten minutes, and you do not have to write code.
 
 ## What you need
 
@@ -61,38 +61,35 @@ Press Esc to get your mouse back, and Play again to stop.
 
 Play again. The board counts what you pick up.
 
-## Write your first script
+## Make your first visual script
 
-Components cover a lot. For your own ideas there are scripts.
+Components cover a lot. For your own ideas there are **visual scripts**: blocks connected by lines.
 
-1. Click one of the spheres, press **Add Component**, choose **New Script...** and call it `wobble`.
-2. The Script tab opens. Replace what is there with this:
+1. Click one of the spheres, press **Add Component**, choose **New Visual Script...** and call it `wobble`.
+2. The **Visual** panel opens with two blocks. On the left, press **Add** next to Variables, choose **Slider**, call it `speed` and write `2` below it.
+3. Drag from the arrow of **Every Frame** into the empty page and let go. A window opens and shows what fits. Type `change value` and press Enter: **Change Value of Object** arrives, connected already.
+4. Click its field **What** and choose `y`. Click **By** and write `sin(game_time * 3) * speed * dt`.
+5. Press **Play**. The sphere bobs up and down.
 
-```script
-class Wobble
-  var height = 0.5       # How far it moves. (0 to 2)
-  var speed = 3.0        # How fast.
-  var home = 0.0
+This is the script. Instead of building it, you can also press **Copy** here, click into the Visual panel and press Ctrl+V:
 
-  fn start(self, me) then
-    self.home = me.y
-  end
-
-  fn update(self, me, dt) then
-    me.y = self.home + sin(game_time * self.speed) * self.height
-  end
-end
+```visual
+var speed = 2  slider  How fast it bobs. (0 to 10)
+Every Frame
+  Change Value of Object: me ; y ; sin(game_time * 3) * speed * dt
 ```
 
-3. Press Ctrl+S, then Play. The sphere bobs up and down.
-4. Look at the Inspector: **Height** and **Speed** are there now, with a slider for the height. Every object with this script can have its own values.
+Look at the Inspector: **Speed** is there now, with a slider. Every object with this script can have its own value.
 
-`start` runs once, `update` runs for every picture, about 60 times a second. `me` is the object the script sits on. `dt` is the time since the last picture: multiply speeds by it, and the game runs equally fast on every computer.
+**Every Frame** runs about 60 times a second. `dt` is the time since the last picture: multiply speeds by it, and the game runs equally fast on every computer.
+
+> The template **Block Quest** in the Hub is a whole small game made only of blocks. Open its scripts and look how they work.
 
 ## Where to go next
 
-- Want to write a player yourself? Go on with [Your first player in code](first-player.html).
-- Looking for the code for something? See [How do I ...?](how-to.html), or press `/` to search the whole manual.
+- Learn everything about blocks in [Visual Scripting](visual-scripting.html). It is the main way to make games here.
+- Looking for a certain thing? See [How do I ... with blocks?](visual-how-to.html), or press `/` to search the whole manual.
+- Rather write code? Go on with [Your first player in code](first-player.html) and [How do I ... in code?](how-to.html).
 - Never programmed before? Read [The Arc language](arc-language.html).
 - Want to know what the buttons do? Read [The editor](editor.html).
 - Looking for a certain component? There is [a page with all of them](components.html).

@@ -1,0 +1,235 @@
+# Every block of Visual Scripting. One line each:  id | Title | event, do or value | inputs | outputs | ways out | Arc code | help
+# inputs: kind:Label=usual, divided by ;     code: lines divided by ;;     $1 an input, %1 an output, ~1 a value the block keeps, >1 a way out, # its number
+== Events | A8453B | What starts everything. Without an event a script does nothing.
+start | When the Game Starts | event | | | | start ;; >1 | Runs once, when the object appears.
+update | Every Frame | event | | number:Seconds=dt | | update ;; >1 | Runs for every picture, about 60 times a second. Multiply movement by Seconds, then it is equally fast on every computer.
+late | After Everything Moved | event | | number:Seconds=dt | | late ;; >1 | Every frame, after physics. Right for cameras that follow something.
+key_down | When a Key Is Pressed | event | key:Key=space | | | update ;; if key_hit($1) then ;; >1 ;; end | Runs once for every press.
+key_held | While a Key Is Held | event | key:Key=w | number:Seconds=dt | | update ;; if key($1) then ;; >1 ;; end | Runs every frame as long as the key is down.
+key_up | When a Key Is Let Go | event | key:Key=space | | | update ;; if ~1 and not (key($1)) then ;; >1 ;; end ;; ~1 = key($1) | Runs once when the key comes up again.
+mouse_down | When the Mouse Is Clicked | event | pick mouse1,mouse2,mouse3:Button=mouse1 | | | update ;; if key_hit($1) then ;; >1 ;; end | mouse1 is the left button, mouse2 the right one, mouse3 the wheel.
+every | Every Few Seconds | event | number:Seconds=1 | | | update ;; ~1 = ~1 + dt ;; if ~1 >= $1 then ;; ~1 = 0 ;; >1 ;; end | Runs again and again with a pause in between.
+touch | When Something Touches It | event | | object:Other=self.other | | touch ;; >1 | Needs a collider. A trigger tells it too, when something enters.
+touch_name | When This Object Touches It | event | objectname:Name=Player | object:Other=self.other | | touch ;; if other.name == $1 then ;; >1 ;; end | Only for an object with this name.
+leave | When It Stops Touching | event | | object:Other=self.other | | leave ;; >1 | The other object has gone away again.
+near | When Something Comes Near | event | object:Object=Player; number:Distance=3 | | Near,Away | update ;; var o# = $1 ;; if o# != null then ;; if distance(me, o#) < $2 then ;; if ~1 == 0 then ;; ~1 = 1 ;; >1 ;; end ;; elif ~1 == 1 then ;; ~1 = 0 ;; >2 ;; end ;; end | Near runs once when it comes closer than the distance, Away once when it leaves.
+used | When the Player Uses It | event | key:Key=e; number:Reach=2.5; words:Hint=Press E | | | update ;; if usable(me, $2) then ;; show($3, 50, 60, 4) ;; if key_hit($1) then ;; >1 ;; end ;; end | For doors, letters and buttons: go there, look at it, read the hint, press the key. Works with a camera in the eyes and behind the player.
+signal | When a Signal Arrives | event | signalname:Signal=on | any:Value=self.value | | signal ;; if name == $1 then ;; >1 ;; end | Another object has sent this signal, with Send a Signal or from a component.
+any_signal | When Any Signal Arrives | event | | words:Signal=self.signal_name; any:Value=self.value | | signal ;; >1 | For all signals at once. The name tells which one it was.
+becomes | When It Becomes True | event | bool:Question=false | | | update ;; if $1 then ;; if ~1 == 0 then ;; ~1 = 1 ;; >1 ;; end ;; else ;; ~1 = 0 ;; end | Looks every frame, and runs once each time the answer turns from no to yes.
+lands | When It Lands | event | | | | update ;; if me.on_ground then ;; if ~1 > 0.15 then ;; >1 ;; end ;; ~1 = 0 ;; else ;; ~1 = ~1 + dt ;; end | It was in the air and stands on something again. Needs a Physics Body.
+button_pressed | When a UI Button Is Clicked | event | words:Button=Play | | | update ;; if ui_pressed($1) then ;; >1 ;; end | The name of the button in the UI panel.
+clip_ends | When a Clip Ends | event | | | | update ;; if clip_done(me) then ;; if ~1 == 0 then ;; ~1 = 1 ;; >1 ;; end ;; else ;; ~1 = 0 ;; end | A clip on this object that plays once has come to its end.
+function | Function | event | name:Name=my_function; names:Inputs= | | | function ;; >1 | Your own block, made from other blocks. Write its inputs as names with commas between them. It then appears in the list as a block you can use everywhere in this script.
+== Flow | 6B6B75 | Decides what happens, and how often.
+if | If | do | bool:Question=true | | Yes,No,After | if $1 then ;; >1 ;; else ;; >2 ;; end ;; ?>3 | Yes or No, and After in both cases.
+sequence | One After the Other | do | | | First,Second,Third,Fourth | >1 ;; ?>2 ;; ?>3 ;; ?>4 | Keeps long scripts tidy: four ways out, from top to bottom, all in the same moment.
+repeat | Repeat | do | number:Times=3 | number:Number | Each,Done | var n# = $1 ;; var i# = 0 ;; while i# < n# then ;; i# = i# + 1 ;; %1 = i# ;; >1 ;; !loop ;; end ;; ?>2 | Runs Each that many times. Number counts 1, 2, 3...
+count | Count From To | do | number:From=0; number:To=10; number:Step=1 | number:Number | Each,Done | var i# = $1 ;; var n# = $2 ;; var s# = $3 ;; while (s# > 0 and i# <= n#) or (s# < 0 and i# >= n#) then ;; %1 = i# ;; i# = i# + s# ;; >1 ;; !loop ;; end ;; ?>2 | Counts up, or down with a step below 0. Both ends count.
+for_each | For Each in a List | do | list:List=[] | any:Entry; number:Number | Each,Done | var i# = 0 ;; for e# in copy_list($1) then ;; i# = i# + 1 ;; %1 = e# ;; %2 = i# ;; >1 ;; !loop ;; end ;; ?>2 | Goes through a list, for example all enemies. You may change the list meanwhile.
+while | While | do | bool:Question=false | | Each,Done | var i# = 0 ;; while $1 then ;; i# = i# + 1 ;; if i# > 100000 then ;; RuntimeError("This While block never ends: its question stays true.") ;; end ;; >1 ;; !loop ;; end ;; ?>2 | Repeats as long as the answer is yes, all in one moment. For something that takes time, use Every Frame or Wait.
+stop_loop | Stop the Loop | do | | | - | self.halt = 1 | Leaves Repeat, Count, For Each or While at once and goes on at Done.
+stop_here | Stop Here | do | | | - | self.halt = 2 | Ends this event or function, also out of the middle of a loop.
+once | Only Once | do | | | First Time,Later,After | if ~1 == 0 then ;; ~1 = 1 ;; >1 ;; else ;; >2 ;; end ;; ?>3 | The first time one way, from then on the other. After comes in every case.
+pause_between | Not More Often Than | do | number:Seconds=0.5 | | Go,Too Early,After | if game_time >= ~1 then ;; ~1 = game_time + $1 ;; >1 ;; else ;; >2 ;; end ;; ?>3 | A pause between two times, for example between two shots. After comes in every case.
+take_turns | Take Turns | do | | | A,B,After | if ~1 == 0 then ;; ~1 = 1 ;; >1 ;; else ;; ~1 = 0 ;; >2 ;; end ;; ?>3 | A, B, A, B... For lamps and doors that open and close. After comes in every case.
+choose | Choose by Value | do | any:Value=0; any:A=1; any:B=2; any:C=3; any:D=4 | | A,B,C,D,None of Them,After | var v# = $1 ;; if v# == $2 then ;; >1 ;; elif v# == $3 then ;; >2 ;; elif v# == $4 then ;; >3 ;; elif v# == $5 then ;; >4 ;; else ;; >5 ;; end ;; ?>6 | Compares a value with up to four others and goes the way that fits. Good for states such as "sleep", "hunt" and "flee". After comes in every case.
+random_way | A Random Way | do | | | A,B,C,After | var r# = random(0, 3) ;; if r# < 1 then ;; >1 ;; elif r# < 2 then ;; >2 ;; else ;; >3 ;; end ;; ?>4 | One of three, by chance. Leave ways empty when nothing should happen there. After comes in every case.
+chance | By Chance | do | number:Percent=50 | | Yes,No,After | if random(0, 100) < $1 then ;; >1 ;; else ;; >2 ;; end ;; ?>3 | 50 is as often yes as no, 10 is rarely. After comes in every case.
+call | Use a Function | do | function:Function=my_function | any:Result | | %1 = self.$1 | Runs a function of this script. Its inputs appear here.
+give_back | Give Back | do | any:Result=0 | | - | self.result = $1 ;; self.halt = 2 | Ends a function and hands a value to the one who used it.
+== Time | 8A6A2F | Later, and little by little.
+wait | Wait | do | number:Seconds=1 | | Then | !wait | Goes on after so many seconds. The rest of the game does not stand still.
+wait_until | Wait Until | do | bool:Question=true | | Then | !wait | Goes on as soon as the answer is yes. It looks once per frame.
+during | Do It for a While | do | number:Seconds=1 | number:Part | Every Frame,Done | !wait | Runs Every Frame again and again for so many seconds, then Done. Part grows from 0 to 1.
+after_signal | Signal Later | do | number:Seconds=2; objectname:Object=Door; signalname:Signal=on; any:Value=1 | | | after($1, $2, $3, $4) | Sends a signal after some seconds, also when this object is gone by then.
+glide | Glide | do | object:Object=me; pick x,y,z,rx,ry,rz,sx,sy,sz,r,g,b,glow:What=y; number:To=3; number:Seconds=0.5; pick smooth,line,in,out,back,elastic,bounce:How=smooth | | | glide($1, $2, $3, $4, $5) | Moves one value softly to its goal.
+time | Seconds Since the Start | value | | number:Seconds | | game_time | How long this scene has been running.
+frame_seconds | Seconds of This Frame | value | | number:Seconds | | dt | Multiply speeds by it.
+slow_motion | Set Game Speed | do | number:Speed=0.3 | | | time_scale = $1 | 1 is normal, 0.3 slow motion, 0 stands still.
+== Variables | 9C4F7C | Values this script remembers.
+get | Get Variable | value | variable:Variable=speed | any:Value | | self.$1 | The value of a variable. Its name in any field does the same.
+set | Set Variable | do | variable:Variable=speed; any:To=0 | | | self.$1 = $2 | Gives a variable a new value.
+change | Change Variable | do | variable:Variable=speed; number:By=1 | | | self.$1 = self.$1 + $2 | Adds to a number. Below 0 takes away.
+flip | Flip Variable | do | variable:Variable=open | | | self.$1 = not (self.$1) | True becomes false, false becomes true.
+shared_get | Get Shared Value | value | words:Name=score; any:Usual=0 | any:Value | | shared($1, $2) | A value that all scripts and all scenes know, until the game is closed. Usual is what it is before anyone has set it.
+shared_set | Set Shared Value | do | words:Name=score; any:To=0 | | | share($1, $2) | Every script can read it with Get Shared Value.
+shared_change | Change Shared Value | do | words:Name=score; number:By=1 | number:New Value | | %1 = shared($1, 0) + $2 ;; share($1, %1) | For points, coins and lives that several scripts count.
+== Logic | 3F7FA6 | Questions with yes or no.
+compare | Compare | value | any:A=0; bare ==,!=,<,<=,>,>=:Is=<; any:B=10 | bool:Answer | | $1 $2 $3 | == means equal, != means different. Two objects are compared with Same Object.
+both | Both | value | bool:A=true; bool:B=true | bool:Answer | | $1 and $2 | Yes if both are yes.
+one_of | At Least One | value | bool:A=true; bool:B=false | bool:Answer | | $1 or $2 | Yes if one of them is yes, or both.
+opposite | Not | value | bool:Question=true | bool:Answer | | not ($1) | Yes becomes no.
+in_between | Is Between | value | number:Number=5; number:From=0; number:To=10 | bool:Answer | | $1 >= $2 and $1 <= $3 | Both ends count.
+there_is | Is There One | value | any:Value=other | bool:Answer | | $1 != null | False if there is nothing, for example when an object was not found.
+pick_value | One or the Other | value | bool:Question=true; any:Yes=1; any:No=0 | any:Value | | one_or_other($1, $2, $3) | Chooses between two values.
+true_false | True or False | value | bool:Value=true | bool:Value | | $1 | A fixed answer.
+== Math | 4B7F52 | Numbers. A formula in any field does the same: speed * 2 + 1
+number | Number | value | number:Number=1 | number:Number | | $1 | A fixed number, or a whole formula.
+math | Calculate | value | number:A=1; bare +,-,*,/,^:Do=+; number:B=1 | number:Result | | $1 $2 $3 | * is times, / divided by, ^ to the power of.
+random | Random Number | value | number:From=0; number:To=10 | number:Number | | random($1, $2) | Any number between the two.
+random_whole | Random Whole Number | value | number:From=1; number:To=6 | number:Number | | random_whole($1, $2) | Like dice: both ends can come up.
+round | Round | value | number:Number=1.5; pick nearest,down,up:How=nearest | number:Result | | rounded($1, $2) | To a whole number.
+round_step | Round to Steps | value | number:Number=1.234; number:Step=0.1 | number:Result | | round_to($1, $2) | A step of 0.1 keeps one place after the point.
+keep_between | Keep Between | value | number:Number=5; number:Lowest=0; number:Highest=10 | number:Result | | clamp($1, $2, $3) | Never less than the lowest, never more than the highest.
+smaller | The Smaller One | value | number:A=1; number:B=2 | number:Result | | smaller($1, $2) | The smaller of two numbers.
+larger | The Larger One | value | number:A=1; number:B=2 | number:Result | | larger($1, $2) | The larger of two numbers.
+abs | Without Its Sign | value | number:Number=-1 | number:Result | | abs($1) | -3 becomes 3.
+remainder | Remainder | value | number:Number=7; number:Divided By=2 | number:Remainder | | remainder($1, $2) | What is left after dividing. 0 means it fits exactly, so every second or every tenth can be found.
+root | Square Root | value | number:Number=9 | number:Result | | sqrt($1) | 9 becomes 3.
+wave | Wave | value | number:Speed=1; number:Low=-1; number:High=1 | number:Result | | wave($1, $2, $3) | Swings between two numbers all the time. Speed is swings per second.
+sine | Sine and Cosine | value | number:Degrees=90 | number:Sine; number:Cosine | | sin(($1) * PI / 180) ;; cos(($1) * PI / 180) | For circles. Degrees go from 0 to 360.
+towards | Step Towards | value | number:Now=0; number:Goal=10; number:Step=0.1 | number:Result | | towards($1, $2, $3) | One step closer to the goal, never past it.
+turn_towards | Step Towards an Angle | value | number:Now=0; number:Goal=90; number:Step=1 | number:Result | | turn_towards($1, $2, $3) | The same for degrees, the short way around.
+mix | Mix Two Numbers | value | number:A=0; number:B=10; number:Part=0.5 | number:Result | | mixed($1, $2, $3) | Part 0 gives A, 1 gives B, 0.5 the middle.
+map | From One Range to Another | value | number:Number=5; number:Low=0; number:High=10; number:New Low=0; number:New High=1 | number:Result | | mixed($4, $5, clamp((($1) - ($2)) / (($3) - ($2) + 0.0), 0, 1)) | For example health from 0 to 100 into a bar from 0 to 1.
+== Words | 7A6BB0 | Texts. In a words field {points} puts in a value.
+words | Words | value | words:Words=Hello | words:Words | | $1 | A text. {name} puts in a variable, {speed * 2} a formula.
+join | Join Words | value | any:A="Hello "; any:B="you" | words:Words | | words_of($1) + words_of($2) | Numbers become words by themselves.
+letters | How Many Letters | value | words:Words=Hello | number:Letters | | len_of($1) | Counts spaces too.
+has_word | Does It Contain | value | words:Words=Hello you; words:Look For=you | bool:Answer | | find_in($1, $2) >= 0 | Small and capital letters are different.
+part_of_words | Part of Words | value | words:Words=Hello; number:From=1; number:Letters=2 | words:Words | | cut($1, ($2) - 1, ($2) - 1 + ($3)) | The first letter is number 1.
+small_letters | In Small Letters | value | words:Words=HELLO | words:Words | | lower($1) | Good before comparing.
+split | Split Words | value | words:Words=a,b,c; words:At=, | list:List | | split_string($1, $2) | Cuts a text into a list.
+to_number | Words to Number | value | words:Words=12 | number:Number | | to_float($1) | "12" becomes 12.
+clock_words | Seconds as Clock | value | number:Seconds=83 | words:Words | | time_words($1) | 83 becomes 1:23.0.
+== Lists | 5F7D8C | Many values in one variable.
+list_make | Make a List | value | any:1=1; any:2=2; any:3=3; any:4= | list:List | | !list $1 $2 $3 $4 | Up to four entries. Fields that are empty are left out, add more with Add to List.
+list_empty | Empty List | value | | list:List | | [] | A list without anything in it.
+list_add | Add to List | do | list:List=[]; any:Entry=0 | | | append_list($1, $2) | Puts it at the end.
+list_get | Entry of a List | value | list:List=[]; number:Number=1 | any:Entry | | entry_in($1, $2) | The first entry is number 1. Nothing if there are not so many.
+list_set | Change Entry | do | list:List=[]; number:Number=1; any:To=0 | | | put_entry($1, $2, $3) | The first entry is number 1.
+list_remove | Remove Entry | do | list:List=[]; number:Number=1 | any:Entry | | %1 = take_out($1, $2) | Takes it out of the list and gives it to you.
+list_clear | Empty a List | do | list:List=[] | | | empty_list($1) | Removes all entries.
+list_length | How Many Entries | value | list:List=[] | number:Entries | | len_of($1) | 0 for an empty list.
+list_has | Is It in the List | value | list:List=[]; any:Entry=0 | bool:Answer | | place_of($1, $2) > 0 | Also for objects.
+list_place | Where in the List | value | list:List=[]; any:Entry=0 | number:Number | | place_of($1, $2) | 0 if it is not in there.
+list_random | A Random Entry | value | list:List=[] | any:Entry | | random_of($1) | Another one every time.
+list_shuffle | Shuffled List | value | list:List=[] | list:List | | shuffled($1) | A copy in random order, for cards and rounds.
+list_sort | Sorted List | value | list:List=[] | list:List | | sorted($1) | A copy with the smallest number first.
+list_sum | Sum of a List | value | list:List=[] | number:Sum | | sum_of($1) | Adds all numbers.
+list_join | List as Words | value | list:List=[]; words:Between=, | words:Words | | list_words($1, $2) | All entries in one text.
+== Objects | B06A2C | Things in the scene.
+me | This Object | value | | object:Object | | me | The object this script sits on. In a field write me.
+find | Find Object | value | objectname:Name=Player | object:Object | | find($1) | The first object with this name, or nothing.
+find_all | Find All | value | objectname:Name=Enemy | list:List | | find_all($1) | All objects with this name, for For Each.
+find_with | Find All With | value | component:Component=health | list:List | | find_with($1) | All objects that have this component.
+nearest | Nearest Object | value | objectname:Name=Enemy; object:To=me | object:Object | | nearest($1, $2) | The closest object with this name, or nothing.
+same | Same Object | value | object:A=me; object:B=other | bool:Answer | | is_same($1, $2) | Is it one and the same object?
+position | Get Position | value | object:Object=me | number:X; number:Y; number:Z | | $1.x ;; $1.y ;; $1.z | In metres. Y is up.
+set_position | Set Position | do | object:Object=me; number:X=0; number:Y=0; number:Z=0 | | | var o# = $1 ;; o#.x = $2 ;; o#.y = $3 ;; o#.z = $4 | Puts it somewhere else at once, also through walls.
+rotation | Get Rotation | value | object:Object=me | number:X; number:Y; number:Z | | $1.rx ;; $1.ry ;; $1.rz | In degrees.
+set_rotation | Set Rotation | do | object:Object=me; number:X=0; number:Y=0; number:Z=0 | | | var o# = $1 ;; o#.rx = $2 ;; o#.ry = $3 ;; o#.rz = $4 | In degrees. Y turns it like a merry-go-round.
+set_size | Set Size | do | object:Object=me; number:X=1; number:Y=1; number:Z=1 | | | var o# = $1 ;; o#.sx = $2 ;; o#.sy = $3 ;; o#.sz = $4 | 1 is normal, 2 twice as large.
+set_color | Set Color | do | object:Object=me; number:Red=1; number:Green=0.3; number:Blue=0.2 | | | var o# = $1 ;; o#.r = $2 ;; o#.g = $3 ;; o#.b = $4 | Each from 0 to 1.
+get_of | Get Value of Object | value | object:Object=me; bare x,y,z,rx,ry,rz,sx,sy,sz,r,g,b,glow,visible,active,name,speed_x,speed_y,speed_z,on_ground,look,kids,parent:What=y | any:Value | | $1.$2 | rx, ry and rz are the rotation, sx, sy and sz the size, r, g and b the color.
+set_of | Set Value of Object | do | object:Object=me; bare x,y,z,rx,ry,rz,sx,sy,sz,r,g,b,glow,visible,active,name,speed_x,speed_y,speed_z,look:What=y; any:To=0 | | | var o# = $1 ;; o#.$2 = $3 | rx, ry and rz are the rotation, sx, sy and sz the size, r, g and b the color.
+change_of | Change Value of Object | do | object:Object=me; bare x,y,z,rx,ry,rz,sx,sy,sz,r,g,b,glow,speed_x,speed_y,speed_z:What=ry; number:By=90 * dt | | | var o# = $1 ;; o#.$2 = o#.$2 + $3 | Adds to it. 90 * dt every frame means 90 per second.
+name_of | Name of Object | value | object:Object=other | words:Name | | $1.name | The name from the Hierarchy.
+show_object | Show or Hide | do | object:Object=me; bool:Visible=false | | | var o# = $1 ;; o#.visible = $2 | Hidden objects are still there and can be touched.
+switch_object | Switch On or Off | do | object:Object=me; bool:On=false | | | var o# = $1 ;; o#.active = $2 | Off means it does nothing and cannot be touched, with all its children.
+spawn | Create From Prefab | do | prefab:Prefab=; number:X=me.x; number:Y=me.y; number:Z=me.z | object:New Object | | %1 = spawn($1, $2, $3, $4) | Puts a prefab into the game.
+spawn_ahead | Shoot a Prefab | do | prefab:Prefab=; object:From=me; number:Distance=1; number:Speed=20 | object:New Object | | %1 = spawn_ahead($1, $2, $3, $4) | Creates it in front of an object and lets it fly on. Its Physics Body gets the speed.
+copy | Copy Object | do | object:Object=me; number:X=0; number:Y=1; number:Z=0 | object:New Object | | %1 = copy_of($1, $2, $3, $4) | With its children and components.
+remove | Remove Object | do | object:Object=me | | | var o# = $1 ;; if o# != null then ;; remove(o#) ;; end | Gone, with its children. Nothing happens if there is none.
+distance | Distance | value | object:A=me; object:B=Player | number:Metres | | distance($1, $2) | From middle to middle.
+children | Children of Object | value | object:Object=me | list:List | | $1.kids | A list for For Each.
+== Move | 2F8F83 | Without physics, step by step.
+move | Move | do | object:Object=me; number:X=0; number:Y=0; number:Z=-3 * dt | | | move($1, $2, $3, $4) | Along the axes of the world. Stops at walls.
+walk | Walk | do | object:Object=me; number:Ahead=3 * dt; number:Sideways=0 | | | walk($1, $2, $3) | In the direction it is facing. Stops at walls.
+turn | Turn | do | object:Object=me; number:Degrees=90 * dt | | | var o# = $1 ;; o#.ry = o#.ry + $2 | To the left. Below 0 turns to the right.
+turn_to | Look At | do | object:Object=me; number:X=0; number:Z=0 | | | turn_to($1, $2, $3) | Turns to a point at once.
+face | Look At Object | do | object:Object=me; object:At=Player | | | face_object($1, $2, 100000) | Turns to another object at once.
+face_slowly | Turn Towards Object | do | object:Object=me; object:To=Player; number:Speed=180 | | | face_object($1, $2, ($3) * dt) | So many degrees per second. For turrets and heads.
+follow | Walk Towards Object | do | object:Object=me; object:To=Player; number:Speed=3; number:Stop At=1.5 | bool:Arrived | | %1 = walk_towards($1, $2, $3, $4, dt) | Straight ahead, stops at walls. Use it every frame.
+hunt | Find the Way to Object | do | object:Object=me; object:To=Player; number:Speed=3; number:Stop At=1.5 | bool:Arrived | | %1 = hunt_towards($1, $2, $3, $4, dt) | Goes around walls. Use it every frame.
+wasd | Walk With Keys | do | object:Object=me; number:Speed=5 | | | walk($1, (key("w") - key("s")) * ($2) * dt, (key("d") - key("a")) * ($2) * dt) | W, A, S and D, in the direction it is facing. Use it every frame.
+mouse_look | Look With the Mouse | do | object:Object=me; number:Speed=0.15 | | | var o# = $1 ;; grab_mouse(true) ;; o#.ry = o#.ry - look_x * ($2) ;; o#.rx = clamp(o#.rx - look_y * ($2), -85, 85) | Use it every frame on a camera or a player.
+ahead | Direction It Faces | value | object:Object=me | number:X; number:Y; number:Z | | ahead($1)[0] ;; ahead($1)[1] ;; ahead($1)[2] | As a step of one metre.
+angle_to | Angle To Object | value | object:From=me; object:To=Player | number:Degrees | | angle_to($1, $2) | What its rotation Y would be if it looked there.
+== Physics | 5B73B8 | For objects with a Physics Body.
+jump | Jump | do | object:Object=me; number:Power=8 | | | jump($1, $2) | 8 is a good jump.
+jump_ground | Jump From the Ground | do | object:Object=me; number:Power=8 | | Jumped,In the Air,After | var o# = $1 ;; if o#.on_ground then ;; jump(o#, $2) ;; >1 ;; else ;; >2 ;; end ;; ?>3 | Only if it stands on something. After comes in every case.
+on_ground | Is on the Ground | value | object:Object=me | bool:Answer | | $1.on_ground | Does it stand on something?
+push | Push | do | object:Object=me; number:X=0; number:Y=5; number:Z=0 | | | shove($1, $2, $3, $4) | One kick. Heavy bodies move less.
+push_ahead | Push Forward | do | object:Object=me; number:Power=5 | | | var o# = $1 ;; var d# = ahead(o#) ;; shove(o#, d#[0] * ($2), d#[1] * ($2), d#[2] * ($2)) | In the direction it is facing.
+push_away | Push Away | do | object:Object=other; object:From=me; number:Power=8 | | | push_away($1, $2, $3) | Away from another object, a little upwards.
+set_speed | Set Speed | do | object:Object=me; number:X=0; number:Y=0; number:Z=0 | | | var o# = $1 ;; o#.speed_x = $2 ;; o#.speed_y = $3 ;; o#.speed_z = $4 | Metres per second.
+get_speed | Get Speed | value | object:Object=me | number:Speed; number:X; number:Y; number:Z | | pace_of($1) ;; $1.speed_x ;; $1.speed_y ;; $1.speed_z | Speed is how fast it is over ground.
+spin | Spin | do | object:Object=me; number:X=0; number:Y=360; number:Z=0 | | | spin($1, $2, $3, $4) | Degrees per second.
+explode | Explode | do | number:X=me.x; number:Y=me.y; number:Z=me.z; number:Reach=5; number:Power=12 | | | explode($1, $2, $3, $4, $5) | Throws bodies away.
+gravity | Set Gravity | do | number:Strength=20 | | | world.gravity = $1 | For the whole scene. 0 floats.
+ray | Look Ahead | do | object:From=me; number:Distance=20 | object:Hit; number:Far; number:X; number:Y; number:Z | Something,Nothing,After | var h# = look_ray($1, $2) ;; if h# != null then ;; %1 = h#.thing ;; %2 = h#.far ;; %3 = h#.x ;; %4 = h#.y ;; %5 = h#.z ;; >1 ;; else ;; >2 ;; end ;; ?>3 | The first thing in front of it, and where it was hit. For shots, and for walls ahead. After comes in every case.
+ray_mouse | What the Mouse Points At | do | number:Distance=100 | object:Hit; number:X; number:Y; number:Z | Something,Nothing,After | var h# = mouse_ray_hit($1) ;; if h# != null then ;; %1 = h#.thing ;; %2 = h#.x ;; %3 = h#.y ;; %4 = h#.z ;; >1 ;; else ;; >2 ;; end ;; ?>3 | For games in which one clicks on things. After comes in every case.
+ground_height | Height of the Ground | value | number:X=me.x; number:Z=me.z | number:Height | | ground_height($1, $2) | How high the terrain is there.
+can_see | Can It See | value | object:From=me; object:To=Player | bool:Answer | | sees($1, $2) | Is no wall between them?
+== Keys and Mouse | 8C5A3C | What the player does.
+key | Is Key Held | value | key:Key=w | bool:Answer | | key($1) | True as long as it is down.
+key_hit | Was Key Pressed | value | key:Key=space | bool:Answer | | key_hit($1) | True in one single frame.
+two_keys | Two Keys as a Number | value | key:Minus=a; key:Plus=d | number:Number | | key($2) - key($1) | -1, 0 or 1. Good for steering.
+mouse_moved | Mouse Movement | value | | number:X; number:Y | | look_x ;; look_y | How far it moved since the last frame.
+mouse_wheel | Mouse Wheel | value | | number:Steps | | wheel | Above 0 is away from you.
+grab_mouse | Catch the Mouse | do | bool:Caught=true | | | grab_mouse($1) | Hides the pointer and keeps it in the game.
+== Signals and Components | A0522D | How objects talk to each other.
+send | Send a Signal | do | object:To=other; signalname:Signal=hurt; any:Value=1 | | | var o# = $1 ;; if o# != null then ;; send(o#, $2, $3) ;; end | All components and scripts of the object hear it. Health knows hurt and heal, doors and lamps know on, off and toggle.
+send_name | Send a Signal by Name | do | objectname:Name=Door; signalname:Signal=on; any:Value=1 | | | send_to($1, $2, $3) | To all objects with this name. Several names with commas between them are possible.
+hurt | Hurt | do | object:Object=other; number:Points=25 | | | var o# = $1 ;; if o# != null then ;; send(o#, "hurt", $2) ;; end | Takes health points away. The object needs the component Health.
+heal | Heal | do | object:Object=Player; number:Points=25 | | | var o# = $1 ;; if o# != null then ;; send(o#, "heal", $2) ;; end | Gives health points back.
+has_component | Has Component | value | object:Object=other; component:Component=health | bool:Answer | | part($1, $2) != null | Does it have this component or script?
+add_component | Add Component | do | object:Object=me; component:Component=spinner | | | add_component($1, $2) | While the game is running.
+part_get | Get From Component | value | object:Object=other; component:Component=health; namebare:Value=points | any:Value | | part($1, $2).$3 | Any value of any component. The list also has a block of its own for each of them.
+part_set | Set in Component | do | object:Object=other; component:Component=health; namebare:Value=points; any:To=100 | | | var p# = part($1, $2) ;; p#.$3 = $4 | Changes a value of any component while the game runs.
+noise | Make a Noise | do | number:Reach=10 | | | make_noise(me.x, me.y, me.z, $1) | Stalkers this near will hear it. Scripts get the signal noise.
+== Screen | 3E6FB0 | What the player reads. Use these every frame.
+show | Show Words | do | words:Words=Points {points}; number:X=50; number:Y=10; number:Size=5 | | | show($1, $2, $3, $4) | X and Y in percent of the window. Use it every frame.
+show_left | Show Words From the Left | do | words:Words=Lives {lives}; number:X=3; number:Y=8; number:Size=5 | | | show_left($1, $2, $3, $4) | X is where the text begins.
+show_color | Color for Words | do | number:Red=1; number:Green=0.8; number:Blue=0.2 | | | show_color($1, $2, $3) | For everything shown after it.
+show_bar | Show Bar | do | number:X=3; number:Y=93; number:Width=24; number:Height=2; number:Full=0.5 | | | show_bar($1, $2, $3, $4, $5) | Full goes from 0 to 1. Use it every frame.
+show_picture | Show Picture | do | texture:Picture=; number:X=50; number:Y=50; number:Width=30; number:Height=30 | | | show_picture($1, $2, $3, $4, $5) | X and Y are the middle. Use it every frame.
+say | Say | do | words:Words=Who is there?; number:Seconds=3 | | | say($1, $2) | A line at the bottom, once.
+fade | Fade the Screen | do | number:Red=0; number:Green=0; number:Blue=0; number:To=1; number:Seconds=1 | | | fade($1, $2, $3, $4, $5) | To 1 covers everything, to 0 uncovers it again.
+print | Write to the Console | do | any:What="Hello" | | | print(words_of($1)) | To find out what a script is doing. The player does not see it.
+screen_show | Open UI Screen | do | screen:Screen= | | | show_screen($1) | A screen from the UI panel.
+screen_hide | Close UI Screen | do | screen:Screen= | | | hide_screen($1) | Takes it away again.
+screen_open | Is UI Screen Open | value | screen:Screen= | bool:Answer | | screen_open($1) | True while it is shown.
+ui_set | Set UI Value | do | words:Name=points; any:To=0 | | | ui_set($1, $2) | {points} on a screen then shows this value.
+ui_get | Get UI Value | value | words:Name=volume | any:Value | | ui_get($1) | For example where a slider stands.
+== Effects | C2703D | Sparks, light and camera.
+burst | Sparks | do | number:X=me.x; number:Y=me.y; number:Z=me.z; number:How Many=20; number:Speed=5; number:Red=1; number:Green=0.6; number:Blue=0.2 | | | burst($1, $2, $3, $4, $5, $6, $7, $8) | A quick burst in one color.
+effect | Play Effect | do | effect:Effect=explosion; number:X=me.x; number:Y=me.y; number:Z=me.z | any:Effect | | %1 = play_effect($1, $2, $3, $4) | An effect from the Particles panel.
+effect_stop | Stop Effect | do | any:Effect= | | | stop_effect($1) | The one Play Effect gave you.
+shake | Shake the Camera | do | number:Strength=0.5 | | | shake = $1 | It dies down by itself.
+line | Show a Line | do | object:From=me; object:To=Player; number:Red=1; number:Green=0.2; number:Blue=0.2 | | | line_between($1, $2, $3, $4, $5) | For this frame, for example a laser. Use it every frame.
+camera | The Camera | value | | object:Camera | | camera | It is an object like any other. In a field write camera.
+== Animation | 7D5BA6 | Clips and Animators.
+clip_play | Play Clip | do | object:Object=me; clip:Clip= | | | play_clip($1, $2) | A clip from the Animation panel.
+clip_back | Play Clip Backwards | do | object:Object=me | | | play_back($1) | From where it stands back to the beginning, for example to close a door.
+clip_stop | Stop Clip | do | object:Object=me | | | stop_clip($1) | It stays as it is now.
+animate | Play Model Movement | do | object:Object=me; words:Movement=walk; number:Speed=1 | | | animate($1, $2, $3) | A movement that came along with a Blender model.
+anim_param | Set Animator Param | do | object:Object=me; words:Param=speed; any:To=1 | | | set_anim($1, $2, $3) | Lets the Animator change its state.
+anim_state | Animator State | value | object:Object=me | words:State | | anim_state($1) | The name of the state it is in.
+== Sound | 4F8A6B | What the player hears.
+sound | Play Sound | do | sound:Sound=coin | | | sound($1) | A built-in sound or a file of the project.
+sound_at | Play Sound at Object | do | sound:Sound=coin; object:Object=me; number:Loud=1; number:Reach=20 | | | sound_near($1, $2, $3, $4) | Quieter when the player is far away.
+beep | Beep | do | number:From=400; number:To=800; number:Seconds=0.2; number:Loud=0.5 | | | tone($1, $2, $3, $4) | From one pitch to another.
+echo | Echo of the Room | do | number:Strength=0.5; number:Seconds=2 | | | echo($1, $2) | For caves and halls. 0 switches it off.
+== Bag and Saves | 6E7F3A | What the player keeps.
+give | Put Into the Bag | do | words:Thing=Key; number:How Many=1 | | | give($1, $2) | The bag stays when the scene changes.
+take | Take From the Bag | do | words:Thing=Key; number:How Many=1 | | Taken,Not Enough,After | if take($1, $2) then ;; >1 ;; else ;; >2 ;; end ;; ?>3 | For locked doors and shops. After comes in every case.
+has | How Many in the Bag | value | words:Thing=Key | number:How Many | | has($1) | 0 if there is none.
+save_number | Save Number | do | words:Name=best; number:Number=0 | | | save_number($1, $2) | Still there when the game is started again tomorrow.
+load_number | Load Number | value | words:Name=best; number:Usual=0 | number:Number | | load_number($1, $2) | Usual, if nothing was saved yet.
+save_words | Save Words | do | words:Name=name; words:Words=Kim | | | save_text($1, $2) | Still there when the game is started again.
+load_words | Load Words | value | words:Name=name; words:Usual=Nobody | words:Words | | load_text($1, $2) | Usual, if nothing was saved yet.
+== Game | 9A4B4B | The game as a whole.
+scene | Load Scene | do | scene:Scene=main | | - | load_scene($1) | The same scene again starts it over.
+scene_fade | Fade to Scene | do | scene:Scene=main; number:Seconds=1 | | - | fade_to_scene($1, $2) | Dark, next scene, light again.
+restart | Start the Scene Again | do | | | - | load_scene(scene_name) | Everything as it was at the beginning.
+scene_name | Name of the Scene | value | | words:Scene | | scene_name | Which scene is running.
+quit | End the Game | do | | | - | quit_game() | In the editor it goes back to editing.
+setting | Get Setting | value | words:Setting=volume_music | any:Value | | setting($1) | A setting of the project.
+setting_set | Change Setting | do | words:Setting=volume_music; any:To=0.5 | | | change_setting($1, $2) | Until the game ends.
+== Arc | 55606E | When no block fits.
+arc | Arc Code | do | code:Line 1=; code:Line 2=; code:Line 3=; code:Line 4=; code:Line 5= | | | $1 ;; $2 ;; $3 ;; $4 ;; $5 | Up to five lines of the language Arc. Variables of this script are known by their names.
+formula | Formula | value | code:Formula=1 + 1 | any:Result | | $1 | Anything Arc can work out, also with functions: distance(me, find("Player")) / 2
+note | Note | note | text:Words=What this part does | | | | Explains a part of your script. Drag it by its title to move everything on it along.

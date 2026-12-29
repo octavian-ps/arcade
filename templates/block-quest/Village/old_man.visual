@@ -1,0 +1,25 @@
+visual	1
+about	Greets the player and explains the game.
+var	lines	list	"Hello! A giant sleeps in the tower.", "The shop sells the key for 5 coins.", "Throw balls with the mouse. Good luck!"	What he says.
+var	busy	bool	false	(hidden)
+node	1	note	0	-120	For Each with a Wait inside: every sentence stays for a while, then comes the next.	420	74
+node	2	used	0	0	e	3	Press E to talk
+node	3	if	240	0	not busy
+node	4	for_each	960	0	lines
+node	5	set	480	0	busy	true
+node	6	face_slowly	720	0	me	Player	9999
+node	7	say	1200	0		3
+node	8	beep	1440	0	200	320	0.1	0.3
+node	9	wait	1680	0	3
+node	10	set	1200	136	busy	false
+node	11	shared_set	1440	136	talked	true
+flow	2	0	3
+flow	3	0	5
+flow	5	0	6
+flow	6	0	4
+flow	4	0	7
+flow	7	0	8
+flow	8	0	9
+flow	4	1	10
+flow	10	0	11
+wire	4	0	7	0

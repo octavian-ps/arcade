@@ -1,0 +1,25 @@
+visual	1
+about	Shows the points, and remembers the best result for the next time.
+var	points	number	0	(hidden)
+var	best	number	0	(hidden)
+node	1	note	0	-120	Put this on any one object. It reads the shared value score.	420	74
+node	2	start	0	0
+node	3	load_number	240	14	best	0
+node	4	set	470	0	best	0
+node	5	update	0	159
+node	6	shared_get	240	173	score	0
+node	7	set	470	159	points	0
+node	8	show	710	159	Points {points}   Best {best}	50	8	5
+node	9	becomes	0	318	points > best and best > 0
+node	10	say	240	318	A new best result!	2
+node	11	every	0	428	1
+node	12	if	240	428	points > best
+node	13	save_number	480	428	best	points
+flow	2	0	4
+flow	5	0	7
+flow	7	0	8
+flow	9	0	10
+flow	11	0	12
+flow	12	0	13
+wire	3	0	4	1
+wire	6	0	7	1

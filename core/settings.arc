@@ -366,11 +366,11 @@ opt("wheel_times", "Mouse Wheel", "slider", "1.0", "", [0.1, 5])
 opt("wheel_flip", "Turn the Wheel Around", "bool", "false", "", null)
 opt("actions", "Actions", "actions", "", "Names for keys. A script asks key(\"jump\") and you decide here which key that is.", null)
 opt_page = "Build"
-opt("build_name", "Name", "text", "", "Of the folder Build Game makes. Empty: the name of the project.", null)
+opt("build_name", "Name", "text", "", "Of the file Build Game makes. Empty: the name of the project.", null)
 opt("build_version", "Version", "text", "1.0", "Written into the README.", null)
 opt("build_author", "Made By", "text", "", "Written into the README.", null)
 opt("build_note", "Words in the README", "text", "", "How to play, for example.", null)
-opt("build_zip", "Pack It", "bool", "false", "Also makes one .tar.gz file, ready to send.", null)
+opt("build_zip", "Pack It", "bool", "false", "Build Game with Arc also makes one .tar.gz file, ready to send.", null)
 opt_page = ""
 opt_own = 0
 
@@ -512,11 +512,13 @@ fn drop_mark(file, name) then          # name "" drops everything about the file
   end
   file_marks = left
 end
-# "/any/where/sounds/ding.wav" -> "sounds/ding.wav"
+# "/any/where/ding.wav" -> "sounds/ding.wav"
 fn mark_name(path) then
-  var p = split_string(path, "/")
-  if len_of(p) < 2 then
-    return path
+  var name = last_name(path)          # the same settings in whatever folder the file lies
+  if ends_with(name, ".wav") then
+    return "sounds/" + name
+  elif ends_with(name, ".mesh") or ends_with(name, ".obj") or ends_with(name, ".land") then
+    return "models/" + name
   end
-  return p[len_of(p) - 2] + "/" + p[len_of(p) - 1]
+  return "textures/" + name
 end

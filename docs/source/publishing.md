@@ -35,12 +35,12 @@ python3 docs/source/build.py --check
 
 ## Your game
 
-A game needs the engine to run. The simplest way to share it:
+To share a project so that others can look inside and change it:
 
 1. Put the project folder into its own repository, in the same way as the engine.
 2. Write into its README that people need Arcade, and that they open the game in the Hub with **Open Folder**.
 
-If you only want people to play it, **File** and **Build Game** makes a folder that runs without the editor. Pack it as a `.zip` and attach it to a **Release** on GitHub.
+If you only want people to play it, **File** and **Build Game (.arc)** makes one file that runs without the engine. Attach it to a **Release** on GitHub. [More about it](editor.html#give-your-game-to-others)
 
 ## The licence
 

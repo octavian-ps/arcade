@@ -8,7 +8,7 @@ if [ $# = 0 ]; then
 fi
 . "$(dirname "$0")/.common.sh"
 if [ ! -e "$ENGINE_PROJECT/main.scene" ]; then
-  mkdir -p "$ENGINE_PROJECT/scripts" "$ENGINE_PROJECT/models" "$ENGINE_PROJECT/sounds" "$ENGINE_PROJECT/prefabs" || exit 1
+  mkdir -p "$ENGINE_PROJECT" || exit 1
   cp "$ENGINE_ROOT/core/new.scene" "$ENGINE_PROJECT/main.scene" || exit 1
 fi
 exec "$ENGINE_ROOT/arc/arc" -n "$ENGINE_ROOT/core/start_editor.arc"

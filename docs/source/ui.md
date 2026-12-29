@@ -4,7 +4,7 @@ Menus, health bars, inventories and dialogs, put together with the mouse.
 
 ## In one minute
 
-1. Open the panel **UI** and click a ready screen: Main Menu, Pause Menu, Health and Score, Inventory, Dialog, Settings or Game Over.
+1. Press the **+** beside the tabs in the middle, open **UI** and click a ready screen: Main Menu, Pause Menu, Health and Score, Inventory, Dialog, Settings or Game Over.
 2. Give it a name. Click an element to change its words, colours and what it does.
 3. Press **Put into Scene**. For a menu that opens later, take away **At Start** in the Inspector and choose a **Key**.
 
@@ -51,7 +51,7 @@ Click an empty place in the UI panel to see the values of the whole screen. **Mo
 
 ## Inventory
 
-**Slots** shows what is in the bag: everything from the component **Item** and from `give("key", 1)`. A picture in the folder Textures with the same name, such as `key.png`, becomes the picture of the item. The player can drag items to another place. A click sends the name of the item as the value of the signal.
+**Slots** shows what is in the bag: everything from the component **Item** and from `give("key", 1)`. A picture in the project with the same name, such as `key.png`, becomes the picture of the item. The player can drag items to another place. A click sends the name of the item as the value of the signal.
 
 ## For scripts
 

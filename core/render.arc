@@ -159,6 +159,12 @@ end
 # A .mesh file comes from Blender (tools/arcade_export.py) and is made so that Arc never touches a single corner:
 # 1024 bytes of text, then the corners of the triangles (4 bytes each), the places on the picture (2 floats per
 # corner), then for every pose 8 short numbers per corner: x y z 0 and the direction it faces.
+fn side_picture(folder, name) then     # lies next to its model, or in some other folder
+  if exists(folder + name) then
+    return picture_named(folder + name)
+  end
+  return picture_named(asset_file("models", name))
+end
 fn load_mesh(name) then
   var path = asset_file("models", name)
   if not exists(path) then
@@ -184,9 +190,9 @@ fn load_mesh(name) then
   end
   if head[5] != "" then
     var folder = cut(path, 0, len_of(path) - len_of(name))
-    m.pic = picture_named(folder + head[5] + ".webp")
-    m.bump = picture_named(folder + head[5] + "_n.webp")
-    m.kind = picture_named(folder + head[5] + "_k.webp")
+    m.pic = side_picture(folder, head[5] + ".webp")
+    m.bump = side_picture(folder, head[5] + "_n.webp")
+    m.kind = side_picture(folder, head[5] + "_k.webp")
   end
   m.traits = model_traits(name)
   if head[6] != "" then

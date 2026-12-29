@@ -22,6 +22,10 @@ for (const pre of document.querySelectorAll('main pre.code')) {
   pre.replaceWith(box); box.append(pre, b);
 }
 
+for (const v of document.querySelectorAll('.visual')) {      // the text the Visual panel understands
+  const b = make('button', 'Copy', 'copy'); b.type = 'button'; b.onclick = () => copy(v.dataset.copy, b); v.append(b);
+}
+
 // ---- search: / or Ctrl+K on every page ----
 const EMPTY = new Set('how to do i can a an the my of in on is it with make get use code when what for and or from something'.split(' '));
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -42,8 +46,8 @@ function weigh(words, w, typo) {
   }
   return best;
 }
-const KIND = { how: 1.5, error: 1.15, page: 1.2, component: 1.1, text: 1, command: 1, setting: .8 };
-const NAMES = { how: 'How to', error: 'Error', component: 'Component', command: 'Command', setting: 'Setting' };
+const KIND = { made: 1.6, how: 1.5, block: 1.05, error: 1.15, page: 1.2, component: 1.1, text: 1, command: 1, setting: .8 };
+const NAMES = { made: 'With blocks', how: 'In code', block: 'Block', error: 'Error', component: 'Component', command: 'Command', setting: 'Setting' };
 function look(query) {
   let words = split(query); const wanted = words.filter(w => !EMPTY.has(w)); if (wanted.length) words = wanted;
   if (!words.length) return [];
@@ -72,7 +76,7 @@ function choose(n, scroll) {
   at = Math.max(0, Math.min(hits.length - 1, n));
   [...list.children].forEach((li, i) => {
     li.classList.toggle('on', i === at); li.querySelector('.codebox')?.remove();
-    if (i === at && hits[i] && hits[i][6]) { const c = make('div', '', 'codebox'), pre = make('pre', hits[i][6]), b = make('button', 'Copy', 'copy'); b.type = 'button'; b.onclick = () => copy(hits[i][6], b); c.append(pre, b); li.append(c); }
+    if (i === at && hits[i] && hits[i][6]) { const c = make('div', '', 'codebox'), pre = make('pre', hits[i][6]), b = make('button', 'Copy', 'copy'); b.type = 'button'; b.onclick = () => copy(hits[i][7] || hits[i][6], b); c.append(pre, b); li.append(c); }
     if (i === at && scroll) li.scrollIntoView({ block: 'nearest' });
   });
 }

@@ -56,8 +56,7 @@ fn keep_clip() then              # writes the open clip when it was changed
   if anim != null then
     var words = clip_text(anim)
     if words != anim_saved then
-      system("mkdir -p \"$ENGINE_PROJECT/animations\"")
-      write_text(PROJECT + "/animations/" + anim.name + ".anim", words)
+      write_text(own_file(clip_path(anim.name)), words)
       anim_saved = words
     end
   end

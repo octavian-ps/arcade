@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All blocks - Arcade</title><meta name="description" content="All 213 blocks with their fields. In the editor, every block shows its help on the left when you click it."><link rel="icon" href="files/logo.svg"><script>(()=>{let t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<div class="tools"><button class="seek" type="button">Search <kbd>/</kbd></button><button class="theme" type="button">Dark</button></div><button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><p>Learn</p><ul><li><a href="getting-started.html">Getting started</a></li></ul><p>Visual Scripting</p><ul><li><a href="visual-scripting.html">Visual Scripting</a></li><li><a href="visual-how-to.html">How do I ... with blocks?</a></li><li><a href="blocks.html" aria-current="page">All blocks</a></li></ul><p>Writing code</p><ul><li><a href="first-player.html">Your first player in code</a></li><li><a href="arc-language.html">The Arc language</a></li></ul><p>Look up</p><ul><li><a href="how-to.html">How do I ... in code?</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="errors.html">When something goes wrong</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li></ul><p>Build</p><ul><li><a href="physics.html">Physics and colliders</a></li><li><a href="animation.html">Animation</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="terrain.html">Terrain and nature</a></li><li><a href="particles.html">Particle effects</a></li><li><a href="ui.html">Menus and health bars</a></li><li><a href="blender.html">Models from Blender</a></li></ul><p>More</p><ul><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>All blocks</h1><p class="lead">All 213 blocks with their fields. In the editor, every block shows its help on the left when you click it.</p><p>How they work together is explained in <a href="visual-scripting.html">Visual Scripting</a>, and there are <a href="visual-how-to.html">finished solutions</a> to copy. Besides these, every value of every component has two blocks of its own, and you can <a href="visual-scripting.html#own-blocks-in-arc">write your own blocks</a>.</p><label class="find">Find a block <input type="search" id="find" placeholder="wait, jump, list ..."></label><p id="none" hidden>No block matches. Try a shorter word.</p><section class="group"><h2 id="group-events">Events</h2><p>What starts everything. Without an event a script does nothing.</p>
+<article class="part" id="start"><h3><span class="block" style="--c:#A8453B"><b>When the Game Starts</b></span> <small>Event</small></h3><p>Runs once, when the object appears.</p>
+</article>
+<article class="part" id="update"><h3><span class="block" style="--c:#A8453B"><b>Every Frame</b></span> <small>Event</small></h3><p>Runs for every picture, about 60 times a second. Multiply movement by Seconds, then it is equally fast on every computer.</p>
+<p class="needs"><strong>Gives</strong> Seconds (a number)</p>
+</article>
+<article class="part" id="late"><h3><span class="block" style="--c:#A8453B"><b>After Everything Moved</b></span> <small>Event</small></h3><p>Every frame, after physics. Right for cameras that follow something.</p>
+<p class="needs"><strong>Gives</strong> Seconds (a number)</p>
+</article>
+<article class="part" id="key_down"><h3><span class="block" style="--c:#A8453B"><b>When a Key Is Pressed</b></span> <small>Event</small></h3><p>Runs once for every press.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>space</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="key_held"><h3><span class="block" style="--c:#A8453B"><b>While a Key Is Held</b></span> <small>Event</small></h3><p>Runs every frame as long as the key is down.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>w</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Seconds (a number)</p>
+</article>
+<article class="part" id="key_up"><h3><span class="block" style="--c:#A8453B"><b>When a Key Is Let Go</b></span> <small>Event</small></h3><p>Runs once when the key comes up again.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>space</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="mouse_down"><h3><span class="block" style="--c:#A8453B"><b>When the Mouse Is Clicked</b></span> <small>Event</small></h3><p>mouse1 is the left button, mouse2 the right one, mouse3 the wheel.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Button</td><td>a choice: <code>mouse1</code>, <code>mouse2</code>, <code>mouse3</code></td><td><code>mouse1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="every"><h3><span class="block" style="--c:#A8453B"><b>Every Few Seconds</b></span> <small>Event</small></h3><p>Runs again and again with a pause in between.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="touch"><h3><span class="block" style="--c:#A8453B"><b>When Something Touches It</b></span> <small>Event</small></h3><p>Needs a collider. A trigger tells it too, when something enters.</p>
+<p class="needs"><strong>Gives</strong> Other (an object)</p>
+</article>
+<article class="part" id="touch_name"><h3><span class="block" style="--c:#A8453B"><b>When This Object Touches It</b></span> <small>Event</small></h3><p>Only for an object with this name.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>the name of an object</td><td><code>Player</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Other (an object)</p>
+</article>
+<article class="part" id="leave"><h3><span class="block" style="--c:#A8453B"><b>When It Stops Touching</b></span> <small>Event</small></h3><p>The other object has gone away again.</p>
+<p class="needs"><strong>Gives</strong> Other (an object)</p>
+</article>
+<article class="part" id="near"><h3><span class="block" style="--c:#A8453B"><b>When Something Comes Near</b></span> <small>Event</small></h3><p>Near runs once when it comes closer than the distance, Away once when it leaves.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Distance</td><td>a number</td><td><code>3</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Near, Away</p>
+</article>
+<article class="part" id="used"><h3><span class="block" style="--c:#A8453B"><b>When the Player Uses It</b></span> <small>Event</small></h3><p>For doors, letters and buttons: go there, look at it, read the hint, press the key. Works with a camera in the eyes and behind the player.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>e</code></td></tr><tr><td>Reach</td><td>a number</td><td><code>2.5</code></td></tr><tr><td>Hint</td><td>words</td><td><code>Press E</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="signal"><h3><span class="block" style="--c:#A8453B"><b>When a Signal Arrives</b></span> <small>Event</small></h3><p>Another object has sent this signal, with Send a Signal or from a component.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Signal</td><td>the name of a signal</td><td><code>on</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="any_signal"><h3><span class="block" style="--c:#A8453B"><b>When Any Signal Arrives</b></span> <small>Event</small></h3><p>For all signals at once. The name tells which one it was.</p>
+<p class="needs"><strong>Gives</strong> Signal (words), Value (any value)</p>
+</article>
+<article class="part" id="becomes"><h3><span class="block" style="--c:#A8453B"><b>When It Becomes True</b></span> <small>Event</small></h3><p>Looks every frame, and runs once each time the answer turns from no to yes.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>false</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="lands"><h3><span class="block" style="--c:#A8453B"><b>When It Lands</b></span> <small>Event</small></h3><p>It was in the air and stands on something again. Needs a Physics Body.</p>
+</article>
+<article class="part" id="button_pressed"><h3><span class="block" style="--c:#A8453B"><b>When a UI Button Is Clicked</b></span> <small>Event</small></h3><p>The name of the button in the UI panel.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Button</td><td>words</td><td><code>Play</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="clip_ends"><h3><span class="block" style="--c:#A8453B"><b>When a Clip Ends</b></span> <small>Event</small></h3><p>A clip on this object that plays once has come to its end.</p>
+</article>
+<article class="part" id="function"><h3><span class="block" style="--c:#A8453B"><b>Function</b></span> <small>Event</small></h3><p>Your own block, made from other blocks. Write its inputs as names with commas between them. It then appears in the list as a block you can use everywhere in this script.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>a name</td><td><code>my_function</code></td></tr><tr><td>Inputs</td><td>names</td><td></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-flow">Flow</h2><p>Decides what happens, and how often.</p>
+<article class="part" id="if"><h3><span class="block" style="--c:#6B6B75"><b>If</b></span> <small>Does something</small></h3><p>Yes or No, and After in both cases.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Yes, No, After</p>
+</article>
+<article class="part" id="sequence"><h3><span class="block" style="--c:#6B6B75"><b>One After the Other</b></span> <small>Does something</small></h3><p>Keeps long scripts tidy: four ways out, from top to bottom, all in the same moment.</p>
+<p class="needs"><strong>Ways out</strong> First, Second, Third, Fourth</p>
+</article>
+<article class="part" id="repeat"><h3><span class="block" style="--c:#6B6B75"><b>Repeat</b></span> <small>Does something</small></h3><p>Runs Each that many times. Number counts 1, 2, 3...</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Times</td><td>a number</td><td><code>3</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number). <strong>Ways out</strong> Each, Done</p>
+</article>
+<article class="part" id="count"><h3><span class="block" style="--c:#6B6B75"><b>Count From To</b></span> <small>Does something</small></h3><p>Counts up, or down with a step below 0. Both ends count.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>a number</td><td><code>0</code></td></tr><tr><td>To</td><td>a number</td><td><code>10</code></td></tr><tr><td>Step</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number). <strong>Ways out</strong> Each, Done</p>
+</article>
+<article class="part" id="for_each"><h3><span class="block" style="--c:#6B6B75"><b>For Each in a List</b></span> <small>Does something</small></h3><p>Goes through a list, for example all enemies. You may change the list meanwhile.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Entry (any value), Number (a number). <strong>Ways out</strong> Each, Done</p>
+</article>
+<article class="part" id="while"><h3><span class="block" style="--c:#6B6B75"><b>While</b></span> <small>Does something</small></h3><p>Repeats as long as the answer is yes, all in one moment. For something that takes time, use Every Frame or Wait.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>false</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Each, Done</p>
+</article>
+<article class="part" id="stop_loop"><h3><span class="block" style="--c:#6B6B75"><b>Stop the Loop</b></span> <small>Does something</small></h3><p>Leaves Repeat, Count, For Each or While at once and goes on at Done.</p>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="stop_here"><h3><span class="block" style="--c:#6B6B75"><b>Stop Here</b></span> <small>Does something</small></h3><p>Ends this event or function, also out of the middle of a loop.</p>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="once"><h3><span class="block" style="--c:#6B6B75"><b>Only Once</b></span> <small>Does something</small></h3><p>The first time one way, from then on the other. After comes in every case.</p>
+<p class="needs"><strong>Ways out</strong> First Time, Later, After</p>
+</article>
+<article class="part" id="pause_between"><h3><span class="block" style="--c:#6B6B75"><b>Not More Often Than</b></span> <small>Does something</small></h3><p>A pause between two times, for example between two shots. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>0.5</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Go, Too Early, After</p>
+</article>
+<article class="part" id="take_turns"><h3><span class="block" style="--c:#6B6B75"><b>Take Turns</b></span> <small>Does something</small></h3><p>A, B, A, B... For lamps and doors that open and close. After comes in every case.</p>
+<p class="needs"><strong>Ways out</strong> A, B, After</p>
+</article>
+<article class="part" id="choose"><h3><span class="block" style="--c:#6B6B75"><b>Choose by Value</b></span> <small>Does something</small></h3><p>Compares a value with up to four others and goes the way that fits. Good for states such as "sleep", "hunt" and "flee". After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Value</td><td>any value</td><td><code>0</code></td></tr><tr><td>A</td><td>any value</td><td><code>1</code></td></tr><tr><td>B</td><td>any value</td><td><code>2</code></td></tr><tr><td>C</td><td>any value</td><td><code>3</code></td></tr><tr><td>D</td><td>any value</td><td><code>4</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> A, B, C, D, None of Them, After</p>
+</article>
+<article class="part" id="random_way"><h3><span class="block" style="--c:#6B6B75"><b>A Random Way</b></span> <small>Does something</small></h3><p>One of three, by chance. Leave ways empty when nothing should happen there. After comes in every case.</p>
+<p class="needs"><strong>Ways out</strong> A, B, C, After</p>
+</article>
+<article class="part" id="chance"><h3><span class="block" style="--c:#6B6B75"><b>By Chance</b></span> <small>Does something</small></h3><p>50 is as often yes as no, 10 is rarely. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Percent</td><td>a number</td><td><code>50</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Yes, No, After</p>
+</article>
+<article class="part" id="call"><h3><span class="block" style="--c:#6B6B75"><b>Use a Function</b></span> <small>Does something</small></h3><p>Runs a function of this script. Its inputs appear here.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Function</td><td>a function</td><td><code>my_function</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (any value)</p>
+</article>
+<article class="part" id="give_back"><h3><span class="block" style="--c:#6B6B75"><b>Give Back</b></span> <small>Does something</small></h3><p>Ends a function and hands a value to the one who used it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Result</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs">Nothing can come after it.</p>
+</article>
+</section>
+<section class="group"><h2 id="group-time">Time</h2><p>Later, and little by little.</p>
+<article class="part" id="wait"><h3><span class="block" style="--c:#8A6A2F"><b>Wait</b></span> <small>Does something</small></h3><p>Goes on after so many seconds. The rest of the game does not stand still.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Then</p>
+</article>
+<article class="part" id="wait_until"><h3><span class="block" style="--c:#8A6A2F"><b>Wait Until</b></span> <small>Does something</small></h3><p>Goes on as soon as the answer is yes. It looks once per frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Then</p>
+</article>
+<article class="part" id="during"><h3><span class="block" style="--c:#8A6A2F"><b>Do It for a While</b></span> <small>Does something</small></h3><p>Runs Every Frame again and again for so many seconds, then Done. Part grows from 0 to 1.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Part (a number). <strong>Ways out</strong> Every Frame, Done</p>
+</article>
+<article class="part" id="after_signal"><h3><span class="block" style="--c:#8A6A2F"><b>Signal Later</b></span> <small>Does something</small></h3><p>Sends a signal after some seconds, also when this object is gone by then.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>2</code></td></tr><tr><td>Object</td><td>the name of an object</td><td><code>Door</code></td></tr><tr><td>Signal</td><td>the name of a signal</td><td><code>on</code></td></tr><tr><td>Value</td><td>any value</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="glide"><h3><span class="block" style="--c:#8A6A2F"><b>Glide</b></span> <small>Does something</small></h3><p>Moves one value softly to its goal.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>What</td><td>a choice: <code>x</code>, <code>y</code>, <code>z</code>, <code>rx</code>, <code>ry</code>, <code>rz</code>, <code>sx</code>, <code>sy</code>, <code>sz</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>glow</code></td><td><code>y</code></td></tr><tr><td>To</td><td>a number</td><td><code>3</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>0.5</code></td></tr><tr><td>How</td><td>a choice: <code>smooth</code>, <code>line</code>, <code>in</code>, <code>out</code>, <code>back</code>, <code>elastic</code>, <code>bounce</code></td><td><code>smooth</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="time"><h3><span class="block" style="--c:#8A6A2F"><b>Seconds Since the Start</b></span> <small>Gives a value</small></h3><p>How long this scene has been running.</p>
+<p class="needs"><strong>Gives</strong> Seconds (a number)</p>
+</article>
+<article class="part" id="frame_seconds"><h3><span class="block" style="--c:#8A6A2F"><b>Seconds of This Frame</b></span> <small>Gives a value</small></h3><p>Multiply speeds by it.</p>
+<p class="needs"><strong>Gives</strong> Seconds (a number)</p>
+</article>
+<article class="part" id="slow_motion"><h3><span class="block" style="--c:#8A6A2F"><b>Set Game Speed</b></span> <small>Does something</small></h3><p>1 is normal, 0.3 slow motion, 0 stands still.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Speed</td><td>a number</td><td><code>0.3</code></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-variables">Variables</h2><p>Values this script remembers.</p>
+<article class="part" id="get"><h3><span class="block" style="--c:#9C4F7C"><b>Get Variable</b></span> <small>Gives a value</small></h3><p>The value of a variable. Its name in any field does the same.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Variable</td><td>a variable</td><td><code>speed</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="set"><h3><span class="block" style="--c:#9C4F7C"><b>Set Variable</b></span> <small>Does something</small></h3><p>Gives a variable a new value.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Variable</td><td>a variable</td><td><code>speed</code></td></tr><tr><td>To</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="change"><h3><span class="block" style="--c:#9C4F7C"><b>Change Variable</b></span> <small>Does something</small></h3><p>Adds to a number. Below 0 takes away.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Variable</td><td>a variable</td><td><code>speed</code></td></tr><tr><td>By</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="flip"><h3><span class="block" style="--c:#9C4F7C"><b>Flip Variable</b></span> <small>Does something</small></h3><p>True becomes false, false becomes true.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Variable</td><td>a variable</td><td><code>open</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="shared_get"><h3><span class="block" style="--c:#9C4F7C"><b>Get Shared Value</b></span> <small>Gives a value</small></h3><p>A value that all scripts and all scenes know, until the game is closed. Usual is what it is before anyone has set it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>score</code></td></tr><tr><td>Usual</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="shared_set"><h3><span class="block" style="--c:#9C4F7C"><b>Set Shared Value</b></span> <small>Does something</small></h3><p>Every script can read it with Get Shared Value.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>score</code></td></tr><tr><td>To</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="shared_change"><h3><span class="block" style="--c:#9C4F7C"><b>Change Shared Value</b></span> <small>Does something</small></h3><p>For points, coins and lives that several scripts count.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>score</code></td></tr><tr><td>By</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> New Value (a number)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-logic">Logic</h2><p>Questions with yes or no.</p>
+<article class="part" id="compare"><h3><span class="block" style="--c:#3F7FA6"><b>Compare</b></span> <small>Gives a value</small></h3><p>== means equal, != means different. Two objects are compared with Same Object.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>any value</td><td><code>0</code></td></tr><tr><td>Is</td><td>a choice: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td><code>&lt;</code></td></tr><tr><td>B</td><td>any value</td><td><code>10</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="both"><h3><span class="block" style="--c:#3F7FA6"><b>Both</b></span> <small>Gives a value</small></h3><p>Yes if both are yes.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>yes or no</td><td><code>true</code></td></tr><tr><td>B</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="one_of"><h3><span class="block" style="--c:#3F7FA6"><b>At Least One</b></span> <small>Gives a value</small></h3><p>Yes if one of them is yes, or both.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>yes or no</td><td><code>true</code></td></tr><tr><td>B</td><td>yes or no</td><td><code>false</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="opposite"><h3><span class="block" style="--c:#3F7FA6"><b>Not</b></span> <small>Gives a value</small></h3><p>Yes becomes no.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="in_between"><h3><span class="block" style="--c:#3F7FA6"><b>Is Between</b></span> <small>Gives a value</small></h3><p>Both ends count.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>5</code></td></tr><tr><td>From</td><td>a number</td><td><code>0</code></td></tr><tr><td>To</td><td>a number</td><td><code>10</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="there_is"><h3><span class="block" style="--c:#3F7FA6"><b>Is There One</b></span> <small>Gives a value</small></h3><p>False if there is nothing, for example when an object was not found.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Value</td><td>any value</td><td><code>other</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="pick_value"><h3><span class="block" style="--c:#3F7FA6"><b>One or the Other</b></span> <small>Gives a value</small></h3><p>Chooses between two values.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Question</td><td>yes or no</td><td><code>true</code></td></tr><tr><td>Yes</td><td>any value</td><td><code>1</code></td></tr><tr><td>No</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="true_false"><h3><span class="block" style="--c:#3F7FA6"><b>True or False</b></span> <small>Gives a value</small></h3><p>A fixed answer.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Value</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (yes or no)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-math">Math</h2><p>Numbers. A formula in any field does the same: speed * 2 + 1</p>
+<article class="part" id="number"><h3><span class="block" style="--c:#4B7F52"><b>Number</b></span> <small>Gives a value</small></h3><p>A fixed number, or a whole formula.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="math"><h3><span class="block" style="--c:#4B7F52"><b>Calculate</b></span> <small>Gives a value</small></h3><p>* is times, / divided by, ^ to the power of.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>a number</td><td><code>1</code></td></tr><tr><td>Do</td><td>a choice: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code></td><td><code>+</code></td></tr><tr><td>B</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="random"><h3><span class="block" style="--c:#4B7F52"><b>Random Number</b></span> <small>Gives a value</small></h3><p>Any number between the two.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>a number</td><td><code>0</code></td></tr><tr><td>To</td><td>a number</td><td><code>10</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="random_whole"><h3><span class="block" style="--c:#4B7F52"><b>Random Whole Number</b></span> <small>Gives a value</small></h3><p>Like dice: both ends can come up.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>a number</td><td><code>1</code></td></tr><tr><td>To</td><td>a number</td><td><code>6</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="round"><h3><span class="block" style="--c:#4B7F52"><b>Round</b></span> <small>Gives a value</small></h3><p>To a whole number.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>1.5</code></td></tr><tr><td>How</td><td>a choice: <code>nearest</code>, <code>down</code>, <code>up</code></td><td><code>nearest</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="round_step"><h3><span class="block" style="--c:#4B7F52"><b>Round to Steps</b></span> <small>Gives a value</small></h3><p>A step of 0.1 keeps one place after the point.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>1.234</code></td></tr><tr><td>Step</td><td>a number</td><td><code>0.1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="keep_between"><h3><span class="block" style="--c:#4B7F52"><b>Keep Between</b></span> <small>Gives a value</small></h3><p>Never less than the lowest, never more than the highest.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>5</code></td></tr><tr><td>Lowest</td><td>a number</td><td><code>0</code></td></tr><tr><td>Highest</td><td>a number</td><td><code>10</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="smaller"><h3><span class="block" style="--c:#4B7F52"><b>The Smaller One</b></span> <small>Gives a value</small></h3><p>The smaller of two numbers.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>a number</td><td><code>1</code></td></tr><tr><td>B</td><td>a number</td><td><code>2</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="larger"><h3><span class="block" style="--c:#4B7F52"><b>The Larger One</b></span> <small>Gives a value</small></h3><p>The larger of two numbers.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>a number</td><td><code>1</code></td></tr><tr><td>B</td><td>a number</td><td><code>2</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="abs"><h3><span class="block" style="--c:#4B7F52"><b>Without Its Sign</b></span> <small>Gives a value</small></h3><p>-3 becomes 3.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>-1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="remainder"><h3><span class="block" style="--c:#4B7F52"><b>Remainder</b></span> <small>Gives a value</small></h3><p>What is left after dividing. 0 means it fits exactly, so every second or every tenth can be found.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>7</code></td></tr><tr><td>Divided By</td><td>a number</td><td><code>2</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Remainder (a number)</p>
+</article>
+<article class="part" id="root"><h3><span class="block" style="--c:#4B7F52"><b>Square Root</b></span> <small>Gives a value</small></h3><p>9 becomes 3.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>9</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="wave"><h3><span class="block" style="--c:#4B7F52"><b>Wave</b></span> <small>Gives a value</small></h3><p>Swings between two numbers all the time. Speed is swings per second.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Speed</td><td>a number</td><td><code>1</code></td></tr><tr><td>Low</td><td>a number</td><td><code>-1</code></td></tr><tr><td>High</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="sine"><h3><span class="block" style="--c:#4B7F52"><b>Sine and Cosine</b></span> <small>Gives a value</small></h3><p>For circles. Degrees go from 0 to 360.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Degrees</td><td>a number</td><td><code>90</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Sine (a number), Cosine (a number)</p>
+</article>
+<article class="part" id="towards"><h3><span class="block" style="--c:#4B7F52"><b>Step Towards</b></span> <small>Gives a value</small></h3><p>One step closer to the goal, never past it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Now</td><td>a number</td><td><code>0</code></td></tr><tr><td>Goal</td><td>a number</td><td><code>10</code></td></tr><tr><td>Step</td><td>a number</td><td><code>0.1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="turn_towards"><h3><span class="block" style="--c:#4B7F52"><b>Step Towards an Angle</b></span> <small>Gives a value</small></h3><p>The same for degrees, the short way around.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Now</td><td>a number</td><td><code>0</code></td></tr><tr><td>Goal</td><td>a number</td><td><code>90</code></td></tr><tr><td>Step</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="mix"><h3><span class="block" style="--c:#4B7F52"><b>Mix Two Numbers</b></span> <small>Gives a value</small></h3><p>Part 0 gives A, 1 gives B, 0.5 the middle.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>a number</td><td><code>0</code></td></tr><tr><td>B</td><td>a number</td><td><code>10</code></td></tr><tr><td>Part</td><td>a number</td><td><code>0.5</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+<article class="part" id="map"><h3><span class="block" style="--c:#4B7F52"><b>From One Range to Another</b></span> <small>Gives a value</small></h3><p>For example health from 0 to 100 into a bar from 0 to 1.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Number</td><td>a number</td><td><code>5</code></td></tr><tr><td>Low</td><td>a number</td><td><code>0</code></td></tr><tr><td>High</td><td>a number</td><td><code>10</code></td></tr><tr><td>New Low</td><td>a number</td><td><code>0</code></td></tr><tr><td>New High</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (a number)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-words">Words</h2><p>Texts. In a words field {points} puts in a value.</p>
+<article class="part" id="words"><h3><span class="block" style="--c:#7A6BB0"><b>Words</b></span> <small>Gives a value</small></h3><p>A text. {name} puts in a variable, {speed * 2} a formula.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Hello</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+<article class="part" id="join"><h3><span class="block" style="--c:#7A6BB0"><b>Join Words</b></span> <small>Gives a value</small></h3><p>Numbers become words by themselves.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>any value</td><td><code>"Hello "</code></td></tr><tr><td>B</td><td>any value</td><td><code>"you"</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+<article class="part" id="letters"><h3><span class="block" style="--c:#7A6BB0"><b>How Many Letters</b></span> <small>Gives a value</small></h3><p>Counts spaces too.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Hello</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Letters (a number)</p>
+</article>
+<article class="part" id="has_word"><h3><span class="block" style="--c:#7A6BB0"><b>Does It Contain</b></span> <small>Gives a value</small></h3><p>Small and capital letters are different.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Hello you</code></td></tr><tr><td>Look For</td><td>words</td><td><code>you</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="part_of_words"><h3><span class="block" style="--c:#7A6BB0"><b>Part of Words</b></span> <small>Gives a value</small></h3><p>The first letter is number 1.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Hello</code></td></tr><tr><td>From</td><td>a number</td><td><code>1</code></td></tr><tr><td>Letters</td><td>a number</td><td><code>2</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+<article class="part" id="small_letters"><h3><span class="block" style="--c:#7A6BB0"><b>In Small Letters</b></span> <small>Gives a value</small></h3><p>Good before comparing.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>HELLO</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+<article class="part" id="split"><h3><span class="block" style="--c:#7A6BB0"><b>Split Words</b></span> <small>Gives a value</small></h3><p>Cuts a text into a list.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>a,b,c</code></td></tr><tr><td>At</td><td>words</td><td><code>,</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="to_number"><h3><span class="block" style="--c:#7A6BB0"><b>Words to Number</b></span> <small>Gives a value</small></h3><p>"12" becomes 12.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>12</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="clock_words"><h3><span class="block" style="--c:#7A6BB0"><b>Seconds as Clock</b></span> <small>Gives a value</small></h3><p>83 becomes 1:23.0.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Seconds</td><td>a number</td><td><code>83</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-lists">Lists</h2><p>Many values in one variable.</p>
+<article class="part" id="list_make"><h3><span class="block" style="--c:#5F7D8C"><b>Make a List</b></span> <small>Gives a value</small></h3><p>Up to four entries. Fields that are empty are left out, add more with Add to List.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>1</td><td>any value</td><td><code>1</code></td></tr><tr><td>2</td><td>any value</td><td><code>2</code></td></tr><tr><td>3</td><td>any value</td><td><code>3</code></td></tr><tr><td>4</td><td>any value</td><td></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="list_empty"><h3><span class="block" style="--c:#5F7D8C"><b>Empty List</b></span> <small>Gives a value</small></h3><p>A list without anything in it.</p>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="list_add"><h3><span class="block" style="--c:#5F7D8C"><b>Add to List</b></span> <small>Does something</small></h3><p>Puts it at the end.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Entry</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="list_get"><h3><span class="block" style="--c:#5F7D8C"><b>Entry of a List</b></span> <small>Gives a value</small></h3><p>The first entry is number 1. Nothing if there are not so many.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Number</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Entry (any value)</p>
+</article>
+<article class="part" id="list_set"><h3><span class="block" style="--c:#5F7D8C"><b>Change Entry</b></span> <small>Does something</small></h3><p>The first entry is number 1.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Number</td><td>a number</td><td><code>1</code></td></tr><tr><td>To</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="list_remove"><h3><span class="block" style="--c:#5F7D8C"><b>Remove Entry</b></span> <small>Does something</small></h3><p>Takes it out of the list and gives it to you.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Number</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Entry (any value)</p>
+</article>
+<article class="part" id="list_clear"><h3><span class="block" style="--c:#5F7D8C"><b>Empty a List</b></span> <small>Does something</small></h3><p>Removes all entries.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="list_length"><h3><span class="block" style="--c:#5F7D8C"><b>How Many Entries</b></span> <small>Gives a value</small></h3><p>0 for an empty list.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Entries (a number)</p>
+</article>
+<article class="part" id="list_has"><h3><span class="block" style="--c:#5F7D8C"><b>Is It in the List</b></span> <small>Gives a value</small></h3><p>Also for objects.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Entry</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="list_place"><h3><span class="block" style="--c:#5F7D8C"><b>Where in the List</b></span> <small>Gives a value</small></h3><p>0 if it is not in there.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Entry</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="list_random"><h3><span class="block" style="--c:#5F7D8C"><b>A Random Entry</b></span> <small>Gives a value</small></h3><p>Another one every time.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Entry (any value)</p>
+</article>
+<article class="part" id="list_shuffle"><h3><span class="block" style="--c:#5F7D8C"><b>Shuffled List</b></span> <small>Gives a value</small></h3><p>A copy in random order, for cards and rounds.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="list_sort"><h3><span class="block" style="--c:#5F7D8C"><b>Sorted List</b></span> <small>Gives a value</small></h3><p>A copy with the smallest number first.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="list_sum"><h3><span class="block" style="--c:#5F7D8C"><b>Sum of a List</b></span> <small>Gives a value</small></h3><p>Adds all numbers.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Sum (a number)</p>
+</article>
+<article class="part" id="list_join"><h3><span class="block" style="--c:#5F7D8C"><b>List as Words</b></span> <small>Gives a value</small></h3><p>All entries in one text.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>List</td><td>a list</td><td><code>[]</code></td></tr><tr><td>Between</td><td>words</td><td><code>,</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-objects">Objects</h2><p>Things in the scene.</p>
+<article class="part" id="me"><h3><span class="block" style="--c:#B06A2C"><b>This Object</b></span> <small>Gives a value</small></h3><p>The object this script sits on. In a field write me.</p>
+<p class="needs"><strong>Gives</strong> Object (an object)</p>
+</article>
+<article class="part" id="find"><h3><span class="block" style="--c:#B06A2C"><b>Find Object</b></span> <small>Gives a value</small></h3><p>The first object with this name, or nothing.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>the name of an object</td><td><code>Player</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Object (an object)</p>
+</article>
+<article class="part" id="find_all"><h3><span class="block" style="--c:#B06A2C"><b>Find All</b></span> <small>Gives a value</small></h3><p>All objects with this name, for For Each.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>the name of an object</td><td><code>Enemy</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="find_with"><h3><span class="block" style="--c:#B06A2C"><b>Find All With</b></span> <small>Gives a value</small></h3><p>All objects that have this component.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Component</td><td>a component</td><td><code>health</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+<article class="part" id="nearest"><h3><span class="block" style="--c:#B06A2C"><b>Nearest Object</b></span> <small>Gives a value</small></h3><p>The closest object with this name, or nothing.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>the name of an object</td><td><code>Enemy</code></td></tr><tr><td>To</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Object (an object)</p>
+</article>
+<article class="part" id="same"><h3><span class="block" style="--c:#B06A2C"><b>Same Object</b></span> <small>Gives a value</small></h3><p>Is it one and the same object?</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>an object</td><td><code>me</code></td></tr><tr><td>B</td><td>an object</td><td><code>other</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="position"><h3><span class="block" style="--c:#B06A2C"><b>Get Position</b></span> <small>Gives a value</small></h3><p>In metres. Y is up.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> X (a number), Y (a number), Z (a number)</p>
+</article>
+<article class="part" id="set_position"><h3><span class="block" style="--c:#B06A2C"><b>Set Position</b></span> <small>Does something</small></h3><p>Puts it somewhere else at once, also through walls.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>0</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="rotation"><h3><span class="block" style="--c:#B06A2C"><b>Get Rotation</b></span> <small>Gives a value</small></h3><p>In degrees.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> X (a number), Y (a number), Z (a number)</p>
+</article>
+<article class="part" id="set_rotation"><h3><span class="block" style="--c:#B06A2C"><b>Set Rotation</b></span> <small>Does something</small></h3><p>In degrees. Y turns it like a merry-go-round.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>0</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="set_size"><h3><span class="block" style="--c:#B06A2C"><b>Set Size</b></span> <small>Does something</small></h3><p>1 is normal, 2 twice as large.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>1</code></td></tr><tr><td>Y</td><td>a number</td><td><code>1</code></td></tr><tr><td>Z</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="set_color"><h3><span class="block" style="--c:#B06A2C"><b>Set Color</b></span> <small>Does something</small></h3><p>Each from 0 to 1.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Red</td><td>a number</td><td><code>1</code></td></tr><tr><td>Green</td><td>a number</td><td><code>0.3</code></td></tr><tr><td>Blue</td><td>a number</td><td><code>0.2</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="get_of"><h3><span class="block" style="--c:#B06A2C"><b>Get Value of Object</b></span> <small>Gives a value</small></h3><p>rx, ry and rz are the rotation, sx, sy and sz the size, r, g and b the color.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>What</td><td>a choice: <code>x</code>, <code>y</code>, <code>z</code>, <code>rx</code>, <code>ry</code>, <code>rz</code>, <code>sx</code>, <code>sy</code>, <code>sz</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>glow</code>, <code>visible</code>, <code>active</code>, <code>name</code>, <code>speed_x</code>, <code>speed_y</code>, <code>speed_z</code>, <code>on_ground</code>, <code>look</code>, <code>kids</code>, <code>parent</code></td><td><code>y</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="set_of"><h3><span class="block" style="--c:#B06A2C"><b>Set Value of Object</b></span> <small>Does something</small></h3><p>rx, ry and rz are the rotation, sx, sy and sz the size, r, g and b the color.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>What</td><td>a choice: <code>x</code>, <code>y</code>, <code>z</code>, <code>rx</code>, <code>ry</code>, <code>rz</code>, <code>sx</code>, <code>sy</code>, <code>sz</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>glow</code>, <code>visible</code>, <code>active</code>, <code>name</code>, <code>speed_x</code>, <code>speed_y</code>, <code>speed_z</code>, <code>look</code></td><td><code>y</code></td></tr><tr><td>To</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="change_of"><h3><span class="block" style="--c:#B06A2C"><b>Change Value of Object</b></span> <small>Does something</small></h3><p>Adds to it. 90 * dt every frame means 90 per second.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>What</td><td>a choice: <code>x</code>, <code>y</code>, <code>z</code>, <code>rx</code>, <code>ry</code>, <code>rz</code>, <code>sx</code>, <code>sy</code>, <code>sz</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>glow</code>, <code>speed_x</code>, <code>speed_y</code>, <code>speed_z</code></td><td><code>ry</code></td></tr><tr><td>By</td><td>a number</td><td><code>90 * dt</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="name_of"><h3><span class="block" style="--c:#B06A2C"><b>Name of Object</b></span> <small>Gives a value</small></h3><p>The name from the Hierarchy.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Name (words)</p>
+</article>
+<article class="part" id="show_object"><h3><span class="block" style="--c:#B06A2C"><b>Show or Hide</b></span> <small>Does something</small></h3><p>Hidden objects are still there and can be touched.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Visible</td><td>yes or no</td><td><code>false</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="switch_object"><h3><span class="block" style="--c:#B06A2C"><b>Switch On or Off</b></span> <small>Does something</small></h3><p>Off means it does nothing and cannot be touched, with all its children.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>On</td><td>yes or no</td><td><code>false</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="spawn"><h3><span class="block" style="--c:#B06A2C"><b>Create From Prefab</b></span> <small>Does something</small></h3><p>Puts a prefab into the game.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Prefab</td><td>a prefab</td><td></td></tr><tr><td>X</td><td>a number</td><td><code>me.x</code></td></tr><tr><td>Y</td><td>a number</td><td><code>me.y</code></td></tr><tr><td>Z</td><td>a number</td><td><code>me.z</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> New Object (an object)</p>
+</article>
+<article class="part" id="spawn_ahead"><h3><span class="block" style="--c:#B06A2C"><b>Shoot a Prefab</b></span> <small>Does something</small></h3><p>Creates it in front of an object and lets it fly on. Its Physics Body gets the speed.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Prefab</td><td>a prefab</td><td></td></tr><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>Distance</td><td>a number</td><td><code>1</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>20</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> New Object (an object)</p>
+</article>
+<article class="part" id="copy"><h3><span class="block" style="--c:#B06A2C"><b>Copy Object</b></span> <small>Does something</small></h3><p>With its children and components.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>1</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> New Object (an object)</p>
+</article>
+<article class="part" id="remove"><h3><span class="block" style="--c:#B06A2C"><b>Remove Object</b></span> <small>Does something</small></h3><p>Gone, with its children. Nothing happens if there is none.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="distance"><h3><span class="block" style="--c:#B06A2C"><b>Distance</b></span> <small>Gives a value</small></h3><p>From middle to middle.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>A</td><td>an object</td><td><code>me</code></td></tr><tr><td>B</td><td>an object</td><td><code>Player</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Metres (a number)</p>
+</article>
+<article class="part" id="children"><h3><span class="block" style="--c:#B06A2C"><b>Children of Object</b></span> <small>Gives a value</small></h3><p>A list for For Each.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> List (a list)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-move">Move</h2><p>Without physics, step by step.</p>
+<article class="part" id="move"><h3><span class="block" style="--c:#2F8F83"><b>Move</b></span> <small>Does something</small></h3><p>Along the axes of the world. Stops at walls.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>0</code></td></tr><tr><td>Z</td><td>a number</td><td><code>-3 * dt</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="walk"><h3><span class="block" style="--c:#2F8F83"><b>Walk</b></span> <small>Does something</small></h3><p>In the direction it is facing. Stops at walls.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Ahead</td><td>a number</td><td><code>3 * dt</code></td></tr><tr><td>Sideways</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="turn"><h3><span class="block" style="--c:#2F8F83"><b>Turn</b></span> <small>Does something</small></h3><p>To the left. Below 0 turns to the right.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Degrees</td><td>a number</td><td><code>90 * dt</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="turn_to"><h3><span class="block" style="--c:#2F8F83"><b>Look At</b></span> <small>Does something</small></h3><p>Turns to a point at once.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="face"><h3><span class="block" style="--c:#2F8F83"><b>Look At Object</b></span> <small>Does something</small></h3><p>Turns to another object at once.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>At</td><td>an object</td><td><code>Player</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="face_slowly"><h3><span class="block" style="--c:#2F8F83"><b>Turn Towards Object</b></span> <small>Does something</small></h3><p>So many degrees per second. For turrets and heads.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>180</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="follow"><h3><span class="block" style="--c:#2F8F83"><b>Walk Towards Object</b></span> <small>Does something</small></h3><p>Straight ahead, stops at walls. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>3</code></td></tr><tr><td>Stop At</td><td>a number</td><td><code>1.5</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Arrived (yes or no)</p>
+</article>
+<article class="part" id="hunt"><h3><span class="block" style="--c:#2F8F83"><b>Find the Way to Object</b></span> <small>Does something</small></h3><p>Goes around walls. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>3</code></td></tr><tr><td>Stop At</td><td>a number</td><td><code>1.5</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Arrived (yes or no)</p>
+</article>
+<article class="part" id="wasd"><h3><span class="block" style="--c:#2F8F83"><b>Walk With Keys</b></span> <small>Does something</small></h3><p>W, A, S and D, in the direction it is facing. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="mouse_look"><h3><span class="block" style="--c:#2F8F83"><b>Look With the Mouse</b></span> <small>Does something</small></h3><p>Use it every frame on a camera or a player.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>0.15</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="ahead"><h3><span class="block" style="--c:#2F8F83"><b>Direction It Faces</b></span> <small>Gives a value</small></h3><p>As a step of one metre.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> X (a number), Y (a number), Z (a number)</p>
+</article>
+<article class="part" id="angle_to"><h3><span class="block" style="--c:#2F8F83"><b>Angle To Object</b></span> <small>Gives a value</small></h3><p>What its rotation Y would be if it looked there.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Degrees (a number)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-physics">Physics</h2><p>For objects with a Physics Body.</p>
+<article class="part" id="jump"><h3><span class="block" style="--c:#5B73B8"><b>Jump</b></span> <small>Does something</small></h3><p>8 is a good jump.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Power</td><td>a number</td><td><code>8</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="jump_ground"><h3><span class="block" style="--c:#5B73B8"><b>Jump From the Ground</b></span> <small>Does something</small></h3><p>Only if it stands on something. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Power</td><td>a number</td><td><code>8</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Jumped, In the Air, After</p>
+</article>
+<article class="part" id="on_ground"><h3><span class="block" style="--c:#5B73B8"><b>Is on the Ground</b></span> <small>Gives a value</small></h3><p>Does it stand on something?</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="push"><h3><span class="block" style="--c:#5B73B8"><b>Push</b></span> <small>Does something</small></h3><p>One kick. Heavy bodies move less.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>5</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="push_ahead"><h3><span class="block" style="--c:#5B73B8"><b>Push Forward</b></span> <small>Does something</small></h3><p>In the direction it is facing.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Power</td><td>a number</td><td><code>5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="push_away"><h3><span class="block" style="--c:#5B73B8"><b>Push Away</b></span> <small>Does something</small></h3><p>Away from another object, a little upwards.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>Power</td><td>a number</td><td><code>8</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="set_speed"><h3><span class="block" style="--c:#5B73B8"><b>Set Speed</b></span> <small>Does something</small></h3><p>Metres per second.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>0</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="get_speed"><h3><span class="block" style="--c:#5B73B8"><b>Get Speed</b></span> <small>Gives a value</small></h3><p>Speed is how fast it is over ground.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Speed (a number), X (a number), Y (a number), Z (a number)</p>
+</article>
+<article class="part" id="spin"><h3><span class="block" style="--c:#5B73B8"><b>Spin</b></span> <small>Does something</small></h3><p>Degrees per second.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>X</td><td>a number</td><td><code>0</code></td></tr><tr><td>Y</td><td>a number</td><td><code>360</code></td></tr><tr><td>Z</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="explode"><h3><span class="block" style="--c:#5B73B8"><b>Explode</b></span> <small>Does something</small></h3><p>Throws bodies away.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>X</td><td>a number</td><td><code>me.x</code></td></tr><tr><td>Y</td><td>a number</td><td><code>me.y</code></td></tr><tr><td>Z</td><td>a number</td><td><code>me.z</code></td></tr><tr><td>Reach</td><td>a number</td><td><code>5</code></td></tr><tr><td>Power</td><td>a number</td><td><code>12</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="gravity"><h3><span class="block" style="--c:#5B73B8"><b>Set Gravity</b></span> <small>Does something</small></h3><p>For the whole scene. 0 floats.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Strength</td><td>a number</td><td><code>20</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="ray"><h3><span class="block" style="--c:#5B73B8"><b>Look Ahead</b></span> <small>Does something</small></h3><p>The first thing in front of it, and where it was hit. For shots, and for walls ahead. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>Distance</td><td>a number</td><td><code>20</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Hit (an object), Far (a number), X (a number), Y (a number), Z (a number). <strong>Ways out</strong> Something, Nothing, After</p>
+</article>
+<article class="part" id="ray_mouse"><h3><span class="block" style="--c:#5B73B8"><b>What the Mouse Points At</b></span> <small>Does something</small></h3><p>For games in which one clicks on things. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Distance</td><td>a number</td><td><code>100</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Hit (an object), X (a number), Y (a number), Z (a number). <strong>Ways out</strong> Something, Nothing, After</p>
+</article>
+<article class="part" id="ground_height"><h3><span class="block" style="--c:#5B73B8"><b>Height of the Ground</b></span> <small>Gives a value</small></h3><p>How high the terrain is there.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>X</td><td>a number</td><td><code>me.x</code></td></tr><tr><td>Z</td><td>a number</td><td><code>me.z</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Height (a number)</p>
+</article>
+<article class="part" id="can_see"><h3><span class="block" style="--c:#5B73B8"><b>Can It See</b></span> <small>Gives a value</small></h3><p>Is no wall between them?</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-keys-and-mouse">Keys and Mouse</h2><p>What the player does.</p>
+<article class="part" id="key"><h3><span class="block" style="--c:#8C5A3C"><b>Is Key Held</b></span> <small>Gives a value</small></h3><p>True as long as it is down.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>w</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="key_hit"><h3><span class="block" style="--c:#8C5A3C"><b>Was Key Pressed</b></span> <small>Gives a value</small></h3><p>True in one single frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Key</td><td>a key</td><td><code>space</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="two_keys"><h3><span class="block" style="--c:#8C5A3C"><b>Two Keys as a Number</b></span> <small>Gives a value</small></h3><p>-1, 0 or 1. Good for steering.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Minus</td><td>a key</td><td><code>a</code></td></tr><tr><td>Plus</td><td>a key</td><td><code>d</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="mouse_moved"><h3><span class="block" style="--c:#8C5A3C"><b>Mouse Movement</b></span> <small>Gives a value</small></h3><p>How far it moved since the last frame.</p>
+<p class="needs"><strong>Gives</strong> X (a number), Y (a number)</p>
+</article>
+<article class="part" id="mouse_wheel"><h3><span class="block" style="--c:#8C5A3C"><b>Mouse Wheel</b></span> <small>Gives a value</small></h3><p>Above 0 is away from you.</p>
+<p class="needs"><strong>Gives</strong> Steps (a number)</p>
+</article>
+<article class="part" id="grab_mouse"><h3><span class="block" style="--c:#8C5A3C"><b>Catch the Mouse</b></span> <small>Does something</small></h3><p>Hides the pointer and keeps it in the game.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Caught</td><td>yes or no</td><td><code>true</code></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-signals-and-components">Signals and Components</h2><p>How objects talk to each other.</p>
+<article class="part" id="send"><h3><span class="block" style="--c:#A0522D"><b>Send a Signal</b></span> <small>Does something</small></h3><p>All components and scripts of the object hear it. Health knows hurt and heal, doors and lamps know on, off and toggle.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>To</td><td>an object</td><td><code>other</code></td></tr><tr><td>Signal</td><td>the name of a signal</td><td><code>hurt</code></td></tr><tr><td>Value</td><td>any value</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="send_name"><h3><span class="block" style="--c:#A0522D"><b>Send a Signal by Name</b></span> <small>Does something</small></h3><p>To all objects with this name. Several names with commas between them are possible.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>the name of an object</td><td><code>Door</code></td></tr><tr><td>Signal</td><td>the name of a signal</td><td><code>on</code></td></tr><tr><td>Value</td><td>any value</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="hurt"><h3><span class="block" style="--c:#A0522D"><b>Hurt</b></span> <small>Does something</small></h3><p>Takes health points away. The object needs the component Health.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr><tr><td>Points</td><td>a number</td><td><code>25</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="heal"><h3><span class="block" style="--c:#A0522D"><b>Heal</b></span> <small>Does something</small></h3><p>Gives health points back.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Points</td><td>a number</td><td><code>25</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="has_component"><h3><span class="block" style="--c:#A0522D"><b>Has Component</b></span> <small>Gives a value</small></h3><p>Does it have this component or script?</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr><tr><td>Component</td><td>a component</td><td><code>health</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="add_component"><h3><span class="block" style="--c:#A0522D"><b>Add Component</b></span> <small>Does something</small></h3><p>While the game is running.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Component</td><td>a component</td><td><code>spinner</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="part_get"><h3><span class="block" style="--c:#A0522D"><b>Get From Component</b></span> <small>Gives a value</small></h3><p>Any value of any component. The list also has a block of its own for each of them.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr><tr><td>Component</td><td>a component</td><td><code>health</code></td></tr><tr><td>Value</td><td>the name of a value</td><td><code>points</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="part_set"><h3><span class="block" style="--c:#A0522D"><b>Set in Component</b></span> <small>Does something</small></h3><p>Changes a value of any component while the game runs.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>other</code></td></tr><tr><td>Component</td><td>a component</td><td><code>health</code></td></tr><tr><td>Value</td><td>the name of a value</td><td><code>points</code></td></tr><tr><td>To</td><td>any value</td><td><code>100</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="noise"><h3><span class="block" style="--c:#A0522D"><b>Make a Noise</b></span> <small>Does something</small></h3><p>Stalkers this near will hear it. Scripts get the signal noise.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Reach</td><td>a number</td><td><code>10</code></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-screen">Screen</h2><p>What the player reads. Use these every frame.</p>
+<article class="part" id="show"><h3><span class="block" style="--c:#3E6FB0"><b>Show Words</b></span> <small>Does something</small></h3><p>X and Y in percent of the window. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Points {points}</code></td></tr><tr><td>X</td><td>a number</td><td><code>50</code></td></tr><tr><td>Y</td><td>a number</td><td><code>10</code></td></tr><tr><td>Size</td><td>a number</td><td><code>5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="show_left"><h3><span class="block" style="--c:#3E6FB0"><b>Show Words From the Left</b></span> <small>Does something</small></h3><p>X is where the text begins.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Lives {lives}</code></td></tr><tr><td>X</td><td>a number</td><td><code>3</code></td></tr><tr><td>Y</td><td>a number</td><td><code>8</code></td></tr><tr><td>Size</td><td>a number</td><td><code>5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="show_color"><h3><span class="block" style="--c:#3E6FB0"><b>Color for Words</b></span> <small>Does something</small></h3><p>For everything shown after it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Red</td><td>a number</td><td><code>1</code></td></tr><tr><td>Green</td><td>a number</td><td><code>0.8</code></td></tr><tr><td>Blue</td><td>a number</td><td><code>0.2</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="show_bar"><h3><span class="block" style="--c:#3E6FB0"><b>Show Bar</b></span> <small>Does something</small></h3><p>Full goes from 0 to 1. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>X</td><td>a number</td><td><code>3</code></td></tr><tr><td>Y</td><td>a number</td><td><code>93</code></td></tr><tr><td>Width</td><td>a number</td><td><code>24</code></td></tr><tr><td>Height</td><td>a number</td><td><code>2</code></td></tr><tr><td>Full</td><td>a number</td><td><code>0.5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="show_picture"><h3><span class="block" style="--c:#3E6FB0"><b>Show Picture</b></span> <small>Does something</small></h3><p>X and Y are the middle. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Picture</td><td>a picture</td><td></td></tr><tr><td>X</td><td>a number</td><td><code>50</code></td></tr><tr><td>Y</td><td>a number</td><td><code>50</code></td></tr><tr><td>Width</td><td>a number</td><td><code>30</code></td></tr><tr><td>Height</td><td>a number</td><td><code>30</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="say"><h3><span class="block" style="--c:#3E6FB0"><b>Say</b></span> <small>Does something</small></h3><p>A line at the bottom, once.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>Who is there?</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>3</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="fade"><h3><span class="block" style="--c:#3E6FB0"><b>Fade the Screen</b></span> <small>Does something</small></h3><p>To 1 covers everything, to 0 uncovers it again.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Red</td><td>a number</td><td><code>0</code></td></tr><tr><td>Green</td><td>a number</td><td><code>0</code></td></tr><tr><td>Blue</td><td>a number</td><td><code>0</code></td></tr><tr><td>To</td><td>a number</td><td><code>1</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="print"><h3><span class="block" style="--c:#3E6FB0"><b>Write to the Console</b></span> <small>Does something</small></h3><p>To find out what a script is doing. The player does not see it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>What</td><td>any value</td><td><code>"Hello"</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="screen_show"><h3><span class="block" style="--c:#3E6FB0"><b>Open UI Screen</b></span> <small>Does something</small></h3><p>A screen from the UI panel.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Screen</td><td>a screen</td><td></td></tr></tbody></table></div>
+</article>
+<article class="part" id="screen_hide"><h3><span class="block" style="--c:#3E6FB0"><b>Close UI Screen</b></span> <small>Does something</small></h3><p>Takes it away again.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Screen</td><td>a screen</td><td></td></tr></tbody></table></div>
+</article>
+<article class="part" id="screen_open"><h3><span class="block" style="--c:#3E6FB0"><b>Is UI Screen Open</b></span> <small>Gives a value</small></h3><p>True while it is shown.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Screen</td><td>a screen</td><td></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Answer (yes or no)</p>
+</article>
+<article class="part" id="ui_set"><h3><span class="block" style="--c:#3E6FB0"><b>Set UI Value</b></span> <small>Does something</small></h3><p>{points} on a screen then shows this value.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>points</code></td></tr><tr><td>To</td><td>any value</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="ui_get"><h3><span class="block" style="--c:#3E6FB0"><b>Get UI Value</b></span> <small>Gives a value</small></h3><p>For example where a slider stands.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>volume</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-effects">Effects</h2><p>Sparks, light and camera.</p>
+<article class="part" id="burst"><h3><span class="block" style="--c:#C2703D"><b>Sparks</b></span> <small>Does something</small></h3><p>A quick burst in one color.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>X</td><td>a number</td><td><code>me.x</code></td></tr><tr><td>Y</td><td>a number</td><td><code>me.y</code></td></tr><tr><td>Z</td><td>a number</td><td><code>me.z</code></td></tr><tr><td>How Many</td><td>a number</td><td><code>20</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>5</code></td></tr><tr><td>Red</td><td>a number</td><td><code>1</code></td></tr><tr><td>Green</td><td>a number</td><td><code>0.6</code></td></tr><tr><td>Blue</td><td>a number</td><td><code>0.2</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="effect"><h3><span class="block" style="--c:#C2703D"><b>Play Effect</b></span> <small>Does something</small></h3><p>An effect from the Particles panel.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Effect</td><td>an effect</td><td><code>explosion</code></td></tr><tr><td>X</td><td>a number</td><td><code>me.x</code></td></tr><tr><td>Y</td><td>a number</td><td><code>me.y</code></td></tr><tr><td>Z</td><td>a number</td><td><code>me.z</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Effect (any value)</p>
+</article>
+<article class="part" id="effect_stop"><h3><span class="block" style="--c:#C2703D"><b>Stop Effect</b></span> <small>Does something</small></h3><p>The one Play Effect gave you.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Effect</td><td>any value</td><td></td></tr></tbody></table></div>
+</article>
+<article class="part" id="shake"><h3><span class="block" style="--c:#C2703D"><b>Shake the Camera</b></span> <small>Does something</small></h3><p>It dies down by itself.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Strength</td><td>a number</td><td><code>0.5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="line"><h3><span class="block" style="--c:#C2703D"><b>Show a Line</b></span> <small>Does something</small></h3><p>For this frame, for example a laser. Use it every frame.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>an object</td><td><code>me</code></td></tr><tr><td>To</td><td>an object</td><td><code>Player</code></td></tr><tr><td>Red</td><td>a number</td><td><code>1</code></td></tr><tr><td>Green</td><td>a number</td><td><code>0.2</code></td></tr><tr><td>Blue</td><td>a number</td><td><code>0.2</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="camera"><h3><span class="block" style="--c:#C2703D"><b>The Camera</b></span> <small>Gives a value</small></h3><p>It is an object like any other. In a field write camera.</p>
+<p class="needs"><strong>Gives</strong> Camera (an object)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-animation">Animation</h2><p>Clips and Animators.</p>
+<article class="part" id="clip_play"><h3><span class="block" style="--c:#7D5BA6"><b>Play Clip</b></span> <small>Does something</small></h3><p>A clip from the Animation panel.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Clip</td><td>a clip</td><td></td></tr></tbody></table></div>
+</article>
+<article class="part" id="clip_back"><h3><span class="block" style="--c:#7D5BA6"><b>Play Clip Backwards</b></span> <small>Does something</small></h3><p>From where it stands back to the beginning, for example to close a door.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="clip_stop"><h3><span class="block" style="--c:#7D5BA6"><b>Stop Clip</b></span> <small>Does something</small></h3><p>It stays as it is now.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="animate"><h3><span class="block" style="--c:#7D5BA6"><b>Play Model Movement</b></span> <small>Does something</small></h3><p>A movement that came along with a Blender model.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Movement</td><td>words</td><td><code>walk</code></td></tr><tr><td>Speed</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="anim_param"><h3><span class="block" style="--c:#7D5BA6"><b>Set Animator Param</b></span> <small>Does something</small></h3><p>Lets the Animator change its state.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Param</td><td>words</td><td><code>speed</code></td></tr><tr><td>To</td><td>any value</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="anim_state"><h3><span class="block" style="--c:#7D5BA6"><b>Animator State</b></span> <small>Gives a value</small></h3><p>The name of the state it is in.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> State (words)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-sound">Sound</h2><p>What the player hears.</p>
+<article class="part" id="sound"><h3><span class="block" style="--c:#4F8A6B"><b>Play Sound</b></span> <small>Does something</small></h3><p>A built-in sound or a file of the project.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Sound</td><td>a sound</td><td><code>coin</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="sound_at"><h3><span class="block" style="--c:#4F8A6B"><b>Play Sound at Object</b></span> <small>Does something</small></h3><p>Quieter when the player is far away.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Sound</td><td>a sound</td><td><code>coin</code></td></tr><tr><td>Object</td><td>an object</td><td><code>me</code></td></tr><tr><td>Loud</td><td>a number</td><td><code>1</code></td></tr><tr><td>Reach</td><td>a number</td><td><code>20</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="beep"><h3><span class="block" style="--c:#4F8A6B"><b>Beep</b></span> <small>Does something</small></h3><p>From one pitch to another.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>From</td><td>a number</td><td><code>400</code></td></tr><tr><td>To</td><td>a number</td><td><code>800</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>0.2</code></td></tr><tr><td>Loud</td><td>a number</td><td><code>0.5</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="echo"><h3><span class="block" style="--c:#4F8A6B"><b>Echo of the Room</b></span> <small>Does something</small></h3><p>For caves and halls. 0 switches it off.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Strength</td><td>a number</td><td><code>0.5</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>2</code></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-bag-and-saves">Bag and Saves</h2><p>What the player keeps.</p>
+<article class="part" id="give"><h3><span class="block" style="--c:#6E7F3A"><b>Put Into the Bag</b></span> <small>Does something</small></h3><p>The bag stays when the scene changes.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Thing</td><td>words</td><td><code>Key</code></td></tr><tr><td>How Many</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="take"><h3><span class="block" style="--c:#6E7F3A"><b>Take From the Bag</b></span> <small>Does something</small></h3><p>For locked doors and shops. After comes in every case.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Thing</td><td>words</td><td><code>Key</code></td></tr><tr><td>How Many</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Ways out</strong> Taken, Not Enough, After</p>
+</article>
+<article class="part" id="has"><h3><span class="block" style="--c:#6E7F3A"><b>How Many in the Bag</b></span> <small>Gives a value</small></h3><p>0 if there is none.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Thing</td><td>words</td><td><code>Key</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> How Many (a number)</p>
+</article>
+<article class="part" id="save_number"><h3><span class="block" style="--c:#6E7F3A"><b>Save Number</b></span> <small>Does something</small></h3><p>Still there when the game is started again tomorrow.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>best</code></td></tr><tr><td>Number</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="load_number"><h3><span class="block" style="--c:#6E7F3A"><b>Load Number</b></span> <small>Gives a value</small></h3><p>Usual, if nothing was saved yet.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>best</code></td></tr><tr><td>Usual</td><td>a number</td><td><code>0</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Number (a number)</p>
+</article>
+<article class="part" id="save_words"><h3><span class="block" style="--c:#6E7F3A"><b>Save Words</b></span> <small>Does something</small></h3><p>Still there when the game is started again.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>name</code></td></tr><tr><td>Words</td><td>words</td><td><code>Kim</code></td></tr></tbody></table></div>
+</article>
+<article class="part" id="load_words"><h3><span class="block" style="--c:#6E7F3A"><b>Load Words</b></span> <small>Gives a value</small></h3><p>Usual, if nothing was saved yet.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Name</td><td>words</td><td><code>name</code></td></tr><tr><td>Usual</td><td>words</td><td><code>Nobody</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Words (words)</p>
+</article>
+</section>
+<section class="group"><h2 id="group-game">Game</h2><p>The game as a whole.</p>
+<article class="part" id="scene"><h3><span class="block" style="--c:#9A4B4B"><b>Load Scene</b></span> <small>Does something</small></h3><p>The same scene again starts it over.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Scene</td><td>a scene</td><td><code>main</code></td></tr></tbody></table></div>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="scene_fade"><h3><span class="block" style="--c:#9A4B4B"><b>Fade to Scene</b></span> <small>Does something</small></h3><p>Dark, next scene, light again.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Scene</td><td>a scene</td><td><code>main</code></td></tr><tr><td>Seconds</td><td>a number</td><td><code>1</code></td></tr></tbody></table></div>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="restart"><h3><span class="block" style="--c:#9A4B4B"><b>Start the Scene Again</b></span> <small>Does something</small></h3><p>Everything as it was at the beginning.</p>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="scene_name"><h3><span class="block" style="--c:#9A4B4B"><b>Name of the Scene</b></span> <small>Gives a value</small></h3><p>Which scene is running.</p>
+<p class="needs"><strong>Gives</strong> Scene (words)</p>
+</article>
+<article class="part" id="quit"><h3><span class="block" style="--c:#9A4B4B"><b>End the Game</b></span> <small>Does something</small></h3><p>In the editor it goes back to editing.</p>
+<p class="needs">Nothing can come after it.</p>
+</article>
+<article class="part" id="setting"><h3><span class="block" style="--c:#9A4B4B"><b>Get Setting</b></span> <small>Gives a value</small></h3><p>A setting of the project.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Setting</td><td>words</td><td><code>volume_music</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Value (any value)</p>
+</article>
+<article class="part" id="setting_set"><h3><span class="block" style="--c:#9A4B4B"><b>Change Setting</b></span> <small>Does something</small></h3><p>Until the game ends.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Setting</td><td>words</td><td><code>volume_music</code></td></tr><tr><td>To</td><td>any value</td><td><code>0.5</code></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="group"><h2 id="group-arc">Arc</h2><p>When no block fits.</p>
+<article class="part" id="arc"><h3><span class="block" style="--c:#55606E"><b>Arc Code</b></span> <small>Does something</small></h3><p>Up to five lines of the language Arc. Variables of this script are known by their names.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Line 1</td><td>Arc</td><td></td></tr><tr><td>Line 2</td><td>Arc</td><td></td></tr><tr><td>Line 3</td><td>Arc</td><td></td></tr><tr><td>Line 4</td><td>Arc</td><td></td></tr><tr><td>Line 5</td><td>Arc</td><td></td></tr></tbody></table></div>
+</article>
+<article class="part" id="formula"><h3><span class="block" style="--c:#55606E"><b>Formula</b></span> <small>Gives a value</small></h3><p>Anything Arc can work out, also with functions: distance(me, find("Player")) / 2</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Formula</td><td>Arc</td><td><code>1 + 1</code></td></tr></tbody></table></div>
+<p class="needs"><strong>Gives</strong> Result (any value)</p>
+</article>
+<article class="part" id="note"><h3><span class="block" style="--c:#55606E"><b>Note</b></span> <small>Note</small></h3><p>Explains a part of your script. Drag it by its title to move everything on it along.</p>
+<div class="wide"><table><thead><tr><th scope="col">Field</th><th scope="col">What goes in</th><th scope="col">At first</th></tr></thead><tbody><tr><td>Words</td><td>words</td><td><code>What this part does</code></td></tr></tbody></table></div>
+</article>
+</section>
+<nav class="next" aria-label="Previous and next page"><a href="visual-how-to.html"><span>Previous</span>How do I ... with blocks?</a><a href="first-player.html"><span>Next</span>Your first player in code</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#group-events">Events</a></li><li><a href="#group-flow">Flow</a></li><li><a href="#group-time">Time</a></li><li><a href="#group-variables">Variables</a></li><li><a href="#group-logic">Logic</a></li><li><a href="#group-math">Math</a></li><li><a href="#group-words">Words</a></li><li><a href="#group-lists">Lists</a></li><li><a href="#group-objects">Objects</a></li><li><a href="#group-move">Move</a></li><li><a href="#group-physics">Physics</a></li><li><a href="#group-keys-and-mouse">Keys and Mouse</a></li><li><a href="#group-signals-and-components">Signals and Components</a></li><li><a href="#group-screen">Screen</a></li><li><a href="#group-effects">Effects</a></li><li><a href="#group-animation">Animation</a></li><li><a href="#group-sound">Sound</a></li><li><a href="#group-bag-and-saves">Bag and Saves</a></li><li><a href="#group-game">Game</a></li><li><a href="#group-arc">Arc</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

@@ -1,0 +1,4 @@
+name = Block Quest
+kind = Visual Scripting
+order = 0
+description = A small adventure made only of blocks, without a line of code: a shop, a key, a tower and a giant. Open the scripts and change them.

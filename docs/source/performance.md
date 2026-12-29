@@ -2,7 +2,7 @@ How fast Arcade is, how it was measured, and what to do when a game is slow.
 
 ## See it in your game
 
-Press **F3** while the game runs. It shows the pictures per second, how much is drawn, and the components that take the most time. In the editor, the clock at the top right of the scene shows how much is drawn there.
+Press **F3** while the game runs. It shows the pictures per second, how much is drawn, and the components that take the most time. In the editor, **How Much Is Drawn** in the menu **View** at the top right of the scene does the same for the scene.
 
 ## Measured
 

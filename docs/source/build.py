@@ -3,11 +3,13 @@
                      python3 docs/source/build.py --check  also runs every example in it"""
 import base64, concurrent.futures, glob, html, json, os, re, shutil, subprocess, sys, tempfile, wave
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.dirname(HERE); ROOT = os.path.dirname(DOCS)
-PAGES = [('getting-started', 'Getting started'), ('first-player', 'Your first player in code'), ('arc-language', 'The Arc language'),
-         ('how-to', 'How do I ...?'), ('scripting', 'Scripting reference'), ('components', 'All components'), ('errors', 'When something goes wrong'), ('editor', 'The editor'), ('settings', 'Settings'), ('physics', 'Physics and colliders'), ('animation', 'Animation'), ('lighting', 'Lighting'), ('terrain', 'Terrain and nature'), ('particles', 'Particle effects'), ('ui', 'Menus and health bars'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
-GROUPS = {'getting-started': 'Learn', 'how-to': 'Look up', 'physics': 'Build', 'performance': 'More'}       # the page that begins a group in the menu
+sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import blocks
+PAGES = [('getting-started', 'Getting started'), ('visual-scripting', 'Visual Scripting'), ('visual-how-to', 'How do I ... with blocks?'), ('blocks', 'All blocks'), ('first-player', 'Your first player in code'), ('arc-language', 'The Arc language'),
+         ('how-to', 'How do I ... in code?'), ('scripting', 'Scripting reference'), ('components', 'All components'), ('errors', 'When something goes wrong'), ('editor', 'The editor'), ('settings', 'Settings'), ('physics', 'Physics and colliders'), ('animation', 'Animation'), ('lighting', 'Lighting'), ('terrain', 'Terrain and nature'), ('particles', 'Particle effects'), ('ui', 'Menus and health bars'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
+GROUPS = {'getting-started': 'Learn', 'visual-scripting': 'Visual Scripting', 'first-player': 'Writing code', 'how-to': 'Look up', 'physics': 'Build', 'performance': 'More'}       # the page that begins a group in the menu
 WORDS = 'var fn then end if elif else while for in return class and or not null true false try catch break continue import do'.split()
 samples = []       # (page, kind, code, expected output)
+visuals = []       # [page, title, file] made of blocks
 search = []        # [title, page title, link, kind, more words, text, code]
 
 def esc(s): return html.escape(s, quote=False)
@@ -39,6 +41,12 @@ def convert(text, page):
             kind = l[3:].strip(); j = i + 1
             while lines[j] != '```': j += 1
             code = '\n'.join(lines[i + 1:j]); i = j + 1
+            if kind == 'visual':
+                try: made = blocks.Script(code)
+                except (ValueError, IndexError) as e: sys.exit('%s, %s: %s' % (page, heads[-1][1], e))
+                visuals.append([page, heads[-1][1], made.file()]); out.append(made.page())
+                if len(search[-1]) == 7: search[-1][6] = code; search[-1].append(made.file())
+                continue
             if kind != 'out' and not search[-1][6]: search[-1][6] = code
             if kind == 'out':
                 samples[-1][3] = code
@@ -51,7 +59,7 @@ def convert(text, page):
         if m:
             n = len(m.group(1)); h, _, at = m.group(2).partition(' {#'); at = at.rstrip('}') or slug(h); heads.append((n, h, at))
             out.append('<h%d id="%s">%s</h%d>' % (n, at, inline(h), n)); i += 1
-            search.append([bare(h), title, '%s.html#%s' % (page, at), 'how' if page == 'how-to' and n == 3 else 'error' if page == 'errors' else 'text', '', '', ''])
+            search.append([bare(h), title, '%s.html#%s' % (page, at), 'how' if page == 'how-to' and n == 3 else 'made' if page == 'visual-how-to' and n == 3 else 'error' if page == 'errors' else 'text', '', '', ''])
         elif l.startswith('find: '): note(l[6:], 4); i += 1
         elif l.startswith('| '):
             rows = []
@@ -153,6 +161,9 @@ def build():
         if name == 'components':
             more, groups, count = components(); lead = lead.replace('COUNT', str(count))
             body = body + '<label class="find">Find a component <input type="search" id="find" placeholder="door, jump, light ..."></label><p id="none" hidden>No component matches. Try a shorter word.</p>' + more; heads += groups
+        if name == 'blocks':
+            more, groups, count = blocks.reference(search); lead = lead.replace('COUNT', str(count))
+            body = body + '<label class="find">Find a block <input type="search" id="find" placeholder="wait, jump, list ..."></label><p id="none" hidden>No block matches. Try a shorter word.</p>' + more; heads += groups
         open('%s/%s.html' % (DOCS, name), 'w').write(shell(name, title, lead, body, heads))
     open(DOCS + '/index.html', 'w').write(open(HERE + '/index.html').read().replace('{{theme}}', THEME).replace('{{tools}}', TOOLS))
     open(DOCS + '/files/search.js', 'w').write('window.SEARCH = ' + json.dumps(search, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -198,12 +209,47 @@ def try_recipe(job):
     r = subprocess.run([ROOT + '/play.sh', game], capture_output=True, text=True, timeout=60, env=env); got = r.stdout + r.stderr
     return '--- how-to\n%s\n=> %s' % (code, got) if re.search(r'Error|not found|left out', got) or not os.path.exists(game + '/scripts/recipe.arc') else ''
 
+NOTES = """import "ENGINE/core/build.arc"
+load_catalog(getenv("ENGINE_ROOT"), getenv("ENGINE_PROJECT"))
+for e in catalog then
+  if e.source != "" then
+    for n in visual_notes(e.source) then
+      print("NOTE " + e.kind + ": " + n[1])
+    end
+  end
+end
+"""
+OWN = """# Throws an object into the air.
+fn toss(object, power) then
+  push(object, 0, power, 0)
+end
+"""
+def try_blocks(job):
+    """The same for a visual script. Events that need a hand come by themselves every 0.3 seconds."""
+    n, (page, title, file), tmp = job; game = '%s/blocks%d' % (tmp, n); shutil.copytree(ROOT + '/templates/empty', game)
+    shutil.copy(ROOT + '/templates/neon-arena/prefabs/Runner.prefab', game + '/Enemy.prefab'); shutil.copy(ROOT + '/templates/crystal-hills/screens/you_did_it.ui', game + '/menu.ui')
+    with wave.open(game + '/music.wav', 'wb') as w: w.setparams((1, 2, 22050, 0, 'NONE', '')); w.writeframes(bytes(4410))
+    open(game + '/own.arc', 'w').write(OWN); open(game + '/recipe.visual', 'w').write(file)
+    env = dict(os.environ, SDL_VIDEODRIVER='offscreen', ALSOFT_DRIVERS='null', TEST_FRAMES='150', TEST_SHOT=game + '/x.ppm', ENGINE_ROOT=ROOT, ENGINE_PROJECT=game)
+    open(game + '_notes.arc', 'w').write(NOTES.replace('ENGINE/', ROOT + '/'))
+    got = subprocess.run([ROOT + '/arc/arc', '-n', game + '_notes.arc'], capture_output=True, text=True, timeout=30, env=env).stdout
+    file = re.sub(r'\t(key_down|key_up|used|mouse_down|button_pressed)\t0\t0.*', '\tevery\t0\t0\t0.3', file)
+    file = re.sub(r'\t(scene|scene_fade|restart)\t0\t0.*', '\tprint\t0\t0\t1', file)          # the game shall not begin again and again
+    open(game + '/recipe.visual', 'w').write(re.sub(r'key\("(\w+)"\)', '1', file))
+    open(game + '/poke.arc', 'w').write('class Poke\n  fn start(self, me) then\n    share("score", 9)\n    give("Key", 2)\n    after(0.3, "Sample", "hurt", 30)\n    after(0.5, "Sample", "add", 1)\n    after(0.6, "Sample", "on", 1)\n    after(0.7, "Sample", "checkpoint", 1)\n    after(0.9, "Sample", "hurt", 80)\n  end\nend\n')
+    row = 'thing\t%s\t%s\t%s\t%s\t0\t0\t0\t0\t1\t%d\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\t%s\n'
+    open(game + '/main.scene', 'a').write(row % ('Sample', 'box', 0, 0.5, 1, 'box_collider;1|physics_body;1|health;1|recipe;1') + row % ('Player', 'capsule', 0.9, 1, 2, 'capsule_collider;1|physics_body;1|health;1|poke;1') + row % ('Door', 'box', 9, 1, 1, 'box_collider;1') + ''.join(row % ('Point', 'empty', x, 0, 1, '-') for x in (3, -3)) + row % ('Coin', 'ball', 5, 1, 1, 'ball_collider;1') + row % ('Crate', 'box', -4, 1, 1, 'box_collider;1|physics_body;1'))
+    r = subprocess.run([ROOT + '/play.sh', game], capture_output=True, text=True, timeout=60, env=env); got += r.stdout + r.stderr
+    return '--- blocks: %s, %s\n%s' % (page, title, got[:1500]) if re.search(r'Error|not found|left out|NOTE|Arc:', got) or not os.path.exists(game + '/x.ppm') else ''
+
 def check():
     bad = 0; arc = ROOT + '/arc/arc'; tmp = tempfile.mkdtemp(); env = dict(os.environ, SDL_VIDEODRIVER='offscreen', ALSOFT_DRIVERS='null')
     game = tmp + '/game'; shutil.copytree(ROOT + '/templates/empty', game); open(game + '/project.txt', 'w').write('actions\tjump=space\n'); scene = open(game + '/main.scene', 'a'); count = 0
     how = [(n, s[2], tmp) for n, s in enumerate(samples) if s[0] == 'how-to']
     with concurrent.futures.ThreadPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
         for wrong in pool.map(try_recipe, how):
+            if wrong: bad = 1; print(wrong)
+        for wrong in pool.map(try_blocks, [(n, v, tmp) for n, v in enumerate(visuals)]):
             if wrong: bad = 1; print(wrong)
     for page, kind, code, want in samples:
         if page == 'how-to': continue
@@ -223,7 +269,7 @@ def check():
     env.update(TEST_FRAMES='240', TEST_SHOT=tmp + '/x.ppm')
     got = subprocess.run([ROOT + '/play.sh', game], capture_output=True, text=True, timeout=60, env=env).stdout
     if 'Error' in got or not os.path.exists(tmp + '/x.ppm'): bad = 1; print('scripts:\n' + got)
-    print('%d examples ran' % len(samples)); shutil.rmtree(tmp); return bad
+    print('%d examples ran' % (len(samples) + len(visuals))); shutil.rmtree(tmp); return bad
 
 if __name__ == '__main__':
     bad = build()

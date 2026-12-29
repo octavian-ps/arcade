@@ -789,33 +789,19 @@ fn scene_toolbar(x, y, w) then
   if over(x + 6, y + 3, 70, 21) then
     hint("axes", "Handles follow the world or the object")
   end
-  if icon_button("grid", x + 88, y + 3, 26, 21, grid_on, "Show the grid") then
-    flip("grid_on")
-  end
-  if icon_button("magnet", x + 118, y + 3, 26, 21, snap_on, "Snap while moving (or hold Ctrl)") then
+  if icon_button("magnet", x + 88, y + 3, 26, 21, snap_on, "Snap while moving (or hold Ctrl)") then
     flip("snap_on")
   end
-  var step = clamp(ui_number("snap", snap_size, 0.05, x + 148, y + 4, 44, 19), 0.01, 100)
+  var step = clamp(ui_number("snap", snap_size, 0.05, x + 118, y + 4, 44, 19), 0.01, 100)
   if step != snap_size then
     put_setting("snap_size", num(step))
   end
-  if icon_button("ball", x + w - 194, y + 3, 26, 21, not wireframe, "Shaded") then
-    wireframe = false
+  var list = [["", "Show"]]
+  for o in [["flip grid_on", "Grid", grid_on], ["flip gizmos_on", "Gizmos and Icons", gizmos_on], ["flip all_colliders", "All Colliders", all_colliders], ["wire", "Wireframe", wireframe], ["work light", "Work Light for Dark Scenes", work_light], ["flip view_stats", "How Much Is Drawn", view_stats]] then
+    append_list(list, [o[0], o[1], ["", "on"][o[2] != 0]])
   end
-  if icon_button("wire", x + w - 166, y + 3, 26, 21, wireframe, "Wireframe") then
-    wireframe = true
-  end
-  if icon_button("light", x + w - 128, y + 3, 26, 21, work_light, "Work light: see everything in dark scenes") then
-    work_light = not work_light
-  end
-  if icon_button("clock", x + w - 98, y + 3, 26, 21, view_stats, "Show how much is drawn") then
-    flip("view_stats")
-  end
-  if icon_button("eye", x + w - 64, y + 3, 26, 21, gizmos_on, "Show gizmos and icons") then
-    flip("gizmos_on")
-  end
-  if icon_button("box", x + w - 34, y + 3, 26, 21, all_colliders, "Show all colliders") then
-    flip("all_colliders")
+  if ui_choice("action", "", "View", list, x + w - 70, y + 4, 64, 19) != "" then
+    picked = null
   end
 end
 fn tool_strip(x, y) then
@@ -1314,7 +1300,7 @@ fn route_input() then
   if not running or not is_shown("Game") then
     game_focus = false
   end
-  if tap and not game_focus and share != null then      # tell the game that all keys are up
+  if tap and not game_focus and share_mem != null then      # tell the game that all keys are up
     put_int(ev, 512)
     put_int(offset(ev, 12), 13)
     send_event()

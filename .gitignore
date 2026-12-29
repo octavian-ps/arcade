@@ -19,3 +19,5 @@ __pycache__/
 # a figure bought in the Unity Asset Store: may be used in games, not passed on as a file
 /templates/dead-circuit/models/weeper*
 .debug/
+# what blocks were turned into
+.visual/

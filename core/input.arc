@@ -91,7 +91,7 @@ var POLL_SIG = [I, P]
 # ---- the game inside the editor: both programs look at the same piece of memory ----
 # whole numbers at: 0 width, 4 height, 8 paused, 12 steps, 16 events sent, 32 pictures drawn, 36 their width,
 # 40 their height, 44 wants the mouse, 52 last picture shown. Events start at 4096, pictures at 1 MB.
-var share = null
+var share_mem = null
 var share_seen = 0
 var SHARE_W = 2560
 var SHARE_H = 1600
@@ -103,20 +103,20 @@ fn open_share(path) then
     RuntimeError("Could not open shared memory.")
   end
   call(libc, "ftruncate", [I, I, I], [fd, SHARE_BYTES])
-  share = call(libc, "mmap", [P, P, I, I, I, I, I], [null, SHARE_BYTES, 3, 1, fd, 0])
+  share_mem = call(libc, "mmap", [P, P, I, I, I, I, I], [null, SHARE_BYTES, 3, 1, fd, 0])
   call(libc, "close", [I, I], [fd])
 end
 fn share_get(at) then
-  return int_at(offset(share, at))
+  return int_at(offset(share_mem, at))
 end
 fn share_set(at, v) then
-  put_int(offset(share, at), v)
+  put_int(offset(share_mem, at), v)
 end
 fn event_slot(n) then
-  return offset(share, 4096 + (n - to_int(n / 1024) * 1024) * 64)
+  return offset(share_mem, 4096 + (n - to_int(n / 1024) * 1024) * 64)
 end
 fn picture_slot(n) then
-  return offset(share, 1048576 + (n - to_int(n / 2) * 2) * SHARE_W * SHARE_H * 4)
+  return offset(share_mem, 1048576 + (n - to_int(n / 2) * 2) * SHARE_W * SHARE_H * 4)
 end
 fn next_event() then
   if not remote then

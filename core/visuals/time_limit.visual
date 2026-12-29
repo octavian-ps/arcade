@@ -1,0 +1,40 @@
+visual	1
+about	Counts down on the screen. When the time is up the scene starts again.
+var	seconds	number	60	How long there is.
+var	left	number	0	(hidden)
+var	running	bool	true	(hidden)
+node	1	note	0	-120	Put this on any object. The signal add gives more time, for example from a clock to collect.	420	74
+node	2	start	0	0
+node	3	set	240	0	left	seconds
+node	4	update	0	110
+node	5	if	240	110	running
+node	6	show	1190	225		50	17	6
+node	7	clock_words	960	239	left
+node	8	if	720	110	left < 10
+node	9	show_color	960	110	1	0.3	0.2
+node	10	change	480	110	left	0 - dt
+node	11	becomes	0	377	left <= 0
+node	12	set	240	377	running	false
+node	13	say	480	377	The time is up.	2
+node	14	beep	720	377	500	100	0.8	0.5
+node	15	fade	960	377	0	0	0	1	2
+node	16	wait	1200	377	2
+node	17	restart	1440	377
+node	18	signal	0	550	add
+node	19	change	240	550	left	value
+node	20	sound	480	550	coin
+flow	2	0	3
+flow	4	0	5
+flow	5	0	10
+flow	10	0	8
+flow	8	0	9
+flow	8	2	6
+flow	11	0	12
+flow	12	0	13
+flow	13	0	14
+flow	14	0	15
+flow	15	0	16
+flow	16	0	17
+flow	18	0	19
+flow	19	0	20
+wire	7	0	6	0

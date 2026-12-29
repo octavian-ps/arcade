@@ -1,0 +1,35 @@
+visual	1
+about	Moves there and back for ever. Good for lifts and platforms.
+var	along_x	number	0	How far to the side.
+var	along_y	number	4	How far up.
+var	along_z	number	0	How far to the front.
+var	seconds	slider	3	For one way. (0.5 to 20)
+var	pause	slider	1	At both ends. (0 to 10)
+var	from_x	number	0	(hidden)
+var	from_y	number	0	(hidden)
+var	from_z	number	0	(hidden)
+node	1	note	0	-120	Put this on a flat cube. The loop never ends, the Wait blocks give the others their turn.	420	74
+node	2	start	0	0
+node	3	function	0	131	ride	part
+node	4	while	960	0	true
+node	5	set	240	0	from_x	me.x
+node	6	set	480	0	from_y	me.y
+node	7	set	720	0	from_z	me.z
+node	8	call	1200	0	ride	1
+node	9	wait	1440	0	seconds + pause
+node	10	call	1680	0	ride	0
+node	11	wait	1920	0	seconds + pause
+node	12	glide	240	131	me	x	from_x + along_x * part	seconds	smooth
+node	13	glide	480	131	me	y	from_y + along_y * part	seconds	smooth
+node	14	glide	720	131	me	z	from_z + along_z * part	seconds	smooth
+flow	2	0	5
+flow	5	0	6
+flow	6	0	7
+flow	7	0	4
+flow	4	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	11
+flow	3	0	12
+flow	12	0	13
+flow	13	0	14

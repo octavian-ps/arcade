@@ -4,8 +4,8 @@ Fire, rain, magic, explosions: many small pictures that fly, shine and fade.
 
 ## In one minute
 
-1. Open the panel **Particles** and click a ready effect: Fire, Smoke, Explosion, Magic, Rain, Snow, Sparks, Fountain, Fireflies, Leaves, Portal or Dust.
-2. Change something. The first change makes your own copy in the folder Effects.
+1. Press the **+** beside the tabs in the middle, open **Particles** and click a ready effect: Fire, Smoke, Explosion, Magic, Rain, Snow, Sparks, Fountain, Fireflies, Leaves, Portal or Dust.
+2. Change something. The first change makes your own copy in your project.
 3. Press **Put into Scene**. Or drag the file from the Project panel into the Scene.
 
 ## Layers
@@ -26,7 +26,7 @@ In the picture, drag to turn, and use the wheel to come closer. The ball and the
 
 **Over Life** is a curve. The left side is birth, the right side is the end. Drag the points. A click adds one, a right click removes it. The bar of colours works the same way.
 
-For your own picture, choose the picture **Own** and a file from the folder Textures. **Columns** and **Rows** cut a picture with many small ones into a film.
+For your own picture, choose the picture **Own** and a picture of your project. **Columns** and **Rows** cut a picture with many small ones into a film.
 
 ## In a game
 

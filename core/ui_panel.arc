@@ -22,8 +22,7 @@ fn keep_ui() then
   if uie != null then
     var words = ui_file_text(uie)
     if words != uie_saved then
-      system("mkdir -p \"$ENGINE_PROJECT/screens\"")
-      write_text(PROJECT + "/screens/" + uie.name + ".ui", words)
+      write_text(own_file(screen_path(uie.name)), words)
       uie_saved = words
     end
   end
@@ -72,12 +71,11 @@ fn create_screen(name, start) then
   if start != "Empty" then
     ready_screen(s, start)
   end
-  system("mkdir -p \"$ENGINE_PROJECT/screens\"")
-  write_text(PROJECT + "/screens/" + name + ".ui", ui_file_text(s))
+  write_text(screen_path(name), ui_file_text(s))
   if start == "Main Menu" and not exists(screen_path("settings")) then       # its button opens it
     var more = UiScreen()
     ready_screen(more, "Settings")
-    write_text(PROJECT + "/screens/settings.ui", ui_file_text(more))
+    write_text(screen_path("settings"), ui_file_text(more))
   end
   ui_files = []
   refresh_files()

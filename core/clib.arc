@@ -252,6 +252,9 @@ fn write_text(path, s) then
 end
 # all files in a folder with this ending, in alphabetical order
 fn list_files(folder, ending) then
+  return list_kind(folder, ending, "")
+end
+fn list_kind(folder, ending, kind) then      # kind: "folders", "files" or "" for both
   var out = []
   var dir = call(libc, "opendir", [P, S], [folder])
   if dir == null then
@@ -260,7 +263,7 @@ fn list_files(folder, ending) then
   var ent = call(libc, "readdir", [P, P], [dir])
   while ent != null then
     var name = string_at(call(libc, "strdup", [P, P], [offset(ent, 19)]))
-    if name[0] != "." and ends_with(name, ending) then
+    if name[0] != "." and ends_with(name, ending) and (kind == "" or (kind == "folders") == exists(folder + "/" + name + "/.")) then
       append_list(out, name)
       var i = len_of(out) - 1
       while i > 0 then
@@ -277,4 +280,36 @@ fn list_files(folder, ending) then
   end
   call(libc, "closedir", [I, P], [dir])
   return out
+end
+fn last_name(path) then
+  var p = split_string(path, "/")
+  return p[len_of(p) - 1]
+end
+
+# ---- the project: its files may lie in any folder, they are found by their names ----
+var project_files = []           # "enemies/Bat.prefab", folders on their own in project_folders
+var project_folders = []
+fn read_files(project) then
+  project_files = []
+  project_folders = []
+  read_folder(project, "")
+end
+fn read_folder(project, inside) then
+  for f in list_kind(project + "/" + inside, "", "files") then
+    append_list(project_files, inside + f)
+  end
+  for f in list_kind(project + "/" + inside, "", "folders") then
+    if inside != "" or (f != "addons" and f != "build" and f != "pictures") then
+      append_list(project_folders, inside + f)
+      read_folder(project, inside + f + "/")
+    end
+  end
+end
+fn file_named(name) then         # where in the project a file with this name is, or ""
+  for f in project_files then
+    if f == name or ends_with(f, "/" + name) then
+      return f
+    end
+  end
+  return ""
 end

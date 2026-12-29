@@ -354,11 +354,11 @@ expect(sel == guard.id, "a click selects the object under the mouse")
 picture("inspector")
 
 # ---- prefabs, with the mouse ----
-folder = "Prefabs"
+go_folder("prefabs")
 frame()
 picture("project")
 var p = docks[3]
-var left = clamp(floor(p.w * 0.22), 110, 210)
+var left = clamp(floor(p.w * 0.24), 110, 260)
 n = len_of(things)
 drag(p.x + left + 40 + 94 * 3, p.y + TAB_H + 80, docks[1].x + 500, docks[1].y + 330)
 expect(len_of(things) == n + 2 and thing_by_id(sel).prefab == "Tree", "a tree dragged into the scene arrives with its leaves")
@@ -529,6 +529,33 @@ picture("color")
 color_id = ""
 click(i0.x + 160, i0.y + TAB_H + 400, 1)
 let_go()
+# ---- a tidy window: panels behind a plus, long components folded, large groups closed ----
+var layout_was = LAYOUT_FILE
+LAYOUT_FILE = PROJECT + "/.layout_check"
+write_text(LAYOUT_FILE, "300 Hierarchy\n0 Scene Game Script UI\n340 Inspector Commands\n250 Project Console\nknown Visual\n")
+load_layout()
+expect(len_of(docks[1].tabs) == 3 and tab_dock("Visual") == 1 and tab_dock("Script") < 0 and sizes[0] == 300, "an old crowded layout is tidied once, its sizes stay")
+do_action("window Particles")
+load_layout()
+expect(tab_dock("Particles") == 1, "a panel that was opened stays open")
+frame()
+var tx = docks[1].x
+for name in docks[1].tabs then
+  tx = tx + to_int(text_width(f_ui, name)) + 22 + 17 * TAB_PICS + 16 * (name == "Particles")
+end
+click(tx - 12, docks[1].y + 12, 1)
+let_go()
+expect(tab_dock("Particles") < 0, "its cross closes it")
+frame()
+click(tx - to_int(text_width(f_ui, "Particles")) - 38 - 17 * TAB_PICS + 12, docks[1].y + 12, 1)
+expect(menu != null, "the plus offers the other panels")
+if menu != null then
+  expect(len_of(menu[1]) == 5, "all four of them, below their title: " + to_string(len_of(menu[1])))
+end
+menu = null
+let_go()
+LAYOUT_FILE = layout_was
+standard_layout()
 # ---- the component window, colliders and add-ons ----
 sel = find_thing("Player").id
 open_adder("", docks[2].x + 20, 200)
@@ -654,7 +681,7 @@ put_asset("model", "lineman.mesh", [2, 0, 0])
 expect(thing_by_id(sel).parts[0].kind == "animation_player" and len_of(model_of("lineman.mesh").moves) == 5, "an animated model gets an Animation Player")
 do_action("add box")
 thing_by_id(sel).look = "paint.webp"
-folder = "Textures"
+go_folder("textures")
 view_stats = true
 picture("models")
 do_action("from top")

@@ -197,3 +197,39 @@
 151. 83 how-tos with code to copy, each one run in the engine by a test
 152. New pages: How do I ...?, Your first player in code, and When something goes wrong
 153. Fixed: copying an object in `start` could stop the game when the object had not started yet
+
+## Visual Scripting and files
+
+154. Visual Scripting: scripts made of 213 blocks and lines, in a panel of their own. The files end with `.visual`
+155. The engine turns blocks into Arc before the game starts, so they are as fast as code
+156. Loops, functions with inputs, lists, signals, and Wait inside of loops without stopping the game
+157. A search for blocks in your own words, which knows what fits to the line you are drawing
+158. Every value of every component has a block to read it and one to change it
+159. Your own blocks, written in Arc: every function in a file is one
+160. Formulas in every field, and `{points}` in every text
+161. 14 ready visual scripts, from a sliding door to a boss
+162. Errors lead to the block that caused them, while building and while playing
+163. Show as Arc Code, and Make an Arc Script of It
+164. Blocks can be copied between scripts and projects, and from the manual
+165. The Project panel is a file manager: your own folders inside each other, moving with the mouse, several files at once, search, trash
+166. No more prescribed folders. Files are found by their names, wherever they are. Old projects work as before
+167. Files that others use can be renamed: scenes and visual scripts follow
+168. A template, Block Quest: a small adventure without a line of code
+169. The manual has a chapter Visual Scripting, 68 solutions made of blocks to copy, and a list of all blocks. Each one is run by a test
+170. New commands for scripts, such as `shared`, `nearest`, `walk_towards`, `spawn_ahead`, `shuffled` and `sorted`
+171. Fixed: the explanation of an error could itself break at an empty list
+172. Fixed: Change Shared Value stopped a game that was played inside the editor
+
+## One file and a tidy window
+
+173. Build Game makes one `.arc` file out of a whole project: scripts, blocks, scenes, pictures, sounds and the engine. It needs only Arc, also the original one, and starts in a third of a second
+174. Such a game keeps what the player saves in a folder of its own, also when a newer version is played
+175. Build Game with Arc makes the folder from before, for players without Arc
+176. The editor begins with seven panels instead of thirteen. The others are behind a + beside the tabs, and have a cross to close them. An old layout is tidied once, its sizes stay
+177. One row at the top instead of two
+178. The switches above the scene are in one menu, View
+179. Long components show their first values and the changed ones, the rest is behind "more"
+180. The dark theme has clear steps instead of one grey: lists lie low, cards and buttons stand out
+181. Lights, cameras, physics, scripts and sounds have a colour of their own, the same one everywhere
+182. Large groups in the Hierarchy begin closed, and open when something in them is chosen
+183. Block Quest is sorted into groups

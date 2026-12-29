@@ -23,7 +23,7 @@ An object can have several colliders, each with its own centre. That is how you 
 
 ## See and change them
 
-The collider of the selected object appears as green lines. A trigger is drawn in another colour. The button with the eye at the top of the scene shows the colliders of all objects at once.
+The collider of the selected object appears as green lines. A trigger is drawn in another colour. **All Colliders** in the menu **View** at the top right of the scene shows the colliders of all objects at once.
 
 Press **Edit Shape** in the collider and pull the small squares in the scene. Only the side you pull moves.
 

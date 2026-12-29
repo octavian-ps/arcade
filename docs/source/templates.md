@@ -1,8 +1,18 @@
-Ten projects to start from. Each one is a copy: take it apart, nothing can break.
+Twelve projects to start from. Each one is a copy: take it apart, nothing can break.
 
 ## Empty
 
 A floor, a sun and a camera.
+
+## Block Quest
+
+![Block Quest](block-quest.webp)
+
+A small adventure without a single line of code. A key would open the tower, the shop has one, and coins lie around the village. A giant waits at the top.
+
+- **Keys:** WASD, mouse, Space to jump, left button to throw balls, E to talk, buy and open.
+- **Look at:** `old_man` talks and knows how far you are. `boss` shows what blocks can do: a loop with Wait, chance, functions and a life bar. `quest` decides who has won. The folders are called Hero, Village, Tower and Rules, because that is how this game is sorted.
+- **Try this:** open `shop` and make the key cheaper, or give the giant one more attack.
 
 ## Dead Circuit
 

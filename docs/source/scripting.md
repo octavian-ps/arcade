@@ -1,8 +1,8 @@
-Everything a script can do in a game. If the language itself is new to you, begin with [The Arc language](arc-language.html).
+Everything a script written in Arc can do in a game. If the language itself is new to you, begin with [The Arc language](arc-language.html). If you would rather not write code, see [Visual Scripting](visual-scripting.html): blocks can do the same.
 
 ## How a script is built
 
-A script is a class in the `scripts` folder. The file name is the class name in small letters with `_`: the file `red_door.arc` holds `class RedDoor`.
+A script is a class in an `.arc` file, in any folder of your project. A file with functions and no class is something else: [your own blocks](visual-scripting.html#own-blocks-in-arc). The file name is the class name in small letters with `_`: the file `red_door.arc` holds `class RedDoor`.
 
 ```script
 # Opens when the player comes close.
@@ -255,6 +255,31 @@ The ways are made from colliders that do not move, up to 8 metres around the out
 
 The bag is kept when the scene changes. `bag = []` empties it.
 
+## Short ways {#short-ways}
+
+find: helper utility nearest shuffle sort walk towards shared list first entry
+
+Visual Scripting uses these commands, and they are just as handy in code. In them, the first entry of a list is number 1.
+
+| Command | What it does |
+| `share("score", 5)`, `shared("score", 0)` | a value that all scripts and scenes know. The second number is what it is before anyone set it |
+| `nearest("Enemy", me)` | the closest object with this name, or `null` |
+| `walk_towards(me, goal, 3, 1.5, dt)` | straight to an object: speed, and how near. True when it is there |
+| `hunt_towards(me, goal, 3, 1.5, dt)` | the same, around walls |
+| `face_object(me, goal, 180 * dt)` | turns towards an object, at most so many degrees |
+| `angle_to(me, goal)` | the angle at which it would look there |
+| `spawn_ahead("Ball", me, 1, 20)` | creates a prefab in front of an object and lets it fly |
+| `push_away(other, me, 8)` | away from me, a little upwards |
+| `sees(me, other)` | is no wall between them |
+| `usable(me, 2.5)` | like `can_use`, also right for a camera behind the player |
+| `random_whole(1, 6)` | like dice |
+| `smaller(a, b)`, `larger(a, b)`, `remainder(7, 2)` | small calculations |
+| `mixed(a, b, 0.5)`, `wave(1, 0, 3)` | between two numbers, swinging between two numbers |
+| `rounded(1.5, "up")` | also `"down"` and `"nearest"` |
+| `entry_in(list, 1)`, `put_entry(list, 1, x)`, `take_out(list, 1)` | read, change and remove an entry |
+| `random_of(list)`, `shuffled(list)`, `sorted(list)`, `sum_of(list)`, `place_of(list, x)` | what one needs lists for |
+| `words_of(x)`, `list_words(list, ", ")` | anything as a text |
+
 ## Later and slowly
 
 | Command | What it does |
@@ -272,7 +297,7 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 | `show_bar(3, 93, 24, 2, 0.5)` | a bar: x, y, width, height, and how full from 0 to 1 |
 | `show_color(1, 0.5, 0)` | colour of what follows |
 | `say("Who is there?", 3)` | a line at the bottom for 3 seconds. Call it once |
-| `show_picture("map.png", 50, 50, 40, 30)` | a file from `textures`: middle x and y, width and height |
+| `show_picture("map.png", 50, 50, 40, 30)` | a picture of the project: middle x and y, width and height |
 | `show_shade(0, 0, 0, 0.5)` | darkens everything behind what is shown after it |
 | `on_view(x, y, z)` | where a point of the world is on the screen, or `null` |
 
@@ -301,7 +326,7 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 
 | Command | What it does |
 | `sound("coin")` | a built-in sound: coin, jump, hurt, shot, boom, click, win, lose, laser, power, step, door |
-| `sound("bark.wav")` | a file from the `sounds` folder |
+| `sound("bark.wav")` | a sound of the project |
 | `sound_at("bark.wav", x, y, z, 1, 20)` | from a place in the world: loudness, and how far it reaches |
 | `loop_at("hum.wav", x, y, z, 1, 12)` | the same, again and again. Gives back a voice |
 | `voice_volume(v, 0.5)` | changes a voice while it plays. Also `voice_pitch`, `voice_place`, `voice_stop` |

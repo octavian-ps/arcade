@@ -47,6 +47,20 @@ XDG_CONFIG_HOME="$tmp/cfg6" ENGINE_PROJECT="$tmp/o" timeout 90 arc/arc -n core/c
 ( cp -r templates/crystal-hills "$tmp/k"; cp core/check_hills.arc "$tmp/k/scripts/checkhills.arc"
   for f in "$tmp"/k/*.scene; do printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckhills;1\n' >> "$f"; done
   TEST_FRAMES=5000 timeout 100 ./play.sh "$tmp/k" ) > "$tmp/3 hills" 2>&1 &
+# Visual Scripting: the panel and the file manager, what blocks do in a game, and a robot that plays the template Block Quest
+cp -r core/check_visual "$tmp/v"; mkdir "$tmp/bin" "$tmp/trash"
+printf '#!/bin/sh\n# instead of the real trash\nmv -- "$3" "%s/trash/$$"\n' "$tmp" > "$tmp/bin/gio"; chmod +x "$tmp/bin/gio"
+PATH="$tmp/bin:$PATH" XDG_CONFIG_HOME="$tmp/cfg8" ENGINE_PROJECT="$tmp/v" timeout 90 arc/arc -n core/check_blocks.arc > "$tmp/1 blocks" 2>&1 &
+( cp -r core/check_visual "$tmp/u"
+  TEST_FRAMES=300 TEST_SHOT="$tmp/u.ppm" timeout 60 ./play.sh "$tmp/u" ) > "$tmp/3 visual" 2>&1 &
+( cp -r templates/block-quest "$tmp/q"; cp core/check_quest.arc "$tmp/q/checkquest.arc"
+  printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckquest;1\n' >> "$tmp/q/main.scene"
+  TEST_FRAMES=6000 timeout 100 ./play.sh "$tmp/q" ) > "$tmp/3 quest" 2>&1 &
+# the same robot in a game built into one .arc file, started from another folder after the project is gone
+( cp -r templates/block-quest "$tmp/z"; cp core/check_quest.arc "$tmp/z/checkquest.arc"; mkdir "$tmp/away"
+  printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckquest;1\n' >> "$tmp/z/main.scene"
+  BUILD_NAME="A Game" tools/export_game.sh "$tmp/z" "$tmp/away/A Game.arc"; rm -r "$tmp/z"; cd "$tmp/away"
+  env -u ENGINE_ROOT -u ENGINE_PROJECT XDG_DATA_HOME="$tmp/data" TEST_FRAMES=6000 timeout 100 "$ENGINE_ROOT/arc/arc" -n "A Game.arc" ) > "$tmp/3 one file" 2>&1 &
 # a robot plays the horror game to the end
 ( LIMIT=90 tools/dead_circuit/test.sh win "$tmp" ) > "$tmp/3 horror" 2>&1 &
 ( LIMIT=60 tools/dead_circuit/test.sh weep "$tmp" ) > "$tmp/3 weeper" 2>&1 &
@@ -65,6 +79,10 @@ grep -q "all checks passed" "$tmp/1 looks" || { bad=1; cat "$tmp/1 looks"; }
 grep -q "all checks passed" "$tmp/1 light" || { bad=1; cat "$tmp/1 light"; }
 grep -q "all checks passed" "$tmp/1 timeline" || { bad=1; cat "$tmp/1 timeline"; }
 grep -q "all checks passed" "$tmp/1 worlds" || { bad=1; cat "$tmp/1 worlds"; }
+grep -q "all checks passed" "$tmp/1 blocks" || { bad=1; cat "$tmp/1 blocks"; }
+grep -q "all blocks work" "$tmp/3 visual" || { bad=1; cat "$tmp/3 visual"; }
+{ grep -q "^QUEST done" "$tmp/3 quest" && ! grep -q "FAILED" "$tmp/3 quest"; } || { bad=1; cat "$tmp/3 quest"; }
+{ grep -q "^QUEST done" "$tmp/3 one file" && ! grep -q "FAILED" "$tmp/3 one file"; } || { bad=1; cat "$tmp/3 one file"; }
 grep -q "everything plays" "$tmp/3 play" || { bad=1; cat "$tmp/3 play"; }
 { grep -q "^HILLS done" "$tmp/3 hills" && ! grep -q "FAILED" "$tmp/3 hills"; } || { bad=1; cat "$tmp/3 hills"; }
 grep -q "all animations work" "$tmp/3 motion" || { bad=1; cat "$tmp/3 motion"; }

@@ -1,0 +1,103 @@
+visual	1
+about	A big enemy with a plan: it hunts, charges, jumps, and gets wilder the weaker it is.
+var	life	number	300	How much it can take.
+var	speed	slider	4	(1 to 15)
+var	awake_at	slider	14	It wakes up when the player is so near. (2 to 60)
+var	full	number	1	(hidden)
+var	wild	number	1	(hidden)
+var	plan	words	sleep	(hidden)
+node	1	note	0	-120	Put this on a large object with a Physics Body. It uses functions, a loop with Wait, chance and a life bar. Send it the signal hurt to hit it.	420	74
+node	2	start	0	0
+node	3	wait_until	480	0	distance(me, find("Player")) < awake_at
+node	4	while	1440	0	life > 0
+node	5	set	240	0	full	life
+node	6	say	720	0	Who dares to wake me?	2
+node	7	shake	960	0	0.6
+node	8	wait	1200	0	1.5
+node	9	random_way	1920	0
+node	10	set	1680	0	wild	1.6 - 0.6 * life / full
+node	11	during	2400	0	3
+node	12	set	2160	0	plan	hunt
+node	13	hunt	2640	0	me	Player	speed * wild	1.8
+node	14	wait	2640	157	0.7 / wild
+node	15	set	2160	251	plan	charge
+node	16	face	2400	251	me	Player
+node	17	call	2640	251	flash	1	0.1	0.1
+node	18	wait	2880	251	0.6
+node	19	push_ahead	3120	251	me	14 * wild
+node	20	wait	3360	251	0.9
+node	21	set	2160	408	plan	jump
+node	22	call	2400	408	flash	0.2	0.5	1
+node	23	wait	2640	408	0.4
+node	24	jump	2880	408	me	11
+node	25	lands	0	581
+node	26	if	240	581	plan == "jump"
+node	27	explode	480	581	me.x	me.y - 1	me.z	6	6
+node	28	shake	720	581	0.8
+node	29	burst	960	581	me.x	me.y - 1	me.z	40	7	0.7	0.6	0.5
+node	30	function	0	817	flash	red, green, blue
+node	31	set_color	960	817	me	0.6	0.6	0.6
+node	32	set_color	240	817	me	red	green	blue
+node	33	beep	480	817	150	400	0.4	0.6
+node	34	wait	720	817	0.5
+node	35	signal	0	990	hurt
+node	36	if	720	990	life <= 0
+node	37	change	240	990	life	0 - value
+node	38	call	480	990	flash	1	1	1
+node	39	effect	960	990	explosion	me.x	me.y	me.z
+node	40	shared_change	1200	990	score	100
+node	41	say	1440	990	It is over.	3
+node	42	remove	1680	990	me
+node	43	near	0	1163	Player	2.2
+node	44	pause_between	240	1163	1
+node	45	hurt	480	1163	Player	20
+node	46	push_away	720	1163	Player	me	9
+node	47	update	0	1315
+node	48	if	240	1315	plan != "sleep"
+node	49	show_color	480	1315	0.9	0.2	0.2
+node	50	show_bar	720	1315	30	6	40	2	life / full
+flow	2	0	5
+flow	5	0	3
+flow	3	0	6
+flow	6	0	7
+flow	7	0	8
+flow	8	0	4
+flow	4	0	10
+flow	10	0	9
+flow	9	0	12
+flow	12	0	11
+flow	11	0	13
+flow	11	1	14
+flow	9	1	15
+flow	15	0	16
+flow	16	0	17
+flow	17	0	18
+flow	18	0	19
+flow	19	0	20
+flow	20	0	14
+flow	9	2	21
+flow	21	0	22
+flow	22	0	23
+flow	23	0	24
+flow	24	0	14
+flow	25	0	26
+flow	26	0	27
+flow	27	0	28
+flow	28	0	29
+flow	30	0	32
+flow	32	0	33
+flow	33	0	34
+flow	34	0	31
+flow	35	0	37
+flow	37	0	38
+flow	38	0	36
+flow	36	0	39
+flow	39	0	40
+flow	40	0	41
+flow	41	0	42
+flow	43	0	44
+flow	44	0	45
+flow	45	0	46
+flow	47	0	48
+flow	48	0	49
+flow	49	0	50

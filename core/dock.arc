@@ -11,23 +11,24 @@ class Dock
 end
 var docks = [Dock(), Dock(), Dock(), Dock()]     # left, center, right, bottom
 var sizes = [270, 0, 320, 270]                   # width of left, -, width of right, height of bottom
-var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings", "Animation", "Animator", "Lighting", "Particles", "UI"]
-var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear", "film", "states", "light", "burst", "screen"]
+var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings", "Animation", "Animator", "Lighting", "Particles", "UI", "Visual"]
+var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear", "film", "states", "light", "burst", "screen", "visual"]
+var TAB_HOME = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 3, 1, 2, 1, 1, 1]      # the dock where each one opens
+var ALWAYS = ["Hierarchy", "Scene", "Game", "Visual", "Inspector", "Project", "Console"]      # the others have a cross to close them
 var active_tab = "Scene"        # the panel that was clicked last gets the keyboard
 var maximized = -1
 var gap_drag = -1
 var LAYOUT_FILE = ROOT + "/.layout"
-var MENU_H = 24
-var BAR_H = 36
+var MENU_H = 38                 # the only row at the top: menus, play, and what is open
 var STATUS_H = 22
 var TAB_H = 25
 var TAB_PICS = 1
 
 fn standard_layout() then
   docks[0].tabs = ["Hierarchy"]
-  docks[1].tabs = ["Scene", "Game", "Script", "Particles", "UI"]
-  docks[2].tabs = ["Inspector", "Commands", "Lighting"]
-  docks[3].tabs = ["Project", "Console", "Animation", "Add-ons"]
+  docks[1].tabs = ["Scene", "Game", "Visual"]
+  docks[2].tabs = ["Inspector"]
+  docks[3].tabs = ["Project", "Console"]
   sizes = [270, 0, 320, 270]
   maximized = -1
   for d in docks then
@@ -43,12 +44,21 @@ fn save_layout() then
     end
     s = s + "\n"
   end
-  write_text(LAYOUT_FILE, s + "known Animation\nknown Lighting\nknown Particles\nknown UI\n")
+  write_text(LAYOUT_FILE, s + "known Animation\nknown Lighting\nknown Particles\nknown UI\nknown Visual\nknown Tidy\n")
 end
 fn load_layout() then
   standard_layout()
   var rows = split_string(read_text(LAYOUT_FILE), "\n")
   if len_of(rows) < 4 then
+    return 0
+  end
+  if not contains(rows, "known Tidy") then         # from when every panel was open at once: only the sizes stay
+    for i in range(0, 4) then
+      var size = split_string(rows[i], " ")[0]
+      if is_whole(size) then
+        sizes[i] = to_int(size)
+      end
+    end
     return 0
   end
   var seen = []
@@ -67,12 +77,6 @@ fn load_layout() then
   end
   if not contains(seen, "Scene") then
     standard_layout()
-  else                                   # a layout from before there were these panels
-    for p in [["Animation", 3], ["Lighting", 2], ["Particles", 1], ["UI", 1]] then
-      if not contains(rows, "known " + p[0]) and not contains(seen, p[0]) then
-        append_list(docks[p[1]].tabs, p[0])
-      end
-    end
   end
 end
 fn is_whole(s) then
@@ -103,7 +107,7 @@ end
 fn show_tab(name) then
   var i = tab_dock(name)
   if i < 0 then
-    i = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 3, 1, 2, 1, 1][tab_index_of_all(name)]
+    i = TAB_HOME[tab_index_of_all(name)]
     append_list(docks[i].tabs, name)
   end
   docks[i].at = tab_index(docks[i], name)
@@ -147,7 +151,7 @@ fn is_shown(name) then
   return docks[i].tabs[docks[i].at] == name and docks[i].w > 0
 end
 fn place_docks() then
-  var top = MENU_H + BAR_H
+  var top = MENU_H
   var high = ui_h - top - STATUS_H
   if maximized >= 0 then
     for i in range(0, 4) then
@@ -237,18 +241,19 @@ end
 fn dock_frame(i) then
   var d = docks[i]
   fill(C_STRIP, d.x, d.y, d.w, TAB_H)
-  fill(C_PANEL, d.x, d.y + TAB_H, d.w, d.h - TAB_H)
+  fill([C_PANEL, C_LIST][i == 0 or i == 3], d.x, d.y + TAB_H, d.w, d.h - TAB_H)
   if over(d.x, d.y, d.w, d.h) and (clicked[1] or clicked[3]) then
     active_tab = d.tabs[d.at]
   end
   var x = d.x
   for k in range(0, len_of(d.tabs)) then
     var name = d.tabs[k]
-    var w = to_int(text_width(f_ui, name)) + 21 + 17 * TAB_PICS
+    var extra = not contains(ALWAYS, name)
+    var w = to_int(text_width(f_ui, name)) + 21 + 17 * TAB_PICS + 16 * extra
     var c = C_DIM
     if k == d.at then
-      fill(C_PANEL, x, d.y, w, TAB_H)
-      c = C_TEXT
+      fill([C_PANEL, C_LIST][i == 0 or i == 3], x, d.y, w, TAB_H)
+      c = C_WHITE
       if active_tab == name then
         fill(C_ACCENT, x, d.y, w, 2)
       end
@@ -259,6 +264,20 @@ fn dock_frame(i) then
       icon(TAB_ICONS[tab_index_of_all(name)], x + 8, d.y + TAB_H - 19, 14, c)
     end
     label(name, x + 10 + 17 * TAB_PICS, d.y + TAB_H - 8, c)
+    if extra then
+      var cross = over(x + w - 20, d.y + 4, 16, TAB_H - 8)
+      icon("close", x + w - 18, d.y + TAB_H - 18, 12, [C_DIM, C_WHITE][cross])
+      if cross and clicked[1] then
+        close_tab(name)
+        save_layout()
+        clicked[1] = 0
+        if len_of(d.tabs) == 0 then
+          place_docks()
+          return ["", 0, 0, 0, 0]
+        end
+        break
+      end
+    end
     if over(x, d.y, w, TAB_H) then
       if clicked[1] then
         d.at = k
@@ -277,6 +296,18 @@ fn dock_frame(i) then
       end
     end
     x = x + w + 1
+  end
+  # the panels of this place that are not open
+  var more = [["", "Open a panel"]]
+  for k in range(0, len_of(ALL_TABS)) then
+    if TAB_HOME[k] == i and tab_dock(ALL_TABS[k]) < 0 and ALL_TABS[k] != "Viewer" and ALL_TABS[k] != "Settings" then
+      append_list(more, ["window " + ALL_TABS[k], ALL_TABS[k]])
+    end
+  end
+  if len_of(more) > 1 and x < d.x + d.w - 50 then
+    if icon_button("plus", x + 3, d.y + 3, 20, 19, false, "Open another panel") then
+      open_menu("action", more, x + 3, d.y + TAB_H, 140)
+    end
   end
   if icon_button("dots", d.x + d.w - 22, d.y + 3, 18, 19, false, "") then
     open_menu("action", [["maximize " + to_string(i), "Maximize"], ["close " + d.tabs[d.at], "Close Tab"], ["-", ""], ["reset layout", "Reset Layout"]], mouse_x - 110, d.y + TAB_H, 120)

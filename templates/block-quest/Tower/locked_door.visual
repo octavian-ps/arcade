@@ -1,0 +1,26 @@
+visual	1
+about	Opens only for someone who has the key.
+var	key_name	words	Key	What has to be in the bag.
+var	open	bool	false	(hidden)
+node	1	note	0	-120	Put this on a door. Put a key into the bag with the block Put Into the Bag, for example when a key is touched.	420	74
+node	2	used	0	0	e	2.5	Press E
+node	3	if	240	0	not open
+node	4	take	480	0	{key_name}	1
+node	5	set	720	0	open	true
+node	6	sound_at	960	0	door	me	1	20
+node	7	glide	1200	0	me	y	me.y + 3	1	smooth
+node	8	say	1440	0	It opens.	2
+node	9	say	720	157	Locked. You need: {key_name}	2
+node	10	glide	960	157	me	rz	2	0.08	smooth
+node	11	wait	1200	157	0.1
+node	12	glide	1440	157	me	rz	0	0.08	smooth
+flow	2	0	3
+flow	3	0	4
+flow	4	0	5
+flow	5	0	6
+flow	6	0	7
+flow	7	0	8
+flow	4	1	9
+flow	9	0	10
+flow	10	0	11
+flow	11	0	12

@@ -10,7 +10,7 @@ Blender must be installed for this. `.obj` and `.mesh` files work without it.
 
 1. In Arcade, choose **Assets** and **Blender Add-on**. A folder opens.
 2. In Blender, choose **Edit**, **Preferences**, **Add-ons**, **Install from Disk**, and pick `arcade_export.py` from that folder.
-3. Select your objects, then choose **File**, **Export**, **Arcade Model**. Save into the `models` folder of your project.
+3. Select your objects, then choose **File**, **Export**, **Arcade Model**. Save into the folder of your project.
 
 The selected objects become one model. A second export over the same file replaces it.
 

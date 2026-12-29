@@ -6,6 +6,10 @@ import "./settings.arc"
 var LOOKS = ["plain", "metal", "wood", "stone", "grass", "checks", "brick", "concrete", "rust", "tiles", "water", "marble", "glass"]
 var ROOT = getenv("ENGINE_ROOT")         # where the engine lives
 var PROJECT = getenv("ENGINE_PROJECT")   # where the open project lives
+var SAVES = getenv("ENGINE_SAVES")       # what the player keeps. A built game has a folder of its own for it
+if SAVES == "" then
+  SAVES = PROJECT
+end
 
 class Thing
   var id = 0
@@ -499,10 +503,20 @@ fn scene_from(text, ids) then
 end
 
 # ---- prefabs: a thing with its children, saved to be used again and again ----
-# A file of the project, or else the one an add-on brings along.
+# A file of the project in whatever folder it lies, or else the one an add-on brings along.
+# A name nobody has yet leads to the folder that is open in the Project panel: new files are written there.
+var new_folder = ""              # "" or "enemies/"
 fn asset_file(folder, name) then
-  var own = PROJECT + "/" + folder + "/" + name
+  var own = PROJECT + "/" + [folder + "/", ""][folder == ""] + name
   if not exists(own) then
+    if len_of(project_files) == 0 then
+      read_files(PROJECT)
+    end
+    var at = file_named(name)
+    if at != "" and exists(PROJECT + "/" + at) then
+      return PROJECT + "/" + at
+    end
+    own = PROJECT + "/" + new_folder + name
     for a in list_files(PROJECT + "/addons", "") then
       var path = PROJECT + "/addons/" + a + "/" + folder + "/" + name
       if exists(path) and not exists(PROJECT + "/addons/" + a + "/.off") then
@@ -511,6 +525,16 @@ fn asset_file(folder, name) then
     end
   end
   return own
+end
+# Where changes to this file go: those of an add-on and of the engine stay as they are, the project gets its own.
+fn own_file(path) then
+  if find_in(path, PROJECT + "/") == 0 and find_in(path, PROJECT + "/addons/") < 0 then
+    return path
+  end
+  return PROJECT + "/" + new_folder + last_name(path)
+end
+fn scene_path(name) then
+  return asset_file("", name + ".scene")
 end
 fn prefab_path(name) then
   return asset_file("prefabs", name + ".prefab")

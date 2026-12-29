@@ -1,0 +1,12 @@
+visual	1
+about	Throws a ball with every click of the mouse.
+var	ball	prefab	Ball	What it throws.
+var	power	slider	20	How fast. (5 to 60)
+node	1	note	0	-120	The hero wears this. Not More Often Than keeps the player from throwing too fast.	420	74
+node	2	mouse_down	0	0	mouse1
+node	3	pause_between	240	0	0.3
+node	4	spawn_ahead	480	0	ball	me	1.1	power
+node	5	beep	720	0	300	700	0.1	0.4
+flow	2	0	3
+flow	3	0	4
+flow	4	0	5

@@ -107,7 +107,7 @@ naming = ""
 focus = ""
 frame()
 box = find_thing("Lid")
-expect(exists(PROJECT + "/animations/lid_open.anim") and part_of(box, "animation") != null, "a new clip gives the object an Animation")
+expect(exists(PROJECT + "/lid_open.anim") and part_of(box, "animation") != null, "a new clip gives the object an Animation")
 expect(value_of(part_of(box, "animation"), "clip", "") == "lid_open" and anim != null, "and that plays the clip")
 expect(contains(clips, "lid_open.anim"), "the clip is in the project")
 
@@ -167,10 +167,10 @@ end
 drag(tl_x(1.0), line_y, tl_x(0.8), line_y)
 var last = anim.tracks[tx].keys[len_of(anim.tracks[tx].keys) - 1]
 expect(near(last[0], 0.8) and last[5], "a key is dragged to another moment: " + num(last[0]))
-expect(find_in(read_text(PROJECT + "/animations/lid_open.anim"), "0.8") >= 0, "and is written at once")
+expect(find_in(read_text(PROJECT + "/lid_open.anim"), "0.8") >= 0, "and is written at once")
 do_action("undo")
 expect(near(anim.tracks[tx].keys[len_of(anim.tracks[tx].keys) - 1][0], 1), "undo takes it back")
-expect(find_in(read_text(PROJECT + "/animations/lid_open.anim"), "0.8") < 0, "in the file as well")
+expect(find_in(read_text(PROJECT + "/lid_open.anim"), "0.8") < 0, "in the file as well")
 do_action("redo")
 expect(near(anim.tracks[tx].keys[len_of(anim.tracks[tx].keys) - 1][0], 0.8), "redo brings it back")
 # choose, copy, paste, delete
@@ -338,7 +338,7 @@ frame()
 drag(b[0], b[1], b[0] + 60, b[1] + 24)
 expect(plan.states[1][3] > 340, "states are dragged around")
 var plan_words = states_text(plan)
-expect(read_text(PROJECT + "/animations/lid_states.states") == plan_words, "all of it is in the file")
+expect(read_text(PROJECT + "/lid_states.states") == plan_words, "all of it is in the file")
 expect(states_text(states_from("lid_states", plan_words)) == plan_words, "and survives loading")
 var arrow = way_line(plan.ways[0])
 click((arrow[0] + arrow[2]) / 2, (arrow[1] + arrow[3]) / 2)
@@ -355,12 +355,12 @@ do_action("undo")
 expect(len_of(plan.states) == 2 and len_of(plan.ways) == 1, "undo brings both back")
 
 # ---- files ----
-folder = "Animations"
+go_folder("")
 do_action("window Project")
 picture("files")
 rename_asset(["clip", "lamp_blink", "lamp_blink"], "lamp_flash")
-expect(exists(PROJECT + "/animations/lamp_flash.anim") and not exists(PROJECT + "/animations/lamp_blink.anim"), "clips can be renamed")
-expect(find_in(read_text(PROJECT + "/animations/lid_states.states"), "lamp_flash") >= 0, "Animators follow the new name")
+expect(exists(PROJECT + "/lamp_flash.anim") and not exists(PROJECT + "/lamp_blink.anim"), "clips can be renamed")
+expect(find_in(read_text(PROJECT + "/lid_states.states"), "lamp_flash") >= 0, "Animators follow the new name")
 expect(value_of(part_of(find_thing("Lamp"), "animation"), "clip", "") == "lamp_flash", "objects too")
 save_all()
 open_scene_file("main")

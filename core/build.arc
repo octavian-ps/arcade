@@ -1,5 +1,6 @@
 # Writes the small start file that ties a project's scripts to the engine.
 import "./clib.arc"
+import "./visual.arc"
 
 # The name after the word "class" in a script, or "" if there is none.
 fn class_name(code) then
@@ -15,8 +16,9 @@ fn class_name(code) then
 end
 # The variables of a script's class that the inspector can show: [name, kind, value, tip, options]
 # The comment behind a variable becomes its tip. A note in brackets at the end chooses the field:
+#   (hidden) keeps it out of the Inspector
 #   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)
-var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture"]
+var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture", "color"]
 fn class_vars(code) then
   var out = []
   var inside = false
@@ -73,6 +75,8 @@ fn class_vars(code) then
           elif len_of(range2) == 2 and is_number(range2[0]) then
             kind = "slider"
             options = [to_float(range2[0]), to_float(range2[1])]
+          elif note == "hidden" then
+            kind = ""
           else
             known = false
           end
@@ -107,6 +111,7 @@ class Entry
   var icon = "script"
   var about = ""
   var path = ""
+  var source = ""                # the .visual file it was made from
   var from = ""                  # "", "project" or the name of an add-on
   var vars = []
   var needs = []                 # components that come along
@@ -139,6 +144,11 @@ fn read_entry(path, file, from) then
   e.path = path + "/" + file
   e.from = from
   var code = read_text(e.path)
+  if has_functions(code) then
+    if class_name(code) == "" then
+      return null
+    end
+  end
   e.vars = class_vars(code)
   var first = true
   var about = []
@@ -189,16 +199,83 @@ fn good_copy(path, code) then      # writes it, and asks Arc if it can read it
 end
 fn load_catalog(root, project) then
   catalog = []
-  add_entries(project + "/scripts", "project")
-  for name in addon_folders(project) then
-    add_entries(project + "/addons/" + name + "/components", name)
+  load_blocks(root + "/core/blocks.txt")
+  own_blocks = []
+  own_files = []
+  if project != "" then
+    read_files(project)
+    for f in project_files then
+      if ends_with(f, ".arc") then
+        add_entry(cut(project + "/" + f, 0, len_of(project + "/" + f) - len_of(last_name(f)) - 1), last_name(f), "project")
+      end
+    end
+    for name in addon_folders(project) then
+      add_entries(project + "/addons/" + name + "/components", name)
+    end
   end
   add_entries(root + "/core/components", "")
+  # the visual scripts come last, because their blocks speak about all the others, and about each other
+  var made = []
+  for f in project_files then
+    if ends_with(f, ".visual") and project != "" then
+      append_list(made, visual_entry(project + "/" + f))
+    end
+  end
+  for e in catalog then
+    var twice = false
+    for m in made then
+      twice = twice or m.kind == e.kind
+    end
+    if not twice then
+      append_list(made, e)
+    end
+  end
+  catalog = made
+  var known = ""                  # when the blocks of others change, everything is translated again
+  for o in own_blocks then
+    known = known + o.id + o.kind + to_string(len_of(o.ins)) + " "
+  end
+  if known != blocks_known then
+    visual_shelf = []
+    blocks_known = known
+  end
+  for e in catalog then
+    if e.source != "" then
+      make_visual(project, e.source)
+    end
+  end
+end
+var blocks_known = ""
+fn visual_entry(path) then
+  var e = Entry()
+  var v = visual_from("", read_text(path))
+  e.kind = cut(last_name(path), 0, len_of(last_name(path)) - 7)
+  e.title = nice_name(e.kind)
+  e.icon = "visual"
+  e.about = v.about
+  e.from = "project"
+  e.source = path
+  e.path = getenv("ENGINE_PROJECT") + "/.visual/" + e.kind + ".arc"
+  var head = ["class V"]
+  for a in v.vars then
+    append_list(head, vis_declare(a))
+  end
+  e.vars = class_vars(join(head, "\n"))
+  return e
 end
 fn add_entries(path, from) then
   for file in list_files(path, ".arc") then
+    add_entry(path, file, from)
+  end
+end
+var own_files = []               # files with functions instead of a class: they bring blocks for Visual Scripting
+fn add_entry(path, file, from) then
+  if entry_of(cut(file, 0, len_of(file) - 4)) == null then       # the project's own file wins over one with the same name
     var e = read_entry(path, file, from)
-    if entry_of(e.kind) == null then       # the project's own file wins over one with the same name
+    if e == null then
+      append_list(own_files, path + "/" + file)
+      read_own_blocks(path + "/" + file, nice_name(cut(file, 0, len_of(file) - 4)))
+    else
       append_list(catalog, e)
     end
   end
@@ -226,6 +303,13 @@ fn build_project(root, project, scene) then
   var fields = ""
   load_catalog(root, project)
   left_out = []
+  for f in own_files then
+    if good_copy(project + "/.debug/own_" + last_name(f), read_text(f)) then
+      imports = imports + "import \"" + f + "\"\n"
+    else
+      append_list(left_out, last_name(f) + " is left out. It needs functions with a comment above, for own blocks, or a class at the start of a line: class Player ... end")
+    end
+  end
   for e in catalog then
     var code = read_text(e.path)
     var cls = class_name(code)

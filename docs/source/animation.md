@@ -1,11 +1,11 @@
 Move, turn, grow, colour and switch anything over time. You record it by hand, or take one of the ready moves.
 
-![A walking robot in the Animation panel](animation.webp)
+![The robot of Motion Workshop in the Animation panel](animation.webp)
 
 ## Your first animation
 
 1. Select an object.
-2. Open the panel **Animation** at the bottom and choose **Create Clip**. Give it a name.
+2. Press the **+** beside the tabs at the bottom, open **Animation** and choose **Create Clip**. Give it a name.
 3. Press the red record button.
 4. Click on 1 second in the ruler, then move or turn the object in the Scene. A key appears.
 5. Press Space to watch it. Press the red button again when you are done.

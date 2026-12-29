@@ -197,10 +197,11 @@ fn import_with_blender(path, name) then
     complain("Wait until " + importing + " is ready.")
     return 0
   end
+  set_env("IMPORT_TO", "./" + new_folder)
   set_env("BLENDER", setting("blender_path"))
   set_env("BAKE_SIZE", setting("blender_picture"))
   call(libc, "setenv", [I, S, S, I], ["ASSET", path, 1])
-  system("cd \"$ENGINE_PROJECT\"; mkdir -p models; rm -f .import; PATH=\"$PATH:$HOME/.local/bin\"; b=\"${BLENDER:-blender}\"; ( if command -v \"$b\" > /dev/null; then case \"$ASSET\" in *.blend) \"$b\" -b --factory-startup --disable-autoexec \"$ASSET\" -P \"$ENGINE_ROOT/tools/arcade_export.py\" -- models \"$BAKE_SIZE\" ;; *) \"$b\" -b --factory-startup -P \"$ENGINE_ROOT/tools/arcade_export.py\" -- \"$ASSET\" models \"$BAKE_SIZE\" ;; esac; else echo NOBLENDER; fi; echo FINISHED ) > .import 2>&1 &")
+  system("cd \"$ENGINE_PROJECT\"; rm -f .import; PATH=\"$PATH:$HOME/.local/bin\"; b=\"${BLENDER:-blender}\"; ( if command -v \"$b\" > /dev/null; then case \"$ASSET\" in *.blend) \"$b\" -b --factory-startup --disable-autoexec \"$ASSET\" -P \"$ENGINE_ROOT/tools/arcade_export.py\" -- \"$IMPORT_TO\" \"$BAKE_SIZE\" ;; *) \"$b\" -b --factory-startup -P \"$ENGINE_ROOT/tools/arcade_export.py\" -- \"$ASSET\" \"$IMPORT_TO\" \"$BAKE_SIZE\" ;; esac; else echo NOBLENDER; fi; echo FINISHED ) > .import 2>&1 &")
   importing = name
   say("Blender is preparing " + name + "...")
 end
@@ -219,20 +220,20 @@ fn watch_import() then
     complain("Blender could not read " + importing + ". The file .import in the project says why.")
   else
     say("Imported " + split_string(cut(text, made + 7, len_of(text)), "\n")[0])
-    folder = "Models"
     models_ready = []
     refresh_files()
   end
   importing = ""
 end
 
-# ---- a folder that runs without the editor ----
-fn export_game() then
+# ---- one .arc file, or a folder that brings Arc along ----
+fn export_game(kind) then
   back_to_scene()
   save_all()
   for pair in [["BUILD_NAME", "build_name"], ["BUILD_VERSION", "build_version"], ["BUILD_AUTHOR", "build_author"], ["BUILD_NOTE", "build_note"], ["BUILD_ZIP", "build_zip"]] then
     set_env(pair[0], setting_named(pair[1]).now)
   end
+  set_env("BUILD_KIND", kind)
   var words = read_text_of("\"$ENGINE_ROOT/tools/export_game.sh\" \"$ENGINE_PROJECT\"")
   if find_in(words, "READY ") >= 0 then
     say("Built the game: " + trim(split_string(words, "READY ")[1]))

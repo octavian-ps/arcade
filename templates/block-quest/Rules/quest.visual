@@ -1,0 +1,37 @@
+visual	1
+about	Tells the player what to do next, one step after the other.
+var	task	words		(hidden)
+node	1	note	0	-120	The whole story of the game. Each Wait Until holds the story until the player has done it. Add your own steps in between.	420	74
+node	2	start	0	0
+node	3	set	240	0	task	Talk to the old man
+node	4	wait_until	480	0	shared("talked", false)
+node	5	set	720	0	task	Collect 5 coins
+node	6	wait_until	960	0	shared("score", 0) >= 5
+node	7	set	1200	0	task	Buy the key at the red shop
+node	8	wait_until	1440	0	has("Key") > 0
+node	9	set	1680	0	task	Open the tower
+node	10	wait_until	1920	0	find("Tower Door").y > 3
+node	11	set	2160	0	task	Defeat the giant: click to throw
+node	12	wait_until	2400	0	find("Giant") == null
+node	13	set	2640	0	task	You won! Press R to play again
+node	14	sound	2880	0	win
+node	15	effect	3120	0	magic	find("Player").x	3	find("Player").z
+node	16	update	0	173
+node	17	show	240	173	{task}	50	17	4
+node	18	key_down	0	325	r
+node	19	restart	240	325
+flow	2	0	3
+flow	3	0	4
+flow	4	0	5
+flow	5	0	6
+flow	6	0	7
+flow	7	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	11
+flow	11	0	12
+flow	12	0	13
+flow	13	0	14
+flow	14	0	15
+flow	16	0	17
+flow	18	0	19

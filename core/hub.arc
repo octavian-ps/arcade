@@ -112,7 +112,7 @@ fn create_project() then
   var path = new_place + "/" + trim(new_name)
   set_env("HUB_FROM", ROOT + "/templates/" + templates[chosen][0])
   set_env("HUB_TO", path)
-  system("mkdir -p \"$(dirname \"$HUB_TO\")\" && cp -r \"$HUB_FROM\" \"$HUB_TO\" && rm -f \"$HUB_TO/template.txt\" && mkdir -p \"$HUB_TO/scripts\" \"$HUB_TO/prefabs\" \"$HUB_TO/models\" \"$HUB_TO/sounds\"")
+  system("mkdir -p \"$(dirname \"$HUB_TO\")\" && cp -r \"$HUB_FROM\" \"$HUB_TO\" && rm -f \"$HUB_TO/template.txt\" && find \"$HUB_TO\" -mindepth 1 -type d -empty -delete")
   if not exists(path + "/main.scene") then
     tell("Could not create the project there. Are you allowed to write to this folder?", true)
     return 0
@@ -448,9 +448,9 @@ end
 fn learn_page(x, w) then
   heading("Learn", x + 28, 52)
   var y = 84
-  for l in [["Getting started", "Your first game in ten minutes.", "getting-started.html"], ["Your first player in code", "Walk, look and jump, written by yourself.", "first-player.html"], ["How do I ...?", "Over 80 short answers with code to copy.", "how-to.html"], ["The Arc language", "Everything you need to write scripts, from zero.", "arc-language.html"], ["All components", "What each one does and what its values mean.", "components.html"], ["Scripting reference", "Every command a script can use.", "scripting.html"], ["When something goes wrong", "Every error, why it happens and how to fix it.", "errors.html"], ["Making add-ons", "Pack your components and share them on GitHub.", "add-ons.html"]] then
-    if over(x + 20, y, w - 40, 62) then
-      plate(C_ROW, x + 20, y, w - 40, 62)
+  for l in [["Getting started", "Your first game in ten minutes.", "getting-started.html"], ["Visual Scripting", "Whole games made of blocks. Every block, every trick.", "visual-scripting.html"], ["Your first player in code", "Walk, look and jump, written by yourself.", "first-player.html"], ["How do I ...?", "Over 80 short answers with code to copy.", "how-to.html"], ["The Arc language", "Everything you need to write scripts, from zero.", "arc-language.html"], ["All components", "What each one does and what its values mean.", "components.html"], ["Scripting reference", "Every command a script can use.", "scripting.html"], ["When something goes wrong", "Every error, why it happens and how to fix it.", "errors.html"], ["Making add-ons", "Pack your components and share them on GitHub.", "add-ons.html"]] then
+    if over(x + 20, y, w - 40, 58) then
+      plate(C_ROW, x + 20, y, w - 40, 58)
       cursor = 11
       if clicked[1] then
         set_env("HUB_PAGE", l[2])
@@ -458,11 +458,11 @@ fn learn_page(x, w) then
         tell("Opening the manual in your web browser...", false)
       end
     end
-    icon("book", x + 38, y + 19, 24, C_ARC)
+    icon("book", x + 38, y + 17, 24, C_ARC)
     ink(C_WHITE, 1)
-    text(f_mid, l[0], x + 84, y + 28)
-    label(l[1], x + 84, y + 49, C_DIM)
-    y = y + 68
+    text(f_mid, l[0], x + 84, y + 26)
+    label(l[1], x + 84, y + 47, C_DIM)
+    y = y + 64
   end
 end
 fn open_hub() then

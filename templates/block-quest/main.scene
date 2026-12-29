@@ -1,0 +1,59 @@
+world	125	38	1	0.55	0.72	0.95	0.55	0.008	20	0.35
+thing	Player	capsule	0	1.2	14	0	0	0	0.8	1.8	0.8	0.2	0.5	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=100;safe_seconds=0.5;at_zero=restart scene;show=bar on screen|walking_player;1|ball_thrower;1
+thing	Main Camera	camera	0	3.3	19	-10	0	0	1	1	1	1	1	1	plain	0	none	-	1	-	1	-	-
+thing	Ground	box	0	-0.5	0	0	0	0	50	1	50	0.45	0.6	0.32	grass	0	none	-	0	-	1	-	box_collider;1
+thing	Hedge	box	0	1	-25	0	0	0	50	2	1	0.2	0.38	0.18	grass	0	none	-	55	-	1	-	box_collider;1
+thing	Hedge	box	0	1	25	0	0	0	50	2	1	0.2	0.38	0.18	grass	0	none	-	55	-	1	-	box_collider;1
+thing	Hedge	box	-25	1	0	0	0	0	1	2	50	0.2	0.38	0.18	grass	0	none	-	55	-	1	-	box_collider;1
+thing	Hedge	box	25	1	0	0	0	0	1	2	50	0.2	0.38	0.18	grass	0	none	-	55	-	1	-	box_collider;1
+thing	Tree	cylinder	-18	1.2	18	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	-18	3.4	18	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	-20	1.2	6	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	-20	3.4	6	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	-17	1.2	-8	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	-17	3.4	-8	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	18	1.2	19	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	18	3.4	19	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	21	1.2	8	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	21	3.4	8	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	19	1.2	-4	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	19	3.4	-4	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	-9	1.2	21	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	-9	3.4	21	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	9	1.2	21	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	9	3.4	21	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	-21	1.2	-18	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	-21	3.4	-18	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Tree	cylinder	21	1.2	-19	0	0	0	0.6	2.4	0.6	0.38	0.25	0.15	wood	0	none	-	54	-	1	-	capsule_collider;1
+thing	Leaves	ball	21	3.4	-19	0	0	0	3.2	3	3.2	0.22	0.45	0.2	grass	0	none	-	54	-	1	-	-
+thing	Old Man	capsule	-4	0.9	8	0	0	0	0.8	1.8	0.8	0.75	0.6	0.4	plain	0	none	-	0	-	1	-	capsule_collider;1|old_man;1
+thing	Hat	cone	-4	2.05	8	0	0	0	0.9	0.7	0.9	0.35	0.2	0.15	plain	0	none	-	28	-	1	-	-
+thing	Shop	box	7	0.6	7	0	0	0	3	1.2	1.2	0.75	0.18	0.15	wood	0	none	-	57	-	1	-	box_collider;1|shop;1;thing=Key;price=5;stock=1
+thing	Shop Roof	box	7	2.7	7	0	0	0	3.6	0.2	2.2	0.85	0.25	0.2	wood	0	none	-	57	-	1	-	-
+thing	Pole	cylinder	5.6	1.35	6.6	0	0	0	0.12	2.7	0.12	0.4	0.3	0.2	wood	0	none	-	57	-	1	-	-
+thing	Pole	cylinder	8.4	1.35	6.6	0	0	0	0.12	2.7	0.12	0.4	0.3	0.2	wood	0	none	-	57	-	1	-	-
+thing	Coin	cylinder	-10	0.7	2	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	-13	0.7	12	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	12	0.7	14	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	14	0.7	1	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	0	0.7	2	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	-6	0.7	-4	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Coin	cylinder	0	5.9	20	90	0	0	0.7	0.12	0.7	1	0.78	0.2	metal	0.35	none	-	56	-	1	-	box_collider;1;trigger=true|collect_me;1
+thing	Lift	box	3.6	0.2	20	0	0	0	2.6	0.3	2.6	0.5	0.5	0.6	metal	0	none	-	0	-	1	-	box_collider;1|moving_platform;1;along_y=4.6;seconds=2.5;pause=1.5
+thing	Balcony	box	0	4.8	20	0	0	0	4.4	0.4	3	0.6	0.5	0.35	wood	0	none	-	0	-	1	-	box_collider;1
+thing	Slime	ball	12	0.6	-2	0	0	0	1.2	1.1	1.2	0.35	0.8	0.35	plain	0.15	none	-	0	-	1	-	physics_body;1;stay_upright=true|ball_collider;1|health;1;points=50;show=bar above|chaser;1;speed=2.6;sight=9;damage=10
+thing	Wall	box	-7	2.5	-9	0	0	0	10	5	1	0.55	0.52	0.5	brick	0	none	-	58	-	1	-	box_collider;1
+thing	Wall	box	7	2.5	-9	0	0	0	10	5	1	0.55	0.52	0.5	brick	0	none	-	58	-	1	-	box_collider;1
+thing	Wall	box	-12	2.5	-16	0	0	0	1	5	15	0.55	0.52	0.5	brick	0	none	-	58	-	1	-	box_collider;1
+thing	Wall	box	12	2.5	-16	0	0	0	1	5	15	0.55	0.52	0.5	brick	0	none	-	58	-	1	-	box_collider;1
+thing	Wall	box	0	2.5	-23.4	0	0	0	25	5	1	0.55	0.52	0.5	brick	0	none	-	58	-	1	-	box_collider;1
+thing	Torch	light	-2.6	3.6	-7.9	0	0	0	1	1	1	1	0.6	0.25	plain	2.2	none	-	58	-	1	-	-
+thing	Torch	light	2.6	3.6	-7.9	0	0	0	1	1	1	1	0.6	0.25	plain	2.2	none	-	58	-	1	-	-
+thing	Tower Door	box	0	2.1	-9	0	0	0	4	4.2	0.5	0.42	0.27	0.14	wood	0	none	-	0	-	1	-	box_collider;1|locked_door;1
+thing	Giant	capsule	0	2	-17	0	0	0	2.6	4	2.6	0.6	0.6	0.6	stone	0	none	-	0	-	1	-	physics_body;1;stay_upright=true;mass=4|capsule_collider;1|boss;1;awake_at=8
+thing	Rules	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	quest;1|points_on_screen;1
+thing	Trees	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Hedges	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Coins	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Shop Stand	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Tower	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-

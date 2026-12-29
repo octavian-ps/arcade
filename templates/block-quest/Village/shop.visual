@@ -1,0 +1,29 @@
+visual	1
+about	Sells something for points when the player presses E.
+var	thing	words	Potion	What it sells.
+var	price	number	5	Points it costs.
+var	stock	number	3	How many there are.
+node	1	note	0	-120	Put this on a counter or a machine. What was bought lies in the bag of the player.	420	74
+node	2	used	0	0	e	2.5	Press E to buy
+node	3	if	240	0	stock > 0
+node	4	shared_get	480	14	score	0
+node	5	compare	710	14	0	>=	price
+node	6	if	940	0	true
+node	7	shared_change	1180	0	score	0 - price
+node	8	change	1420	0	stock	-1
+node	9	give	1660	0	{thing}	1
+node	10	sound	1900	0	coin
+node	11	say	2140	0	You bought: {thing}. {stock} left.	2
+node	12	say	1180	115	You need {price} points for that.	2
+node	13	say	480	209	Sold out.	2
+flow	2	0	3
+flow	3	0	6
+flow	6	0	7
+flow	7	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	11
+flow	6	1	12
+flow	3	1	13
+wire	4	0	5	0
+wire	5	0	6	0

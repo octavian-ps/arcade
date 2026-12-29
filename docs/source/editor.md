@@ -8,10 +8,11 @@ A tour through the window: what each panel is for, how to move around in 3D, and
 | Hierarchy | All objects in the scene. Drag one onto another to make it a child: children move along with their parent. |
 | Scene | The world you are building. Click objects to select them, drag the arrows to move them. |
 | Game | The running game. It opens by itself when you press Play. |
-| Script | The code editor. |
+| Visual | Scripts made of blocks. See [Visual Scripting](visual-scripting.html). |
+| Script | The code editor for Arc. |
 | Inspector | Everything about the selected object: place, look, and its components. Or the settings of a file you clicked in the Project panel. |
 | Commands | A list of commands for scripts. A click puts one into your code. |
-| Project | The files of your project: scenes, prefabs, scripts, models, textures, sounds and animations. |
+| Project | The files of your project, in folders you make yourself. See [Files and folders](#files-and-folders). |
 | Console | Messages, warnings and errors. Click an error to go to its line. |
 | Animation | Keys over time: moves, turns and changes objects. See [Animation](animation.html). |
 | Animator | States and the ways between them: stand, walk, jump. |
@@ -19,7 +20,9 @@ A tour through the window: what each panel is for, how to move around in 3D, and
 | Viewer | A model or texture alone, from all sides. Opens with a double-click on the file. |
 | Settings | Everything that can be set, for the editor and for your game. See [Settings](settings.html). |
 
-You can move every panel. Drag its tab onto another panel to put it there as a tab, or to an edge to split. Double-click a tab to make it fill the window, and again to go back. **Layout** at the top right brings the standard back.
+You can move every panel. Drag its tab onto another panel to put it there as a tab, or to an edge to split. Double-click a tab to make it fill the window, and again to go back. **Window** and **Reset Layout** brings the standard back.
+
+Only the panels you always need are open at first. The **+** beside the tabs opens the others, such as Script, Particles, UI, Animation and Lighting. Many open by themselves when you double-click a file. The cross on their tab closes them again.
 
 ## Move around in the scene
 
@@ -54,7 +57,7 @@ Hold Shift and click objects in the scene, or hold Ctrl and click them in the Hi
 
 ![Dead Circuit under the work light](work-light.webp)
 
-The light at the top right of the scene is a work light: it shows everything, whatever the real light is. It goes on by itself in dark scenes and never changes the game. **H** hides an object while you work, for example a ceiling. **Alt+H** shows everything again.
+**View** at the top right of the scene has a **Work Light**: it shows everything, whatever the real light is. It goes on by itself in dark scenes and never changes the game. **H** hides an object while you work, for example a ceiling. **Alt+H** shows everything again.
 
 In the Inspector, drag a number sideways to change it, or click and type.
 
@@ -67,6 +70,7 @@ Press **Add Component** at the bottom of the Inspector. Type to search, or open 
 - The tick beside the name switches a component off without removing it.
 - The three dots offer copy, paste, reset, move up and remove.
 - Hold the mouse over the name of a value to read what it means.
+- A long component shows its first values and those you changed. **more** below them shows all.
 
 If a component needs others, they are added with it. The green lines in the scene show colliders. More about them in [Physics and colliders](physics.html).
 
@@ -95,6 +99,30 @@ A right click on a file offers what can be done with it: place it, open it, rena
 
 A double-click opens the prefab without the rest of the scene. The blue bar says which one it is. Move, add and delete parts as usual, Ctrl+Z works too. **Scene** at the left of the bar goes back and keeps your changes, **Discard** goes back without them. Afterwards every copy has the new parts, in all scenes. What you had changed on a single copy stays the way it is there.
 
+## Files and folders {#files-and-folders}
+
+find: project panel file manager folder create move rename delete organize drag
+
+![The Project panel with folders of a game](project.webp)
+
+The Project panel is a file manager. **There are no folders you have to use.** Make your own with **New Folder**, name them as you like, and put anything anywhere: one folder per level, per enemy, or everything on one heap. The engine finds every file by its name.
+
+| Do this | And this happens |
+| New Folder | a new one inside the open folder |
+| The plus | makes a visual script, prefab, scene, clip, effect, screen or Arc script in the open folder |
+| Click a folder on the left | opens it. The small arrow unfolds those inside |
+| Double-click a file | opens it in the right panel |
+| Drag files onto a folder | moves them, on the left, on the right, or onto the path at the top |
+| Ctrl and click | chooses several, to move or delete them together |
+| Right-click | rename, duplicate, show in Files, move to the trash |
+| The search field | finds files and folders in the whole project |
+| Drop files from outside onto the window | puts them into the open folder |
+
+- When you rename a prefab, sound, scene or other file, scenes and visual scripts that use it follow.
+- Two files of the same kind may not have the same name, not even in different folders, because they are found by it.
+- The scene `main` stays at the top. The game begins with it.
+- Deleted things lie in the trash of your computer and can be brought back.
+
 ## Files in the Inspector
 
 Click a file once in the Project panel, and the Inspector shows its settings. The file itself is never changed, they are kept in `files.txt` in the project. **Reset to the Usual Values** removes them.
@@ -106,14 +134,14 @@ Click a file once in the Project panel, and the Inspector shows its settings. Th
 | Texture | How many metres one picture covers, shine, metal, smooth or square pixels, mirrored. |
 | Model | Size, rotation, color, emission and collider it arrives with. Bumps, roughness and metal of its surface. The speed of every movement. |
 | Prefab | What is inside, and how many copies the scene has. |
-| Script | What it does and which values it has. |
+| Script, Visual Script | What it does and which values it has. |
 | Scene | Makes it the first scene of the finished game. |
 
 Size, rotation, color and collider count for models you place from now on. **Use This on All Copies in the Scene** changes those that are already there, except for their colliders.
 
 ## The Viewer
 
-![A monster in the Viewer](viewer.webp)
+![An alarm lamp in the Viewer](viewer.webp)
 
 Double-click a model or texture to look at it alone. Drag to turn it, use the wheel to zoom, and the middle mouse button to slide. The right mouse button moves the light. The buttons at the top show the triangles, the floor and a person of 1.75 metres for comparison. Models that move have a bar at the bottom: choose a movement, stop it, and drag through it.
 
@@ -135,7 +163,19 @@ Every 30 seconds, or as often as you set it, the editor keeps a copy of a scene 
 
 ## Give your game to others
 
-**File** and **Build Game** makes a folder `build` in your project. It holds the game and the engine, and starts with `start.sh` on Linux. The other computer needs SDL2, OpenGL and OpenAL.
+**File** and **Build Game (.arc)**, or **Ctrl+B**, turns the whole project into one single file: the scenes, blocks, scripts, pictures and sounds, and the engine too. It lies in the folder `build` of your project. Nobody needs Arcade to play it, only Arc:
+
+```sh
+arc "My Game.arc"
+```
+
+The file works with the original Arc 0.7 by Void as well. The computer needs Linux with SDL2, OpenGL and OpenAL.
+
+- The first start takes a moment longer, because the game unpacks its pictures and sounds. They go to `~/.local/share/arcade-games/`, and what the player saves lies there too. A newer version of your game finds the old saves.
+- Give two different games different names, or they share their saves. The name is in the **Project Settings** on the page **Build**, with the version and your name.
+- What is in the file can be read by everybody, also your scripts.
+
+**Build Game with Arc** makes a folder instead that brings Arc along. It starts with `start.sh`, for players who do not have Arc.
 
 ## Keyboard shortcuts
 

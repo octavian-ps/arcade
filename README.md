@@ -1,13 +1,15 @@
 # Arcade
 
-A free 3D game engine for Linux. The engine, its editor and your scripts are all written in the language [Arc](arc/docs/index.md).
+A free 3D game engine for Linux. The engine and its editor are written in the language [Arc](arc/docs/index.md), and your games are made of blocks or Arc scripts.
 
 ![The editor](docs/files/editor.webp)
 
 > **Made with AI, and honest about it.** Arcade was built with Claude. The language Arc was not: that is the work of Void. [More about this](#who-made-what)
 
-- **Hub** with eleven templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, a light show, a walk through the hills, and an empty project
+- **Hub** with twelve templates: a small adventure made of blocks, a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, a light show, a walk through the hills, and an empty project
+- **Visual Scripting**: 213 blocks for everything from a door to a boss, turned into Arc before the game starts, so they are as fast as code. Your own blocks can be written in Arc
 - **Editor** with movable panels, prefabs, undo, a code editor and a live game view
+- **A file manager** with your own folders, nothing is prescribed
 - **Terrain and nature**: brushes for hills, grass, trees and stones, and ready landscapes
 - **Particle effects** with layers, curves, colours and collisions, and 12 ready ones from fire to snow
 - **UI editor** for menus, health bars, inventories and dialogs, with 7 ready screens
@@ -18,6 +20,7 @@ A free 3D game engine for Linux. The engine, its editor and your scripts are all
 - **106 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
 - **Physics** with stacking, ropes, hinges, springs and magnets
 - **Blender**: drop `.blend`, `.glb` or `.fbx` files onto the editor, textures and movements included
+- **One file**: Build Game turns a whole project into a single `.arc` file that runs without the engine
 - **Add-ons** that install straight from GitHub
 
 ## Install
@@ -42,7 +45,7 @@ Then start it. The first start builds Arc, which takes a few seconds.
 
 ## Manual
 
-Open `docs/index.html`, or press **Learn** in the Hub. Begin with *Getting started*. New to programming? *The Arc language* starts from zero. Press `/` on any page to search everything: over 80 how-tos with code, commands, components, settings and errors.
+Open `docs/index.html`, or press **Learn** in the Hub. Begin with *Getting started*. New to programming? *The Arc language* starts from zero. Press `/` on any page to search everything: over 80 how-tos with code, over 60 made of blocks, commands, components, settings and errors.
 
 ## Tests
 

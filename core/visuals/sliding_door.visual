@@ -1,0 +1,22 @@
+visual	1
+about	A door that slides up when the player presses E, and down again.
+var	height	slider	3	How far it slides. (0 to 10)
+var	open	bool	false	Is it open at the start?
+var	closed	number	0	Where it was. (hidden)
+node	1	note	0	-120	Put this on a wall that should be a door. The signal toggle opens it from far away, for example from a Lever.	420	74
+node	2	start	0	0
+node	3	set	240	0	closed	me.y
+node	4	used	0	110	e	2.5	Press E
+node	5	signal	0	576	toggle
+node	6	flip	240	110	open
+node	7	if	480	110	open
+node	8	glide	720	110	me	y	closed + height	0.6	smooth
+node	9	glide	720	267	me	y	closed	0.6	smooth
+node	10	sound_at	720	424	door	me	1	20
+flow	2	0	3
+flow	4	0	6
+flow	5	0	6
+flow	6	0	7
+flow	7	0	8
+flow	7	1	9
+flow	7	2	10

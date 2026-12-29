@@ -44,8 +44,7 @@ fn keep_fx() then                # writes the open effect when it was changed. A
   if fxe != null then
     var words = fx_text(fxe)
     if words != fxe_saved then
-      system("mkdir -p \"$ENGINE_PROJECT/effects\"")
-      write_text(PROJECT + "/effects/" + fxe.name + ".fx", words)
+      write_text(own_file(fx_path(fxe.name)), words)
       fxe_saved = words
       if not contains(effects_list, fxe.name + ".fx") then
         refresh_files()
@@ -97,8 +96,7 @@ fn create_effect(name) then
   var f = Fx()
   f.name = name
   append_list(f.layers, fresh_layer("Layer 1"))
-  system("mkdir -p \"$ENGINE_PROJECT/effects\"")
-  write_text(PROJECT + "/effects/" + name + ".fx", fx_text(f))
+  write_text(asset_file("effects", name + ".fx"), fx_text(f))
   fx_files = []
   refresh_files()
   open_fx(name)

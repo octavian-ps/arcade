@@ -47,4 +47,4 @@ The component **Terrain Collider** makes the ground solid. `ray` and `find_path`
 
 Lower **Grass Distance** in Project Settings, page Graphics, or switch **Grass** off there. Then use fewer Squares.
 
-A terrain is a file in the folder `models` that ends with `.land`. Two objects with the same file are the same landscape, so duplicate the file if you want to change only one.
+A terrain is a file that ends with `.land`. Two objects with the same file are the same landscape, so duplicate the file if you want to change only one.

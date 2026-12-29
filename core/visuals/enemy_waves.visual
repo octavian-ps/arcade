@@ -1,0 +1,36 @@
+visual	1
+about	Creates enemies in waves. Each wave is larger and begins when the last enemy is gone.
+var	enemy	prefab		What comes.
+var	waves	slider	5	How many. (1 to 50)
+var	more	number	2	So many more in each wave.
+var	reach	slider	8	How far away they appear. (1 to 50)
+var	wave	number	0	(hidden)
+node	1	note	0	-120	Put this on an empty object where the enemies should come from, and choose a prefab in the Inspector.	420	74
+node	2	start	0	0
+node	3	if	240	0	enemy != ""
+node	4	count	480	0	1	waves	1
+node	5	say	480	366	Choose a prefab for the enemy waves in the Inspector.	5
+node	6	repeat	1440	0	wave * more
+node	7	set	720	0	wave	0
+node	8	say	960	0	Wave {wave}	2
+node	9	wait	1200	0	2
+node	10	spawn	1680	0	enemy	me.x + random(0 - reach, reach)	me.y	me.z + random(0 - reach, reach)
+node	11	wait	1920	0	0.4
+node	12	wait_until	1680	157	len_of(find_all(enemy)) == 0
+node	13	wait	1920	157	1
+node	14	say	720	251	You made it through all waves!	5
+node	15	send_name	960	251	Door	on	1
+flow	2	0	3
+flow	3	0	4
+flow	3	1	5
+flow	4	0	7
+flow	7	0	8
+flow	8	0	9
+flow	9	0	6
+flow	6	0	10
+flow	10	0	11
+flow	6	1	12
+flow	12	0	13
+flow	4	1	14
+flow	14	0	15
+wire	4	0	7	1

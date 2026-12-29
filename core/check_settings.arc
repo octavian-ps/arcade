@@ -181,10 +181,10 @@ expect(setting("actions") == "jump=space", "drawing the actions keeps them")
 
 # ---- a sound: one click shows its settings ----
 show_tab("Project")
-folder = "Sounds"
+go_folder("sounds")
 asset_top = 0
 var pd = docks[3]
-var ax = pd.x + clamp(floor(pd.w * 0.22), 110, 210) + 1 + 8 + 30
+var ax = pd.x + clamp(floor(pd.w * 0.24), 110, 260) + 1 + 8 + 30
 var ay = pd.y + TAB_H + 29 + 21 + 8 + 30
 click(ax, ay, 1)
 expect(look_file != null, "one click opens the Inspector for a file")
@@ -301,7 +301,7 @@ fn menu_click(words) then          # clicks the entry that begins with these wor
 end
 look_file = null
 sel = 0
-folder = "Assets"
+go_folder("")
 show_tab("Project")
 frame()
 pd = docks[3]
@@ -320,8 +320,20 @@ picture("menu3")
 tap_key("enter")
 frame()
 expect(exists(prefab_path("Cube")) and len_of(things) == count and sel == 0, "a prefab without anything selected, and the scene is as before")
-expect(folder == "Prefabs" and toast[1] > 0 and not toast[2], "it is shown, and said")
-var cube_x = pd.x + clamp(floor(pd.w * 0.22), 110, 210) + 1 + 8 + 30 + index_in(prefabs, "Cube.prefab") * floor(setting("thumb_size") + 18)
+expect(folder == "" and exists(PROJECT + "/Cube.prefab") and toast[1] > 0 and not toast[2], "it lands in the open folder, and it is said")
+fn cell_of(name) then            # the how manieth picture in the open folder it is
+  var n = 0
+  for list in [folders_in(folder), assets_in(folder)] then
+    for a in list then
+      if a[1] == name then
+        return n
+      end
+      n = n + 1
+    end
+  end
+  return n
+end
+var cube_x = pd.x + clamp(floor(pd.w * 0.24), 110, 260) + 1 + 8 + 30 + cell_of("Cube") * floor(setting("thumb_size") + 18)
 right_click(cube_x, pd.y + TAB_H + 29 + 21 + 8 + 30)
 picture("menu4")
 menu_click("Place in Scene")
@@ -350,8 +362,8 @@ start_prefab("barrel.mesh", "Fass")
 do_action("back")
 expect(read_prefab("Fass")[0].shape == "barrel.mesh", "a model becomes a prefab")
 look_file = null
-for f in ["Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds"] then      # the folders on the left have one too
-  right_click(pd.x + 60, pd.y + TAB_H + 29 + 4 + 19 * (index_in(["Assets", "Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds"], f)) + 8)
+for f in project_folders then      # the folders on the left have one too
+  right_click(pd.x + 60, pd.y + TAB_H + 29 + 4 + 19 * (index_in(project_folders, f) + 1) + 8)
   expect(folder == f and menu != null, "a right click on the folder " + f)
   menu = null
 end
@@ -478,7 +490,7 @@ fn go_to(place) then
   if place == "scene" then
     show_tab("Scene")
     show_tab("Project")
-    folder = "Prefabs"
+    go_folder("prefabs")
     toast = ["Something happened", 100.0, false]
   elif place == "console" then
     show_tab("Scene")

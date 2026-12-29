@@ -78,7 +78,6 @@ end
 fn save_lands() then
   for l in lands_here() then
     if l.state != l.saved then
-      call(libc, "mkdir", [I, S, I], [PROJECT + "/models", 493])
       write_text(asset_file("models", l.name), land_texts[l.state - 1])
       l.saved = l.state
     end
@@ -492,16 +491,15 @@ fn resize_land(l, n) then        # the same hills with more or fewer squares
   keep_land(l)
 end
 fn new_terrain() then
-  call(libc, "mkdir", [I, S, I], [PROJECT + "/models", 493])
   var name = "terrain"
   var k = 1
-  while exists(PROJECT + "/models/" + name + ".land") then
+  while exists(asset_file("models", name + ".land")) then
     k = k + 1
     name = "terrain_" + to_string(k)
   end
   var l = fresh_land(128, 0.25)
   l.name = name + ".land"
-  write_text(PROJECT + "/models/" + name + ".land", land_text(l))
+  write_text(asset_file("models", name + ".land"), land_text(l))
   refresh_files()
   var t = new_thing(free_name("Terrain"), name + ".land")
   t.sx = 100.0

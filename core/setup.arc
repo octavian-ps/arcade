@@ -23,6 +23,9 @@ fn apply_prefs() then
   MENU_SHADE = setting("menu_shade")
   THUMB_TURN = setting("thumb_turn")
   THUMB_BACK = setting("thumb_back")
+  if THEME == "dark" then
+    THUMB_BACK = deepened(THUMB_BACK)
+  end
   GRID = [setting("grid_color"), setting("grid_count"), setting("grid_bold"), setting("grid_high")]
   NAMES_ON = setting("names_on")
   REACH_ON = setting("reach_on")
@@ -41,6 +44,9 @@ fn apply_prefs() then
   CODE_CURSOR = setting("code_cursor")
   CODE_WHEEL = setting("code_wheel")
   CODE_BACK = code_ink("code_back")
+  if THEME == "dark" then
+    CODE_BACK = deepened(CODE_BACK)
+  end
   thumb = setting("thumb_size")
   CODE_TAB = to_int(setting("code_tab"))
   CODE_NUMBERS = setting("code_numbers")

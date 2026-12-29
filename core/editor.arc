@@ -4,7 +4,7 @@ import "./extras.arc"
 import "./explain.arc"
 import "./sound.arc"
 import "./assets.arc"
-import "./ui_panel.arc"
+import "./visual_panel.arc"
 
 var saved = ""                  # the scene as it is on disk
 var snapshot = null             # [text, ids] after the last finished change, for undo
@@ -40,44 +40,26 @@ fn complain(words) then
   log_size = -1
 end
 fn refresh_files() then
-  scripts = list_files(PROJECT + "/scripts", ".arc")
-  scenes = list_files(PROJECT, ".scene")
+  load_catalog(ROOT, PROJECT)            # reads which files there are, too
   addon_files = setting("addon_files")
-  models = with_addons("models", ".mesh")
-  for m in with_addons("models", ".obj") then
-    append_list(models, m)
-  end
-  for m in with_addons("models", ".land") then
-    append_list(models, m)
-  end
-  texture_files = list_files(PROJECT + "/textures", ".webp")
-  for p in list_files(PROJECT + "/textures", ".png") then
-    append_list(texture_files, p)
-  end
-  prefabs = with_addons("prefabs", ".prefab")
-  sounds_list = with_addons("sounds", ".wav")
-  clips = with_addons("animations", ".anim")
-  animators = with_addons("animations", ".states")
-  effects_list = with_addons("effects", ".fx")
-  screens_list = with_addons("screens", ".ui")
+  read_assets()
+  scripts = asset_names("script", ".arc")
+  visuals = asset_names("visual", ".visual")
+  scenes = asset_names("scene", ".scene")
+  models = asset_names("model", "")
+  texture_files = asset_names("picture", "")
+  prefabs = asset_names("prefab", ".prefab")
+  sounds_list = asset_names("sound", "")
+  clips = asset_names("clip", ".anim")
+  animators = asset_names("animator", ".states")
+  effects_list = asset_names("effect", ".fx")
+  screens_list = asset_names("screen", ".ui")
   portraits = []
-  load_catalog(ROOT, PROJECT)
   read_addons()
 end
 var addon_files = 1
 var IDLE_WAIT = 250
 var EDIT_FPS = 0
-fn with_addons(place, ending) then
-  var out = list_files(PROJECT + "/" + place, ending)
-  for name in addon_folders(PROJECT) then
-    for f in list_files(PROJECT + "/addons/" + name + "/" + place, ending) then
-      if not contains(out, f) and addon_files then
-        append_list(out, f)
-      end
-    end
-  end
-  return out
-end
 
 # ---- scene: open, save, undo ----
 fn ids_now() then
@@ -96,7 +78,7 @@ fn open_scene_file(name) then
   end
   scene_file = name
   write_text(PROJECT + "/.last", name)
-  scene_from(read_text(PROJECT + "/" + name + ".scene"), null)
+  scene_from(read_text(scene_path(name)), null)
   load_light(name)
   saved = scene_text()
   scene_text_now = saved
@@ -108,6 +90,11 @@ fn open_scene_file(name) then
   work_light = is_dark() and setting("work_auto")
   look_for_autosave()
   folded = []
+  for t in things then                   # large groups begin closed, so the list stays short
+    if len_of(t.kids) > 5 then
+      append_list(folded, t.id)
+    end
+  end
 end
 fn save_code() then
   if code_dirty and code_file != "" then
@@ -150,13 +137,14 @@ fn save_all() then
   save_lands()
   keep_fx()
   keep_ui()
+  keep_visual()
   if inside_prefab != "" then
     save_prefab()
     return 0
   end
   var now = scene_text()
   if now != saved then
-    write_text(PROJECT + "/" + scene_file + ".scene", now)
+    write_text(scene_path(scene_file), now)
     if scene_file == "main" then
       take_portrait()
     end
@@ -209,6 +197,7 @@ fn checkpoint() then
     keep_plan()
     keep_fx()
     keep_ui()
+    keep_visual()
     append_list(undo, snapshot)
     var most = clamp(setting("undo_steps"), 1, 100000)
     if len_of(undo) > most then
@@ -226,7 +215,11 @@ fn checkpoint() then
 end
 # The open clip and Animator, the terrains, the open effect and screen, for undo: [name, text, name, text, terrains, name, text, name, text]
 fn films() then
-  var out = ["", "", "", "", land_states(), "", "", "", ""]
+  var out = ["", "", "", "", land_states(), "", "", "", "", "", ""]
+  if viz != null then
+    out[9] = viz.name
+    out[10] = visual_text(viz)
+  end
   if anim != null then
     out[0] = anim.name
     out[1] = clip_text(anim)
@@ -253,7 +246,7 @@ fn films_changed(before, now) then
   if lands_changed(b[4], now[4]) then
     return 1
   end
-  if (b[5] == now[5] and b[6] != now[6]) or (b[7] == now[7] and b[8] != now[8]) then
+  if (b[5] == now[5] and b[6] != now[6]) or (b[7] == now[7] and b[8] != now[8]) or (b[9] == now[9] and b[10] != now[10]) then
     return 1
   end
   return (b[0] == now[0] and b[1] != now[1]) or (b[2] == now[2] and b[3] != now[3])
@@ -262,6 +255,7 @@ fn put_films(f) then
   put_lands(f[4])
   put_fx([f[5], f[6]])
   put_ui([f[7], f[8]])
+  put_visual([f[9], f[10]])
   if f[0] != "" then
     var now = ""
     if anim != null then
@@ -327,8 +321,8 @@ fn start_run() then
   for l in left_out then
     complain(l)
   end
-  if share != null then
-    call(libc, "munmap", [I, P, I], [share, SHARE_BYTES])
+  if share_mem != null then
+    call(libc, "munmap", [I, P, I], [share_mem, SHARE_BYTES])
   end
   share_file = "/dev/shm/arcade-" + to_string(call(libc, "getpid", [I], []))
   call(libc, "unlink", [I, S], [share_file])
@@ -374,7 +368,10 @@ fn place_in(line) then
       var path = cut(b[0], 5, len_of(b[0]))
       var copy = split_string(path, ".debug/")          # the copy that remembers its lines
       if len_of(copy) == 2 then
-        path = PROJECT + "/scripts/" + copy[1]
+        var e = entry_of(cut(copy[1], 0, len_of(copy[1]) - 4))
+        if e != null then
+          path = e.path
+        end
       end
       if cut(path, 0, 2) == "./" then
         path = PROJECT + cut(path, 1, len_of(path))
@@ -424,7 +421,11 @@ fn read_messages(s) then           # [text, file, line, is it an error, notes: [
       if len_of(l[4]) == 0 then
         explain_message(l)
       end
-      l[0] = l[0] + "   (" + base_name(l[1]) + ":" + to_string(l[2]) + ")"
+      if find_in(l[1], "/.visual/") >= 0 then
+        l[0] = l[0] + "   (" + block_title(l[1], l[2]) + ")"
+      else
+        l[0] = l[0] + "   (" + base_name(l[1]) + ":" + to_string(l[2]) + ")"
+      end
     end
   end
   return out
@@ -488,14 +489,20 @@ fn read_log() then
       if place != null and setting("error_shows") then            # the game broke: show the guilty line
         show_place(place)
         show_tab("Console")
-        active_tab = "Script"
+        active_tab = ["Script", "Visual"][find_in(place[0], "/.visual/") >= 0]
       end
     end
   end
 end
 fn show_place(at) then
   var path = at[0]
-  if exists(path) then
+  if exists(path) and find_in(path, "/.visual/") >= 0 then
+    var words = "Something went wrong here."
+    if len_of(at) > 2 then
+      words = at[2]
+    end
+    show_block(path, at[1], words)
+  elif exists(path) then
     if path != code_file then
       save_code()
       open_code(path)
@@ -865,10 +872,9 @@ fn file_name(words) then
 end
 fn write_prefab(t, name) then
   pose_off()
-  call(libc, "mkdir", [I, S, I], [PROJECT + "/prefabs", 493])
   var kept = t.prefab
   t.prefab = "-"
-  write_text(PROJECT + "/prefabs/" + name + ".prefab", lines_for(branch(t)))
+  write_text(own_file(prefab_path(name)), lines_for(branch(t)))
   t.prefab = kept
 end
 fn make_prefab(t) then
@@ -886,7 +892,6 @@ fn make_prefab(t) then
   write_prefab(t, name)
   t.prefab = name
   refresh_files()
-  folder = "Prefabs"
   asset_find = ""
   asset_sel = name
   show_tab("Project")
@@ -897,7 +902,7 @@ end
 # shortcut: other changes made to a single instance are lost; compare field by field when more is needed
 # A prefab without an object in the scene: made there for a moment, written, and taken out again.
 fn start_prefab(what, name) then
-  if exists(PROJECT + "/prefabs/" + name + ".prefab") then
+  if exists(prefab_path(name)) then
     complain("There is already a prefab named " + name + ".")
     return 0
   end
@@ -919,7 +924,6 @@ fn start_prefab(what, name) then
   delete_thing(t)
   sel = was
   refresh_files()
-  folder = "Prefabs"
   asset_find = ""
   asset_sel = name
   show_tab("Project")
@@ -935,19 +939,17 @@ fn double_asset(a) then
   var from = asset_path(a)
   var ending = base_name(from)
   ending = cut(ending, find_in(ending, "."), len_of(ending))
-  var place = a[0] + "s"
   if a[0] == "clip" or a[0] == "animator" then
-    place = "animations"
     keep_clip()
     keep_plan()
   end
-  var dir = PROJECT + ["/" + place, ["/textures", ""][a[0] == "scene"]][a[0] == "picture" or a[0] == "scene"]
+  var dir = cut(own_file(from), 0, len_of(own_file(from)) - len_of(last_name(from)) - 1)
   var n = 2
-  while exists(dir + "/" + a[2] + "_" + to_string(n) + ending) then
+  while exists(dir + "/" + a[2] + "_" + to_string(n) + ending) or file_named(a[2] + "_" + to_string(n) + ending) != "" then
     n = n + 1
   end
   var name = a[2] + "_" + to_string(n)
-  if contains(["scene", "prefab", "effect", "screen"], a[0]) then
+  if contains(["scene", "prefab", "effect", "screen", "visual"], a[0]) then
     save_all()
   elif a[0] == "script" then
     save_code()
@@ -1040,6 +1042,12 @@ fn file_action(what) then
   elif what == "show asset" then
     show_in_files(asset_path(a))
   end
+end
+fn open_help(place) then         # a page of the manual, with the part behind #
+  # not every desktop hands the part behind # to the browser, so a small page leads there
+  system("mkdir -p \"$ENGINE_PROJECT/.debug\"")
+  write_text(PROJECT + "/.debug/help.html", "<!DOCTYPE html><meta charset=utf-8><title>Arcade</title><script>location.replace(\"file://\" + encodeURI(" + "\"" + ROOT + "/docs/\") + \"" + place + "\")</script>")
+  system("xdg-open \"$ENGINE_PROJECT/.debug/help.html\" > /dev/null 2>&1 &")
 end
 fn show_in_files(path) then      # file managers that can, mark the file; others open its folder
   set_env("ASSET", path)
@@ -1143,10 +1151,10 @@ fn update_copies(name, except, before) then
   for f in scenes then
     if f != scene_file + ".scene" then
       world = World()
-      scene_from(read_text(PROJECT + "/" + f), null)
+      scene_from(read_text(asset_file("", f)), null)
       var changed = renew_all(name, 0, before)
       if changed then
-        write_text(PROJECT + "/" + f, scene_text())
+        write_text(asset_file("", f), scene_text())
         count = count + changed
       end
     end
@@ -1162,6 +1170,10 @@ end
 
 # ---- files ----
 fn create_file(kind, name) then
+  if kind == "folder" then
+    create_folder(name)
+    return 0
+  end
   for c in name then
     if not is_letter(c) then
       complain("Names may only use letters, numbers and _.")
@@ -1195,8 +1207,18 @@ fn create_file(kind, name) then
     create_film(kind, name)
     return 0
   end
+  if kind == "visual" then
+    create_visual(name, visual_begin)
+    return 0
+  end
   if kind == "script" then
-    var path = PROJECT + "/scripts/" + name + ".arc"
+    var path = asset_file("scripts", name + ".arc")
+    if entry_of(name) != null then
+      if entry_of(name).source != "" then
+        complain("There is already a visual script named " + name + ".")
+        return 0
+      end
+    end
     if not exists(path) then
       var kind = setting("new_script")
       if kind != "example" then
@@ -1219,13 +1241,13 @@ fn create_file(kind, name) then
     end
   else
     save_all()
-    if not exists(PROJECT + "/" + name + ".scene") then
+    if not exists(scene_path(name)) then
       var text = read_text(ROOT + "/core/new.scene")
-      write_text(PROJECT + "/" + name + ".scene", text)
+      write_text(scene_path(name), text)
       open_scene_file(name)
       if setting("new_sky") != "Usual" then
         use_sky(setting("new_sky"))
-        write_text(PROJECT + "/" + name + ".scene", scene_text())
+        write_text(scene_path(name), scene_text())
       end
     end
     open_scene_file(name)
@@ -1235,8 +1257,15 @@ fn create_file(kind, name) then
 end
 fn open_asset(a) then
   if a[0] == "folder" then
-    folder = a[1]
-    asset_top = 0
+    go_folder(a[1])
+  elif a[0] == "light" then
+    show_tab("Lighting")
+  elif a[0] == "other" then
+    set_env("ASSET", asset_path(a))
+    system("xdg-open \"$ASSET\" > /dev/null 2>&1 &")
+  elif a[0] == "visual" then
+    open_visual(a[1])
+    show_tab("Visual")
   elif a[0] == "script" then
     save_code()
     if setting("code_app") != "" then
@@ -1245,7 +1274,7 @@ fn open_asset(a) then
       system("cd \"$ENGINE_PROJECT\"; $CODE_APP \"$ASSET\" > /dev/null 2>&1 &")
       return 0
     end
-    open_code(PROJECT + "/scripts/" + a[1] + ".arc")
+    open_code(asset_path(a))
     show_tab("Script")
   elif a[0] == "scene" then
     save_all()
@@ -1279,15 +1308,18 @@ fn open_asset(a) then
   end
 end
 fn asset_path(a) then
-  if a[0] == "scene" then
-    return PROJECT + "/" + a[1] + ".scene"
+  if a[0] == "folder" then
+    return PROJECT + "/" + a[1]
+  elif a[0] == "scene" then
+    return scene_path(a[1])
   elif a[0] == "prefab" then
     return prefab_path(a[1])
   elif a[0] == "script" then
-    return PROJECT + "/scripts/" + a[1] + ".arc"
-  end
-  if a[0] == "picture" then
-    return PROJECT + "/textures/" + a[1]
+    return asset_file("scripts", a[1] + ".arc")
+  elif a[0] == "visual" then
+    return visual_path(a[1])
+  elif a[0] == "picture" then
+    return asset_file("textures", a[1])
   elif a[0] == "clip" then
     return clip_path(a[1])
   elif a[0] == "animator" then
@@ -1296,11 +1328,17 @@ fn asset_path(a) then
     return fx_path(a[1])
   elif a[0] == "screen" then
     return screen_path(a[1])
+  elif a[0] == "light" then
+    return light_path(a[1])
   end
   return asset_file(a[0] + "s", a[1])
 end
 fn trash_asset(a) then
   back_to_scene()
+  if a[0] == "folder" then
+    trash_folder(a[1])
+    return 0
+  end
   if a[0] == "scene" and a[1] == scene_file then
     complain("Open another scene before moving this one to the trash.")
     return 0
@@ -1329,13 +1367,18 @@ fn trash_asset(a) then
     uie = null
     ui_files = []
   end
+  if a[0] == "visual" then
+    keep_visual()
+    viz = null
+  end
   if asset_path(a) == code_file then
     save_code()
     code_file = ""
   end
-  call(libc, "setenv", [I, S, S, I], ["ASSET", asset_path(a), 1])
+  var path = asset_path(a)
+  call(libc, "setenv", [I, S, S, I], ["ASSET", path, 1])
   system("gio trash -- \"$ASSET\"")
-  if exists(asset_path(a)) then
+  if exists(path) then
     complain("Could not move " + a[2] + " to the trash.")
   else
     say("Moved " + a[2] + " to the trash.")
@@ -1344,11 +1387,19 @@ fn trash_asset(a) then
 end
 # Gives a file of the project a new name, and everything that mentions it too.
 fn rename_asset(a, name) then
+  if a[0] == "folder" then
+    rename_folder(a[1], name)
+    return 0
+  end
+  if a[0] == "light" then
+    complain("Baked light has the name of its scene. Rename the scene instead.")
+    return 0
+  end
   if not only_letters(name, "") then
     complain("Names may only use letters, numbers and _.")
     return 0
   end
-  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav", ".anim", ".states", ".fx", ".ui"][index_in(["script", "prefab", "scene", "model", "sound", "clip", "animator", "effect", "screen"], a[0])]
+  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav", ".anim", ".states", ".fx", ".ui", ".visual"][index_in(["script", "prefab", "scene", "model", "sound", "clip", "animator", "effect", "screen", "visual"], a[0])]
   if ends_with(a[1], ".mesh") then
     ending = ".mesh"
   elif ends_with(a[1], ".land") then
@@ -1356,10 +1407,13 @@ fn rename_asset(a, name) then
   elif a[0] == "picture" then
     ending = cut(a[1], find_in(a[1], "."), len_of(a[1]))
   end
+  if a[0] == "other" then
+    ending = ["", cut(a[1], find_in(a[1], "."), len_of(a[1]))][find_in(a[1], ".") > 0]
+  end
   var from = asset_path(a)
   var folder_path = cut(from, 0, len_of(from) - len_of(base_name(from)))
   var to = folder_path + name + ending
-  if exists(to) then
+  if exists(to) or file_named(name + ending) != "" then
     complain("There is already a file named " + name + ending + ".")
     return 0
   end
@@ -1376,6 +1430,10 @@ fn rename_asset(a, name) then
   if code_file == from then
     code_file = to
   end
+  if a[0] == "visual" then
+    viz = null
+  end
+  read_files(PROJECT)
   var old = a[1]
   var new = name
   if a[0] == "model" or a[0] == "sound" or a[0] == "picture" then
@@ -1383,11 +1441,10 @@ fn rename_asset(a, name) then
   end
   # scenes and prefabs name their scripts, prefabs, models and sounds between separators
   var files = []
-  for f in list_files(PROJECT, ".scene") then
-    append_list(files, PROJECT + "/" + f)
-  end
-  for f in list_files(PROJECT + "/prefabs", ".prefab") then
-    append_list(files, PROJECT + "/prefabs/" + f)
+  for f in project_files then
+    if ends_with(f, ".scene") or ends_with(f, ".prefab") then
+      append_list(files, PROJECT + "/" + f)
+    end
   end
   for f in files then
     var text = read_text(f)
@@ -1400,22 +1457,32 @@ fn rename_asset(a, name) then
     end
   end
   if a[0] == "clip" then               # Animators name their clips
-    for f in list_files(PROJECT + "/animations", ".states") then
-      var s = states_from("", read_text(PROJECT + "/animations/" + f))
-      for one in s.states then
-        if one[1] == old then
-          one[1] = new
+    for f in project_files then
+      if ends_with(f, ".states") then
+        var s = states_from("", read_text(PROJECT + "/" + f))
+        for one in s.states then
+          if one[1] == old then
+            one[1] = new
+          end
         end
+        write_text(PROJECT + "/" + f, states_text(s))
       end
-      write_text(PROJECT + "/animations/" + f, states_text(s))
     end
   end
-  if a[0] == "screen" then             # buttons name the screens they open
-    for f in list_files(PROJECT + "/screens", ".ui") then
-      var words = read_text(PROJECT + "/screens/" + f)
-      var now = join(split_string(words, "\ntarget\t" + old + "\n"), "\ntarget\t" + new + "\n")
+  for f in project_files then          # buttons name the screens they open, blocks name everything
+    if (a[0] == "screen" and ends_with(f, ".ui")) or ends_with(f, ".visual") then
+      var words = read_text(PROJECT + "/" + f)
+      var now = words
+      if ends_with(f, ".ui") then
+        now = join(split_string(words, "\ntarget\t" + old + "\n"), "\ntarget\t" + new + "\n")
+      elif contains(["prefab", "scene", "sound", "clip", "effect", "screen", "picture"], a[0]) then
+        now = visual_renamed(words, a[0], old, new)
+      elif a[0] == "script" or a[0] == "visual" then
+        now = join(split_string(join(split_string(words, "\tof:" + old + "."), "\tof:" + new + "."), "\tto:" + old + "."), "\tto:" + new + ".")
+      end
       if now != words then
-        write_text(PROJECT + "/screens/" + f, now)
+        write_text(PROJECT + "/" + f, now)
+        viz = null                       # read again when it is opened
       end
     end
   end
@@ -1436,7 +1503,10 @@ fn rename_asset(a, name) then
     end
   end
   if a[0] == "scene" then
-    call(libc, "rename", [I, S, S], [light_path(old), light_path(new)])
+    if file_named(old + ".light") != "" then
+      var lit = light_path(old)
+      call(libc, "rename", [I, S, S], [lit, cut(lit, 0, len_of(lit) - len_of(last_name(lit))) + new + ".light"])
+    end
   end
   if a[0] == "scene" and setting("start_scene") == old then
     put_setting("start_scene", new)
@@ -1451,33 +1521,222 @@ fn rename_asset(a, name) then
 end
 fn import_files() then
   for path in dropped then
-    var into = ""
-    if ends_with(path, ".obj") or ends_with(path, ".mesh") then
-      into = "models"
-    elif ends_with(path, ".png") or ends_with(path, ".webp") then
-      into = "textures"
-    elif ends_with(path, ".wav") then
-      into = "sounds"
+    var name = last_name(path)
+    var known = false
+    for ending in [".obj", ".mesh", ".png", ".webp", ".wav"] then
+      known = known or ends_with(path, ending)
     end
-    var parts = split_string(path, "/")
-    var name = parts[len_of(parts) - 1]
-    if into == "" then
+    if not known then
       var form = lower(cut(name, clamp(len_of(name) - 5, 0, 9999), len_of(name)))
       if ends_with(form, ".glb") or ends_with(form, ".gltf") or ends_with(form, ".fbx") or ends_with(form, "blend") or ends_with(form, ".stl") or ends_with(form, ".ply") then
         import_with_blender(path, name)
       else
         complain("Arcade can import .blend .glb .gltf .fbx .stl .ply .obj .mesh models, .png and .webp pictures and .wav sounds, not " + name)
       end
-    elif exists(PROJECT + "/" + into + "/" + name) then
+    elif exists(asset_file("", name)) then
       complain("There is already a file named " + name + ".")
     else
       call(libc, "setenv", [I, S, S, I], ["ASSET", path, 1])
-      call(libc, "setenv", [I, S, S, I], ["ASSET_TO", PROJECT + "/" + into, 1])
-      system("mkdir -p \"$ASSET_TO\" && cp -- \"$ASSET\" \"$ASSET_TO/\"; case \"$ASSET\" in *.mesh) for t in .webp _n.webp _k.webp; do cp -n -- \"${ASSET%.mesh}$t\" \"$ASSET_TO/\"; done ;; esac 2> /dev/null")
+      call(libc, "setenv", [I, S, S, I], ["ASSET_TO", PROJECT + "/" + new_folder, 1])
+      system("cp -- \"$ASSET\" \"$ASSET_TO/\"; case \"$ASSET\" in *.mesh) for t in .webp _n.webp _k.webp; do cp -n -- \"${ASSET%.mesh}$t\" \"$ASSET_TO/\"; done ;; esac 2> /dev/null")
       say("Imported " + name + ".")
-      folder = capital(into)
+      asset_find = ""
       refresh_files()
     end
+  end
+end
+
+# ---- folders: as many as you like, with your own names ----
+var visual_begin = ""            # the ready visual script a new one starts as
+fn go_folder(place) then         # "" the project itself, "enemies/bats", or "@addons"
+  folder = place
+  asset_top = 0
+  asset_sel = ""
+  asset_many = []
+  asset_find = ""
+  new_folder = ""
+  if place != "" and place != "@addons" then
+    new_folder = place + "/"
+    var way = ""                     # opens it in the tree
+    for p in split_string(place, "/") then
+      way = way + p
+      if way != place and not contains(open_folders, way) then
+        append_list(open_folders, way)
+      end
+      way = way + "/"
+    end
+  end
+end
+fn folder_name_good(name) then
+  if name == "" or name[0] == " " or name[len_of(name) - 1] == " " then
+    return false
+  end
+  for c in name then
+    if not is_letter(c) and c != " " and c != "-" then
+      return false
+    end
+  end
+  return true
+end
+fn folder_free(inside, name) then   # says why not
+  if not folder_name_good(name) then
+    complain("Folder names may use letters, numbers, spaces, - and _.")
+    return false
+  end
+  if inside == "" and contains(["addons", "build", "pictures"], name) then
+    complain("The engine uses the folder " + name + " itself. Choose another name.")
+    return false
+  end
+  if exists(PROJECT + "/" + inside + name) then
+    complain("There is already something named " + name + " here.")
+    return false
+  end
+  return true
+end
+fn create_folder(name) then
+  name = trim(name)
+  if folder_free(new_folder, name) then
+    call(libc, "mkdir", [I, S, I], [PROJECT + "/" + new_folder + name, 493])
+    refresh_files()
+    asset_sel = new_folder + name
+    show_tab("Project")
+    say("Created the folder " + name + ". Drag files onto it to put them in.")
+  end
+end
+fn folder_above(path) then       # "a/b/c" -> "a/b"
+  var name = last_name(path)
+  return cut(path, 0, clamp(len_of(path) - len_of(name) - 1, 0, 9999))
+end
+fn paths_moved(from, to) then    # open files follow when their folder gets another place
+  if find_in(code_file, PROJECT + "/" + from + "/") == 0 then
+    code_file = PROJECT + "/" + to + cut(code_file, len_of(PROJECT + "/" + from), len_of(code_file))
+  end
+  viz = null
+  if folder == from or find_in(folder, from + "/") == 0 then
+    go_folder(to + cut(folder, len_of(from), len_of(folder)))
+  end
+  var open = []
+  for f in open_folders then
+    if f == from or find_in(f, from + "/") == 0 then
+      f = to + cut(f, len_of(from), len_of(f))
+    end
+    append_list(open, f)
+  end
+  open_folders = open
+end
+fn rename_folder(path, name) then
+  var inside = folder_above(path)
+  if inside != "" then
+    inside = inside + "/"
+  end
+  if name == last_name(path) or not folder_free(inside, name) then
+    return 0
+  end
+  save_open_files()
+  if call(libc, "rename", [I, S, S], [PROJECT + "/" + path, PROJECT + "/" + inside + name]) != 0 then
+    complain("Could not rename " + path + ".")
+    return 0
+  end
+  paths_moved(path, inside + name)
+  refresh_files()
+  say("Renamed the folder to " + name + ".")
+end
+fn save_open_files() then        # before files move
+  save_code()
+  keep_clip()
+  keep_plan()
+  keep_fx()
+  keep_ui()
+  keep_visual()
+end
+fn trash_folder(path) then
+  if find_in(asset_file("", scene_file + ".scene"), PROJECT + "/" + path + "/") == 0 then
+    complain("The open scene is in this folder. Open another scene first.")
+    return 0
+  end
+  save_open_files()
+  set_env("ASSET", PROJECT + "/" + path)
+  system("gio trash -- \"$ASSET\"")
+  if exists(PROJECT + "/" + path) then
+    complain("Could not move " + path + " to the trash.")
+    return 0
+  end
+  if find_in(code_file, PROJECT + "/" + path + "/") == 0 then
+    code_file = ""
+  end
+  viz = null
+  anim = null
+  plan = null
+  fxe = null
+  uie = null
+  fx_files = []
+  ui_files = []
+  if folder == path or find_in(folder, path + "/") == 0 then
+    go_folder(folder_above(path))
+  end
+  refresh_files()
+  say("Moved the folder " + last_name(path) + " with everything in it to the trash.")
+end
+fn full_folder() then            # is the chosen one a folder with files in it?
+  if asset_menu == null then
+    return false
+  end
+  return asset_menu[0] == "folder" and files_under(asset_menu[1]) > 0
+end
+fn files_under(path) then
+  var n = 0
+  for f in project_files then
+    n = n + (find_in(f, path + "/") == 0)
+  end
+  return n
+end
+# Puts files and folders into another folder: list of [kind, name, words]. Everything finds them by their names there.
+fn move_assets(list, place) then
+  save_open_files()
+  var to = PROJECT + "/"
+  if place != "" then
+    to = to + place + "/"
+  end
+  var count = 0
+  for a in list then
+    var from = asset_path(a)
+    var name = last_name(from)
+    if find_in(from, "/addons/") >= 0 or find_in(from, PROJECT + "/") != 0 then
+      complain(a[2] + " belongs to an add-on and stays there.")
+    elif a[0] == "scene" and a[1] == "main" then
+      complain("The scene main stays at the top: the engine knows the project by it.")
+    elif a[0] == "folder" and (place == a[1] or find_in(place, a[1] + "/") == 0) then
+      complain("A folder cannot go into itself.")
+    elif from != to + name then
+      if exists(to + name) then
+        complain("There is already something named " + name + " there.")
+      elif call(libc, "rename", [I, S, S], [from, to + name]) != 0 then
+        complain("Could not move " + name + ".")
+      else
+        count = count + 1
+        if a[0] == "folder" then
+          paths_moved(a[1], [place + "/", ""][place == ""] + name)
+        elif code_file == from then
+          code_file = to + name
+        elif a[0] == "visual" then
+          viz = null
+        elif a[0] == "model" then            # its pictures go along
+          var word = split_string(name, ".")[0]
+          var old = cut(from, 0, len_of(from) - len_of(name))
+          for t in [".webp", "_n.webp", "_k.webp"] then
+            if exists(old + word + t) and not exists(to + word + t) then
+              call(libc, "rename", [I, S, S], [old + word + t, to + word + t])
+            end
+          end
+        end
+      end
+    end
+  end
+  asset_many = []
+  look_file = null
+  refresh_files()
+  if count > 0 then
+    say("Moved " + [to_string(count) + " files", "1 file"][count == 1] + " to " + [place, "the top of the project"][place == ""] + ".")
   end
 end
 
@@ -1522,13 +1781,17 @@ fn part_action(t, what, i) then
     add_part(t, part_clip[0]).vals = copy_vals(part_clip[1])
   elif what == "edit" then
     var e = entry_of(p.kind)
+    if e.source != "" then
+      open_visual(e.kind)
+      show_tab("Visual")
+      return 0
+    end
     save_code()
     open_code(e.path)
     show_tab("Script")
   elif what == "own" then
     var e = entry_of(p.kind)
-    var path = PROJECT + "/scripts/" + p.kind + ".arc"
-    call(libc, "mkdir", [I, S, I], [PROJECT + "/scripts", 493])
+    var path = asset_file("scripts", p.kind + ".arc")
     write_text(path, read_text(e.path))
     refresh_files()
     save_code()
@@ -1559,14 +1822,13 @@ end
 # A new clip or Animator, given to the chosen object at once.
 fn create_film(kind, name) then
   var ending = [".anim", ".states"][kind == "animator"]
-  if exists(PROJECT + "/animations/" + name + ending) then
+  if exists(asset_file("animations", name + ending)) then
     complain("There is already a file named " + name + ending + ".")
     return 0
   end
-  system("mkdir -p \"$ENGINE_PROJECT/animations\"")
   var t = thing_by_id(sel)
   if kind == "clip" then
-    write_text(PROJECT + "/animations/" + name + ending, clip_text(Clip()))
+    write_text(asset_file("animations", name + ending), clip_text(Clip()))
     if t != null then
       if anim_thing(t) == null then
         give_film(t, kind, name)
@@ -1598,7 +1860,7 @@ fn create_film(kind, name) then
       end
       plan_of = t.id
     end
-    write_text(PROJECT + "/animations/" + name + ending, states_text(s))
+    write_text(asset_file("animations", name + ending), states_text(s))
     if t != null then
       give_film(t, kind, name)
     end
@@ -1684,7 +1946,7 @@ fn do_action(what) then
     end
     var name = word
     var n = 1
-    while exists(PROJECT + "/animations/" + name + [".anim", ".states"][naming == "animator"]) then
+    while exists(asset_file("animations", name + [".anim", ".states"][naming == "animator"])) then
       n = n + 1
       name = word + "_" + to_string(n)
     end
@@ -1703,6 +1965,39 @@ fn do_action(what) then
       name = word + "_" + to_string(n)
     end
     focus_on("new name", name)
+  elif what == "visual code" then
+    open_visual(asset_menu[1])
+    viz_action("code")
+  elif w[0] == "viz" then
+    viz_action(rest)
+  elif w[0] == "new" and w[1] == "visual" then       # "new visual" or "new visual first_person"
+    visual_begin = cut(rest, 7, len_of(rest))
+    var word = "my_script"
+    if visual_begin != "" then
+      word = visual_begin
+    elif t != null then
+      word = lower(file_name(t.name))
+    end
+    var name = word
+    var n = 1
+    while entry_of(name) != null then
+      n = n + 1
+      name = word + "_" + to_string(n)
+    end
+    naming = "visual"
+    focus_on("new name", name)
+  elif what == "new folder" then
+    naming = "folder"
+    focus_on("new name", "New Folder")
+  elif what == "own blocks" then
+    viz_new_own_file()
+  elif what == "go up" then
+    go_folder(folder_above(folder))
+  elif what == "trash many" then
+    for a in copy_list(asset_many) then
+      trash_asset(a)
+    end
+    asset_many = []
   elif w[0] == "fx" then
     fx_action(rest)
   elif w[0] == "ui" then
@@ -1730,12 +2025,14 @@ fn do_action(what) then
       complain(asset_menu[2] + " belongs to an add-on and keeps its name.")
     else
       naming = "rename"
-      focus_on("new name", asset_menu[2])
+      focus_on("new name", split_string(asset_menu[2], ".")[0])
     end
   elif what == "paste" then
     paste_things()
   elif what == "manual" then
     system("xdg-open \"$ENGINE_ROOT/docs/index.html\" > /dev/null 2>&1 &")
+  elif what == "help visual" then
+    open_help("visual-scripting.html")
   elif what == "how to" then
     system("xdg-open \"$ENGINE_ROOT/docs/how-to.html\" > /dev/null 2>&1 &")
   elif what == "hub" then
@@ -1743,7 +2040,9 @@ fn do_action(what) then
   elif what == "restore autosave" then
     restore_autosave()
   elif what == "export" then
-    export_game()
+    export_game("file")
+  elif what == "export folder" then
+    export_game("folder")
   elif what == "find" then
     open_finder()
   elif what == "blender addon" then
@@ -1787,12 +2086,14 @@ fn do_action(what) then
   elif what == "refresh" then
     refresh_files()
   elif w[0] == "show" and w[1] == "folder" then
-    set_env("ASSET", PROJECT + ["/" + lower(w[2]), ""][w[2] == "Assets" or w[2] == "Scenes"])
-    system("mkdir -p \"$ASSET\"; xdg-open \"$ASSET\" > /dev/null 2>&1 &")
+    set_env("ASSET", PROJECT + "/" + new_folder)
+    system("xdg-open \"$ASSET\" > /dev/null 2>&1 &")
   elif what == "show files" then
     system("xdg-open \"$ENGINE_PROJECT\" > /dev/null 2>&1 &")
   elif what == "open asset" then
     open_asset(asset_menu)
+  elif what == "trash asset" and full_folder() then
+    open_menu("action", [["", "Move " + asset_menu[2] + " and its " + to_string(files_under(asset_menu[1])) + " files to the trash?"], ["trash now", "Move to Trash"], ["nothing", "Keep It"]], mouse_x, mouse_y, 160)
   elif what == "trash asset" and setting("ask_trash") then
     open_menu("action", [["", "Move " + asset_menu[2] + " to the trash?"], ["trash now", "Move to Trash"], ["nothing", "Keep It"]], mouse_x, mouse_y, 160)
   elif what == "trash asset" or what == "trash now" then
@@ -1805,10 +2106,7 @@ fn do_action(what) then
           place = "errors.html#" + n[1]
         end
       end
-      # not every desktop hands the part behind # to the browser, so a small page leads there
-      system("mkdir -p \"$ENGINE_PROJECT/.debug\"")
-      write_text(PROJECT + "/.debug/help.html", "<!DOCTYPE html><meta charset=utf-8><title>Arcade</title><script>location.replace(\"file://\" + encodeURI(" + "\"" + ROOT + "/docs/\") + \"" + place + "\")</script>")
-      system("xdg-open \"$ENGINE_PROJECT/.debug/help.html\" > /dev/null 2>&1 &")
+      open_help(place)
     end
   elif what == "clear log" then
     log_sel = -1
@@ -1984,7 +2282,7 @@ fn bar_menu(name) then
 end
 fn menu_entries(name) then
   if name == "File" then
-    var list = [["new scene", "New Scene..."], ["save", "Save"], ["restore autosave", "Restore Autosave"], ["export", "Build Game"], ["-", ""], ["", "Open Scene"]]
+    var list = [["new scene", "New Scene..."], ["save", "Save"], ["restore autosave", "Restore Autosave"], ["export", "Build Game (.arc)"], ["export folder", "Build Game with Arc"], ["-", ""], ["", "Open Scene"]]
     for s in scenes then
       append_list(list, ["scene " + cut(s, 0, len_of(s) - 6), cut(s, 0, len_of(s) - 6)])
     end
@@ -1995,7 +2293,7 @@ fn menu_entries(name) then
   elif name == "Edit" then
     return [["undo", "Undo"], ["redo", "Redo"], ["-", ""], ["rename", "Rename"], ["copy", "Copy"], ["paste", "Paste"], ["double", "Duplicate"], ["delete", "Delete"], ["select all", "Select All"], ["repeat", "Repeat in a Row..."], ["find", "Search Everything"], ["-", ""], ["settings", "Preferences..."], ["project settings", "Project Settings..."], ["-", ""], ["frame", "Frame Selected"], ["hide", "Hide in Editor"], ["isolate", "Show Only This"], ["show all", "Show All"], ["from front", "View from Front"], ["from side", "View from Side"], ["from top", "View from Top"], ["-", ""], ["play", "Play"], ["pause", "Pause"], ["step", "Step"]]
   elif name == "Assets" then
-    return [["new script", "Create Script..."], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["new clip", "Create Animation Clip..."], ["new animator", "Create Animator..."], ["new effect", "Create Particle Effect..."], ["new screen", "Create UI Screen..."], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
+    return [["new visual", "Create Visual Script..."], ["new folder", "Create Folder..."], ["-", ""], ["new script", "Create Arc Script..."], ["own blocks", "Create Own Blocks in Arc"], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["new clip", "Create Animation Clip..."], ["new animator", "Create Animator..."], ["new effect", "Create Particle Effect..."], ["new screen", "Create UI Screen..."], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
   elif name == "GameObject" then
     var list = copy_list(ADD_MENU)
     append_list(list, ["-", ""])
@@ -2010,7 +2308,8 @@ fn menu_entries(name) then
       append_list(list, ["component " + g, g])
     end
     append_list(list, ["-", ""])
-    append_list(list, ["new script", "New Script..."])
+    append_list(list, ["new visual", "New Visual Script..."])
+    append_list(list, ["new script", "New Arc Script..."])
     return list
   elif name == "Window" then
     var list = []
@@ -2021,10 +2320,10 @@ fn menu_entries(name) then
     append_list(list, ["reset layout", "Reset Layout"])
     return list
   end
-  return [["manual", "Manual"], ["how to", "How Do I ...?"], ["window Commands", "Script Commands"], ["-", ""], ["", "Scene view"], ["", "Right mouse + WASD: fly"], ["", "Middle mouse: pan"], ["", "Alt + left mouse: orbit"], ["", "Mouse wheel: zoom"], ["", "Shortcuts: Edit > Preferences"], ["", "Ctrl while dragging: snap"], ["", "Double-click a tab: maximize"]]
+  return [["manual", "Manual"], ["how to", "How Do I ...?"], ["help visual", "Visual Scripting"], ["window Commands", "Script Commands"], ["-", ""], ["", "Scene view"], ["", "Right mouse + WASD: fly"], ["", "Middle mouse: pan"], ["", "Alt + left mouse: orbit"], ["", "Mouse wheel: zoom"], ["", "Shortcuts: Edit > Preferences"], ["", "Ctrl while dragging: snap"], ["", "Double-click a tab: maximize"]]
 end
 fn menu_row() then
-  fill(shade("2D2D2D"), 0, 0, ui_w, MENU_H)
+  fill(C_GAP, 0, 0, ui_w, MENU_H)
   var x = 6
   for i in range(0, len_of(MENUS)) then
     var w = to_int(text_width(f_ui, MENUS[i])) + 18
@@ -2033,46 +2332,45 @@ fn menu_row() then
       bar_open = -1
     end
     if hot or bar_open == i then
-      plate(shade("464646"), x, 2, w, MENU_H - 4)
+      plate(shade("464646"), x, 7, w, MENU_H - 14)
     end
     if hot then
       if clicked[1] or (bar_open >= 0 and bar_open != i) then
-        open_menu("action", bar_menu(MENUS[i]), x, MENU_H, 180)
+        open_menu("action", bar_menu(MENUS[i]), x, MENU_H - 4, 180)
         bar_open = i
       end
     end
-    label(MENUS[i], x + 9, 17, C_TEXT)
+    label(MENUS[i], x + 9, 24, C_TEXT)
     x = x + w
   end
-  var parts = split_string(PROJECT, "/")
-  var words = parts[len_of(parts) - 1] + "  -  " + [scene_file, "Prefab " + inside_prefab][inside_prefab != ""]
-  label(words, ui_w - text_width(f_ui, words) - 12, 17, C_DIM)
+  # play, pause and step in the middle, or right of the menus in a small window
+  var mid = clamp(floor(ui_w / 2) - 54, x + 12, 99999)
+  play_row(mid)
+  var words = fit(last_name(PROJECT) + "  -  " + [scene_file, "Prefab " + inside_prefab][inside_prefab != ""], clamp(ui_w - mid - 130, 0, 9999))
+  label(words, ui_w - text_width(f_ui, words) - 12, 24, C_DIM)
 end
-fn play_row() then
-  var y = MENU_H
-  fill(C_GAP, 0, y, ui_w, BAR_H)
-  var mid = floor(ui_w / 2)
+fn play_row(left) then
+  plate(shade("2E2E2E"), left - 4, 4, 116, MENU_H - 8)
   var i = 0
   for b in [["play", running, "Play  " + key_for("play")], ["pause", paused, "Pause  " + key_for("pause")], ["step", false, "Step one frame  " + key_for("step")]] then
-    var x = mid - 54 + i * 36
-    var c = shade("383838")
+    var x = left + i * 36
+    var c = null
     if b[1] then
-      c = C_ACCENT
-    elif over(x, y + 6, 35, 24) then
+      c = [shade("2F8F57"), C_ACCENT][b[0] == "pause"]
+    elif over(x, 7, 35, 24) then
       c = shade("505050")
     end
-    if over(x, y + 6, 35, 24) then
+    if over(x, 7, 35, 24) then
       hint(b[2], b[2])
       if clicked[1] then
         do_action(b[0])
       end
     end
-    plate(c, x, y + 6, 35, 24)
-    icon(b[0], x + 9, y + 10, 16, C_WHITE)
+    if c != null then
+      plate(c, x, 7, 35, 24)
+    end
+    icon(b[0], x + 9, 11, 16, [[C_TEXT, shade("5FD98A")][b[0] == "play"], C_OVER][b[1] != 0])
     i = i + 1
-  end
-  if ui_choice("action", "", "Layout", [["reset layout", "Reset Layout"], ["-", ""], ["maximize 1", "Maximize Center"]], ui_w - 96, y + 8, 88, 20) != "" then
-    picked = null
   end
 end
 fn draw_toast(dt) then
@@ -2084,7 +2382,7 @@ fn draw_toast(dt) then
   var words = fit(toast[0], ui_w - 120)
   var w = text_width(f_ui, words) + 46
   var x = floor((ui_w - w) / 2)
-  var y = [ui_h - STATUS_H - 52, MENU_H + BAR_H + 14][setting("toast_top")]
+  var y = [ui_h - STATUS_H - 52, MENU_H + 14][setting("toast_top")]
   plate([C_ACCENT, C_RED][toast[2]], x - 1, y - 1, w + 2, 34)
   plate(shade("2B2B2B"), x, y, w, 32)
   icon(["info", "error"][toast[2]], x + 10, y + 9, 14, [C_ACCENT, C_RED][toast[2]])
@@ -2134,7 +2432,7 @@ fn name_window() then
   rect(0, 0, ui_w, ui_h)
   plate(shade("111111"), x - 1, y - 1, 342, 122)
   plate(shade("3C3C3C"), x, y, 340, 120)
-  bold(["New Scene", "New Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab", "New Animation Clip", "New Animator", "New Particle Effect", "New UI Screen"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab", "clip", "animator", "effect", "screen"], naming)], x + 16, y + 26, C_WHITE)
+  bold(["New Scene", "New Arc Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab", "New Animation Clip", "New Animator", "New Particle Effect", "New UI Screen", "New Visual Script", "New Folder"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab", "clip", "animator", "effect", "screen", "visual", "folder"], naming)], x + 16, y + 26, C_WHITE)
   var sure = ui_button(["Create", "Rename"][naming == "rename"], x + 236, y + 82, 88, 24)
   if ui_button("Cancel", x + 140, y + 82, 88, 24) then
     naming = ""
@@ -2170,8 +2468,8 @@ fn shortcuts() then
   if catching != "" or (len_of(hits) == 0 and len_of(fresh) == 0) then
     return 0
   end
-  var free = not contains(["Script", "Settings", "Viewer", "Animation", "Animator", "Lighting", "Particles", "UI"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
-  var film = contains(["Animation", "Animator", "Particles", "UI", "Lighting"], active_tab) and focus == "" and menu == null and naming == "" and not finder
+  var free = not contains(["Script", "Settings", "Viewer", "Animation", "Animator", "Lighting", "Particles", "UI", "Visual"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
+  var film = contains(["Animation", "Animator", "Particles", "UI", "Lighting", "Visual"], active_tab) and focus == "" and menu == null and naming == "" and not finder
   for s in all_settings then
     if s.kind == "keys" then
       var o = s.options
@@ -2200,9 +2498,9 @@ fn shortcuts() then
   end
 end
 fn run_shortcut(what) then
-  if active_tab == "Project" and look_file != null then      # there these two mean the file
+  if active_tab == "Project" and asset_pick != null then      # there these two mean the file
     if what == "delete" or what == "rename" then
-      asset_menu = look_file
+      asset_menu = asset_pick
       do_action([what + " asset", "trash asset"][what == "delete"])
       return 0
     end
@@ -2244,10 +2542,15 @@ fn editor_frame(dt) then
   end
   menu_input()
   color_input()
+  if viz_find != null and not is_shown("Visual") then
+    viz_find = null
+  end
   if naming != "" or addon_ask != null or finder then
     shield = [0, 0, ui_w, ui_h]
   elif adder != null then
     shield = [adder[0], adder[1], 300, 430]
+  elif viz_find != null then
+    shield = [viz_find[0], viz_find[1], 540, 430]
   end
   watch_addon()
   watch_import()
@@ -2274,7 +2577,6 @@ fn editor_frame(dt) then
   move_gaps()
   place_docks()
   menu_row()
-  play_row()
   bake_tick()
   # every panel, the 3D ones first: they clear their part of the picture
   pose_on()
@@ -2295,6 +2597,7 @@ fn editor_frame(dt) then
     adder = null
   end
   adder_window()
+  blocks_window()
   shield = null
   draw_menu()
   if tip != "" and carry == null and menu == null then
@@ -2309,7 +2612,7 @@ fn editor_frame(dt) then
   draw_carry()
   set_cursor_shape()
   if events > 0 then
-    if not button[1] and (focus == "" or adder != null) and color_id == "" and not tap then
+    if not button[1] and (focus == "" or adder != null) and color_id == "" and viz_drag == null and viz_find == null and not tap then
       checkpoint()
     end
     scene_text_now = scene_text()
@@ -2354,6 +2657,8 @@ fn draw_panel(name, x, y, w, h, dt) then
     particles_panel(x, y, w, h, dt)
   elif name == "UI" then
     screen_panel(x, y, w, h)
+  elif name == "Visual" then
+    visual_panel(x, y, w, h)
   elif name == "Project" then
     project_panel(x, y, w, h)
   else
@@ -2385,7 +2690,7 @@ fn open_editor() then
   cam.ry = 22.0
   refresh_files()
   var first = trim(read_text(PROJECT + "/.last"))
-  if first == "" or not setting("reopen_scene") or not exists(PROJECT + "/" + first + ".scene") then
+  if first == "" or not setting("reopen_scene") or not exists(scene_path(first)) then
     first = "main"
   end
   open_scene_file(first)

@@ -1,0 +1,45 @@
+visual	1
+about	Hunts the player when it sees them, goes home when it lost them, and hurts by touching.
+var	speed	slider	3	(0 to 12)
+var	sight	slider	12	How far it sees. (1 to 50)
+var	damage	number	20	What one hit costs.
+var	home_x	number	0	(hidden)
+var	home_z	number	0	(hidden)
+var	angry	bool	false	(hidden)
+node	1	note	0	-120	Put this on an enemy. The player needs the component Health.	420	74
+node	2	start	0	0
+node	3	set	240	0	home_x	me.x
+node	4	set	480	0	home_z	me.z
+node	5	every	0	110	0.3
+node	6	distance	240	124	me	Player
+node	7	compare	470	124	0	<	sight
+node	8	can_see	470	250	me	Player
+node	9	both	700	124	true	true
+node	10	set	930	110	angry	0
+node	11	update	0	409
+node	12	if	240	409	angry
+node	13	hunt	480	409	me	Player	speed	1.2
+node	14	if	480	566	abs(me.x - home_x) + abs(me.z - home_z) > 0.5
+node	15	turn_to	720	566	me	home_x	home_z
+node	16	walk	960	566	me	speed * 0.5 * dt	0
+node	17	near	0	718	Player	1.5
+node	18	pause_between	240	718	1
+node	19	hurt	480	718	Player	damage
+node	20	sound	720	718	hurt
+node	21	shake	960	718	0.4
+flow	2	0	3
+flow	3	0	4
+flow	5	0	10
+flow	11	0	12
+flow	12	0	13
+flow	12	1	14
+flow	14	0	15
+flow	15	0	16
+flow	17	0	18
+flow	18	0	19
+flow	19	0	20
+flow	20	0	21
+wire	6	0	7	0
+wire	7	0	9	0
+wire	8	0	9	1
+wire	9	0	10	1

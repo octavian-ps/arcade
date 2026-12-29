@@ -17,8 +17,7 @@ fn keep_plan() then
   if plan != null then
     var words = states_text(plan)
     if words != plan_saved then
-      system("mkdir -p \"$ENGINE_PROJECT/animations\"")
-      write_text(PROJECT + "/animations/" + plan.name + ".states", words)
+      write_text(own_file(states_path(plan.name)), words)
       plan_saved = words
     end
   end

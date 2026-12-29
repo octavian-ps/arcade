@@ -1,0 +1,180 @@
+visual	1
+about	Tries out what blocks can do.
+var	order	list		
+var	order2	list		
+var	order3	list		
+var	points	number	0	Counts something.
+var	seen	list		
+var	down	list		
+var	merged	number	0	
+var	tens	number	0	
+var	frames	number	0	
+var	buddy	object	Buddy	Who comes along.
+var	pace	slider	2	How fast. (0 to 9)
+node	1	start	0	0
+node	2	repeat	0	0	5
+node	3	change	0	0	points	1
+node	4	compare	0	0	0	==	3
+node	5	if	0	0	true
+node	6	stop_loop	0	0
+node	7	shared_set	0	0	a	points
+node	8	function	0	900	twice	amount
+node	9	give_back	0	0	amount * 2
+node	10	start	0	10
+node	11	shared_set	0	0	b	twice(twice(3)) + 1
+node	12	call	0	0	twice	21
+node	13	shared_set	0	0	b2	0
+node	14	start	0	20
+node	15	for_each	0	0	[1, 2, 3]
+node	16	wait	0	0	0.1
+node	17	list_add	0	0	seen	0
+node	18	start	0	30
+node	19	sequence	0	0
+node	20	change	0	0	merged	1
+node	21	start	0	40
+node	22	send	0	0	me	ping	5
+node	23	signal	0	50	ping
+node	24	send	0	0	me	pong	7
+node	25	shared_set	0	0	d	value
+node	26	signal	0	60	pong
+node	27	shared_set	0	0	e	value
+node	28	start	0	70
+node	29	shared_set	0	0	g	0
+node	30	words	0	0	P {points + 1}! {twice(2)}
+node	31	start	0	80
+node	32	during	0	0	0.2
+node	33	change	0	0	frames	1
+node	34	shared_set	0	0	h	done
+node	35	start	0	90
+node	36	shared_set	0	0	i	0
+node	37	own:triple	0	0	4
+node	38	own:note_down	0	0	hello
+node	39	start	0	100
+node	40	count	0	0	3	1	-1
+node	41	list_add	0	0	down	0
+node	42	stop_here	0	0
+node	43	if	0	0	len_of(down) == 2
+node	44	shared_set	0	0	never	1
+node	45	start	0	110
+node	46	to:health.points	0	0	me	42
+node	47	of:health.points	0	0	me
+node	48	shared_set	0	0	k	0
+node	49	start	0	120
+node	50	wait_until	0	0	frames > 2
+node	51	shared_set	0	0	m	frames
+node	52	start	0	130
+node	53	shared_set	0	0	nm	buddy.y
+node	54	start	0	140
+node	55	repeat	0	0	2
+node	56	while	0	0	true
+node	57	list_add	0	0	order	"a"
+node	58	wait	0	0	0.05
+node	59	if	0	0	len_of(order) > 2
+node	60	stop_loop	0	0
+node	61	list_add	0	0	order	"done"
+node	62	list_add	0	0	order	"turn"
+node	63	list_add	0	0	order	"end"
+node	64	start	0	150
+node	65	sequence	0	0
+node	66	if	0	0	true
+node	67	wait	0	0	0.05
+node	68	list_add	0	0	order2	1
+node	69	list_add	0	0	order2	2
+node	70	count	0	0	3	5	1
+node	71	wait	0	0	0.02
+node	72	list_add	0	0	order2	0
+node	73	list_add	0	0	order2	9
+node	74	function	0	1000	slowly	who
+node	75	repeat	0	0	2
+node	76	wait	0	0	0.05
+node	77	list_add	0	0	order3	who
+node	78	start	0	160
+node	79	call	0	0	slowly	1
+node	80	call	0	0	slowly	2
+node	81	start	0	200
+node	82	repeat	0	0	2
+node	83	choose	0	0	2	1	2
+node	84	wait	0	0	0.1
+node	85	change	0	0	tens	1
+node	86	set	0	0	tens	tens * 10
+node	87	start	0	210
+node	88	take	0	0	Nothing Like It	1
+node	89	shared_set	0	0	took	no
+node	90	shared_set	0	0	took	done
+node	91	note	-400	0	The whole test
+flow	1	0	2
+flow	2	0	3
+flow	3	0	5
+flow	5	0	6
+flow	2	1	7
+flow	8	0	9
+flow	10	0	11
+flow	11	0	12
+flow	12	0	13
+flow	14	0	15
+flow	15	0	16
+flow	16	0	17
+flow	18	0	19
+flow	19	0	20
+flow	19	2	20
+flow	21	0	22
+flow	23	0	24
+flow	24	0	25
+flow	26	0	27
+flow	28	0	29
+flow	31	0	32
+flow	32	0	33
+flow	32	1	34
+flow	35	0	36
+flow	36	0	38
+flow	39	0	40
+flow	40	0	41
+flow	41	0	43
+flow	43	0	42
+flow	40	1	44
+flow	45	0	46
+flow	46	0	48
+flow	49	0	50
+flow	50	0	51
+flow	52	0	53
+flow	54	0	55
+flow	55	0	56
+flow	56	0	57
+flow	57	0	58
+flow	58	0	59
+flow	59	0	60
+flow	56	1	61
+flow	61	0	62
+flow	55	1	63
+flow	64	0	65
+flow	65	0	66
+flow	66	0	67
+flow	67	0	68
+flow	66	2	69
+flow	65	1	70
+flow	70	0	71
+flow	71	0	72
+flow	65	2	73
+flow	74	0	75
+flow	75	0	76
+flow	76	0	77
+flow	78	0	79
+flow	79	0	80
+flow	81	0	82
+flow	82	0	83
+flow	83	1	84
+flow	84	0	85
+flow	83	5	86
+flow	87	0	88
+flow	88	1	89
+flow	88	2	90
+wire	2	0	3	1
+wire	2	0	4	0
+wire	4	0	5	0
+wire	12	0	13	1
+wire	15	0	17	1
+wire	30	0	29	1
+wire	37	0	36	1
+wire	40	0	41	1
+wire	47	0	48	1
+wire	70	0	72	1

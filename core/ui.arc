@@ -15,7 +15,32 @@ fn shade(hex) then             # "383838" -> [0.22, 0.22, 0.22], and what the th
   if TINT != null then
     out = tinted(out)
   end
+  if THEME == "dark" then                # a tint of one's own is no grey any more and stays as it is
+    out = deepened(out)
+  end
   return out
+end
+# In the dark theme every grey becomes a step of a blue slate, further apart than the greys are:
+# gaps and lists lie low, cards and buttons stand out. [grey, red, green, blue]
+var SLATE = [[0, 0, 0, 0], [25, 12, 14, 19], [36, 17, 20, 27], [42, 21, 25, 33], [48, 27, 31, 41], [56, 32, 37, 48], [62, 44, 51, 66], [68, 51, 60, 78], [81, 58, 68, 88], [88, 66, 77, 99], [103, 84, 97, 122], [116, 104, 114, 134], [154, 148, 158, 178], [210, 213, 219, 230], [242, 244, 246, 250], [255, 255, 255, 255]]
+fn deepened(c) then
+  if abs(c[0] - c[1]) > 0.02 or abs(c[1] - c[2]) > 0.02 then
+    return c
+  end
+  var v = c[0] * 255
+  for i in range(1, len_of(SLATE)) then
+    var a = SLATE[i - 1]
+    var b = SLATE[i]
+    if v <= b[0] then
+      var part = (v - a[0]) / (b[0] - a[0] + 0.0)
+      var out = []
+      for k in [1, 2, 3] then
+        append_list(out, (a[k] + (b[k] - a[k]) * part) / 255.0)
+      end
+      return out
+    end
+  end
+  return c
 end
 var TINT = null                    # [colour, how much, brightness of panels, brightness of text]
 fn tinted(c) then
@@ -69,6 +94,8 @@ end
 var C_GAP = null        # behind and between the panels
 var C_STRIP = null      # the row of tabs
 var C_PANEL = null
+var C_LIST = null       # lists of things and folders: a step lower than the panels
+var ROW_H = 22          # a row in those lists
 var C_HEAD = null       # component titles
 var C_LINE = null
 var C_FIELD = null
@@ -87,10 +114,13 @@ var C_RED = null
 var C_YELLOW = null
 var C_ACCENT = null
 var C_OVER = [0.95, 0.95, 0.95]      # letters on dark plates over a picture
+var ICON_INKS = null    # filled by icon_ink()
 fn mix_colors() then
+  ICON_INKS = null
   C_GAP = shade("191919")
   C_STRIP = shade("282828")
   C_PANEL = shade("383838")
+  C_LIST = shade("2E2E2E")
   C_HEAD = shade("3E3E3E")
   C_LINE = shade("242424")
   C_FIELD = shade("2A2A2A")
@@ -292,6 +322,39 @@ fn ui_button(words, x, y, w, h) then
   plate(c, x, y, w, h)
   label(fit(words, w - 6), x + (w - text_width(f_ui, fit(words, w - 6))) / 2, y + floor(h / 2) + 5, C_WHITE)
   return hot and clicked[1]
+end
+# The one button of a panel that matters most.
+fn main_button(words, x, y, w, h) then
+  var hot = over(x, y, w, h)
+  var c = C_ACCENT
+  if hot then
+    c = [c[0] * 0.8 + 0.2, c[1] * 0.8 + 0.2, c[2] * 0.8 + 0.2]
+  end
+  plate(c, x, y, w, h)
+  bold(words, x + (w - text_width(f_bold, words)) / 2, y + floor(h / 2) + 5, C_OVER)
+  return hot and clicked[1]
+end
+# A row of a list one can choose from: quiet until the mouse is on it.
+fn list_button(name, words, x, y, w) then
+  var hot = over(x, y, w, ROW_H)
+  if hot then
+    plate(C_ROW, x, y, w, ROW_H)
+  end
+  icon(name, x + 7, y + 4, 14, icon_ink(name))
+  label(fit(words, w - 36), x + 28, y + 16, [C_TEXT, C_WHITE][hot])
+  return hot and clicked[1]
+end
+# What belongs together has one colour everywhere: in the Hierarchy, the Inspector and the lists.
+fn icon_ink(name) then
+  if ICON_INKS == null then
+    ICON_INKS = [[["light", "clock"], shade("F5C95C")], [["camera", "eye"], shade("6FB4FF")], [["body", "capsule", "ball", "ball_wire", "box", "joint", "ramp", "ring", "magnet", "drop"], shade("7CCB8A")], [["mesh", "model", "grid", "globe"], shade("6FC7CF")], [["visual"], shade("8FD18A")], [["script"], shade("7FB8B0")], [["sound", "drum"], shade("E0A458")], [["heart", "error"], shade("F07A78")], [["person", "gun", "car", "move", "rotate", "arrow", "hand", "door"], shade("B9A2F0")], [["burst", "star"], shade("F0A45A")], [["text", "screen", "list", "book"], shade("8FB7EC")], [["film", "states"], shade("E27BD0")], [["folder"], shade("C9A661")]]
+  end
+  for i in ICON_INKS then
+    if contains(i[0], name) then
+      return i[1]
+    end
+  end
+  return C_TEXT
 end
 fn paragraph(words, x, y, w, c) then      # wraps words into lines, returns the height
   var line = ""

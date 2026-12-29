@@ -999,7 +999,12 @@ end
 var light_scene = ""             # the scene whose light is loaded
 var light_of_box = null
 fn light_path(name) then
-  return PROJECT + "/lighting/" + name + ".light"
+  var at = asset_file("lighting", name + ".light")
+  if exists(at) then
+    return at
+  end
+  var scene = scene_path(name)       # next to its scene
+  return cut(scene, 0, len_of(scene) - 6) + ".light"
 end
 fn three_text(v) then
   return num(v[0]) + "," + num(v[1]) + "," + num(v[2])
@@ -1012,7 +1017,6 @@ fn text_three(s) then
   return out
 end
 fn save_light(g) then
-  call(libc, "mkdir", [I, S, I], [PROJECT + "/lighting", 493])
   var head = "arcade light 1\n" + three_text(g.from) + "\n" + three_text(g.step) + "\n" + three_text(g.count) + "\n" + g.key + "\n" + to_string(g.mirror_px) + "\n"
   for m in g.mirrors then
     head = head + three_text(m[0]) + ";" + three_text(m[1]) + "\n"
@@ -1020,7 +1024,7 @@ fn save_light(g) then
   var n = g.count[0] * g.count[1] * g.count[2]
   var f = call(libc, "fopen", [P, S, S], [light_path(light_scene), "wb"])
   if f == null then
-    gi_note = "The baked light could not be saved in the folder lighting."
+    gi_note = "The baked light could not be saved next to its scene."
     return false
   end
   var buf = alloc(2048)
