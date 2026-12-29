@@ -184,3 +184,16 @@
 141. Three components: Terrain Collider, Particle Effect and UI Screen
 142. Scripts: `ground_height`, `play_effect`, `stop_effect`, `show_screen`, `hide_screen`, `screen_open`, `ui_set`, `ui_get` and `ui_pressed`
 143. A template, Crystal Hills
+
+## Errors and the manual
+
+144. When a script breaks, the Console says why: which value was wrong, which line set it, how to fix it, on which object, and all values of that moment
+145. It suggests names that are nearly the same, for objects, values, commands, scenes and prefabs, and knows what other engines call them
+146. Mistakes in writing are explained while saving: a missing `end` with the block that is still open, a missing `then`, brackets, quotes, `+=` and `%`
+147. A warning for `if x = 5`, and for words + a number
+148. The message stands behind the red line in the script, and **More Help** opens the right place in the manual
+149. The manual has a search over everything, with the code in the results: press `/`
+150. Dark mode for the manual
+151. 83 how-tos with code to copy, each one run in the engine by a test
+152. New pages: How do I ...?, Your first player in code, and When something goes wrong
+153. Fixed: copying an object in `start` could stop the game when the object had not started yet

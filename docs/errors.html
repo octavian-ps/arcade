@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When something goes wrong - Arcade</title><meta name="description" content="When a script breaks, the game stops, the Script panel shows the line, and the Console tells you why. This page explains every message in more words."><link rel="icon" href="files/logo.svg"><script>(()=>{let t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<div class="tools"><button class="seek" type="button">Search <kbd>/</kbd></button><button class="theme" type="button">Dark</button></div><button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><p>Learn</p><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="first-player.html">Your first player in code</a></li><li><a href="arc-language.html">The Arc language</a></li></ul><p>Look up</p><ul><li><a href="how-to.html">How do I ...?</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="errors.html" aria-current="page">When something goes wrong</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li></ul><p>Build</p><ul><li><a href="physics.html">Physics and colliders</a></li><li><a href="animation.html">Animation</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="terrain.html">Terrain and nature</a></li><li><a href="particles.html">Particle effects</a></li><li><a href="ui.html">Menus and health bars</a></li><li><a href="blender.html">Models from Blender</a></li></ul><p>More</p><ul><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>When something goes wrong</h1><p class="lead">When a script breaks, the game stops, the Script panel shows the line, and the Console tells you why. This page explains every message in more words.</p><h2 id="console">How to read the Console</h2>
+<figure><img src="files/console.webp" alt="The Console explains an error: the value that was null, the line it came from and how to fix it" loading="lazy"></figure>
+<p>Click a message to see its details below the list:</p>
+<div class="wide"><table><thead><tr><th scope="col">Part</th><th scope="col">What it tells</th></tr></thead><tbody><tr><td>Why</td><td>where the wrong value came from, with the line that set it</td></tr><tr><td>How to fix it</td><td>what to change, often with the finished code</td></tr><tr><td>Where</td><td>which object, and which function of the script</td></tr><tr><td>Values</td><td>everything the script knew when it stopped</td></tr><tr><td>What Arc said</td><td>the original message of the language</td></tr></tbody></table></div>
+<p><strong>Open Line</strong> jumps to the place in the script. <strong>More Help</strong> opens the right part of this page.</p>
+<p>The game keeps track of the lines for this, which costs very little. You can switch it off with <strong>Explain Errors</strong> in the <a href="settings.html">settings</a>.</p>
+<h2 id="null">Something is null</h2>
+<p><code>null</code> means nothing. Nothing has no <code>.x</code>, so a point behind it breaks the script. Mostly <code>find</code> did not find the object, or a value never got anything.</p>
+<p>Wrong:</p>
+<pre class="code"><code><span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+  <span class="k">var</span> door = <span class="f">find</span>(<span class="s">"Dor"</span>)        <span class="c"># there is no object named Dor</span>
+  door.y = <span class="n">3</span>                    <span class="c"># so this breaks</span>
+<span class="k">end</span></code></pre>
+<p>Right: check the name, and ask before you use it.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> door = <span class="f">find</span>(<span class="s">"Door"</span>)
+    <span class="k">if</span> door != <span class="k">null</span> <span class="k">then</span>
+      door.y = <span class="n">3</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<p>What can give <code>null</code>:</p>
+<div class="wide"><table><thead><tr><th scope="col">Command</th><th scope="col">When</th></tr></thead><tbody><tr><td><code>find("Door")</code></td><td>no object has this name, or it is switched off. Big and small letters count</td></tr><tr><td><code>part(other, "health")</code></td><td>the object does not have this component</td></tr><tr><td><code>ray(...)</code>, <code>look_ray(...)</code>, <code>mouse_ray_hit(...)</code></td><td>nothing was hit</td></tr><tr><td><code>on_view(x, y, z)</code></td><td>the place is behind the camera</td></tr><tr><td><code>"Score: " + 5</code></td><td>words + a number. Write <code>"Score: " + to_string(5)</code></td></tr><tr><td>a function of your own</td><td>it has no <code>return</code></td></tr><tr><td><code>var target = null</code></td><td>nobody has given it a value yet</td></tr></tbody></table></div>
+<p class="note"><code>and</code> always looks at both sides. <code>if door != null and door.y &gt; 1 then</code> still breaks. Use an <code>if</code> inside of an <code>if</code>, as above.</p>
+<h2 id="no-property">There is no such property</h2>
+<p>The name behind the point is wrong. Objects have <code>x y z</code>, <code>rx ry rz</code>, <code>sx sy sz</code>, <code>r g b</code>, <code>glow</code>, <code>name</code>, <code>visible</code> and <a href="scripting.html#the-object">some more</a>. Your own values belong to <code>self</code>, not to <code>me</code>, and need a line with <code>var</code> at the top of the class.</p>
+<pre class="code"><code>  <span class="k">var</span> speed = <span class="n">3.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.x = me.x + self.speed * dt      <span class="c"># not me.speed, and not me.position</span>
+  <span class="k">end</span></code></pre>
+<div class="wide"><table><thead><tr><th scope="col">In other engines</th><th scope="col">Here</th></tr></thead><tbody><tr><td><code>position</code></td><td><code>me.x</code>, <code>me.y</code>, <code>me.z</code></td></tr><tr><td><code>rotation</code></td><td><code>me.rx</code>, <code>me.ry</code>, <code>me.rz</code> in degrees</td></tr><tr><td><code>scale</code></td><td><code>me.sx</code>, <code>me.sy</code>, <code>me.sz</code></td></tr><tr><td><code>velocity</code></td><td><code>me.speed_x</code>, <code>me.speed_y</code>, <code>me.speed_z</code></td></tr><tr><td><code>color</code></td><td><code>me.r</code>, <code>me.g</code>, <code>me.b</code> from 0 to 1</td></tr><tr><td><code>getComponent(Health).hp</code></td><td><code>part(me, "health").points</code></td></tr></tbody></table></div>
+<h2 id="unknown-name">Nothing has this name</h2>
+<p>Arc does not know the word. The usual reasons:</p>
+<ul><li>It is written differently. <code>Speed</code> and <code>speed</code> are two names.</li><li>It is a value of the class and needs <code>self.</code> in front.</li><li>It was made with <code>var</code> inside an <code>if</code> or a loop, and is used outside of it.</li><li>It should be words, but the quotes are missing: <code>find(Door)</code> instead of <code>find("Door")</code>.</li><li><code>me</code> or <code>dt</code> is used in a function of your own that does not take it in.</li></ul>
+<pre class="code"><code>  <span class="k">var</span> speed = <span class="n">2.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> step = <span class="n">0</span>                       <span class="c"># made outside, so it lives until end</span>
+    <span class="k">if</span> <span class="f">key</span>(<span class="s">"w"</span>) <span class="k">then</span>
+      step = self.speed * dt           <span class="c"># self in front</span>
+    <span class="k">end</span>
+    me.x = me.x + step
+  <span class="k">end</span></code></pre>
+<h2 id="wrong-count">Too many or too few values</h2>
+<p>A command needs an exact number of values in its brackets. There are no optional ones. The Console shows how the command is written.</p>
+<p>A function in your own class needs <code>self</code> twice: once in front, and once as the first value.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">greet</span>(self, name) <span class="k">then</span>
+    <span class="f">print</span>(<span class="s">"Hello "</span> + name)
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    self.<span class="f">greet</span>(self, <span class="s">"Kim"</span>)            <span class="c"># not self.greet("Kim")</span>
+  <span class="k">end</span></code></pre>
+<h2 id="index">The list is too short</h2>
+<p>Counting begins at 0. A list with three entries has <code>[0]</code>, <code>[1]</code> and <code>[2]</code>. Only whole numbers are allowed, and in Arc <code>4 / 2</code> is <code>2.0</code>, so use <code>to_int</code>.</p>
+<pre class="code"><code>  <span class="k">var</span> list = [<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>]
+  <span class="k">var</span> at = <span class="n">0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> self.at &lt; <span class="f">len_of</span>(self.list) <span class="k">then</span>
+      <span class="f">print</span>(self.list[self.at])
+      self.at = self.at + <span class="n">1</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="types">Calculating with something that is no number</h2>
+<p>Only numbers can be added, compared and multiplied. The Console names the value that is something else. Often it is <code>null</code>, see <a href="#null">above</a>.</p>
+<div class="wide"><table><thead><tr><th scope="col">Wrong</th><th scope="col">Right</th></tr></thead><tbody><tr><td><code>"Score: " + 5</code></td><td><code>"Score: " + to_string(5)</code></td></tr><tr><td><code>me + 1</code></td><td><code>me.x + 1</code></td></tr><tr><td><code>list + 4</code></td><td><code>append_list(list, 4)</code></td></tr><tr><td><code>me.x = null</code></td><td><code>me.x = 0</code></td></tr><tr><td><code>other == me</code></td><td><code>same(other, me)</code></td></tr></tbody></table></div>
+<h2 id="zero">Dividing by zero</h2>
+<p>It happens most often with a distance of 0, when two objects are at the same place. Ask first:</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">var</span> far = <span class="f">distance</span>(me, other)
+    <span class="k">if</span> far &gt; <span class="n">0</span> <span class="k">then</span>
+      <span class="f">shove</span>(other, (other.x - me.x) / far, <span class="n">0</span>, (other.z - me.z) / far)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="not-callable">This is not a function</h2>
+<p>There are brackets behind something that is a plain value. Often a variable has the same name as a command: after <code>var sound = 3</code>, the command <code>sound("coin")</code> is hidden. Give the variable another name.</p>
+<h2 id="not-a-list">This is not a list</h2>
+<p><code>for</code> and <code>[0]</code> need a list. To count, make one with <code>range</code>. The last number is left out.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, <span class="n">5</span>) <span class="k">then</span>
+      <span class="f">print</span>(i)                         <span class="c"># 0 1 2 3 4</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="endless">A function that never ends</h2>
+<p>A function calls itself, or two call each other, again and again. Give it an <code>if</code> with a <code>return</code>. The same happens when <code>signal</code> sends the signal it is just answering.</p>
+<h2 id="wrong-kind">The wrong kind of value</h2>
+<p>A command got a number where it needs words, or the other way round. <code>to_string(5)</code> makes words, <code>to_int("5")</code> and <code>to_float("5.5")</code> make numbers. Before you turn words into a number, ask with <code>is_number(words)</code>.</p>
+<h2 id="not-found">A file is not there</h2>
+<p>The name of a scene, prefab, screen or sound is written differently from its file. The Console suggests the most similar name. Scenes and prefabs are written without an ending, <code>load_scene("level2")</code>, sounds of your own with it, <code>sound("bark.wav")</code>.</p>
+<h2 id="written-wrong">Written wrong</h2>
+<p>Arc could not read the script at all, so the game does not begin. The mistake is often one line above the marked one.</p>
+<div class="wide"><table><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The word <code>then</code> is missing</td><td><code>if</code>, <code>elif</code>, <code>while</code>, <code>for</code>, <code>fn</code> and <code>catch</code> end with <code>then</code></td></tr><tr><td>An <code>end</code> is missing</td><td>every <code>if</code>, <code>while</code>, <code>for</code>, <code>fn</code>, <code>class</code> and <code>try</code> needs its own <code>end</code>. The Console tells which block is still open</td></tr><tr><td>There is one <code>end</code> too many</td><td>take it away</td></tr><tr><td>A quote is never closed</td><td>words begin and end with <code>"</code></td></tr><tr><td>Arc does not know <code>%</code></td><td><a href="how-to.html#remainder-of-a-division">write the remainder yourself</a></td></tr><tr><td>Arc does not know <code>+=</code></td><td><code>x = x + 1</code></td></tr><tr><td>Arc has no curly brackets</td><td>blocks begin with <code>then</code> and stop with <code>end</code></td></tr><tr><td>Words need double quotes</td><td><code>"a"</code> and not <code>'a'</code></td></tr></tbody></table></div>
+<p>If you come from another language:</p>
+<div class="wide"><table><thead><tr><th scope="col">There</th><th scope="col">In Arc</th></tr></thead><tbody><tr><td><code>if (x == 1) { ... }</code></td><td><code>if x == 1 then ... end</code></td></tr><tr><td><code>else if</code></td><td><code>elif</code></td></tr><tr><td><code>x &amp;&amp; y</code>, <code>x || y</code>, <code>!x</code></td><td><code>x and y</code>, <code>x or y</code>, <code>not x</code></td></tr><tr><td><code>function f(a) { }</code> or <code>def f(a):</code></td><td><code>fn f(a) then ... end</code></td></tr><tr><td><code>let x = 1</code></td><td><code>var x = 1</code></td></tr><tr><td><code>for (i = 0; i &lt; 5; i++)</code></td><td><code>for i in range(0, 5) then ... end</code></td></tr><tr><td><code>// comment</code></td><td><code># comment</code></td></tr><tr><td><code>this</code></td><td><code>self</code></td></tr></tbody></table></div>
+<h2 id="traps">Things Arc says nothing about</h2>
+<p>Some mistakes are allowed in Arc, but nobody means them. The Console warns of the first two with the word <strong>Careful</strong> when you save.</p>
+<div class="wide"><table><thead><tr><th scope="col">Written</th><th scope="col">What happens</th><th scope="col">What you mean</th></tr></thead><tbody><tr><td><code>if x = 5 then</code></td><td>puts 5 into <code>x</code></td><td><code>if x == 5 then</code></td></tr><tr><td><code>"Coins: " + to_int(5)</code></td><td>gives <code>null</code></td><td><code>"Coins: " + to_string(5)</code></td></tr><tr><td><code>not x == 1</code></td><td>asks <code>(not x) == 1</code></td><td><code>not (x == 1)</code></td></tr><tr><td><code>a or b and c</code></td><td>goes from left to right</td><td><code>a or (b and c)</code></td></tr></tbody></table></div>
+<p>More of them are in <a href="arc-language.html#traps">The Arc language</a>.</p>
+<h2 id="engine">The engine stopped</h2>
+<p>The mistake did not happen in one of your scripts, but in a component or in the engine. Look at the values of the component in the Inspector: it may name an object that does not exist. If no value is wrong, it is a mistake in the engine. Please <a href="https://github.com/octavian-ps/arcade/issues">report it</a> with the text from the Console.</p>
+<h2 id="nothing-happens">Nothing is wrong, but nothing happens</h2>
+<ul><li>Is the script on an object? It must be in the Inspector of that object.</li><li>Is the object switched on, and all its parents?</li><li>Is the function written exactly <code>update</code>, <code>touch</code> or <code>signal</code>, with all its values in brackets?</li><li><code>touch</code> needs a collider on both objects, and at least one of them must move.</li><li><code>jump</code> and <code>shove</code> need a Physics Body.</li><li>Text from <code>show</code> only stays for one picture. Call it in <code>update</code>, not in <code>start</code>.</li><li>Put a <code>print("here")</code> into the function. If it does not appear in the Console, the function is never called.</li></ul>
+<nav class="next" aria-label="Previous and next page"><a href="components.html"><span>Previous</span>All components</a><a href="editor.html"><span>Next</span>The editor</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#console">How to read the Console</a></li><li><a href="#null">Something is null</a></li><li><a href="#no-property">There is no such property</a></li><li><a href="#unknown-name">Nothing has this name</a></li><li><a href="#wrong-count">Too many or too few values</a></li><li><a href="#index">The list is too short</a></li><li><a href="#types">Calculating with something that is no number</a></li><li><a href="#zero">Dividing by zero</a></li><li><a href="#not-callable">This is not a function</a></li><li><a href="#not-a-list">This is not a list</a></li><li><a href="#endless">A function that never ends</a></li><li><a href="#wrong-kind">The wrong kind of value</a></li><li><a href="#not-found">A file is not there</a></li><li><a href="#written-wrong">Written wrong</a></li><li><a href="#traps">Things Arc says nothing about</a></li><li><a href="#engine">The engine stopped</a></li><li><a href="#nothing-happens">Nothing is wrong, but nothing happens</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

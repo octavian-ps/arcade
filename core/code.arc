@@ -108,6 +108,7 @@ var code_undo = []             # [lines, line, column]
 var code_redo = []
 var undo_kind = ""
 var bad_line = -1
+var bad_words = ""              # what is wrong there
 var LINE_H = 20
 var CODE_TAB = 2                 # these come from the settings
 var CODE_NUMBERS = 1
@@ -695,6 +696,10 @@ fn code_view(x, y, w, h) then
       for p in pieces_for(row, lines[l]) then
         ink(p[2], 1)
         text(f_code, p[1], left + p[0] * cw, top + base)
+      end
+      if l == bad_line and bad_words != "" then       # what is wrong, behind the line
+        ink(C_RED, 1)
+        text(f_ui, bad_words, left + (len_of(lines[l]) + 3) * cw, top + base)
       end
       if l == cur_l and focus == "" and active_tab == "Script" then
         fill(C_WHITE, left + cur_c * cw - 1, top + 2, CODE_CURSOR, LINE_H - 4)

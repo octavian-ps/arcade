@@ -91,6 +91,8 @@ end
 
 ## Where to go next
 
+- Want to write a player yourself? Go on with [Your first player in code](first-player.html).
+- Looking for the code for something? See [How do I ...?](how-to.html), or press `/` to search the whole manual.
 - Never programmed before? Read [The Arc language](arc-language.html).
 - Want to know what the buttons do? Read [The editor](editor.html).
 - Looking for a certain component? There is [a page with all of them](components.html).

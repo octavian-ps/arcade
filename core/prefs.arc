@@ -147,6 +147,7 @@ opt("code_same", "Mark the Same Word", "bool", "true", "Everywhere the word unde
 opt("code_cursor", "Cursor Width", "slider", "2", "", [1, 8])
 opt("code_wheel", "Lines per Wheel Step", "slider", "3", "", [1, 15])
 opt("code_trim", "Remove Spaces at Line Ends", "bool", "false", "When a script is saved.", null)
+opt("explain_errors", "Explain Errors", "bool", "true", "When a script breaks, the Console shows why, and all values of that moment. Off runs scripts a little faster.", null)
 opt("code_check", "Check on Saving", "bool", "true", "Marks the line with a mistake at once.", null)
 opt("code_back", "Background", "color", "0.122,0.122,0.122", "", null)
 opt("code_app", "Other Program", "text", "", "Opens scripts with this command instead, for example code or kate.", null)

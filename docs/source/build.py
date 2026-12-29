@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Builds the manual: python3 docs/source/build.py          writes docs/*.html
                      python3 docs/source/build.py --check  also runs every example in it"""
-import glob, html, os, re, subprocess, sys, tempfile, shutil
+import base64, concurrent.futures, glob, html, json, os, re, shutil, subprocess, sys, tempfile, wave
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.dirname(HERE); ROOT = os.path.dirname(DOCS)
-PAGES = [('getting-started', 'Getting started'), ('editor', 'The editor'), ('settings', 'Settings'), ('arc-language', 'The Arc language'), ('scripting', 'Scripting reference'),
-         ('components', 'All components'), ('physics', 'Physics and colliders'), ('animation', 'Animation'), ('lighting', 'Lighting'), ('terrain', 'Terrain and nature'), ('particles', 'Particle effects'), ('ui', 'Menus and health bars'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
+PAGES = [('getting-started', 'Getting started'), ('first-player', 'Your first player in code'), ('arc-language', 'The Arc language'),
+         ('how-to', 'How do I ...?'), ('scripting', 'Scripting reference'), ('components', 'All components'), ('errors', 'When something goes wrong'), ('editor', 'The editor'), ('settings', 'Settings'), ('physics', 'Physics and colliders'), ('animation', 'Animation'), ('lighting', 'Lighting'), ('terrain', 'Terrain and nature'), ('particles', 'Particle effects'), ('ui', 'Menus and health bars'), ('blender', 'Models from Blender'), ('performance', 'Speed'), ('templates', 'Templates'), ('add-ons', 'Making add-ons'), ('publishing', 'Putting it on GitHub')]
+GROUPS = {'getting-started': 'Learn', 'how-to': 'Look up', 'physics': 'Build', 'performance': 'More'}       # the page that begins a group in the menu
 WORDS = 'var fn then end if elif else while for in return class and or not null true false try catch break continue import do'.split()
 samples = []       # (page, kind, code, expected output)
+search = []        # [title, page title, link, kind, more words, text, code]
 
 def esc(s): return html.escape(s, quote=False)
 def colour(code):
@@ -25,15 +27,19 @@ def inline(s):
     s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
     return re.sub('\0(\\d+)\0', lambda m: keep[int(m.group(1))], s)
 def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+def bare(s): return re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', re.sub(r'!\[[^]]*\]\([^)]+\)|[`*]', '', s)).replace('\\|', '|')
+def note(s, more=5): search[-1][more] = (search[-1][more] + ' ' + bare(s)).strip()
 def convert(text, page):
     """The small part of Markdown the manual needs. Returns html and the headings."""
-    out, heads, lines, i = [], [], text.split('\n'), 0
+    out, heads, lines, i = [], [], text.split('\n'), 0; title = dict(PAGES)[page]
+    search.append([title, 'Page', page + '.html', 'page', '', '', ''])
     while i < len(lines):
         l = lines[i]
         if l.startswith('```'):
             kind = l[3:].strip(); j = i + 1
             while lines[j] != '```': j += 1
             code = '\n'.join(lines[i + 1:j]); i = j + 1
+            if kind != 'out' and not search[-1][6]: search[-1][6] = code
             if kind == 'out':
                 samples[-1][3] = code
                 out.append('<pre class="out" aria-label="Output"><code>%s</code></pre>' % esc(code))
@@ -43,11 +49,17 @@ def convert(text, page):
             continue
         m = re.match(r'(#{2,3}) (.*)', l)
         if m:
-            n = len(m.group(1)); h = m.group(2); heads.append((n, h, slug(h)))
-            out.append('<h%d id="%s">%s</h%d>' % (n, slug(h), inline(h), n)); i += 1
+            n = len(m.group(1)); h, _, at = m.group(2).partition(' {#'); at = at.rstrip('}') or slug(h); heads.append((n, h, at))
+            out.append('<h%d id="%s">%s</h%d>' % (n, at, inline(h), n)); i += 1
+            search.append([bare(h), title, '%s.html#%s' % (page, at), 'how' if page == 'how-to' and n == 3 else 'error' if page == 'errors' else 'text', '', '', ''])
+        elif l.startswith('find: '): note(l[6:], 4); i += 1
         elif l.startswith('| '):
             rows = []
             while i < len(lines) and lines[i].startswith('|'): rows.append([c.strip() for c in re.split(r'(?<!\\)\|', lines[i])[1:-1]]); i += 1
+            for r in rows[1:]:         # commands and settings are found by themselves
+                m = re.match(r'`([^`]+)`$', r[0]); s = page == 'settings' and len(r) == 4
+                if s or (m and page not in ('errors', 'arc-language', 'physics')): search.append([bare(r[0]), title, '%s.html#%s' % (page, heads[-1][2] if heads else 'main'), 'setting' if s else 'command', bare(r[1]) if s else '', bare(r[-1]), ''])
+                else: note(' '.join(r))
             head = '<thead><tr>' + ''.join('<th scope="col">%s</th>' % inline(c) for c in rows[0]) + '</tr></thead>'
             out.append('<div class="wide"><table>' + head + '<tbody>' + ''.join('<tr>' + ''.join('<td>%s</td>' % inline(c.replace('\\|', '|')) for c in r) + '</tr>' for r in rows[1:]) + '</tbody></table></div>')
         elif re.match(r'(- |\d+\. )', l):
@@ -56,16 +68,16 @@ def convert(text, page):
                 if lines[i].startswith('  '): items[-1] += ' ' + lines[i].strip()
                 else: items.append(re.sub(r'^(- |\d+\. )', '', lines[i]))
                 i += 1
-            out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag))
+            note(' '.join(items)); out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag))
         elif l.startswith('> '):
             q = []
             while i < len(lines) and lines[i].startswith('> '): q.append(lines[i][2:]); i += 1
-            out.append('<p class="note">%s</p>' % inline(' '.join(q)))
+            note(' '.join(q)); out.append('<p class="note">%s</p>' % inline(' '.join(q)))
         elif l.startswith('<'): out.append(l); i += 1
         elif l.strip():
             q = []
             while i < len(lines) and lines[i].strip() and not re.match(r'(```|#|\| |- |\d+\. |> |<)', lines[i]): q.append(lines[i]); i += 1
-            t = inline(' '.join(q)); out.append('<figure>%s</figure>' % t if t.startswith('<img') else '<p>%s</p>' % t)
+            note(' '.join(q)); t = inline(' '.join(q)); out.append('<figure>%s</figure>' % t if t.startswith('<img') else '<p>%s</p>' % t)
         else: i += 1
     return '\n'.join(out), heads
 
@@ -87,6 +99,7 @@ def components():
         for kind, name, about, needs, vals in sorted(groups[g], key=lambda x: x[1]):
             out.append('<article class="part" id="%s"><h3>%s <code>%s</code></h3><p>%s</p>' % (kind, name, kind, inline(about)))
             if needs: out.append('<p class="needs">Brings along: %s</p>' % ', '.join(n.replace('_', ' ').title() for n in re.split(r'[ ,]+', needs)))
+            search.append([name, 'All components', 'components.html#' + kind, 'component', kind + ' ' + g, bare(about) + ' Values: ' + ', '.join(v for v, _, _ in vals), ''])
             if vals:
                 rows = ''
                 for v, d, tip in vals:
@@ -109,22 +122,29 @@ def setting_tables():
             if m: out.append('| %s | `%s` | %s | %s |' % (m.group(2), m.group(1), {'true': 'on', 'false': 'off'}.get(m.group(3), m.group(3)), m.group(4).replace('\\"', '"')))
     return '\n'.join(out)
 
+# Runs before the first picture, so that a dark page never flashes white
+THEME = '''<script>(()=>{let t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>'''
+TOOLS = '<div class="tools"><button class="seek" type="button">Search <kbd>/</kbd></button><button class="theme" type="button">Dark</button></div>'
 def shell(name, title, lead, body, heads):
-    nav = ''.join('<li><a href="%s.html"%s>%s</a></li>' % (n, ' aria-current="page"' if n == name else '', t) for n, t in PAGES)
+    nav = ''
+    for n, t in PAGES:
+        if n in GROUPS: nav += '%s<p>%s</p><ul>' % ('</ul>' if nav else '', GROUPS[n])
+        nav += '<li><a href="%s.html"%s>%s</a></li>' % (n, ' aria-current="page"' if n == name else '', t)
+    nav += '</ul>'
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (s, inline(h)) for n, h, s in heads if n == 2)
     i = [n for n, _ in PAGES].index(name)
     step = '<nav class="next" aria-label="Previous and next page">' + ''.join('<a href="%s.html"><span>%s</span>%s</a>' % (PAGES[k][0], w, PAGES[k][1]) for k, w in ((i - 1, 'Previous'), (i + 1, 'Next')) if 0 <= k < len(PAGES)) + '</nav>'
     return '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s - Arcade</title><meta name="description" content="%s"><link rel="icon" href="files/logo.svg"><link rel="stylesheet" href="files/style.css"></head>
+<title>%s - Arcade</title><meta name="description" content="%s"><link rel="icon" href="files/logo.svg">%s<link rel="stylesheet" href="files/style.css"></head>
 <body class="manual"><a class="skip" href="#main">Skip to the text</a>
 <header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
-<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><ul>%s</ul></nav></header>
+%s<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual">%s</nav></header>
 <main id="main"><h1>%s</h1><p class="lead">%s</p>%s
 %s</main>
 <aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul>%s</ul></nav></aside>
 <script src="files/manual.js"></script></body></html>
-''' % (title, esc(re.sub(r'`', '', lead)), nav, title, inline(lead), body, step, toc)
+''' % (title, esc(re.sub(r'`', '', lead)), THEME, TOOLS, nav, title, inline(lead), body, step, toc)
 
 def build():
     for name, title in PAGES:
@@ -134,7 +154,8 @@ def build():
             more, groups, count = components(); lead = lead.replace('COUNT', str(count))
             body = body + '<label class="find">Find a component <input type="search" id="find" placeholder="door, jump, light ..."></label><p id="none" hidden>No component matches. Try a shorter word.</p>' + more; heads += groups
         open('%s/%s.html' % (DOCS, name), 'w').write(shell(name, title, lead, body, heads))
-    shutil.copy(HERE + '/index.html', DOCS + '/index.html')
+    open(DOCS + '/index.html', 'w').write(open(HERE + '/index.html').read().replace('{{theme}}', THEME).replace('{{tools}}', TOOLS))
+    open(DOCS + '/files/search.js', 'w').write('window.SEARCH = ' + json.dumps(search, ensure_ascii=False, separators=(',', ':')) + ';\n')
     # links must lead somewhere
     ids = {os.path.basename(f): set(re.findall(r'id="([^"]+)"', open(f).read())) for f in glob.glob(DOCS + '/*.html')}; bad = 0
     for f in glob.glob(DOCS + '/*.html'):
@@ -142,12 +163,50 @@ def build():
             if re.match(r'https?:|mailto:', u): continue
             p, _, a = u.partition('#'); p = p or os.path.basename(f)
             if not os.path.exists(DOCS + '/' + p) or (a and a not in ids.get(p, ())): print('broken link in', os.path.basename(f), u); bad = 1
+    for s in search:
+        p, _, a = s[2].partition('#')
+        if a and a not in ids[p]: print('the search leads nowhere:', s[2]); bad = 1
     return bad
+
+def single(name, to):
+    """One page as one file, to send to somebody: python3 docs/source/build.py --single first-player ~/first-player.html"""
+    s = open('%s/%s.html' % (DOCS, name)).read(); files = DOCS + '/files/'
+    data = lambda f, kind: 'data:%s;base64,%s' % (kind, base64.b64encode(open(files + f, 'rb').read()).decode())
+    css = re.sub(r'url\(([^)]+)\)', lambda m: 'url(%s)' % data(m.group(1), 'font/otf'), open(files + 'style.css').read())
+    s = re.sub(r'<header class="side">.*?</header>', '<header class="alone"><span class="home"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</span><div class="tools"><button class="theme" type="button">Dark</button></div></header>', s, flags=re.S)
+    s = re.sub(r'<nav class="next".*?</nav>', '', s, flags=re.S).replace('<body class="manual">', '<body class="manual single">')
+    s = s.replace('<link rel="stylesheet" href="files/style.css">', '<style>' + css + '</style>').replace('files/logo.svg', data('logo.svg', 'image/svg+xml'))
+    s = s.replace('<script src="files/manual.js"></script>', '<script>' + open(files + 'manual.js').read() + '</script>')
+    left = [u for u in re.findall(r'(?:href|src)="([^"]+)"', s) if not re.match('https:|data:|#', u)]
+    if left: sys.exit('This page needs other files: ' + ', '.join(left))
+    open(os.path.expanduser(to), 'w').write(s)
+
+def try_recipe(job):
+    """A how-to runs in a game of its own, with every key held, so that the code behind the keys runs too."""
+    n, code, tmp = job; game = '%s/how%d' % (tmp, n); shutil.copytree(ROOT + '/templates/empty', game); os.makedirs(game + '/scripts', exist_ok=True); os.makedirs(game + '/sounds', exist_ok=True)
+    shutil.copytree(ROOT + '/templates/neon-arena/prefabs', game + '/prefabs', dirs_exist_ok=True); shutil.copy(game + '/prefabs/Runner.prefab', game + '/prefabs/Enemy.prefab')
+    for f in ('bark', 'music'):
+        with wave.open('%s/sounds/%s.wav' % (game, f), 'wb') as w: w.setparams((1, 2, 22050, 0, 'NONE', '')); w.writeframes(bytes(4410))
+    os.makedirs(game + '/screens', exist_ok=True); shutil.copy(ROOT + '/templates/crystal-hills/screens/you_did_it.ui', game + '/screens/menu.ui')
+    code = re.sub(r'key\("(\w+)"\)', lambda m: '0' if m.group(1) in ('s', 'a', 'down', 'right', 'q') else '1', code)
+    code = re.sub(r'key_hit\("\w+"\)|mouse_hit\(\)|button\[1\]|can_use\(me, [\d.]+\)', '(1 == 1)', code)
+    open(game + '/scripts/recipe.arc', 'w').write('class Recipe\n%s\nend\n' % code)
+    open(game + '/scripts/poke.arc', 'w').write('class Poke\n  fn start(self, me) then\n    after(0.3, "Sample", "hurt", 60)\n    after(0.6, "Sample", "hurt", 60)\n    give("Key", 1)\n  end\nend\n')
+    row = 'thing\t%s\t%s\t0\t%s\t0\t0\t0\t0\t1\t%d\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\t%s\n'
+    open(game + '/main.scene', 'a').write(row % ('Sample', 'box', 0.5, 1, 'box_collider;1|physics_body;1|recipe;1') + row % ('Player', 'capsule', 2.5, 2, 'capsule_collider;1|physics_body;1|health;1|poke;1') + row % ('Door', 'box', 9, 1, 'door;1'))
+    env = dict(os.environ, SDL_VIDEODRIVER='offscreen', ALSOFT_DRIVERS='null', TEST_FRAMES='90', TEST_SHOT=game + '/x.ppm')
+    r = subprocess.run([ROOT + '/play.sh', game], capture_output=True, text=True, timeout=60, env=env); got = r.stdout + r.stderr
+    return '--- how-to\n%s\n=> %s' % (code, got) if re.search(r'Error|not found|left out', got) or not os.path.exists(game + '/scripts/recipe.arc') else ''
 
 def check():
     bad = 0; arc = ROOT + '/arc/arc'; tmp = tempfile.mkdtemp(); env = dict(os.environ, SDL_VIDEODRIVER='offscreen', ALSOFT_DRIVERS='null')
     game = tmp + '/game'; shutil.copytree(ROOT + '/templates/empty', game); open(game + '/project.txt', 'w').write('actions\tjump=space\n'); scene = open(game + '/main.scene', 'a'); count = 0
+    how = [(n, s[2], tmp) for n, s in enumerate(samples) if s[0] == 'how-to']
+    with concurrent.futures.ThreadPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
+        for wrong in pool.map(try_recipe, how):
+            if wrong: bad = 1; print(wrong)
     for page, kind, code, want in samples:
+        if page == 'how-to': continue
         if kind == 'arc':
             open(tmp + '/a.arc', 'w').write(code + '\n')
             got = subprocess.run([arc, '-n', tmp + '/a.arc'], capture_output=True, text=True, timeout=20).stdout.strip()
@@ -168,5 +227,6 @@ def check():
 
 if __name__ == '__main__':
     bad = build()
+    if '--single' in sys.argv: single(*sys.argv[-2:])
     if '--check' in sys.argv: bad = check() or bad
     print('Manual: ' + ('THERE ARE PROBLEMS' if bad else 'all good')); sys.exit(bad)

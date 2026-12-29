@@ -1,6 +1,7 @@
 # ARCADE: the editor window. Start it with editor.sh.
 import "./addons.arc"
 import "./extras.arc"
+import "./explain.arc"
 import "./sound.arc"
 import "./assets.arc"
 import "./ui_panel.arc"
@@ -21,7 +22,7 @@ var share_file = ""
 var toast = ["", 0.0, false]     # the last message, shown in the picture for a moment: words, seconds left, is it an error
 fn say(words) then
   toast = [words, setting("toast_secs"), false]
-  append_list(extra, [words, "", 0, 0])
+  append_list(extra, [words, "", 0, 0, []])
   log_size = -1
 end
 fn beep() then
@@ -35,7 +36,7 @@ fn complain(words) then
   if setting("error_beep") then
     beep()
   end
-  append_list(extra, [words, "", 0, 1])
+  append_list(extra, [words, "", 0, 1, []])
   log_size = -1
 end
 fn refresh_files() then
@@ -170,9 +171,16 @@ fn check_code() then
   call(libc, "setenv", [I, S, S, I], ["CHECK_FILE", code_file, 1])
   system("cd \"$ENGINE_PROJECT\"; \"$ENGINE_ROOT/arc/arc\" -n --skip-evaluation \"$CHECK_FILE\" > .check 2>&1")
   extra = read_messages(read_text(PROJECT + "/.check"))
+  bad_words = ""
   for l in extra then
     if l[1] != "" then
       bad_line = l[2] - 1
+      bad_words = split_string(l[0], "   (")[0]
+    end
+  end
+  if len_of(extra) == 0 then       # what Arc allows, but nobody means
+    for t in why_traps(code_text()) then
+      append_list(extra, ["Careful: " + t[1] + "   (" + base_name(code_file) + ":" + to_string(t[0] + 1) + ")", code_file, t[0] + 1, 0, [["fix", t[2]], ["page", "traps"]]])
     end
   end
   log_size = -1
@@ -308,7 +316,9 @@ fn start_run() then
   if not code_broken() then
     extra = []
   end
+  tracing = setting("explain_errors")
   var problem = build_project(ROOT, PROJECT, scene_file)
+  tracing = false
   if problem != "" then
     complain("Error: " + problem)
     show_tab("Console")
@@ -362,6 +372,10 @@ fn place_in(line) then
     var b = split_string(line, ", line ")
     if len_of(b) > 1 then
       var path = cut(b[0], 5, len_of(b[0]))
+      var copy = split_string(path, ".debug/")          # the copy that remembers its lines
+      if len_of(copy) == 2 then
+        path = PROJECT + "/scripts/" + copy[1]
+      end
       if cut(path, 0, 2) == "./" then
         path = PROJECT + cut(path, 1, len_of(path))
       end
@@ -377,29 +391,60 @@ fn base_name(path) then
   var p = split_string(path, "/")
   return p[len_of(p) - 1]
 end
-fn read_messages(s) then
+var NOTE_KINDS = ["why", "fix", "who", "value", "arc", "page"]
+fn read_messages(s) then           # [text, file, line, is it an error, notes: [[kind, words], ...]]
   var out = []
   var in_error = false
   for l in split_string(s, "\n") then
     if trim(l) != "" then
       var at = place_in(l)
+      var note = split_string(trim(l), ": ")
       if at[0] != "" and len_of(out) > 0 and in_error then
         var last = out[len_of(out) - 1]
         if last[1] == "" then
-          last[0] = last[0] + "   (" + base_name(at[0]) + ":" + to_string(at[1]) + ")"
           last[1] = at[0]
           last[2] = at[1]
         end
-      elif find_in(l, "Error: ") >= 0 then
+      elif in_error and cut(l, 0, 2) == "  " and l[2] != " " and contains(NOTE_KINDS, note[0]) and len_of(note) > 1 then
+        append_list(out[len_of(out) - 1][4], [note[0], cut(trim(l), len_of(note[0]) + 2, 100000)])
+      elif find_in(l, "Error: ") >= 0 or cut(l, 0, 19) == "Illegal Character: " then
         in_error = true
-        append_list(out, [l, "", 0, 1])
+        if cut(l, 0, 7) == "Error: " then
+          l = cut(l, 7, len_of(l))
+        end
+        append_list(out, [l, "", 0, 1, []])
       elif not (in_error and (l[0] == " " or cut(l, 0, 5) == "File ")) then     # not the quoted code
         in_error = false
-        append_list(out, [l, "", 0, 0])
+        append_list(out, [l, "", 0, 0, []])
       end
     end
   end
+  for l in out then
+    if l[3] and l[1] != "" then
+      if len_of(l[4]) == 0 then
+        explain_message(l)
+      end
+      l[0] = l[0] + "   (" + base_name(l[1]) + ":" + to_string(l[2]) + ")"
+    end
+  end
   return out
+end
+fn explain_message(l) then         # what Arc itself has written becomes words that help
+  var p = split_string(l[0], ": ")
+  var message = l[0]
+  if find_in(p[0], "Error") >= 0 and len_of(p) > 1 then
+    message = cut(message, len_of(p[0]) + 2, len_of(message))
+  end
+  var w = explain_error(message, read_text(l[1]), l[2] - 1)
+  l[0] = w.says
+  for n in w.notes then
+    if n[0] == "line" then
+      l[2] = to_int(n[1])          # Arc often notices a mistake only much later
+    else
+      append_list(l[4], n)
+    end
+  end
+  append_list(l[4], ["page", w.page])
 end
 fn read_log() then
   var ended = running and not is_alive()
@@ -411,7 +456,7 @@ fn read_log() then
     for l in read_messages(s) then
       append_list(log_lines, l)
       if l[1] != "" then
-        place = [l[1], l[2]]
+        place = [l[1], l[2], split_string(l[0], "   (")[0]]
       end
     end
     if place != null and ended and setting("error_beep") then
@@ -435,6 +480,11 @@ fn read_log() then
       if is_shown("Game") and setting("end_shows") then
         show_tab("Scene")
       end
+      for i in range(0, len_of(log_lines)) then
+        if log_lines[i][3] then
+          log_sel = i
+        end
+      end
       if place != null and setting("error_shows") then            # the game broke: show the guilty line
         show_place(place)
         show_tab("Console")
@@ -451,6 +501,10 @@ fn show_place(at) then
       open_code(path)
     end
     bad_line = at[1] - 1
+    bad_words = ""
+    if len_of(at) > 2 then
+      bad_words = at[2]
+    end
     set_cursor(bad_line, 0, false)
     see_cursor(20)
     show_tab("Script")
@@ -1682,6 +1736,8 @@ fn do_action(what) then
     paste_things()
   elif what == "manual" then
     system("xdg-open \"$ENGINE_ROOT/docs/index.html\" > /dev/null 2>&1 &")
+  elif what == "how to" then
+    system("xdg-open \"$ENGINE_ROOT/docs/how-to.html\" > /dev/null 2>&1 &")
   elif what == "hub" then
     system("\"$ENGINE_ROOT/editor.sh\" > /dev/null 2>&1 &")
   elif what == "restore autosave" then
@@ -1741,7 +1797,21 @@ fn do_action(what) then
     open_menu("action", [["", "Move " + asset_menu[2] + " to the trash?"], ["trash now", "Move to Trash"], ["nothing", "Keep It"]], mouse_x, mouse_y, 160)
   elif what == "trash asset" or what == "trash now" then
     trash_asset(asset_menu)
+  elif what == "error help" then
+    if log_sel < len_of(log_lines) then
+      var place = "errors.html"
+      for n in log_lines[log_sel][4] then
+        if n[0] == "page" and n[1] != "" then
+          place = "errors.html#" + n[1]
+        end
+      end
+      # not every desktop hands the part behind # to the browser, so a small page leads there
+      system("mkdir -p \"$ENGINE_PROJECT/.debug\"")
+      write_text(PROJECT + "/.debug/help.html", "<!DOCTYPE html><meta charset=utf-8><title>Arcade</title><script>location.replace(\"file://\" + encodeURI(" + "\"" + ROOT + "/docs/\") + \"" + place + "\")</script>")
+      system("xdg-open \"$ENGINE_PROJECT/.debug/help.html\" > /dev/null 2>&1 &")
+    end
   elif what == "clear log" then
+    log_sel = -1
     extra = []
     if not running then
       write_text(PROJECT + "/.log", "")
@@ -1951,7 +2021,7 @@ fn menu_entries(name) then
     append_list(list, ["reset layout", "Reset Layout"])
     return list
   end
-  return [["manual", "Manual"], ["window Commands", "Script Commands"], ["-", ""], ["", "Scene view"], ["", "Right mouse + WASD: fly"], ["", "Middle mouse: pan"], ["", "Alt + left mouse: orbit"], ["", "Mouse wheel: zoom"], ["", "Shortcuts: Edit > Preferences"], ["", "Ctrl while dragging: snap"], ["", "Double-click a tab: maximize"]]
+  return [["manual", "Manual"], ["how to", "How Do I ...?"], ["window Commands", "Script Commands"], ["-", ""], ["", "Scene view"], ["", "Right mouse + WASD: fly"], ["", "Middle mouse: pan"], ["", "Alt + left mouse: orbit"], ["", "Mouse wheel: zoom"], ["", "Shortcuts: Edit > Preferences"], ["", "Ctrl while dragging: snap"], ["", "Double-click a tab: maximize"]]
 end
 fn menu_row() then
   fill(shade("2D2D2D"), 0, 0, ui_w, MENU_H)

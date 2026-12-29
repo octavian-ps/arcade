@@ -309,7 +309,9 @@ fn parts_text(t) then
   for p in t.parts then
     var one = [p.kind, to_string(p.on)]
     for v in p.vals then
-      append_list(one, v[0] + "=" + pack(v[1]))
+      if v != null then              # null marks a component of a running game that is still to start
+        append_list(one, v[0] + "=" + pack(v[1]))
+      end
     end
     append_list(out, join(one, ";"))
   end

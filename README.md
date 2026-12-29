@@ -11,9 +11,10 @@ A free 3D game engine for Linux. The engine, its editor and your scripts are all
 - **Terrain and nature**: brushes for hills, grass, trees and stones, and ready landscapes
 - **Particle effects** with layers, curves, colours and collisions, and 12 ready ones from fire to snow
 - **UI editor** for menus, health bars, inventories and dialogs, with 7 ready screens
+- **Errors that explain themselves**: which value was wrong, where it came from, and how to fix it
 - **Animation** with a timeline, recording, curves, signals and ready moves, an Animator with states and blending, and cutscenes
 - **Lighting** with volumetric light, baked light that bounces, soft shadows, area lights and reflections
-- **511 settings** for the editor and your game, 89 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
+- **512 settings** for the editor and your game, 89 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
 - **106 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
 - **Physics** with stacking, ropes, hinges, springs and magnets
 - **Blender**: drop `.blend`, `.glb` or `.fbx` files onto the editor, textures and movements included
@@ -41,7 +42,7 @@ Then start it. The first start builds Arc, which takes a few seconds.
 
 ## Manual
 
-Open `docs/index.html`, or press **Learn** in the Hub. Begin with *Getting started*. New to programming? *The Arc language* starts from zero.
+Open `docs/index.html`, or press **Learn** in the Hub. Begin with *Getting started*. New to programming? *The Arc language* starts from zero. Press `/` on any page to search everything: over 80 how-tos with code, commands, components, settings and errors.
 
 ## Tests
 

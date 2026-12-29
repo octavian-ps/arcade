@@ -172,6 +172,21 @@ fn addon_folders(project) then
   end
   return out
 end
+var good_copies = []
+fn good_copy(path, code) then      # writes it, and asks Arc if it can read it
+  for g in good_copies then
+    if g[0] == path and g[1] == code and exists(path) then
+      return g[2]
+    end
+  end
+  call(libc, "setenv", [I, S, S, I], ["CHECK_FILE", path, 1])
+  system("mkdir -p \"$(dirname \"$CHECK_FILE\")\"")
+  write_text(path, code)
+  system("\"$ENGINE_ROOT/arc/arc\" -n --skip-evaluation \"$CHECK_FILE\" > \"$CHECK_FILE.txt\" 2>&1")
+  var good = trim(read_text(path + ".txt")) == ""
+  append_list(good_copies, [path, code, good])
+  return good
+end
 fn load_catalog(root, project) then
   catalog = []
   add_entries(project + "/scripts", "project")
@@ -199,6 +214,7 @@ end
 
 var left_out = []                # messages about scripts the game goes without
 # Returns "" when all is well, otherwise what is wrong.
+var tracing = false                # the editor wants to know where and why a script breaks
 fn build_project(root, project, scene) then
   var imports = "import \"" + root + "/core/game.arc\"\n"
   var brains = ""
@@ -206,6 +222,8 @@ fn build_project(root, project, scene) then
   var setters = ""
   var getters = ""
   var names = []
+  var traced = []
+  var fields = ""
   load_catalog(root, project)
   left_out = []
   for e in catalog then
@@ -219,7 +237,30 @@ fn build_project(root, project, scene) then
       return "Two scripts use the class name " + cls + ". Rename one of them (" + e.kind + ".arc)."
     end
     append_list(names, cls)
-    imports = imports + "import \"" + e.path + "\"\n"
+    var path = e.path
+    if tracing and e.from == "project" then
+      var n = len_of(traced) + 1
+      var copy = why_trace(path, code, n)
+      if copy != null then
+        path = project + "/.debug/" + e.kind + ".arc"
+        if good_copy(path, copy[0]) then
+          var blank = []
+          for v in copy[1] then
+            append_list(blank, "null")
+          end
+          imports = imports + "var dbg_" + to_string(n) + " = [" + join(blank, ", ") + "]\n"
+          append_list(traced, "[\"" + e.path + "\", \"" + e.kind + "\", [\"" + join(copy[1], "\", \"") + "\"], dbg_" + to_string(n) + "]")
+          var list = []
+          for v in copy[2] then
+            append_list(list, "[\"" + v + "\", b." + v + "]")
+          end
+          fields = fields + "  if n == " + to_string(n) + " then\n    return [" + join(list, ", ") + "]\n  end\n"
+        else
+          path = e.path
+        end
+      end
+    end
+    imports = imports + "import \"" + path + "\"\n"
     brains = brains + "  if name == \"" + e.kind + "\" then\n    return " + cls + "()\n  end\n"
     setters = setters + "  if script == \"" + e.kind + "\" then\n"
     getters = getters + "  if script == \"" + e.kind + "\" then\n"
@@ -243,6 +284,11 @@ fn build_project(root, project, scene) then
     end
     hooks = hooks + "  if name == \"" + e.kind + "\" then\n    return [" + join(has, ", ") + "]\n  end\n"
   end
-  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nfn get_var(script, brain, name) then\n" + getters + "  return null\nend\nrun_game(\"" + scene + "\")\n")
+  var debug = ""
+  if tracing then
+    imports = imports + "import \"" + root + "/core/explain.arc\"\n"
+    debug = "fn dbg_fields(n, b) then\n" + fields + "  return []\nend\nvar dbg_files = [" + join(traced, ", ") + "]\ndbg_on = true\n"
+  end
+  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nfn get_var(script, brain, name) then\n" + getters + "  return null\nend\n" + debug + "run_game(\"" + scene + "\")\n")
   return ""
 end

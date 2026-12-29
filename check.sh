@@ -23,6 +23,9 @@ HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/home/.config" HUB_NO_OPEN=1 timeout 60 ar
   mkdir -p "$tmp/c/models" "$tmp/c/sounds"; cp templates/dead-circuit/models/lineman* "$tmp/c/models/"; cp templates/dead-circuit/sounds/ding.wav "$tmp/c/sounds/"
   printf 'game_speed\t1.0\nactions\tleap=space\nphysics_rate\t120\n' > "$tmp/c/project.txt"
   TEST_FRAMES=900 TEST_SHOT="$tmp/c.ppm" timeout 60 ./play.sh "$tmp/c" ) > "$tmp/3 commands" 2>&1 &
+# scripts that are broken on purpose: does the explanation fit?
+cp -r templates/empty "$tmp/e"
+XDG_CONFIG_HOME="$tmp/cfg7" ENGINE_PROJECT="$tmp/e" timeout 90 arc/arc -n core/check_errors.arc > "$tmp/1 errors" 2>&1 &
 cp -r templates/empty "$tmp/i"
 XDG_CONFIG_HOME="$tmp/cfg5" ENGINE_PROJECT="$tmp/i" timeout 60 arc/arc -n core/check_light.arc > "$tmp/1 light" 2>&1 &
 # the Animation and Animator panels, clips in a game, and a walk through the template Motion Workshop
@@ -57,6 +60,7 @@ wait
 bad=0
 grep -q "all checks passed" "$tmp/1 engine" || { bad=1; cat "$tmp/1 engine"; }
 grep -q "all checks passed" "$tmp/1 settings" || { bad=1; cat "$tmp/1 settings"; }
+grep -q "all checks passed" "$tmp/1 errors" || { bad=1; cat "$tmp/1 errors"; }
 grep -q "all checks passed" "$tmp/1 looks" || { bad=1; cat "$tmp/1 looks"; }
 grep -q "all checks passed" "$tmp/1 light" || { bad=1; cat "$tmp/1 light"; }
 grep -q "all checks passed" "$tmp/1 timeline" || { bad=1; cat "$tmp/1 timeline"; }

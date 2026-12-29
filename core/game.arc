@@ -175,6 +175,10 @@ var GOD_MODE = 0
 var HURT_PLAYER = 1.0
 var HURT_OTHERS = 1.0
 var HEAL_TIMES = 1.0
+var dbg_on = false             # started from the editor: a broken script says why, see explain.arc
+var dbg_line = 0
+var now_thing = null           # whose component is at work
+var now_part = null
 fn send(t, name, value) then
   if t != null then
     if name == "hurt" then
@@ -191,7 +195,16 @@ fn send(t, name, value) then
     for p in t.parts then
       if p.brain != null and p.hooks != null and not t.gone then
         if p.hooks[5] then
+          var part_was = now_part
+          var thing_was = now_thing
+          var line_was = dbg_line
+          now_part = p
+          now_thing = t
+          dbg_line = 0
           p.brain.signal(p.brain, t, name, value)
+          now_part = part_was
+          now_thing = thing_was
+          dbg_line = line_was
         end
       end
     end
@@ -1092,7 +1105,16 @@ fn wake_things(list) then
           pop_list(p.vals)
           if p.brain != null then
             if p.hooks[0] and not t.gone then
+              var part_was = now_part
+              var thing_was = now_thing
+              var line_was = dbg_line
+              now_part = p
+              now_thing = t
+              dbg_line = 0
               p.brain.start(p.brain, t)
+              now_part = part_was
+              now_thing = thing_was
+              dbg_line = line_was
             end
           end
         end
@@ -1276,6 +1298,9 @@ fn run_hook(n, dt) then            # 1 update, 4 late
             if profiling then
               from = perf_counter()
             end
+            now_part = p
+            now_thing = t
+            dbg_line = 0
             if n == 1 then
               p.brain.update(p.brain, t, dt)
             else
@@ -1289,6 +1314,8 @@ fn run_hook(n, dt) then            # 1 update, 4 late
       end
     end
   end
+  now_part = null                  # what breaks from here on is not a component
+  dbg_line = 0
 end
 # Tells components when something starts or stops touching their thing.
 fn tell_touches() then
@@ -1330,13 +1357,21 @@ fn tell(t, o, n) then
     if p.brain != null and not t.gone then
       if p.hooks[n] then
         if n == 2 and not o.gone then
+          now_part = p
+          now_thing = t
+          dbg_line = 0
           p.brain.touch(p.brain, t, o)
         elif n == 3 then
+          now_part = p
+          now_thing = t
+          dbg_line = 0
           p.brain.leave(p.brain, t, o)
         end
       end
     end
   end
+  now_part = null
+  dbg_line = 0
 end
 var resting = false                # stopped with the key P
 var scene_clock = 0.0             # real seconds since the scene was opened
@@ -1827,6 +1862,22 @@ fn draw_mark(kind, r, c) then       # the mark in the middle of the picture
   end_shape()
 end
 
+fn guarded(what, value) then
+  if dbg_on then
+    var went = dbg_run(what, value)
+    if went >= 0 then
+      return went
+    end                            # not the fault of a script: once more, and Arc itself says where
+  end
+  if what == "scene" then
+    open_scene(value)
+  elif what == "draw" then
+    draw_game()
+  else
+    step_game(value)
+  end
+  return 1
+end
 fn run_game(name) then
   load_settings(PROJECT + "/project.txt", 1)
   load_file_marks()
@@ -1877,7 +1928,9 @@ fn run_game(name) then
   open_sound()
   apply_project()
   typing(false)
-  open_scene(name)
+  if not guarded("scene", name) then
+    return 0
+  end
   if remote then
     run_inside_editor()
   else
@@ -1911,9 +1964,13 @@ fn run_inside_editor() then
       sleep(15)
     else
       read_events()
-      step_game(dt)
+      if not guarded("step", dt) then
+        return 0
+      end
     end
-    draw_game()
+    if not guarded("draw", 0) then
+      return 0
+    end
     # no waiting picture is overwritten: two take turns
     call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 32993, 5121, picture_slot(drawn + 1)])
     share_set(36, win_w)
@@ -1985,10 +2042,14 @@ fn run_window() then
     elif setting("quiet_away") and VOL_ALL == 0 then
       apply_sound()
     end
-    step_game(dt)
+    if not guarded("step", dt) then
+      return 0
+    end
     frames = frames + 1
     if skip == 0 or frames - to_int(frames / 20) * 20 == 0 then
-      draw_game()
+      if not guarded("draw", 0) then
+        return 0
+      end
     end
     if test != "" then
       if frames >= to_int(test) then

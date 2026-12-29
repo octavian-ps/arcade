@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I ...? - Arcade</title><meta name="description" content="Short answers with code you can copy. Each piece goes into a script: click **Add Component**, then **New Script...**, and put the code between class ... and the last end. Every example on this page is run in the engine before the manual is published."><link rel="icon" href="files/logo.svg"><script>(()=>{let t=new URLSearchParams(location.search).get("theme");try{t=t||localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<div class="tools"><button class="seek" type="button">Search <kbd>/</kbd></button><button class="theme" type="button">Dark</button></div><button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><p>Learn</p><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="first-player.html">Your first player in code</a></li><li><a href="arc-language.html">The Arc language</a></li></ul><p>Look up</p><ul><li><a href="how-to.html" aria-current="page">How do I ...?</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="errors.html">When something goes wrong</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li></ul><p>Build</p><ul><li><a href="physics.html">Physics and colliders</a></li><li><a href="animation.html">Animation</a></li><li><a href="lighting.html">Lighting</a></li><li><a href="terrain.html">Terrain and nature</a></li><li><a href="particles.html">Particle effects</a></li><li><a href="ui.html">Menus and health bars</a></li><li><a href="blender.html">Models from Blender</a></li></ul><p>More</p><ul><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>How do I ...?</h1><p class="lead">Short answers with code you can copy. Each piece goes into a script: click <strong>Add Component</strong>, then <strong>New Script...</strong>, and put the code between <code>class ...</code> and the last <code>end</code>. Every example on this page is run in the engine before the manual is published.</p><p class="note"><code>me</code> is the object the script sits on. <code>self</code> holds the values of the script. <code>dt</code> is the time since the last picture. Looking for something else? Press <code>/</code> and search the whole manual.</p>
+<h2 id="moving">Moving</h2>
+<h3 id="walk-with-w-a-s-d">Walk with W A S D</h3>
+<p>Forward is where the object looks. Walls with a collider stop it. Give the object a collider too.</p>
+<pre class="code"><code>  <span class="k">var</span> speed = <span class="n">5.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> forward = <span class="f">key</span>(<span class="s">"w"</span>) - <span class="f">key</span>(<span class="s">"s"</span>)
+    <span class="k">var</span> side = <span class="f">key</span>(<span class="s">"d"</span>) - <span class="f">key</span>(<span class="s">"a"</span>)
+    <span class="f">walk</span>(me, forward * self.speed * dt, side * self.speed * dt)
+  <span class="k">end</span></code></pre>
+<h3 id="walk-with-the-arrow-keys-and-turn">Walk with the arrow keys and turn</h3>
+<p>Left and right turn the object, up and down move it.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.ry = me.ry + (<span class="f">key</span>(<span class="s">"left"</span>) - <span class="f">key</span>(<span class="s">"right"</span>)) * <span class="n">120</span> * dt
+    <span class="f">walk</span>(me, (<span class="f">key</span>(<span class="s">"up"</span>) - <span class="f">key</span>(<span class="s">"down"</span>)) * <span class="n">5</span> * dt, <span class="n">0</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="turn-with-the-mouse">Turn with the mouse</h3>
+<p><code>look_x</code> is how far the mouse moved since the last picture. <code>grab_mouse</code> hides the pointer and keeps it inside the game.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">grab_mouse</span>(<span class="k">true</span>)
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.ry = me.ry - look_x * <span class="n">0.15</span>
+  <span class="k">end</span></code></pre>
+<h3 id="run-while-a-key-is-held">Run while a key is held</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> speed = <span class="n">4</span>
+    <span class="k">if</span> <span class="f">key</span>(<span class="s">"shift"</span>) <span class="k">then</span>
+      speed = <span class="n">8</span>
+    <span class="k">end</span>
+    <span class="f">walk</span>(me, <span class="f">key</span>(<span class="s">"w"</span>) * speed * dt, <span class="n">0</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="jump">Jump</h3>
+<p>The object needs the component Physics Body and a collider. <code>on_ground</code> keeps it from jumping in the air.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"space"</span>) <span class="k">and</span> me.on_ground <span class="k">then</span>
+      <span class="f">jump</span>(me, <span class="n">8</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="jump-twice">Jump twice</h3>
+<p>Count the jumps, and begin again on the ground.</p>
+<pre class="code"><code>  <span class="k">var</span> left = <span class="n">2</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> me.on_ground <span class="k">then</span>
+      self.left = <span class="n">2</span>
+    <span class="k">end</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"space"</span>) <span class="k">and</span> self.left &gt; <span class="n">0</span> <span class="k">then</span>
+      self.left = self.left - <span class="n">1</span>
+      <span class="f">jump</span>(me, <span class="n">8</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="dash">Dash</h3>
+<p>A short time with high speed, then a second of rest.</p>
+<pre class="code"><code>  <span class="k">var</span> dash = <span class="n">0.0</span>
+  <span class="k">var</span> rest = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.dash = self.dash - dt
+    self.rest = self.rest - dt
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"shift"</span>) <span class="k">and</span> self.rest &lt;= <span class="n">0</span> <span class="k">then</span>
+      self.dash = <span class="n">0.15</span>
+      self.rest = <span class="n">1.0</span>
+    <span class="k">end</span>
+    <span class="k">if</span> self.dash &gt; <span class="n">0</span> <span class="k">then</span>
+      <span class="f">walk</span>(me, <span class="n">25</span> * dt, <span class="n">0</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="fly-up-and-down">Fly up and down</h3>
+<p>This is for objects without a Physics Body, or gravity pulls them down again.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="f">move</span>(me, <span class="n">0</span>, (<span class="f">key</span>(<span class="s">"e"</span>) - <span class="f">key</span>(<span class="s">"q"</span>)) * <span class="n">4</span> * dt, <span class="n">0</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="go-back-and-forth">Go back and forth</h3>
+<p><code>sin</code> swings between -1 and 1. Remember the first place, and swing around it. The component Mover does this without a script.</p>
+<pre class="code"><code>  <span class="k">var</span> home = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    self.home = me.x
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.x = self.home + <span class="f">sin</span>(game_time * <span class="n">2</span>) * <span class="n">3</span>
+  <span class="k">end</span></code></pre>
+<h3 id="turn-round-and-round">Turn round and round</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.ry = me.ry + <span class="n">90</span> * dt     <span class="c"># 90 degrees per second</span>
+  <span class="k">end</span></code></pre>
+<h3 id="fly-in-a-circle-around-a-point">Fly in a circle around a point</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.x = <span class="f">cos</span>(game_time) * <span class="n">5</span>
+    me.z = <span class="f">sin</span>(game_time) * <span class="n">5</span>
+  <span class="k">end</span></code></pre>
+<h3 id="glide-softly-to-a-place">Glide softly to a place</h3>
+<p><code>glide</code> changes one value: which, goal, seconds, how. The ways are <code>smooth line in out back bounce elastic</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">glide</span>(me, <span class="s">"x"</span>, <span class="n">4</span>, <span class="n">1.5</span>, <span class="s">"smooth"</span>)
+    <span class="f">glide</span>(me, <span class="s">"y"</span>, <span class="n">3</span>, <span class="n">1.5</span>, <span class="s">"bounce"</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="come-back-after-falling-off">Come back after falling off</h3>
+<p>Remember the start, and return to it when the object is far below.</p>
+<pre class="code"><code>  <span class="k">var</span> home = [<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>]
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    self.home = [me.x, me.y, me.z]
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> me.y &lt; -<span class="n">10</span> <span class="k">then</span>
+      me.x = self.home[<span class="n">0</span>]
+      me.y = self.home[<span class="n">1</span>]
+      me.z = self.home[<span class="n">2</span>]
+      me.speed_y = <span class="n">0</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="stay-inside-an-area">Stay inside an area</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.x = <span class="f">clamp</span>(me.x, -<span class="n">10</span>, <span class="n">10</span>)
+    me.z = <span class="f">clamp</span>(me.z, -<span class="n">10</span>, <span class="n">10</span>)
+  <span class="k">end</span></code></pre>
+<h2 id="camera">Camera</h2>
+<p>Put these scripts on the camera. <code>late</code> runs after everything has moved, so the picture does not shake.</p>
+<h3 id="follow-the-player-from-behind">Follow the player from behind</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">late</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      <span class="k">var</span> a = p.ry * PI / <span class="n">180</span>
+      me.x = p.x + <span class="f">sin</span>(a) * <span class="n">6</span>
+      me.y = p.y + <span class="n">3</span>
+      me.z = p.z + <span class="f">cos</span>(a) * <span class="n">6</span>
+      me.ry = p.ry
+      me.rx = -<span class="n">18</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="see-through-the-eyes-of-the-player">See through the eyes of the player</h3>
+<p>The camera sits in the head. Up and down stays in the camera, left and right turns the player.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">late</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      p.ry = p.ry - look_x * <span class="n">0.13</span>
+      me.rx = <span class="f">clamp</span>(me.rx - look_y * <span class="n">0.13</span>, -<span class="n">85</span>, <span class="n">85</span>)
+      me.ry = p.ry
+      me.x = p.x
+      me.y = p.y + <span class="n">0.6</span>
+      me.z = p.z
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="look-from-above">Look from above</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">late</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      me.x = p.x
+      me.y = p.y + <span class="n">12</span>
+      me.z = p.z
+      me.rx = -<span class="n">90</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="shake-the-camera">Shake the camera</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    shake = <span class="n">0.5</span>
+  <span class="k">end</span></code></pre>
+<h3 id="follow-with-a-little-delay">Follow with a little delay</h3>
+<p>Go a part of the way in every picture. A bigger number than 4 follows faster.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">late</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      <span class="k">var</span> part_way = <span class="f">clamp</span>(<span class="n">4</span> * dt, <span class="n">0</span>, <span class="n">1</span>)
+      me.x = me.x + (p.x - me.x) * part_way
+      me.z = me.z + (p.z + <span class="n">8</span> - me.z) * part_way
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="change-to-another-camera">Change to another camera</h3>
+<p><code>camera</code> is the one that makes the picture. Give it another camera object.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"c"</span>) <span class="k">then</span>
+      <span class="k">var</span> other = <span class="f">find</span>(<span class="s">"Second Camera"</span>)
+      <span class="k">if</span> other != <span class="k">null</span> <span class="k">then</span>
+        camera = other
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="shooting-and-fighting">Shooting and fighting</h2>
+<h3 id="shoot-something-that-flies">Shoot something that flies</h3>
+<p>Make a prefab named <code>Bolt</code> with the component Projectile. It flies where it looks.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">mouse_hit</span>() <span class="k">then</span>
+      <span class="k">var</span> b = <span class="f">spawn</span>(<span class="s">"Bolt"</span>, camera.x, camera.y, camera.z)
+      b.ry = camera.ry
+      b.rx = camera.rx
+      <span class="f">sound</span>(<span class="s">"laser"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="hit-at-once-like-a-rifle">Hit at once, like a rifle</h3>
+<p>A ray from the camera finds what is in the middle of the picture. An <code>if</code> inside of an <code>if</code> is needed here: ask first whether there is a hit at all.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">mouse_hit</span>() <span class="k">then</span>
+      <span class="k">var</span> hit = <span class="f">look_ray</span>(camera, <span class="n">80</span>)
+      <span class="f">sound</span>(<span class="s">"shot"</span>)
+      <span class="k">if</span> hit != <span class="k">null</span> <span class="k">then</span>
+        <span class="f">burst</span>(hit.x, hit.y, hit.z, <span class="n">12</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="n">0.8</span>, <span class="n">0.3</span>)
+        <span class="f">send</span>(hit.thing, <span class="s">"hurt"</span>, <span class="n">25</span>)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="shoot-again-and-again-while-the-button-is-held">Shoot again and again while the button is held</h3>
+<pre class="code"><code>  <span class="k">var</span> wait = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.wait = self.wait - dt
+    <span class="k">if</span> button[<span class="n">1</span>] <span class="k">and</span> self.wait &lt;= <span class="n">0</span> <span class="k">then</span>
+      self.wait = <span class="n">0.12</span>
+      <span class="f">sound</span>(<span class="s">"shot"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="count-bullets-and-reload">Count bullets and reload</h3>
+<pre class="code"><code>  <span class="k">var</span> bullets = <span class="n">10</span>
+  <span class="k">var</span> reload = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> self.reload &gt; <span class="n">0</span> <span class="k">then</span>
+      self.reload = self.reload - dt
+      <span class="k">if</span> self.reload &lt;= <span class="n">0</span> <span class="k">then</span>
+        self.bullets = <span class="n">10</span>
+      <span class="k">end</span>
+    <span class="k">elif</span> <span class="f">key_hit</span>(<span class="s">"r"</span>) <span class="k">then</span>
+      self.reload = <span class="n">1.5</span>
+    <span class="k">elif</span> <span class="f">mouse_hit</span>() <span class="k">and</span> self.bullets &gt; <span class="n">0</span> <span class="k">then</span>
+      self.bullets = self.bullets - <span class="n">1</span>
+      <span class="f">sound</span>(<span class="s">"shot"</span>)
+    <span class="k">end</span>
+    <span class="f">show</span>(<span class="f">to_string</span>(self.bullets) + <span class="s">" / 10"</span>, <span class="n">90</span>, <span class="n">92</span>, <span class="n">5</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="take-health-away-from-something">Take health away from something</h3>
+<p>The other object needs the component Health. It removes the object at zero, or does what you choose there.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">if</span> other.name == <span class="s">"Player"</span> <span class="k">then</span>
+      <span class="f">send</span>(other, <span class="s">"hurt"</span>, <span class="n">20</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="have-health-in-your-own-script">Have health in your own script</h3>
+<pre class="code"><code>  <span class="k">var</span> life = <span class="n">100</span>
+
+  <span class="k">fn</span> <span class="f">signal</span>(self, me, name, value) <span class="k">then</span>
+    <span class="k">if</span> name == <span class="s">"hurt"</span> <span class="k">then</span>
+      self.life = self.life - value
+      <span class="k">if</span> self.life &lt;= <span class="n">0</span> <span class="k">then</span>
+        <span class="f">burst</span>(me.x, me.y, me.z, <span class="n">30</span>, <span class="n">6</span>, <span class="n">1</span>, <span class="n">0.3</span>, <span class="n">0.1</span>)
+        <span class="f">sound</span>(<span class="s">"boom"</span>)
+        <span class="f">remove</span>(me)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="make-an-explosion">Make an explosion</h3>
+<p><code>explode</code> throws everything with a Physics Body away: how far it reaches, how strong.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"e"</span>) <span class="k">then</span>
+      <span class="f">explode</span>(me.x, me.y, me.z, <span class="n">6</span>, <span class="n">12</span>)
+      <span class="f">play_effect</span>(<span class="s">"explosion"</span>, me.x, me.y, me.z)
+      <span class="f">sound</span>(<span class="s">"boom"</span>)
+      shake = <span class="n">0.6</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="push-something-away">Push something away</h3>
+<p>From me to the other one, and a bit upwards. The other object needs a Physics Body.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">var</span> far = <span class="f">distance</span>(me, other)
+    <span class="k">if</span> far &gt; <span class="n">0</span> <span class="k">then</span>
+      <span class="f">shove</span>(other, (other.x - me.x) / far * <span class="n">8</span>, <span class="n">3</span>, (other.z - me.z) / far * <span class="n">8</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="enemies">Enemies</h2>
+<h3 id="follow-the-player">Follow the player</h3>
+<p>The component Hunter does the same without a script.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      <span class="f">turn_to</span>(me, p.x, p.z)
+      <span class="k">if</span> <span class="f">distance</span>(me, p) &gt; <span class="n">1.5</span> <span class="k">then</span>
+        <span class="f">walk</span>(me, <span class="n">3</span> * dt, <span class="n">0</span>)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="notice-the-player-only-when-it-sees-them">Notice the player only when it sees them</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      <span class="k">if</span> <span class="f">distance</span>(me, p) &lt; <span class="n">15</span> <span class="k">then</span>
+        <span class="k">if</span> <span class="f">can_see</span>(me, <span class="n">0.5</span>, p, <span class="n">0.5</span>) <span class="k">then</span>
+          <span class="f">turn_to</span>(me, p.x, p.z)
+          <span class="f">walk</span>(me, <span class="n">3</span> * dt, <span class="n">0</span>)
+        <span class="k">end</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="find-the-way-around-walls">Find the way around walls</h3>
+<p><code>find_path</code> gives the corners of the way as <code>[x, z]</code>. It is asked again every half second, not in every picture, because it takes time.</p>
+<pre class="code"><code>  <span class="k">var</span> way = []
+  <span class="k">var</span> wait = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      self.wait = self.wait - dt
+      <span class="k">if</span> self.wait &lt;= <span class="n">0</span> <span class="k">then</span>
+        self.wait = <span class="n">0.5</span>
+        self.way = <span class="f">find_path</span>(me.x, me.z, p.x, p.z)
+      <span class="k">end</span>
+      <span class="k">if</span> <span class="f">len_of</span>(self.way) &gt; <span class="n">1</span> <span class="k">then</span>
+        <span class="f">turn_to</span>(me, self.way[<span class="n">1</span>][<span class="n">0</span>], self.way[<span class="n">1</span>][<span class="n">1</span>])
+        <span class="f">walk</span>(me, <span class="n">3</span> * dt, <span class="n">0</span>)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="walk-from-point-to-point">Walk from point to point</h3>
+<pre class="code"><code>  <span class="k">var</span> points = [[<span class="n">0</span>, <span class="n">0</span>], [<span class="n">6</span>, <span class="n">0</span>], [<span class="n">6</span>, <span class="n">6</span>], [<span class="n">0</span>, <span class="n">6</span>]]
+  <span class="k">var</span> next = <span class="n">0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> goal = self.points[self.next]
+    <span class="f">turn_to</span>(me, goal[<span class="n">0</span>], goal[<span class="n">1</span>])
+    <span class="f">walk</span>(me, <span class="n">2</span> * dt, <span class="n">0</span>)
+    <span class="k">if</span> <span class="f">abs</span>(me.x - goal[<span class="n">0</span>]) + <span class="f">abs</span>(me.z - goal[<span class="n">1</span>]) &lt; <span class="n">0.3</span> <span class="k">then</span>
+      self.next = self.next + <span class="n">1</span>
+      <span class="k">if</span> self.next == <span class="f">len_of</span>(self.points) <span class="k">then</span>
+        self.next = <span class="n">0</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="bring-a-new-enemy-every-few-seconds">Bring a new enemy every few seconds</h3>
+<p>Make a prefab named <code>Enemy</code> first. The component Spawner does this without a script.</p>
+<pre class="code"><code>  <span class="k">var</span> wait = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.wait = self.wait - dt
+    <span class="k">if</span> self.wait &lt;= <span class="n">0</span> <span class="k">and</span> <span class="f">len_of</span>(<span class="f">find_all</span>(<span class="s">"Enemy"</span>)) &lt; <span class="n">10</span> <span class="k">then</span>
+      self.wait = <span class="n">3.0</span>
+      <span class="f">spawn</span>(<span class="s">"Enemy"</span>, me.x + <span class="f">random</span>(-<span class="n">5</span>, <span class="n">5</span>), me.y, me.z + <span class="f">random</span>(-<span class="n">5</span>, <span class="n">5</span>))
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="waves-that-get-bigger">Waves that get bigger</h3>
+<pre class="code"><code>  <span class="k">var</span> wave = <span class="n">0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">len_of</span>(<span class="f">find_all</span>(<span class="s">"Enemy"</span>)) == <span class="n">0</span> <span class="k">then</span>
+      self.wave = self.wave + <span class="n">1</span>
+      <span class="f">say</span>(<span class="s">"Wave "</span> + <span class="f">to_string</span>(self.wave), <span class="n">2</span>)
+      <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, self.wave * <span class="n">2</span>) <span class="k">then</span>
+        <span class="f">spawn</span>(<span class="s">"Enemy"</span>, <span class="f">random</span>(-<span class="n">10</span>, <span class="n">10</span>), <span class="n">1</span>, <span class="f">random</span>(-<span class="n">10</span>, <span class="n">10</span>))
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="collecting-score-and-time">Collecting, score and time</h2>
+<h3 id="collect-a-coin">Collect a coin</h3>
+<p>Switch on <strong>Trigger</strong> at the collider of the coin, so that one can walk through it.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">if</span> other.name == <span class="s">"Player"</span> <span class="k">then</span>
+      <span class="f">give</span>(<span class="s">"coin"</span>, <span class="n">1</span>)
+      <span class="f">sound</span>(<span class="s">"coin"</span>)
+      <span class="f">burst</span>(me.x, me.y, me.z, <span class="n">12</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">0.8</span>, <span class="n">0.2</span>)
+      <span class="f">remove</span>(me)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="show-the-score">Show the score</h3>
+<p>Text and a number need <code>to_string</code> in between. Without it nothing appears.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="f">show_left</span>(<span class="s">"Coins: "</span> + <span class="f">to_string</span>(<span class="f">has</span>(<span class="s">"coin"</span>)), <span class="n">3</span>, <span class="n">7</span>, <span class="n">5</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="keep-the-best-score">Keep the best score</h3>
+<p><code>load_number</code> gives the second value if nothing was saved yet.</p>
+<pre class="code"><code>  <span class="k">var</span> score = <span class="n">12</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> best = <span class="f">load_number</span>(<span class="s">"best"</span>, <span class="n">0</span>)
+    <span class="k">if</span> self.score &gt; best <span class="k">then</span>
+      <span class="f">save_number</span>(<span class="s">"best"</span>, self.score)
+    <span class="k">end</span>
+    <span class="f">show</span>(<span class="s">"Best: "</span> + <span class="f">to_string</span>(best), <span class="n">50</span>, <span class="n">7</span>, <span class="n">5</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="count-down-the-time">Count down the time</h3>
+<pre class="code"><code>  <span class="k">var</span> left = <span class="n">60.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.left = self.left - dt
+    <span class="k">if</span> self.left &lt;= <span class="n">0</span> <span class="k">then</span>
+      <span class="f">load_scene</span>(scene_name)
+    <span class="k">end</span>
+    <span class="f">show</span>(<span class="f">to_string</span>(<span class="f">to_int</span>(self.left) + <span class="n">1</span>), <span class="n">50</span>, <span class="n">8</span>, <span class="n">7</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="win-when-everything-is-collected">Win when everything is collected</h3>
+<pre class="code"><code>  <span class="k">var</span> done = <span class="k">false</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">len_of</span>(<span class="f">find_all</span>(<span class="s">"Coin"</span>)) == <span class="n">0</span> <span class="k">and</span> <span class="k">not</span> self.done <span class="k">then</span>
+      self.done = <span class="k">true</span>
+      <span class="f">say</span>(<span class="s">"You did it!"</span>, <span class="n">5</span>)
+      <span class="f">sound</span>(<span class="s">"win"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="open-a-door-with-a-key">Open a door with a key</h3>
+<p><code>can_use</code> is true when the player looks at the object from near by. <code>take</code> is false when there is no key.</p>
+<pre class="code"><code>  <span class="k">var</span> open = <span class="k">false</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">can_use</span>(me, <span class="n">3</span>) <span class="k">and</span> <span class="k">not</span> self.open <span class="k">then</span>
+      <span class="f">show</span>(<span class="s">"E  Open"</span>, <span class="n">50</span>, <span class="n">60</span>, <span class="n">4</span>)
+      <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"e"</span>) <span class="k">then</span>
+        <span class="k">if</span> <span class="f">take</span>(<span class="s">"Key"</span>, <span class="n">1</span>) <span class="k">then</span>
+          self.open = <span class="k">true</span>
+          <span class="f">sound</span>(<span class="s">"door"</span>)
+          <span class="f">glide</span>(me, <span class="s">"y"</span>, me.y + <span class="n">3</span>, <span class="n">1</span>, <span class="s">"smooth"</span>)
+        <span class="k">else</span>
+          <span class="f">say</span>(<span class="s">"I need a key."</span>, <span class="n">2</span>)
+        <span class="k">end</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="objects">Objects</h2>
+<h3 id="find-another-object">Find another object</h3>
+<p><code>find</code> gives <code>null</code> if there is no such object. Always ask before you use it.</p>
+<pre class="code"><code>  <span class="k">var</span> door = <span class="k">null</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    self.door = <span class="f">find</span>(<span class="s">"Door"</span>)
+    <span class="k">if</span> self.door == <span class="k">null</span> <span class="k">then</span>
+      <span class="f">print</span>(<span class="s">"There is no object named Door"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="find-the-nearest-object">Find the nearest object</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">nearest</span>(self, me, name) <span class="k">then</span>
+    <span class="k">var</span> best = <span class="k">null</span>
+    <span class="k">for</span> t <span class="k">in</span> <span class="f">find_all</span>(name) <span class="k">then</span>
+      <span class="k">if</span> best == <span class="k">null</span> <span class="k">then</span>
+        best = t
+      <span class="k">elif</span> <span class="f">distance</span>(me, t) &lt; <span class="f">distance</span>(me, best) <span class="k">then</span>
+        best = t
+      <span class="k">end</span>
+    <span class="k">end</span>
+    <span class="k">return</span> best
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> t = self.<span class="f">nearest</span>(self, me, <span class="s">"Player"</span>)
+    <span class="k">if</span> t != <span class="k">null</span> <span class="k">then</span>
+      <span class="f">turn_to</span>(me, t.x, t.z)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="create-an-object">Create an object</h3>
+<p>First make a prefab: drag an object from the Hierarchy into the Project panel. <code>spawn</code> gives you the new object, so you can change it at once.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"b"</span>) <span class="k">then</span>
+      <span class="k">var</span> t = <span class="f">spawn</span>(<span class="s">"Bolt"</span>, me.x, me.y + <span class="n">2</span>, me.z)
+      t.r = <span class="f">random</span>(<span class="n">0</span>, <span class="n">1</span>)
+      t.sy = <span class="n">2</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="create-many-objects-in-a-row">Create many objects in a row</h3>
+<p>Without a prefab, copy an object that is there.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="k">var</span> brick = <span class="f">find</span>(<span class="s">"Player"</span>)
+    <span class="k">for</span> x <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, <span class="n">4</span>) <span class="k">then</span>
+      <span class="k">for</span> y <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, <span class="n">3</span>) <span class="k">then</span>
+        <span class="k">var</span> b = <span class="f">copy_of</span>(brick, <span class="n">10</span> + x * <span class="n">1.1</span>, <span class="n">0.5</span> + y * <span class="n">1.1</span>, <span class="n">5</span>)
+        b.name = <span class="s">"Brick"</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="remove-an-object">Remove an object</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"x"</span>) <span class="k">then</span>
+      <span class="f">remove</span>(me)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="remove-an-object-after-some-seconds">Remove an object after some seconds</h3>
+<pre class="code"><code>  <span class="k">var</span> left = <span class="n">3.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.left = self.left - dt
+    <span class="k">if</span> self.left &lt;= <span class="n">0</span> <span class="k">then</span>
+      <span class="f">remove</span>(me)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="hide-an-object-or-switch-it-off">Hide an object, or switch it off</h3>
+<p>An invisible object still blocks the way. A switched off one is gone until it is switched on, with all its children and scripts.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"h"</span>) <span class="k">then</span>
+      me.visible = <span class="k">not</span> me.visible
+    <span class="k">end</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"o"</span>) <span class="k">then</span>
+      <span class="k">var</span> lamp = <span class="f">find</span>(<span class="s">"Lamp"</span>)
+      <span class="k">if</span> lamp != <span class="k">null</span> <span class="k">then</span>
+        lamp.active = <span class="k">not</span> lamp.active
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="change-the-colour">Change the colour</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    me.r = <span class="n">1.0</span>
+    me.g = <span class="n">0.2</span>
+    me.b = <span class="n">0.2</span>
+    me.glow = <span class="n">0.8</span>
+  <span class="k">end</span></code></pre>
+<h3 id="flash-when-hit">Flash when hit</h3>
+<pre class="code"><code>  <span class="k">var</span> flash = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">signal</span>(self, me, name, value) <span class="k">then</span>
+    <span class="k">if</span> name == <span class="s">"hurt"</span> <span class="k">then</span>
+      self.flash = <span class="n">1.0</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.flash = <span class="f">towards</span>(self.flash, <span class="n">0</span>, <span class="n">4</span> * dt)
+    me.glow = self.flash
+  <span class="k">end</span></code></pre>
+<h3 id="make-it-grow-and-shrink">Make it grow and shrink</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> s = <span class="n">1</span> + <span class="f">sin</span>(game_time * <span class="n">4</span>) * <span class="n">0.1</span>
+    me.sx = s
+    me.sy = s
+    me.sz = s
+  <span class="k">end</span></code></pre>
+<h3 id="pick-something-up-and-carry-it">Pick something up and carry it</h3>
+<p>With E it is taken, and with E it is put down again. While carried it stays in front of the camera.</p>
+<pre class="code"><code>  <span class="k">var</span> held = <span class="k">false</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"e"</span>) <span class="k">then</span>
+      <span class="k">if</span> self.held <span class="k">then</span>
+        self.held = <span class="k">false</span>
+      <span class="k">elif</span> <span class="f">can_use</span>(me, <span class="n">3</span>) <span class="k">then</span>
+        self.held = <span class="k">true</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+    <span class="k">if</span> self.held <span class="k">then</span>
+      <span class="k">var</span> d = <span class="f">ahead</span>(camera)
+      me.x = camera.x + d[<span class="n">0</span>] * <span class="n">2</span>
+      me.y = camera.y + d[<span class="n">1</span>] * <span class="n">2</span>
+      me.z = camera.z + d[<span class="n">2</span>] * <span class="n">2</span>
+      me.speed_x = <span class="n">0</span>
+      me.speed_y = <span class="n">0</span>
+      me.speed_z = <span class="n">0</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="put-it-on-the-ground">Put it on the ground</h3>
+<p>A ray downwards finds the ground. <code>null</code> means that there is none below.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="k">var</span> hit = <span class="f">ray</span>(me.x, me.y + <span class="n">1</span>, me.z, <span class="n">0</span>, -<span class="n">1</span>, <span class="n">0</span>, <span class="n">100</span>, me)
+    <span class="k">if</span> hit != <span class="k">null</span> <span class="k">then</span>
+      me.y = hit.y + me.sy / <span class="n">2</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="click-on-an-object">Click on an object</h3>
+<p>The mouse must be free for this, so do not use <code>grab_mouse(true)</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">mouse_hit</span>() <span class="k">then</span>
+      <span class="k">var</span> hit = <span class="f">mouse_ray_hit</span>(<span class="n">100</span>)
+      <span class="k">if</span> hit != <span class="k">null</span> <span class="k">then</span>
+        <span class="k">if</span> <span class="f">same</span>(hit.thing, me) <span class="k">then</span>
+          <span class="f">sound</span>(<span class="s">"click"</span>)
+          me.glow = <span class="n">1</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="scripts-that-work-together">Scripts that work together</h2>
+<h3 id="read-and-change-a-value-of-another-component">Read and change a value of another component</h3>
+<p><code>part</code> takes the name of the file, without <code>.arc</code>. This works for your own scripts too: <code>part(other, "my_script").speed</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">var</span> life = <span class="f">part</span>(other, <span class="s">"health"</span>)
+    <span class="k">if</span> life != <span class="k">null</span> <span class="k">then</span>
+      life.points = <span class="f">clamp</span>(life.points + <span class="n">25</span>, <span class="n">0</span>, <span class="n">100</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="send-a-message-to-another-object">Send a message to another object</h3>
+<p>Any name works. All scripts of the other object get it in <code>signal</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"l"</span>) <span class="k">then</span>
+      <span class="f">send_to</span>(<span class="s">"Lamp"</span>, <span class="s">"toggle"</span>, <span class="n">0</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">signal</span>(self, me, name, value) <span class="k">then</span>
+    <span class="f">print</span>(me.name, <span class="s">"heard"</span>, name, value)
+  <span class="k">end</span></code></pre>
+<h3 id="press-a-switch-that-opens-a-door">Press a switch that opens a door</h3>
+<p>The door has the component Door. It understands <code>on</code>, <code>off</code> and <code>toggle</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">can_use</span>(me, <span class="n">2.5</span>) <span class="k">then</span>
+      <span class="f">show</span>(<span class="s">"E  Press"</span>, <span class="n">50</span>, <span class="n">60</span>, <span class="n">4</span>)
+      <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"e"</span>) <span class="k">then</span>
+        <span class="f">send_to</span>(<span class="s">"Door"</span>, <span class="s">"toggle"</span>, <span class="n">0</span>)
+        <span class="f">sound</span>(<span class="s">"click"</span>)
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="do-something-when-the-player-enters-an-area">Do something when the player enters an area</h3>
+<p>Use a box with <strong>Trigger</strong> switched on at its collider, and make it invisible.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">if</span> other.name == <span class="s">"Player"</span> <span class="k">then</span>
+      <span class="f">say</span>(<span class="s">"It is cold in here."</span>, <span class="n">3</span>)
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">leave</span>(self, me, other) <span class="k">then</span>
+    <span class="k">if</span> other.name == <span class="s">"Player"</span> <span class="k">then</span>
+      <span class="f">say</span>(<span class="s">"Better."</span>, <span class="n">2</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="make-your-own-command">Make your own command</h3>
+<p>A function inside the class gets <code>self</code> first, also where you call it.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">double</span>(self, number) <span class="k">then</span>
+    <span class="k">return</span> number * <span class="n">2</span>
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">print</span>(self.<span class="f">double</span>(self, <span class="n">21</span>))
+  <span class="k">end</span></code></pre>
+<h2 id="time">Time</h2>
+<h3 id="do-something-every-second">Do something every second</h3>
+<pre class="code"><code>  <span class="k">var</span> clock = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.clock = self.clock + dt
+    <span class="k">if</span> self.clock &gt;= <span class="n">1</span> <span class="k">then</span>
+      self.clock = self.clock - <span class="n">1</span>
+      <span class="f">print</span>(<span class="s">"tick"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="do-something-later">Do something later</h3>
+<p>A script must never wait, or the whole game stands still. <code>after</code> sends a signal later, also to itself.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">after</span>(<span class="n">1</span>, me.name, <span class="s">"wake up"</span>, <span class="n">0</span>)
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">signal</span>(self, me, name, value) <span class="k">then</span>
+    <span class="k">if</span> name == <span class="s">"wake up"</span> <span class="k">then</span>
+      <span class="f">print</span>(<span class="s">"Good morning"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="do-something-only-once">Do something only once</h3>
+<pre class="code"><code>  <span class="k">var</span> done = <span class="k">false</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> game_time &gt; <span class="n">0.5</span> <span class="k">and</span> <span class="k">not</span> self.done <span class="k">then</span>
+      self.done = <span class="k">true</span>
+      <span class="f">print</span>(<span class="s">"only once"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="slow-motion">Slow motion</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    time_scale = <span class="n">1.0</span>
+    <span class="k">if</span> <span class="f">key</span>(<span class="s">"q"</span>) <span class="k">then</span>
+      time_scale = <span class="n">0.3</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="pause-the-game">Pause the game</h3>
+<p>At 0 everything stands still, but <code>update</code> still runs, with <code>dt</code> 0. The component Pause Menu brings a whole menu.</p>
+<pre class="code"><code>  <span class="k">var</span> paused = <span class="k">false</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"p"</span>) <span class="k">then</span>
+      self.paused = <span class="k">not</span> self.paused
+      time_scale = <span class="n">1.0</span> - self.paused
+    <span class="k">end</span>
+    <span class="k">if</span> self.paused <span class="k">then</span>
+      <span class="f">show</span>(<span class="s">"Paused"</span>, <span class="n">50</span>, <span class="n">45</span>, <span class="n">10</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="on-the-screen">On the screen</h2>
+<h3 id="write-text">Write text</h3>
+<p>Places are in percent: 50, 10 is the middle at the top. The last number is the size. Text stays for one picture, so write it in <code>update</code>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="f">show_color</span>(<span class="n">1</span>, <span class="n">0.8</span>, <span class="n">0.2</span>)
+    <span class="f">show</span>(<span class="s">"Find the exit"</span>, <span class="n">50</span>, <span class="n">10</span>, <span class="n">5</span>)
+    <span class="f">show_color</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="draw-a-health-bar">Draw a health bar</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> life = <span class="f">part</span>(<span class="f">find</span>(<span class="s">"Player"</span>), <span class="s">"health"</span>)
+    <span class="k">if</span> life != <span class="k">null</span> <span class="k">then</span>
+      <span class="f">show_color</span>(<span class="n">0.9</span>, <span class="n">0.2</span>, <span class="n">0.2</span>)
+      <span class="f">show_bar</span>(<span class="n">3</span>, <span class="n">93</span>, <span class="n">24</span>, <span class="n">2</span>, <span class="f">clamp</span>(life.points / <span class="n">100.0</span>, <span class="n">0</span>, <span class="n">1</span>))
+      <span class="f">show_color</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="write-a-name-above-an-object">Write a name above an object</h3>
+<p><code>on_view</code> tells where a place in the world is on the screen.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">var</span> p = <span class="f">on_view</span>(me.x, me.y + me.sy, me.z)
+    <span class="k">if</span> p != <span class="k">null</span> <span class="k">then</span>
+      <span class="f">show</span>(me.name, p[<span class="n">0</span>], p[<span class="n">1</span>], <span class="n">3</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="show-a-crosshair">Show a crosshair</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="f">show</span>(<span class="s">"+"</span>, <span class="n">50</span>, <span class="n">51</span>, <span class="n">4</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="open-a-menu-and-use-its-buttons">Open a menu and use its buttons</h3>
+<p>Build the screen in the panel <strong>UI</strong>. A button is known by its name.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"m"</span>) <span class="k">then</span>
+      <span class="f">show_screen</span>(<span class="s">"menu"</span>)
+    <span class="k">end</span>
+    <span class="k">if</span> <span class="f">ui_pressed</span>(<span class="s">"Play"</span>) <span class="k">then</span>
+      <span class="f">hide_screen</span>(<span class="s">"menu"</span>)
+    <span class="k">elif</span> <span class="f">ui_pressed</span>(<span class="s">"Quit"</span>) <span class="k">then</span>
+      <span class="f">quit_game</span>()
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="fade-to-black">Fade to black</h3>
+<p>The colour, how much of it, and the seconds.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">fade</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>)
+    <span class="f">after</span>(<span class="n">1.5</span>, me.name, <span class="s">"light"</span>, <span class="n">0</span>)
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">signal</span>(self, me, name, value) <span class="k">then</span>
+    <span class="k">if</span> name == <span class="s">"light"</span> <span class="k">then</span>
+      <span class="f">fade</span>(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="sound">Sound</h2>
+<h3 id="play-a-sound">Play a sound</h3>
+<p>Built in are coin, jump, hurt, shot, boom, click, win, lose, laser, power, step and door. Your own <code>.wav</code> files go into the folder Sounds.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="f">sound</span>(<span class="s">"click"</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="play-a-sound-from-a-place">Play a sound from a place</h3>
+<p>Loudness from 0 to 1, and how many metres it reaches.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="f">sound_at</span>(<span class="s">"bark.wav"</span>, me.x, me.y, me.z, <span class="n">1</span>, <span class="n">20</span>)
+  <span class="k">end</span></code></pre>
+<h3 id="play-music">Play music</h3>
+<p>The component Music plays a file again and again, without a script. From a script:</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">loop_sound</span>(<span class="s">"music.wav"</span>, <span class="n">0.4</span>)
+  <span class="k">end</span></code></pre>
+<h2 id="the-whole-game">The whole game</h2>
+<h3 id="go-to-the-next-level">Go to the next level</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">touch</span>(self, me, other) <span class="k">then</span>
+    <span class="k">if</span> other.name == <span class="s">"Player"</span> <span class="k">then</span>
+      <span class="f">fade_to_scene</span>(<span class="s">"main"</span>, <span class="n">1</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="start-the-scene-again">Start the scene again</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"r"</span>) <span class="k">then</span>
+      <span class="f">load_scene</span>(scene_name)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="end-the-game">End the game</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"esc"</span>) <span class="k">then</span>
+      <span class="f">quit_game</span>()
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="save-where-the-player-is">Save where the player is</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    me.x = <span class="f">load_number</span>(<span class="s">"place x"</span>, me.x)
+    me.z = <span class="f">load_number</span>(<span class="s">"place z"</span>, me.z)
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key_hit</span>(<span class="s">"f"</span>) <span class="k">then</span>
+      <span class="f">save_number</span>(<span class="s">"place x"</span>, me.x)
+      <span class="f">save_number</span>(<span class="s">"place z"</span>, me.z)
+      <span class="f">say</span>(<span class="s">"Saved"</span>, <span class="n">1</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h2 id="small-things-in-arc">Small things in Arc</h2>
+<h3 id="random-numbers">Random numbers</h3>
+<p><code>random</code> gives a number with a comma. <code>to_int</code> cuts it off, so up to 7 makes a dice.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="k">var</span> dice = <span class="f">to_int</span>(<span class="f">random</span>(<span class="n">1</span>, <span class="n">7</span>))
+    <span class="f">print</span>(<span class="s">"You rolled"</span>, dice)
+    <span class="k">if</span> <span class="f">random</span>(<span class="n">0</span>, <span class="n">100</span>) &lt; <span class="n">20</span> <span class="k">then</span>
+      <span class="f">print</span>(<span class="s">"This happens in 20 of 100 games"</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="pick-one-of-a-list">Pick one of a list</h3>
+<pre class="code"><code>  <span class="k">var</span> words = [<span class="s">"Hello"</span>, <span class="s">"Hi"</span>, <span class="s">"Good evening"</span>]
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">print</span>(self.words[<span class="f">to_int</span>(<span class="f">random</span>(<span class="n">0</span>, <span class="f">len_of</span>(self.words)))])
+  <span class="k">end</span></code></pre>
+<h3 id="join-text-and-numbers">Join text and numbers</h3>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="k">var</span> coins = <span class="n">5</span>
+    <span class="f">print</span>(<span class="s">"You have "</span> + <span class="f">to_string</span>(coins) + <span class="s">" coins"</span>)
+    <span class="f">print</span>(<span class="s">"Speed: "</span> + <span class="f">num</span>(<span class="f">round_to</span>(<span class="n">3.14159</span>, <span class="n">0.01</span>)))
+  <span class="k">end</span></code></pre>
+<h3 id="remainder-of-a-division">Remainder of a division</h3>
+<p>Arc has no <code>%</code>. This gives the same.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">rest</span>(self, a, b) <span class="k">then</span>
+    <span class="k">return</span> a - <span class="f">to_int</span>(a / b) * b
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">print</span>(self.<span class="f">rest</span>(self, <span class="n">17</span>, <span class="n">5</span>))
+  <span class="k">end</span></code></pre>
+<h3 id="add-to-a-list-and-take-away-from-it">Add to a list and take away from it</h3>
+<pre class="code"><code>  <span class="k">var</span> names = []
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    <span class="f">append_list</span>(self.names, <span class="s">"Kim"</span>)
+    <span class="f">append_list</span>(self.names, <span class="s">"Alex"</span>)
+    self.names = <span class="f">without</span>(self.names, <span class="s">"Kim"</span>)
+    <span class="f">print</span>(<span class="f">len_of</span>(self.names), self.names[<span class="n">0</span>])
+  <span class="k">end</span></code></pre>
+<h3 id="change-between-states">Change between states</h3>
+<p>Keep the state in a word, and ask for it.</p>
+<pre class="code"><code>  <span class="k">var</span> state = <span class="s">"wait"</span>
+  <span class="k">var</span> clock = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.clock = self.clock + dt
+    <span class="k">if</span> self.state == <span class="s">"wait"</span> <span class="k">and</span> self.clock &gt; <span class="n">1</span> <span class="k">then</span>
+      self.state = <span class="s">"walk"</span>
+      self.clock = <span class="n">0.0</span>
+    <span class="k">elif</span> self.state == <span class="s">"walk"</span> <span class="k">then</span>
+      <span class="f">walk</span>(me, <span class="n">2</span> * dt, <span class="n">0</span>)
+      <span class="k">if</span> self.clock &gt; <span class="n">2</span> <span class="k">then</span>
+        self.state = <span class="s">"wait"</span>
+        self.clock = <span class="n">0.0</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<h3 id="find-out-what-is-going-on">Find out what is going on</h3>
+<p><code>print</code> writes to the Console. <code>show</code> puts it on the screen, which is better for values that change all the time. If a script breaks, see <a href="errors.html">When something goes wrong</a>.</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="f">show_left</span>(<span class="s">"x "</span> + <span class="f">num</span>(<span class="f">round_to</span>(me.x, <span class="n">0.1</span>)) + <span class="s">"  on ground "</span> + <span class="f">to_string</span>(me.on_ground), <span class="n">2</span>, <span class="n">5</span>, <span class="n">3</span>)
+  <span class="k">end</span></code></pre>
+<nav class="next" aria-label="Previous and next page"><a href="arc-language.html"><span>Previous</span>The Arc language</a><a href="scripting.html"><span>Next</span>Scripting reference</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#moving">Moving</a></li><li><a href="#camera">Camera</a></li><li><a href="#shooting-and-fighting">Shooting and fighting</a></li><li><a href="#enemies">Enemies</a></li><li><a href="#collecting-score-and-time">Collecting, score and time</a></li><li><a href="#objects">Objects</a></li><li><a href="#scripts-that-work-together">Scripts that work together</a></li><li><a href="#time">Time</a></li><li><a href="#on-the-screen">On the screen</a></li><li><a href="#sound">Sound</a></li><li><a href="#the-whole-game">The whole game</a></li><li><a href="#small-things-in-arc">Small things in Arc</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

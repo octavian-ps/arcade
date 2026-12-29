@@ -448,7 +448,7 @@ end
 fn learn_page(x, w) then
   heading("Learn", x + 28, 52)
   var y = 84
-  for l in [["Getting started", "Your first game in ten minutes.", "getting-started.html"], ["The Arc language", "Everything you need to write scripts, from zero.", "arc-language.html"], ["All components", "What each one does and what its values mean.", "components.html"], ["Scripting reference", "Every command a script can use.", "scripting.html"], ["Making add-ons", "Pack your components and share them on GitHub.", "add-ons.html"]] then
+  for l in [["Getting started", "Your first game in ten minutes.", "getting-started.html"], ["Your first player in code", "Walk, look and jump, written by yourself.", "first-player.html"], ["How do I ...?", "Over 80 short answers with code to copy.", "how-to.html"], ["The Arc language", "Everything you need to write scripts, from zero.", "arc-language.html"], ["All components", "What each one does and what its values mean.", "components.html"], ["Scripting reference", "Every command a script can use.", "scripting.html"], ["When something goes wrong", "Every error, why it happens and how to fix it.", "errors.html"], ["Making add-ons", "Pack your components and share them on GitHub.", "add-ons.html"]] then
     if over(x + 20, y, w - 40, 62) then
       plate(C_ROW, x + 20, y, w - 40, 62)
       cursor = 11

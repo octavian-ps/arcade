@@ -1320,7 +1320,8 @@ fn empty_words() then
 end
 
 # ---- Console ----
-var log_lines = []              # [text, script file or "", line number, is an error]
+var log_lines = []              # [text, script file or "", line number, is an error, notes]
+var log_sel = -1               # the message whose notes are shown below
 var show_info = true
 var show_errors = true
 var log_top = 0
@@ -1333,6 +1334,54 @@ fn count_log(errors) then
     end
   end
   return n
+end
+var notes_top = 0.0
+var notes_of = -1
+var NOTE_WORDS = [["why", "Why"], ["fix", "How to fix it"], ["who", "Where"], ["value", "Values"], ["arc", "What Arc said"]]
+fn console_notes(l, x, y, w, h) then          # why it went wrong, below the list
+  fill(C_LINE, x, y, w, 1)
+  y = y + 1
+  h = h - 1
+  fill(C_PANEL, x, y, w, h)
+  if notes_of != log_sel then
+    notes_of = log_sel
+    notes_top = 0.0
+  end
+  if over(x, y, w, h) then
+    notes_top = notes_top - wheel * 40
+  end
+  window_clip(x, y, w - BAR_W, h)
+  var at = y + 8 - notes_top
+  var bx = x + w - BAR_W - 100
+  if ui_button("More Help", bx, at, 92, 20) then
+    do_action("error help")
+  end
+  if l[1] != "" then
+    if ui_button("Open Line", bx - 98, at, 92, 20) then
+      show_place([l[1], l[2], split_string(l[0], "   (")[0]])
+    end
+  end
+  bold(fit(split_string(l[0], "   (")[0], w - 230), x + 12, at + 15, [C_TEXT, C_RED][l[3]])
+  at = at + 30
+  for k in NOTE_WORDS then
+    var some = false
+    for n in l[4] then
+      if n[0] == k[0] then
+        if not some then
+          label(k[1], x + 12, at + 12, C_DIM)
+        end
+        some = true
+        at = at + paragraph(n[1], x + 150, at + 1, w - BAR_W - 165, [C_TEXT, C_WHITE][k[0] == "fix"]) + 3
+      end
+    end
+    if some then
+      at = at + 6
+    end
+  end
+  window_unclip()
+  var full = at + notes_top - y + 4
+  notes_top = clamp(notes_top, 0, clamp(full - h, 0, 99999))
+  notes_top = scrollbar("notes bar", x + w - BAR_W, y, h, full, notes_top)
 end
 fn console_panel(x, y, w, h) then
   if ui_button("Clear", x + 6, y + 4, 52, 19) then
@@ -1352,11 +1401,21 @@ fn console_panel(x, y, w, h) then
   fill(C_LINE, x, y + 27, w, 1)
   y = y + 28
   h = h - 28
+  if log_sel >= 0 and log_sel < len_of(log_lines) then
+    if len_of(log_lines[log_sel][4]) > 0 then
+      var low = h - clamp(len_of(log_lines) * 22 + 6, 50, clamp(floor(h * 0.38), 50, 9999))
+      h = h - low
+      console_notes(log_lines[log_sel], x, y + h, w, low)
+    end
+  end
   fill(shade("323232"), x, y, w, h)
   var list = []
-  for l in log_lines then
+  var numbers = []
+  for i in range(0, len_of(log_lines)) then
+    var l = log_lines[i]
     if (l[3] and show_errors) or (not l[3] and show_info) then
       append_list(list, l)
+      append_list(numbers, i)
     end
   end
   var fits = to_int(h / 22)
@@ -1379,12 +1438,17 @@ fn console_panel(x, y, w, h) then
       var ry = y + r * 22
       if over(x, ry, w, 22) then
         fill(C_SELECT, x, ry, w, 22)
+        if clicked[1] then
+          log_sel = numbers[first + r]
+        end
         if l[1] != "" then
           hint("jump" + l[0], "Click to open this line")
           if clicked[1] then
-            show_place([l[1], l[2]])
+            show_place([l[1], l[2], split_string(l[0], "   (")[0]])
           end
         end
+      elif numbers[first + r] == log_sel then
+        fill(C_ROW, x, ry, w, 22)
       elif first + r - to_int((first + r) / 2) * 2 == 1 then
         fill(shade("373737"), x, ry, w, 22)
       end

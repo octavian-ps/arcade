@@ -129,6 +129,8 @@ Most kinds of models need Blender on your computer. See [Models from Blender](bl
 
 ## If something goes wrong
 
+When a script breaks, the Console tells what is wrong, why, and how to fix it, with all values of that moment. [Every message is explained here](errors.html).
+
 Every 30 seconds, or as often as you set it, the editor keeps a copy of a scene with unsaved changes. After a crash, open the project and choose **File**, **Restore Autosave**.
 
 ## Give your game to others
