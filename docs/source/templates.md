@@ -1,4 +1,4 @@
-Nine projects to start from. Each one is a copy: take it apart, nothing can break.
+Ten projects to start from. Each one is a copy: take it apart, nothing can break.
 
 ## Empty
 
@@ -65,6 +65,16 @@ A robot in a hall full of moving things: sliding doors, a chest, a lift, a pendu
 - **Keys:** WASD, mouse, Shift to run, Space to jump, E to use, Enter to skip the film.
 - **Look at:** select Player and open the panel Animator. Double-click a state to see its clip. The doors are one clip on the object Gate.
 - **Try this:** open `robot_wave` and let the robot wave with both arms.
+
+## Light Show
+
+![A concert in the Light Show](light-show.webp)
+
+Nine scenes, only to look at: a cathedral, a giant fan, a crystal cave, rooms of colour, a concert, a treasury, a street at night, a forest and a whole day in under a minute. The camera moves by itself.
+
+- **Keys:** Space or click for the next scene, Backspace to go back, L switches the new light off and on, H hides the text.
+- **Look at:** select Main Camera in any scene. The component Light Show holds the title, the way of the camera and the settings only this scene uses.
+- **Try this:** open `concert` and give one of the beams another colour or pattern.
 
 ## Light Studio
 

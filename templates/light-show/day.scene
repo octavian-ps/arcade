@@ -1,0 +1,73 @@
+world	100	10	1	0.42	0.62	0.95	0.32	0.002	20	0.25
+thing	Sand	box	0	-0.25	-30	0	0	0	140	0.5	120	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Platform	box	0	0.25	-11.5	0	0	0	16	0.5	29	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-1	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-1	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-1	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5.5	4	-1	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	5.5	7.7	-1	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	5.5	0.7	-1	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-5.4	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-5.4	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-5.4	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5.5	4	-5.4	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	5.5	7.7	-5.4	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	5.5	0.7	-5.4	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-9.8	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-9.8	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-9.8	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5.5	4	-9.8	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	5.5	7.7	-9.8	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	5.5	0.7	-9.8	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-14.2	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-14.2	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-14.2	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Broken Column	cylinder	5.5	1.4	-14.2	0	0	0	1.3	1.9	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Fallen Column	cylinder	9.1	0.65	-13.2	0	25	90	1.3	4	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-18.6	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-18.6	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-18.6	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5.5	4	-18.6	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	5.5	7.7	-18.6	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	5.5	0.7	-18.6	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5.5	4	-23	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	-5.5	7.7	-23	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	-5.5	0.7	-23	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5.5	4	-23	0	0	0	1.3	7	1.3	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Head	box	5.5	7.7	-23	0	0	0	1.9	0.6	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Foot	box	5.5	0.7	-23	0	0	0	1.9	0.4	1.9	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Beam	box	-5.5	8.5	-12	0	0	0	2	1	24	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Beam	box	5.5	8.5	-5.3	0	0	0	2	1	10.6	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Beam	box	5.5	8.5	-20.8	0	0	0	2	1	6.4	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Cross Beam	box	0	9.3	-1.1	0	0	0	13	0.6	1	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Cross Beam	box	0	9.3	-8.5	0	0	0	13	0.6	1	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Cross Beam	box	0	9.3	-15.9	0	0	0	13	0.6	1	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Cross Beam	box	0	9.3	-23.3	0	0	0	13	0.6	1	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Altar	box	0	1	-23	0	0	0	3.6	1	2	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Sun Disc	ring	0	4	-23	90	0	0	4	4	4	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Sun Ball	ball	0	4	-23	0	0	0	1.5	1.5	1.5	1	0.7	0.26	metal	0	none	-	0	-	1	-	floater;1;height=0.15;speed=1
+thing	Pyramid	pyramid	-34	9.5	-70	0	0	0	30	20	30	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Pyramid	pyramid	16	14.5	-84	0	0	0	45	30	45	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Pyramid	pyramid	48	7.5	-64	0	0	0	24	16	24	0.72	0.6	0.44	stone	0	none	-	0	-	1	-	-
+thing	Dune	ball	55.9593	-1.4	-33.6377	0	0	0	24.7816	4.7455	11.0106	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	16.795	-1.4	-30.2609	0	0	0	17.0758	5.0427	11.0873	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	5.4005	-1.4	-52.8882	0	0	0	17.0199	5.3917	11.4253	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-51.9747	-1.4	-33.6059	0	0	0	16.9158	4.3221	11.3162	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	25.8354	-1.4	-32.9044	0	0	0	20.0548	4.3503	13.0347	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	51.615	-1.4	-52.0643	0	0	0	15.8004	5.038	13.6746	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	34.4001	-1.4	-52.4374	0	0	0	25.9341	5.5755	11.3593	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-49.2618	-1.4	-41.5899	0	0	0	22.2685	4.6836	9.0257	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-44.7522	-1.4	-38.3744	0	0	0	25.9271	5.5597	9.169	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	42.3197	-1.4	-39.368	0	0	0	19.1552	5.1355	13.2833	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-42.3647	-1.4	-45.1394	0	0	0	25.6683	4.9838	9.576	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-16.067	-1.4	-55.0962	0	0	0	20.841	4.0107	13.6614	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-32.5704	-1.4	-53.0926	0	0	0	24.5569	4.4721	13.2189	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Dune	ball	-19.7967	-1.4	-43.0884	0	0	0	19.4544	4.6538	11.835	0.72	0.55	0.34	plain	0	none	-	0	-	1	-	-
+thing	Fire Bowl	cone	-3.4	1	-20	180	0	0	1	0.9	1	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Fire	empty	-3.4	1.4	-20	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particles;1;style=fire;per_second=24;spread=0.25
+thing	Fire Light	light	-3.4	2.3	-20	0	0	0	1.3	1.7	1	1	0.5	0.18	plain	0	none	-	0	-	1	-	light_settings;1;mode=realtime;air=1.2;size=0.2|flicker;1
+thing	Fire Bowl	cone	3.4	1	-20	180	0	0	1	0.9	1	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Fire	empty	3.4	1.4	-20	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particles;1;style=fire;per_second=24;spread=0.25
+thing	Fire Light	light	3.4	2.3	-20	0	0	0	1.3	1.7	1	1	0.5	0.18	plain	0	none	-	0	-	1	-	light_settings;1;mode=realtime;air=1.2;size=0.2|flicker;1
+thing	Time	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	day_night;1;day_seconds=48;hour=6.6;day_color=0.42,0.62,0.95;night_color=0.03,0.045,0.12
+thing	Main Camera	camera	-2.6	1.7	7.5	8	-6	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	light_show;1;title=One Day;words=Sunrise to midnight. Shadows, rays and bounced light follow live;number=9;count=9;next=main;before=forest;way=-2.6 1.7 7.5 8 -6/0 2.2 3 8 0/2.4 1.8 -3 9 7;seconds=48;look=gi_mode:realtime gi_speed:64 gi_strong:1 air_light:0.1 air_sun:1.2 air_far:60 air_lamps:3 clouds:0.45 stars:1 shadow_reach:60 sun_size:2 exposure:0.95

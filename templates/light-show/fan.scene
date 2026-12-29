@@ -1,0 +1,56 @@
+world	0	40	0	0.01	0.012	0.016	0.5	0	20	0.3
+thing	Floor	box	0	-0.2	1	0	0	0	12	0.4	26	0.2	0.2	0.21	concrete	0	none	-	0	-	1	-	-
+thing	Roof	box	0	7.6	1	0	0	0	12	0.4	26	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Wall	box	-6.2	3.7	1	0	0	0	0.4	7.4	26	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	-5.6	6.6	1	90	0	0	0.5	26	0.5	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	-5.6	5.9	1	90	0	0	0.3	26	0.3	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	-5.6	1.2	1	90	0	0	0.35	26	0.35	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Rib	box	-5.75	3.7	-6	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Rib	box	-5.75	3.7	0	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Rib	box	-5.75	3.7	6	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Wall	box	6.2	3.7	1	0	0	0	0.4	7.4	26	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	5.6	6.6	1	90	0	0	0.5	26	0.5	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	5.6	5.9	1	90	0	0	0.3	26	0.3	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Pipe	cylinder	5.6	1.2	1	90	0	0	0.35	26	0.35	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Rib	box	5.75	3.7	-6	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Rib	box	5.75	3.7	0	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Rib	box	5.75	3.7	6	0	0	0	0.5	7.4	0.4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Hole	box	6.05	3.7	-12	0	0	0	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	5.5895	6.0152	-12	0	0	22.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	4.278	7.978	-12	0	0	45	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	2.3152	9.2895	-12	0	0	67.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	0	9.75	-12	0	0	90	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-2.3152	9.2895	-12	0	0	112.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-4.278	7.978	-12	0	0	135	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-5.5895	6.0152	-12	0	0	157.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-6.05	3.7	-12	0	0	180	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-5.5895	1.3848	-12	0	0	202.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-4.278	-0.578	-12	0	0	225	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-2.3152	-1.8895	-12	0	0	247.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	-0	-2.35	-12	0	0	270	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	2.3152	-1.8895	-12	0	0	292.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	4.278	-0.578	-12	0	0	315	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Hole	box	5.5895	1.3848	-12	0	0	337.5	5.6	2.6	0.8	0.26	0.27	0.29	concrete	0	none	-	0	-	1	-	-
+thing	Rim	ring	0	3.7	-11.5	90	0	0	6.7	6.7	6.7	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Fan	empty	0	3.7	-11.9	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	spinner;1;speed=0.0,0.0,26.0
+thing	Blade	box	1.6	3.7	-11.9	0	0	0	2.6	1.15	0.08	0.2	0.2	0.22	metal	0	none	-	34	-	1	-	-
+thing	Blade	box	0.4944	5.2217	-11.9	0	0	72	2.6	1.15	0.08	0.2	0.2	0.22	metal	0	none	-	34	-	1	-	-
+thing	Blade	box	-1.2944	4.6405	-11.9	0	0	144	2.6	1.15	0.08	0.2	0.2	0.22	metal	0	none	-	34	-	1	-	-
+thing	Blade	box	-1.2944	2.7595	-11.9	0	0	216	2.6	1.15	0.08	0.2	0.2	0.22	metal	0	none	-	34	-	1	-	-
+thing	Blade	box	0.4944	2.1783	-11.9	0	0	288	2.6	1.15	0.08	0.2	0.2	0.22	metal	0	none	-	34	-	1	-	-
+thing	Hub	ball	0	3.7	-11.8	0	0	0	1.1	1.1	0.7	0.3	0.3	0.32	metal	0	none	-	34	-	1	-	-
+thing	Guard	box	0	3.7	-12.4	0	0	45	6	0.1	0.1	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Guard	box	0	3.7	-12.4	0	0	135	6	0.1	0.1	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Bright Wall	box	0	4	-24.2	0	0	0	18	18	0.4	1	0.62	0.3	plain	0.35	none	-	0	-	1	-	-
+thing	Light Behind	spot	0	6	-21.5	-10.0232	180	0	2.8	3.6	0.62	1	0.72	0.42	plain	0	none	-	0	-	1	-	light_settings;1;air=5;size=0.05;mode=realtime
+thing	Cold Bulb	light	4.8	5.6	-3	0	0	0	0.55	1.9	1	0.25	0.5	1	plain	0	none	-	0	-	1	-	light_settings;1;air=0.2
+thing	Cold Bulb	light	-4.8	5.6	3	0	0	0	0.55	1.9	1	0.25	0.5	1	plain	0	none	-	0	-	1	-	light_settings;1;air=0.2
+thing	Cold Bulb	light	4.8	5.6	9	0	0	0	0.55	1.9	1	0.25	0.5	1	plain	0	none	-	0	-	1	-	light_settings;1;air=0.2
+thing	Visitor	capsule	-0.5	0.67	-4.2	0	0	0	0.42	1.25	0.36	0.05	0.05	0.06	plain	0	none	-	0	-	1	-	-
+thing	Visitor	ball	-0.5	1.67	-4.2	0	0	0	0.32	0.34	0.32	0.05	0.05	0.06	plain	0	none	-	0	-	1	-	-
+thing	Crate	box	2.9	0.7	-5.3	0	0	0	1.4	1.4	1.4	0.35	0.24	0.14	wood	0	none	-	0	-	1	-	-
+thing	Crate	box	3	1.9	-5.3	0	0	0	1	1	1	0.4	0.28	0.16	wood	0	none	-	0	-	1	-	-
+thing	Barrel	cylinder	-3.6	0.6	-5.4	0	0	0	0.85	1.2	0.85	0.4	0.2	0.1	rust	0	none	-	0	-	1	-	-
+thing	Barrel	cylinder	-4.4	0.6	-3.9	0	0	0	0.85	1.2	0.85	0.12	0.2	0.3	rust	0	none	-	0	-	1	-	-
+thing	Room	empty	0	3.7	1	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	reflection_probe;1;width=12;height=7.4;depth=26
+thing	Main Camera	camera	-2.6	1.3	9.5	5	-14	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	light_show;1;title=The Big Fan;words=Every blade cuts the light in the air;number=2;count=9;next=cave;before=main;way=-2.6 1.3 9.5 5 -14/0 1.5 6 7 0/2.6 2.2 3.6 5 17;seconds=24;look=air_light:0.7 air_lamps:1 air_forward:0.4 air_uneven:0.5 air_steps:64 air_flow:1.4 gi_strong:2 wet:0.5 exposure:1.2

@@ -1,0 +1,255 @@
+world	112	40	1.6	0.45	0.58	0.85	0.5	0	20	0.3
+thing	Floor	box	0	-0.2	-11	0	0	0	18.8	0.4	46	0.42	0.38	0.35	tiles	0	none	-	0	-	1	-	-
+thing	Carpet	box	0	0.015	-8	0	0	0	2.6	0.03	40	0.5	0.03	0.04	plain	0	none	-	0	-	1	-	-
+thing	Roof	box	0	17.2	-11	0	0	0	18.8	0.4	46	0.3	0.25	0.21	wood	0	none	-	0	-	1	-	-
+thing	Left Wall	box	-9.2	8.5	-11	0	0	0	0.4	17	46	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Entrance Wall	box	0	8.5	12.2	0	0	0	18.8	17	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-32.8	0	0	0	0.6	17	2.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-30.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-30.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-30.5	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-30.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-30.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-30.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-30.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-27.75	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-25	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-25	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-25	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-25	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-25	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-25	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-25	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-22.25	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-19.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-19.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-19.5	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-19.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-19.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-19.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-19.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-16.75	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-14	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-14	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-14	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-14	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-14	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-14	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-14	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-11.25	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-8.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-8.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-8.5	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-8.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-8.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-8.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-8.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-5.75	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	-3	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	-3	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	-3	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	-3	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	-3	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	-3	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	-3	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	-0.25	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	2.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	2.5	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	2.5	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	2.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	2.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	2.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	2.5	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	5.25	0	0	0	0.6	17	3.3	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Sill	box	9.3	1.5	8	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Lintel	box	9.3	15.5	8	0	0	0	0.6	3	2.2	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	8.5	8	0	0	0	0.1	11	0.1	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	5.24	8	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	7.44	8	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	9.64	8	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Bar	box	9.25	11.84	8	0	0	0	0.1	0.08	2.2	0.1	0.11	0.13	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	9.3	8.5	10.55	0	0	0	0.6	17	2.9	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-27.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-27.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-27.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-27.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-27.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-27.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-27.75	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-27.75	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-27.75	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-27.75	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-27.75	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-27.75	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-27.75	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-27.75	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-27.75	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-22.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-22.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-22.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-22.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-22.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-22.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-22.25	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-22.25	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-22.25	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-22.25	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-22.25	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-22.25	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-22.25	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-22.25	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-22.25	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-16.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-16.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-16.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-16.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-16.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-16.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-16.75	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-16.75	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-16.75	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-16.75	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-16.75	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-16.75	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-16.75	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-16.75	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-16.75	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-11.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-11.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-11.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-11.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-11.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-11.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-11.25	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-11.25	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-11.25	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-11.25	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-11.25	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-11.25	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-11.25	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-11.25	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-11.25	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-5.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-5.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-5.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-5.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-5.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-5.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-5.75	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-5.75	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-5.75	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-5.75	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-5.75	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-5.75	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-5.75	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-5.75	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-5.75	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	-0.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	-0.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	-0.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	-0.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	-0.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	-0.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	-0.25	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	-0.25	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	-0.25	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	-0.25	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	-0.25	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	-0.25	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	-0.25	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	-0.25	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	-0.25	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	5.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	5.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	5.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	5.25	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	5.25	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	5.25	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	5.25	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	5.25	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	5.25	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	5.25	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	5.25	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	5.25	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	5.25	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	5.25	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	5.25	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Column	cylinder	-5	5.5	10.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	-5	0.3	10.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	-5	10.85	10.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Column	cylinder	5	5.5	10.75	0	0	0	1.1	11	1.1	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Foot	box	5	0.3	10.75	0	0	0	1.7	0.6	1.7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Head	box	5	10.85	10.75	0	0	0	1.6	0.5	1.6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Arch	box	4.924	11.7988	10.75	0	0	10	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	4.3301	13.3	10.75	0	0	30	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	3.2139	14.5238	10.75	0	0	50	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	1.7101	15.3226	10.75	0	0	70	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	0	15.6	10.75	0	0	90	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-1.7101	15.3226	10.75	0	0	110	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-3.2139	14.5238	10.75	0	0	130	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.3301	13.3	10.75	0	0	150	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Arch	box	-4.924	11.7988	10.75	0	0	170	0.7	1.85	0.8	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Back Wall	box	0	8.5	-34.2	0	0	0	18.8	17	0.4	0.62	0.56	0.48	stone	0	none	-	0	-	1	-	-
+thing	Step	box	0	0.175	-29.5	0	0	0	10	0.35	7	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Step	box	0	0.525	-30	0	0	0	8	0.35	6	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Altar	box	0	1.25	-30.4	0	0	0	3.2	1.1	1.2	0.8	0.78	0.74	marble	0	none	-	0	-	1	-	-
+thing	Rose Window	box	1.95	9.5	-33.9	0	0	0	1.5	0.75	0.1	1	0.12	0.1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	3.0441	10.3098	-33.9	0	0	0	0.55	0.55	0.12	0.1	0.8	0.35	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	1.6887	10.475	-33.9	0	0	30	1.5	0.75	0.1	1	0.6	0.08	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	2.2314	11.7234	-33.9	0	0	0	0.55	0.55	0.12	0.7	0.15	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	0.975	11.1887	-33.9	0	0	60	1.5	0.75	0.1	0.15	0.35	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	0.8208	12.5412	-33.9	0	0	0	0.55	0.55	0.12	0.1	0.75	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	0	11.45	-33.9	0	0	90	1.5	0.75	0.1	0.1	0.8	0.35	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-0.8098	12.5441	-33.9	0	0	0	0.55	0.55	0.12	1	0.12	0.1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-0.975	11.1887	-33.9	0	0	120	1.5	0.75	0.1	0.7	0.15	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-2.2234	11.7314	-33.9	0	0	0	0.55	0.55	0.12	1	0.6	0.08	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-1.6887	10.475	-33.9	0	0	150	1.5	0.75	0.1	0.1	0.75	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-3.0412	10.3208	-33.9	0	0	0	0.55	0.55	0.12	0.15	0.35	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-1.95	9.5	-33.9	0	0	180	1.5	0.75	0.1	1	0.12	0.1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-3.0441	8.6902	-33.9	0	0	0	0.55	0.55	0.12	0.1	0.8	0.35	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-1.6887	8.525	-33.9	0	0	210	1.5	0.75	0.1	1	0.6	0.08	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-2.2314	7.2766	-33.9	0	0	0	0.55	0.55	0.12	0.7	0.15	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-0.975	7.8113	-33.9	0	0	240	1.5	0.75	0.1	0.15	0.35	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	-0.8208	6.4588	-33.9	0	0	0	0.55	0.55	0.12	0.1	0.75	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	-0	7.55	-33.9	0	0	270	1.5	0.75	0.1	0.1	0.8	0.35	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	0.8098	6.4559	-33.9	0	0	0	0.55	0.55	0.12	1	0.12	0.1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	0.975	7.8113	-33.9	0	0	300	1.5	0.75	0.1	0.7	0.15	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	2.2234	7.2686	-33.9	0	0	0	0.55	0.55	0.12	1	0.6	0.08	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	box	1.6887	8.525	-33.9	0	0	330	1.5	0.75	0.1	0.1	0.75	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	3.0412	8.6792	-33.9	0	0	0	0.55	0.55	0.12	0.15	0.35	1	plain	1	none	-	0	-	1	-	-
+thing	Rose Window	ball	0	9.5	-33.9	0	0	0	1.5	1.5	0.15	1	0.8	0.4	plain	1	none	-	0	-	1	-	-
+thing	Rose Frame	ring	0	9.5	-33.85	90	0	0	4	4	4	0.1	0.11	0.13	metal	0	none	-	0	-	1	-	-
+thing	Golden Cross	box	0	3.4	-30.4	0	0	0	0.22	3	0.22	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Golden Cross	box	0	4	-30.4	0	0	0	1.6	0.22	0.22	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Candle	cylinder	-1.2	2.1	-30.4	0	0	0	0.12	0.6	0.12	0.8	0.78	0.74	plain	0	none	-	0	-	1	-	-
+thing	Flame	ball	-1.2	2.5	-30.4	0	0	0	0.12	0.24	0.12	1	0.55	0.15	plain	1	none	-	0	-	1	-	flicker;1
+thing	Candle	cylinder	1.2	2.1	-30.4	0	0	0	0.12	0.6	0.12	0.8	0.78	0.74	plain	0	none	-	0	-	1	-	-
+thing	Flame	ball	1.2	2.5	-30.4	0	0	0	0.12	0.24	0.12	1	0.55	0.15	plain	1	none	-	0	-	1	-	flicker;1
+thing	Candle Light	light	0	3	-29.2	0	0	0	0.9	1.6	1	1	0.6	0.3	plain	0	none	-	0	-	1	-	light_settings;1;mode=baked
+thing	Bench	box	-2.95	0.25	-19.7	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-19.45	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-19.7	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-19.45	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	-2.95	0.25	-16.5	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-16.25	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-16.5	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-16.25	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	-2.95	0.25	-13.3	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-13.05	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-13.3	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-13.05	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	-2.95	0.25	-10.1	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-9.85	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-10.1	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-9.85	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	-2.95	0.25	-6.9	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-6.65	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-6.9	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-6.65	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	-2.95	0.25	-3.7	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	-2.95	0.71	-3.45	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench	box	2.95	0.25	-3.7	0	0	0	2.3	0.5	0.6	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Bench Back	box	2.95	0.71	-3.45	0	0	0	2.3	0.42	0.1	0.3	0.17	0.09	wood	0	none	-	0	-	1	-	-
+thing	Dust	empty	1	3	-4	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particles;1;style=own;per_second=14;spread=6;own_color=0.5,0.42,0.3;own_speed=0.0,0.12,0.0;own_size=0.035;own_seconds=6
+thing	Room	empty	0	8.5	-11	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	reflection_probe;1;width=18;height=17;depth=46
+thing	Main Camera	camera	0	1.7	9	6	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	light_show;1;title=Cathedral;words=Sun rays through tall windows;number=1;count=9;next=fan;before=day;way=0 1.7 9 6 0/-3.2 2.2 -3 8 -14/0 3.6 -17 12 -4;seconds=26;look=air_light:0.55 air_sun:1.8 air_forward:0.35 air_uneven:0.35 air_far:50 air_color:1,0.86,0.66 gi_strong:1.8 exposure:1

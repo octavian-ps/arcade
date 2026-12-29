@@ -1,0 +1,4 @@
+name = Light Show
+kind = Lighting
+order = 8
+description = Nine scenes that show what the light can do, from a cathedral to a concert. Lean back and press Space for the next one. L switches the new light off and on.

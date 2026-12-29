@@ -1,0 +1,15 @@
+title	Light Show
+shading	real
+shadow_kind	real
+sun_parts	3
+lamp_pictures	25
+lamp_renew	6
+max_lights	16
+ao_strong	0.8
+air_light	1.2
+gi_strong	2
+gi_most	2600
+gi_distance	1.2
+exposure	1.2
+hide_mouse	true
+win_max	true

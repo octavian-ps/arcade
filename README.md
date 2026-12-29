@@ -6,7 +6,7 @@ A free 3D game engine for Linux. The engine, its editor and your scripts are all
 
 > **Made with AI, and honest about it.** Arcade was built with Claude. The language Arc was not: that is the work of Void. [More about this](#who-made-what)
 
-- **Hub** with nine templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, and an empty project
+- **Hub** with ten templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, a light show, and an empty project
 - **Editor** with movable panels, prefabs, undo, a code editor and a live game view
 - **Animation** with a timeline, recording, curves, signals and ready moves, an Animator with states and blending, and cutscenes
 - **Lighting** with volumetric light, baked light that bounces, soft shadows, area lights and reflections

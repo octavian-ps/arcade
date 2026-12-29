@@ -33,6 +33,9 @@ XDG_CONFIG_HOME="$tmp/cfg4" ENGINE_PROJECT="$tmp/n" timeout 60 arc/arc -n core/c
 ( cp -r templates/motion-workshop "$tmp/w"; mkdir -p "$tmp/w/scripts"; cp core/check_workshop.arc "$tmp/w/scripts/checkworkshop.arc"
   printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckworkshop;1\n' >> "$tmp/w/main.scene"
   TEST_FRAMES=5000 timeout 100 ./play.sh "$tmp/w" ) > "$tmp/3 workshop" 2>&1 &
+( cp -r templates/light-show "$tmp/h"; cp core/check_show.arc "$tmp/h/scripts/checkshow.arc"
+  for f in "$tmp"/h/*.scene; do printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckshow;1\n' >> "$f"; done
+  TEST_FRAMES=5000 timeout 100 ./play.sh "$tmp/h" ) > "$tmp/3 show" 2>&1 &
 # a robot plays the horror game to the end
 ( LIMIT=90 tools/dead_circuit/test.sh win "$tmp" ) > "$tmp/3 horror" 2>&1 &
 ( LIMIT=60 tools/dead_circuit/test.sh weep "$tmp" ) > "$tmp/3 weeper" 2>&1 &
@@ -51,6 +54,7 @@ grep -q "all checks passed" "$tmp/1 light" || { bad=1; cat "$tmp/1 light"; }
 grep -q "all checks passed" "$tmp/1 timeline" || { bad=1; cat "$tmp/1 timeline"; }
 grep -q "all animations work" "$tmp/3 motion" || { bad=1; cat "$tmp/3 motion"; }
 { grep -q "^WORKSHOP done" "$tmp/3 workshop" && ! grep -q "FAILED" "$tmp/3 workshop"; } || { bad=1; cat "$tmp/3 workshop"; }
+{ grep -q "^SHOW done" "$tmp/3 show" && ! grep -q "FAILED" "$tmp/3 show"; } || { bad=1; cat "$tmp/3 show"; }
 grep -q "all checks passed" "$tmp/2 hub" || { bad=1; cat "$tmp/2 hub"; }
 grep -q "^WON" "$tmp/3 game" || { bad=1; cat "$tmp/3 game"; }
 grep -q "all commands work" "$tmp/3 commands" || { bad=1; cat "$tmp/3 commands"; }

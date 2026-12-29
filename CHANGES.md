@@ -168,3 +168,4 @@
 128. Four components: Light Settings, Reflection Probe, Light Volume and Bake Options
 129. A template, Light Studio
 130. Games look the same as before until you switch the new light on
+131. A template, Light Show: nine scenes to look at, Space goes on to the next

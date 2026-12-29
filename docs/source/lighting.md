@@ -8,7 +8,7 @@ Light that you can see in the air, soft shadows, and light that bounces off the 
 2. Press a **Mood**: Realistic, Sun Rays, Cinema Haze or Ground Mist. Classic brings the simple light back.
 3. Press **Bake Light**. It takes a few seconds, and you can keep working.
 
-The template [Light Studio](templates.html#light-studio) shows everything on this page.
+The template [Light Studio](templates.html#light-studio) shows everything on this page. For the big show, start the [Light Show](templates.html#light-show).
 
 ## Volumetric light
 

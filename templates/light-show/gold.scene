@@ -1,0 +1,43 @@
+world	0	40	0	0.02	0.018	0.02	0.6	0	20	0.3
+thing	Floor	box	0	-0.2	-4.5	0	0	0	14	0.4	23	0.09	0.08	0.08	marble	0	none	-	0	-	1	-	-
+thing	Roof	box	0	6.2	-4.5	0	0	0	14	0.4	23	0.12	0.1	0.1	plain	0	none	-	0	-	1	-	-
+thing	Left Wall	box	-7.2	3	-4.5	0	0	0	0.4	6	23	0.3	0.05	0.05	plain	0	none	-	0	-	1	-	-
+thing	Right Wall	box	7.2	3	-4.5	0	0	0	0.4	6	23	0.05	0.12	0.28	plain	0	none	-	0	-	1	-	-
+thing	Back Wall	box	0	3	-16.2	0	0	0	14	6	0.4	0.2	0.17	0.14	plain	0	none	-	0	-	1	-	-
+thing	Front Wall	box	0	3	7.2	0	0	0	14	6	0.4	0.12	0.1	0.1	plain	0	none	-	0	-	1	-	-
+thing	Plinth	cylinder	-3.6	0.5	-0.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	-3.6	0.97	-0.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	ball	-3.6	2.15	-0.5	0	0	0	1.7	1.7	1.7	1	0.7	0.26	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,20.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	-2.7	5.8	0.7	-70.3462	36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Plinth	cylinder	3.6	0.5	-0.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	3.6	0.97	-0.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	ring	3.6	2.15	-0.5	70	0	0	1.7	1.7	1.7	0.95	0.95	0.97	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,25.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	2.7	5.8	0.7	-70.3462	-36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Plinth	cylinder	-3.6	0.5	-5.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	-3.6	0.97	-5.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	pyramid	-3.6	2.15	-5.5	0	0	0	1.6	1.6	1.6	1	0.42	0.25	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,30.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	-2.7	5.8	-4.3	-70.3462	36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Plinth	cylinder	3.6	0.5	-5.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	3.6	0.97	-5.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	cone	3.6	2.15	-5.5	0	0	0	1.5	1.8	1.5	0.55	0.85	1	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,35.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	2.7	5.8	-4.3	-70.3462	-36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Plinth	cylinder	-3.6	0.5	-10.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	-3.6	0.97	-10.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	cylinder	-3.6	2.15	-10.5	0	0	0	1.1	1.7	1.1	1	0.7	0.26	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,40.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	-2.7	5.8	-9.3	-70.3462	36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Plinth	cylinder	3.6	0.5	-10.5	0	0	0	1.8	1	1.8	0.07	0.065	0.065	marble	0	none	-	0	-	1	-	-
+thing	Gold Band	cylinder	3.6	0.97	-10.5	0	0	0	1.86	0.08	1.86	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Treasure	box	3.6	2.15	-10.5	20	0	35	1.3	1.3	1.3	0.95	0.95	0.97	metal	0	none	-	0	-	1	-	spinner;1;speed=0.0,45.0,0.0|floater;1;height=0.1;speed=1.3
+thing	Treasure Light	spot	2.7	5.8	-9.3	-70.3462	-36.8699	0	0.75	1.7	0.42	1	0.86	0.66	plain	0	none	-	0	-	1	-	light_settings;1;air=1.6;size=0.12
+thing	Heart	ball	0	2.6	-12.6	0	0	0	3.2	3.2	3.2	1	0.7	0.26	metal	0	none	-	0	-	1	-	-
+thing	Heart Ring	ring	0	2.6	-12.6	0	0	0	4.8	4.8	4.8	0.95	0.95	0.97	metal	0	none	-	0	-	1	-	spinner;1;speed=14.0,30.0,0.0
+thing	Panel	spot	-5	4.4	-12.6	-21.8014	-90	0	0.5	2	1.4	1	0.4	0.2	plain	0	none	-	0	-	1	-	light_settings;1;panel_width=1.2;panel_height=2.6;air=0.3
+thing	Panel Glass	box	-5.25	4.45	-12.6	0	0	0	0.05	2.6	1.2	1	0.4	0.2	plain	1	none	-	0	-	1	-	-
+thing	Panel	spot	5	4.4	-12.6	-21.8014	90	0	0.5	2	1.4	0.25	0.5	1	plain	0	none	-	0	-	1	-	light_settings;1;panel_width=1.2;panel_height=2.6;air=0.3
+thing	Panel Glass	box	5.25	4.45	-12.6	0	0	0	0.05	2.6	1.2	0.25	0.5	1	plain	1	none	-	0	-	1	-	-
+thing	Light Line	box	-6.94	0.16	-4.5	0	0	0	0.08	0.08	23	1	0.55	0.2	plain	1	none	-	0	-	1	-	-
+thing	Light Line	box	-6.94	5.74	-4.5	0	0	0	0.08	0.08	23	1	0.55	0.2	plain	1	none	-	0	-	1	-	-
+thing	Light Line	box	6.94	0.16	-4.5	0	0	0	0.08	0.08	23	1	0.55	0.2	plain	1	none	-	0	-	1	-	-
+thing	Light Line	box	6.94	5.74	-4.5	0	0	0	0.08	0.08	23	1	0.55	0.2	plain	1	none	-	0	-	1	-	-
+thing	Room	empty	0	3	-4.5	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	reflection_probe;1;width=14;height=6;depth=23
+thing	Main Camera	camera	0	1.8	5.8	2	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	light_show;1;title=Treasury;words=Metal that mirrors the room, and shining panels;number=6;count=9;next=street;before=concert;way=0 1.8 5.8 2 0/-1.6 1.6 0 5 -10/1.4 2 -5.6 5 10;seconds=24;look=air_light:0.45 air_lamps:1 air_uneven:0.3 mirror_detail:256 gi_strong:2.2 exposure:1.35
