@@ -12,9 +12,14 @@ class PartSpaceShip
   fn start(self, me) then
     grab_mouse(true)
     part_upright(me)
-    me.rig.pull = 0.0
+    if me.rig != null then
+      me.rig.pull = 0.0
+    end
   end
   fn update(self, me, dt) then
+    if me.rig == null then           # part_upright has said what is missing
+      return 0
+    end
     me.ry = me.ry - look_x * self.mouse_speed
     me.rx = clamp(me.rx - look_y * self.mouse_speed, -80, 80)
     me.rz = me.rz + ((key("a") - key("d")) * 35 + clamp(look_x, -30, 30) * -0.6 - me.rz) * clamp(dt * 5, 0, 1)

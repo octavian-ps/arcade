@@ -58,7 +58,7 @@ class PartHealth
   end
   fn update(self, me, dt) then
     self.safe = self.safe - dt
-    var part = self.points / self.full
+    var part = self.points / clamp(self.full, 0.0001, 1000000000)
     if self.show == "bar above" and part < 1 then
       var p = on_view(me.x, me.y + abs(me.sy) / 2 + 0.35, me.z)
       if p != null then

@@ -607,8 +607,18 @@ fn fixed_near(x0, z0, x1, z1, out) then
   for h in movers then
     append_list(out, h)
   end
-  for cx in range(floor(x0 / CELL), floor(x1 / CELL) + 1) then
-    for cz in range(floor(z0 / CELL), floor(z1 / CELL) + 1) then
+  var cx0 = floor(x0 / CELL)
+  var cx1 = floor(x1 / CELL)
+  var cz0 = floor(z0 / CELL)
+  var cz1 = floor(z1 / CELL)
+  if (cx1 - cx0 + 1) * (cz1 - cz0 + 1) > 1021 then       # a huge body: walking its squares would take for ever, so everything is taken
+    for list in cells then
+      near_from(list, out)
+    end
+    return out
+  end
+  for cx in range(cx0, cx1 + 1) then
+    for cz in range(cz0, cz1 + 1) then
       for h in cell_of(cx, cz) then
         if h.mark != mark_count then
           h.mark = mark_count
@@ -620,6 +630,16 @@ fn fixed_near(x0, z0, x1, z1, out) then
     end
   end
   return out
+end
+fn near_from(list, out) then
+  for h in list then
+    if h.mark != mark_count then
+      h.mark = mark_count
+      if h.moving == 0 then
+        append_list(out, h)
+      end
+    end
+  end
 end
 
 # ---- setting up ----
@@ -1503,6 +1523,10 @@ fn out_of(g, p) then
 end
 # kind "pin": the point stays together. "rope": never further apart than long.
 fn add_joint(kind, a, b, p, q, long) then
+  if a == null then                # b may be null: then it hangs on the world
+    print("A joint needs a Physics Body on its own object.")
+    return 0
+  end
   append_list(joints, [kind, a, b, seen_from(a, p[0], p[1], p[2]), seen_from(b, q[0], q[1], q[2]), long])
 end
 fn joint_rows(j, h, rows) then

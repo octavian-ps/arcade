@@ -688,6 +688,23 @@ do_action("from top")
 expect(near(cam.rx, -89.9), "view from the top")
 expect(call(gl, "glGetError", [I], []) == 0, "no graphics errors with models")
 
+# ---- damaged files stop nothing ----
+var row = "\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t"
+scene_from("world\t1\t2\nthing\tA\tbox\t0\t0\t0" + row + "3\t-\t1\t-\t-\r\nthing\tbroken\nthing\tB\tbox\tnan\tinf\t1e30" + row + "1\t-\tx\t-\tdoor;y;seconds\nthing\tC\tbox\t0\t0\t0" + row + "4\t-\t0\t-\t-\n", null)
+expect(len_of(things) == 3, "a broken line of a scene is left out")
+var a_thing = find_thing("A")
+var b_thing = find_thing("B")
+expect((a_thing.parent == 0) != (b_thing.parent == 0), "two things that are each other's parent: one link is cut")
+expect(find_thing("C").parent == 0 and find_thing("C").active == 0, "a thing cannot be its own parent")
+expect(b_thing.x == 0 and b_thing.y == 0 and b_thing.z == 0 and b_thing.active == 1, "broken numbers in a scene count as 0")
+expect(len_of(a_thing.parts) == 0 and b_thing.parts[0].on == 1 and len_of(b_thing.parts[0].vals) == 0, "line ends from Windows and half values are read")
+expect(num((0 - 1) ^ 0.5) == "0" and len_of(branch(a_thing)) + len_of(branch(b_thing)) == 3, "no number and no family is endless")
+var mesh_bytes = alloc(2000)
+var mesh_head = ["arcade-mesh 1", "3", "1", "1", "1,1,1", "", ""]
+expect(mesh_fault(mesh_head, mesh_bytes, 2000) == "" and mesh_fault(mesh_head, mesh_bytes, 500) != "" and mesh_fault(["x"], mesh_bytes, 2000) != "", "a model that is cut off is noticed")
+put_int(offset(mesh_bytes, 1028), 7)
+expect(mesh_fault(mesh_head, mesh_bytes, 2000) != "" and mesh_fault(["arcade-mesh 1", "3", "1", "1", "1,1,1", "", "walk:0:2:10"], mesh_bytes, 2000) != "", "a model with damaged triangles or movements is noticed")
+
 if bad == 0 then
   print("Engine and editor: all checks passed")
 end

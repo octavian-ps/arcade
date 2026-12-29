@@ -324,6 +324,14 @@ fn parts_text(t) then
   end
   return join(out, "|")
 end
+# Numbers from a file that somebody may have damaged: never an error, and nothing endless.
+fn file_number(s) then
+  var v = to_float(s)
+  if v != v or v > 1000000000000000.0 or v < -1000000000000000.0 then
+    return 0.0
+  end
+  return v
+end
 fn parts_from(t, text) then
   if text != "-" and text != "" then
     for one in split_string(text, "|") then
@@ -331,10 +339,12 @@ fn parts_from(t, text) then
       var p = add_part(t, w[0])
       for i in range(1, len_of(w)) then
         if i == 1 then
-          p.on = to_int(w[1])
+          p.on = [1, 0][w[1] == "0"]
         else
           var pair = split_string(w[i], "=")
-          append_list(p.vals, [pair[0], unpack(pair[1])])
+          if len_of(pair) > 1 then
+            append_list(p.vals, [pair[0], unpack(pair[1])])
+          end
         end
       end
     end
@@ -414,29 +424,26 @@ fn lines_for(list) then
   end
   return s + join(all, "")
 end
-fn thing_from(p) then
-  if len_of(p) < 19 then
-    RuntimeError("The scene file has a damaged line: " + p[1])
-  end
+fn thing_from(p) then             # p has at least 19 fields, things_from looks after that
   var t = new_thing(p[1], p[2])
-  t.x = to_float(p[3])
-  t.y = to_float(p[4])
-  t.z = to_float(p[5])
-  t.rx = to_float(p[6])
-  t.ry = to_float(p[7])
-  t.rz = to_float(p[8])
-  t.sx = to_float(p[9])
-  t.sy = to_float(p[10])
-  t.sz = to_float(p[11])
-  t.r = to_float(p[12])
-  t.g = to_float(p[13])
-  t.b = to_float(p[14])
+  t.x = file_number(p[3])
+  t.y = file_number(p[4])
+  t.z = file_number(p[5])
+  t.rx = file_number(p[6])
+  t.ry = file_number(p[7])
+  t.rz = file_number(p[8])
+  t.sx = file_number(p[9])
+  t.sy = file_number(p[10])
+  t.sz = file_number(p[11])
+  t.r = file_number(p[12])
+  t.g = file_number(p[13])
+  t.b = file_number(p[14])
   t.look = p[15]
-  t.glow = to_float(p[16])
+  t.glow = file_number(p[16])
   if len_of(p) > 22 then              # files from the first version end here
-    t.parent = to_int(p[19])
+    t.parent = to_int(file_number(p[19]))
     t.prefab = p[20]
-    t.active = to_int(p[21])
+    t.active = [1, 0][p[21] == "0"]
   end
   if len_of(p) > 23 then
     parts_from(t, p[23])
@@ -448,11 +455,24 @@ fn thing_from(p) then
   return t
 end
 # Adds all things in a text and returns them. ids: give them these ids again (for undo), or null.
+# A file that was damaged never stops anything: a broken line is left out with a note, and a thing that would be
+# its own ancestor loses that parent.
 fn things_from(text, ids) then
+  if find_in(text, "\r") >= 0 then           # line ends from Windows
+    text = join(split_string(text, "\r"), "")
+  end
   var made = []
+  var rows = []                              # one for every line, null for a broken one: parents are counted in lines
   for line in split_string(text, "\n") then
     if cut(line, 0, 6) == "thing\t" then
-      append_list(made, thing_from(split_string(line, "\t")))
+      var p = split_string(line, "\t")
+      if len_of(p) < 19 then
+        print("A damaged line of a scene or prefab was left out: " + cut(line, 6, 46))
+        append_list(rows, null)
+      else
+        append_list(made, thing_from(p))
+        append_list(rows, made[len_of(made) - 1])
+      end
     end
   end
   if ids != null then
@@ -461,11 +481,44 @@ fn things_from(text, ids) then
       next_id = clamp(next_id, ids[i] + 1, 999999999)
     end
   end
-  for t in made then
-    if t.parent > 0 and t.parent <= len_of(made) then
-      t.parent = made[t.parent - 1].id
-    else
-      t.parent = 0
+  var n = len_of(rows)
+  var up = []                                # the line of everyone's parent, n for none
+  var state = []                             # 0 not looked at, -1 fine, else the walk that came by
+  for t in rows then
+    var to = n
+    if t != null then
+      if t.parent > 0 and t.parent <= n then
+        if rows[t.parent - 1] != null then
+          to = t.parent - 1
+        end
+      end
+    end
+    append_list(up, to)
+    append_list(state, [0, -1][t == null])
+  end
+  append_list(state, -1)
+  for i in range(0, n) then
+    var j = i
+    while state[j] == 0 then
+      state[j] = i + 1
+      j = up[j]
+    end
+    if state[j] == i + 1 then                # the way up came back to itself
+      print(rows[j].name + " was its own parent in a scene or prefab. It stands alone now.")
+      up[j] = n
+    end
+    j = i
+    while state[j] == i + 1 then
+      state[j] = -1
+      j = up[j]
+    end
+  end
+  for i in range(0, n) then
+    if rows[i] != null then
+      rows[i].parent = 0
+      if up[i] < n then
+        rows[i].parent = rows[up[i]].id
+      end
     end
   end
   link_things()
@@ -485,18 +538,18 @@ fn scene_from(text, ids) then
   things = []
   next_id = 1
   var p = split_string(split_string(text, "\n")[0], "\t")
-  if p[0] == "world" then
-    world.sun_turn = to_float(p[1])
-    world.sun_height = to_float(p[2])
-    world.sun = to_float(p[3])
-    world.r = to_float(p[4])
-    world.g = to_float(p[5])
-    world.b = to_float(p[6])
-    world.ambient = to_float(p[7])
-    world.fog = to_float(p[8])
-    world.gravity = to_float(p[9])
+  if p[0] == "world" and len_of(p) > 9 then
+    world.sun_turn = file_number(p[1])
+    world.sun_height = file_number(p[2])
+    world.sun = file_number(p[3])
+    world.r = file_number(p[4])
+    world.g = file_number(p[5])
+    world.b = file_number(p[6])
+    world.ambient = file_number(p[7])
+    world.fog = file_number(p[8])
+    world.gravity = file_number(p[9])
     if len_of(p) > 10 then
-      world.bloom = to_float(p[10])
+      world.bloom = file_number(p[10])
     end
   end
   things_from(text, ids)

@@ -21,11 +21,11 @@ class PartWanderer
     end
     if self.goal == null then
       self.goal = [self.home[0] + random(-1, 1) * self.reach, self.home[1] + random(-1, 1) * self.reach]
-      self.wait = 0 - self.reach * 2 / self.speed
+      self.wait = 0 - self.reach * 2 / clamp(self.speed, 0.01, 100000)
     end
     turn_to(me, self.goal[0], self.goal[1])
     walk(me, self.speed * dt, 0)
-    if ((me.x - self.goal[0]) ^ 2 + (me.z - self.goal[1]) ^ 2) ^ 0.5 < 0.4 or self.wait < 0 - self.reach * 4 / self.speed then
+    if ((me.x - self.goal[0]) ^ 2 + (me.z - self.goal[1]) ^ 2) ^ 0.5 < 0.4 or self.wait < 0 - self.reach * 4 / clamp(self.speed, 0.01, 100000) then
       self.goal = null
       self.wait = random(0.3, 1) * self.rest
     end

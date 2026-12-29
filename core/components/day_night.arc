@@ -15,7 +15,7 @@ class PartDayNight
     self.soft = world.ambient
   end
   fn update(self, me, dt) then
-    self.hour = self.hour + dt * 24 / self.day_seconds
+    self.hour = self.hour + dt * 24 / clamp(self.day_seconds, 0.1, 1000000)
     if self.hour >= 24 then
       self.hour = self.hour - 24
     end

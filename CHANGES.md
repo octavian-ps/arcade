@@ -233,3 +233,24 @@
 181. Lights, cameras, physics, scripts and sounds have a colour of their own, the same one everywhere
 182. Large groups in the Hierarchy begin closed, and open when something in them is chosen
 183. Block Quest is sorted into groups
+
+## Damaged files and wrong values stop nothing
+
+184. A scene or prefab with a broken line loads without it and says so
+185. A thing that is its own parent or grandparent no longer freezes the game: the link is cut with a note
+186. Scene files with line ends from Windows load
+187. Broken numbers in a scene (nan, inf, far too large) count as 0
+188. A component value that is no number counts as 0 instead of ending the game
+189. A damaged or cut off `.mesh` file shows as nothing with a note. Before, it could close the editor without a word
+190. A damaged `.land` file shows as a flat terrain
+191. A `.wav` file that cannot be played stays silent with one note
+192. Music and Sound Source without their file say so once and the game goes on
+193. Car, Space Ship and the four joints without a Physics Body say so and stand still
+194. A huge object with a Physics Body, such as a Ground Collider on a body, no longer freezes the game
+195. 0 seconds or 0 speed in Door, Mover, Color Cycle, Day Night, Health and Wanderer no longer divide by zero
+196. Breakable takes any number of pieces, also 2.5
+197. An empty key field means "no key"
+198. After `load_scene` the scripts of the old scene no longer run one more time
+199. The models and pictures of a scene are read when it loads, so the game does not stand still when something first comes into view
+200. Applying a prefab forgets selected copies that were built again
+201. `check.sh` tries damaged scenes and models

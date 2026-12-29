@@ -15,6 +15,9 @@ class CheckGame
     append_list(self.heard, name)
   end
   fn start(self, me) then
+    self.need(self, read_number("abc") == 0 and read_number("2.5") == 2.5 and read_number("7") == 7, "a value that is no number counts as 0")
+    self.need(self, key("") == 0 and key_hit("") == 0, "an empty key field is no key")
+    self.need(self, part_sound("nope.wav", me) == "", "a missing sound file of a component is only a note")
     # the way around the wall
     var way = find_path(0, -6, 0, 6)
     self.need(self, len_of(way) >= 2, "a way around the wall")

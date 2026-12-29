@@ -18,7 +18,10 @@ class PartMusic
     if self.playing then
       goal = self.loud
       if self.voice == null then
-        self.voice = loop_sound(self.sound_name, 0.0)
+        var path = part_sound(self.sound_name, me)
+        if path != "" then
+          self.voice = wav_flat(path, 0.0, 1)
+        end
       end
     end
     self.now = towards(self.now, goal, dt * self.loud / clamp(self.fade_seconds, 0.01, 1000))

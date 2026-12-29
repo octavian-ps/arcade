@@ -14,11 +14,10 @@ class PartSoundSource
   var clock = 0.0
 
   fn play(self, me) then
-    if ends_with(self.sound_name, ".wav") then
-      self.voice = wav_at(sound_path(self.sound_name), me.x, me.y, me.z, self.loud, self.reach, self.repeat)
+    var path = part_sound(self.sound_name, me)
+    if path != "" then
+      self.voice = wav_at(path, me.x, me.y, me.z, self.loud, self.reach, self.repeat)
       voice_pitch(self.voice, self.pitch)
-    else
-      print("A Sound Source needs a .wav file, not " + self.sound_name + " (on " + me.name + ")")
     end
   end
   fn start(self, me) then

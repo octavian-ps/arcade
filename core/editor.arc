@@ -1164,6 +1164,7 @@ fn update_copies(name, except, before) then
   world = here[2]
   sel = here[3]
   link_things()
+  forget_gone()                    # the copies were built again, so the old ones are no longer selected
   portraits = []
   return count
 end
@@ -2255,6 +2256,7 @@ fn do_action(what) then
         sel = root.id
         root.parts = []
         renew(root, [])
+        forget_gone()
       end
     end
   elif what == "reset place" then

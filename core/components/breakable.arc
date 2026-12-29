@@ -28,7 +28,7 @@ class PartBreakable
     send_to(self.tell, self.send_signal, 1)
     sound("step")
     burst(me.x, me.y, me.z, 10, 4, me.r, me.g, me.b)
-    for i in range(0, self.pieces) then
+    for i in range(0, to_int(clamp(self.pieces, 0, 200))) then
       var p = new_thing("Piece", "box")
       p.sx = me.sx * random(0.2, 0.45)
       p.sy = me.sy * random(0.2, 0.45)

@@ -18,11 +18,12 @@ class PartMover
     if self.running then
       self.clock = self.clock + dt
     end
-    var one = self.seconds + self.pause
+    var secs = clamp(self.seconds, 0.01, 100000)        # 0 seconds would divide by nothing
+    var one = secs + clamp(self.pause, 0, 100000)
     var c = self.clock - to_int(self.clock / (one * 2)) * one * 2
-    var part = clamp(c / self.seconds, 0, 1)
+    var part = clamp(c / secs, 0, 1)
     if c > one then
-      part = 1 - clamp((c - one) / self.seconds, 0, 1)
+      part = 1 - clamp((c - one) / secs, 0, 1)
     end
     if self.smooth then
       part = part * part * (3 - 2 * part)

@@ -116,6 +116,9 @@ fn is_number(s) then
   return 1
 end
 fn num(v) then
+  if v != v or v > 1000000000000000.0 or v < -1000000000000000.0 then       # not a number, or too large to write
+    return "0"
+  end
   var s = to_string(round_to(v, 0.001) + 0.0)
   var n = len_of(s)
   while s[n - 1] == "0" then

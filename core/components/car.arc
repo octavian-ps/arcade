@@ -20,6 +20,9 @@ class PartCar
     part_upright(me)
   end
   fn update(self, me, dt) then
+    if me.rig == null then
+      return 0
+    end
     if self.controlled then
       self.gas = clamp(key("w") + key("up"), 0, 1) - clamp(key("s") + key("down"), 0, 1)
       self.turn = clamp(key("a") + key("left"), 0, 1) - clamp(key("d") + key("right"), 0, 1)

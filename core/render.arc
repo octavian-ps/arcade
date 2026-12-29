@@ -165,6 +165,48 @@ fn side_picture(folder, name) then     # lies next to its model, or in some othe
   end
   return picture_named(asset_file("models", name))
 end
+fn whole_number(s) then              # "0" to "999999999"
+  return is_number(s) and find_in(s, ".") < 0 and find_in(s, "-") < 0 and len_of(s) < 10
+end
+# What is wrong with a .mesh file, or "". The card reads the file as it is, so every number has to fit before.
+fn mesh_fault(head, data, bytes) then
+  if head[0] != "arcade-mesh 1" or len_of(head) < 7 then
+    return "It is not a model of this version."
+  end
+  if not (whole_number(head[1]) and whole_number(head[2]) and whole_number(head[3])) or len_of(split_string(head[4], ",")) != 3 then
+    return "Its first line is damaged."
+  end
+  var verts = to_int(head[1])
+  var tris = to_int(head[2])
+  var poses = to_int(head[3])
+  if verts < 1 or tris < 1 or poses < 1 then
+    return "Its first line is damaged."
+  end
+  if 1024 + tris * 12 + verts * (8 + 16 * poses) > bytes then
+    return "The file is cut off."
+  end
+  if head[6] != "" then
+    for one in split_string(head[6], ";") then
+      var w = split_string(one, ":")
+      if len_of(w) != 4 then
+        return "Its list of movements is damaged."
+      end
+      if not (whole_number(w[1]) and whole_number(w[2])) then
+        return "Its list of movements is damaged."
+      end
+      if to_int(w[2]) < 1 or to_int(w[1]) + to_int(w[2]) > poses then
+        return "Its list of movements is damaged."
+      end
+    end
+  end
+  for i in range(0, tris * 3) then
+    var v = int_at(offset(data, 1024 + i * 4))
+    if v < 0 or v >= verts then
+      return "Its triangles are damaged."
+    end
+  end
+  return ""
+end
 fn load_mesh(name) then
   var path = asset_file("models", name)
   if not exists(path) then
@@ -176,8 +218,13 @@ fn load_mesh(name) then
   var file = load_bytes(path)
   var data = file[0]
   var head = split_string(string_at(call(libc, "strdup", [P, P], [data])), "|")
-  if head[0] != "arcade-mesh 1" then
-    RuntimeError(name + " is not a model of this version. Export it again.")
+  var fault = mesh_fault(head, data, file[1])
+  if fault != "" then                # shows as nothing, with a note: a broken file must not stop the editor or the game
+    print(name + " cannot be shown: " + fault + " Export it again.")
+    call(libc, "free", [V, P], [data])
+    var none = new_shape(name)
+    end_list()
+    return none
   end
   var m = Model()
   m.name = name
@@ -277,6 +324,9 @@ fn end_pose() then
 end
 # The triangles of a .mesh, only needed when it has a Mesh Collider.
 fn mesh_triangles(name) then
+  if model_of(name).size == null then      # missing or damaged, load_mesh has said so
+    return []
+  end
   var path = asset_file("models", name)
   var data = load_bytes(path)[0]
   var head = split_string(string_at(call(libc, "strdup", [P, P], [data])), "|")

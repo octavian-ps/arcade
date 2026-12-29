@@ -39,7 +39,7 @@ class PartDoor
     if self.open then
       goal = 1.0
     end
-    self.part_open = self.part_open + clamp(goal - self.part_open, 0 - dt / self.seconds, dt / self.seconds)
+    self.part_open = self.part_open + clamp(goal - self.part_open, 0 - dt / clamp(self.seconds, 0.01, 100000), dt / clamp(self.seconds, 0.01, 100000))
     me.x = self.home[0] + self.way[0] * self.part_open
     me.y = self.home[1] + self.way[1] * self.part_open
     me.z = self.home[2] + self.way[2] * self.part_open

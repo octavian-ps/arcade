@@ -225,7 +225,10 @@ fn effect(name) then
 end
 fn play_wav(path, loud) then
   if sound_on then
-    start_sound(load_wav(path), loud)
+    var src = load_wav(path)
+    if src != 0 then
+      start_sound(src, loud)
+    end
   end
 end
 # Cuts the ends off and fades them. Gives where it starts now and how many bytes are left.
@@ -266,24 +269,33 @@ fn cut_sound(path, data, bytes, rate, frame, bits) then
   end
   return [data, bytes]
 end
-fn load_wav(path) then
+var bad_sounds = []              # files that cannot be played: said once, silent from then on
+fn bad_sound(path, why) then
+  append_list(bad_sounds, path)
+  print(why + ": " + path)
+  return 0
+end
+fn load_wav(path) then             # 0 when the file cannot be played
   var src = sound_named(path)
   if src == 0 then
+    if contains(bad_sounds, path) then
+      return 0
+    end
     var spec = alloc(64)
     var data = alloc(8)
     var bytes = alloc(8)
     var file = call(sdl, "SDL_RWFromFile", [P, S, S], [path, "rb"])
     if file == null then
-      RuntimeError("Sound file not found: " + path)
+      return bad_sound(path, "Sound file not found")
     end
     if call(sdl, "SDL_LoadWAV_RW", [P, P, I, P, P, P], [file, 1, spec, data, bytes]) == null then
-      RuntimeError("Not a readable .wav file: " + path)
+      return bad_sound(path, "Not a readable .wav file")
     end
     var info = int_at(offset(spec, 4))                  # 2 bytes sample format, then the channel count
     var bits = info - to_int(info / 256) * 256
     var channels = to_int(info / 65536) - to_int(info / 16777216) * 256
     if (bits != 8 and bits != 16) or channels > 2 then
-      RuntimeError("Only 8 or 16 bit .wav files work: " + path)
+      return bad_sound(path, "Only 8 or 16 bit .wav files work")
     end
     var part = cut_sound(path, pointer_at(data), int_at(bytes), int_at(spec), channels * bits / 8, bits)
     src = sound_source(path, 4352 + (bits == 16) + (channels - 1) * 2, part[0], part[1], int_at(spec), P)
@@ -318,7 +330,9 @@ fn take_voice(path, loop, loud) then
   if not sound_on then
     return null
   end
-  load_wav(path)
+  if load_wav(path) == 0 then
+    return null
+  end
   var buf = 0
   var traits = PLAIN_TRAITS
   for s in sounds then

@@ -106,7 +106,7 @@ fn read_land(l, text) then       # fills l with what the text says
   var rows = split_string(text, "\n")
   if rows[0] != "arcade-land 1" then
     print(l.name + " is not a terrain of this version.")
-    return l
+    return null
   end
   var made = fresh_land(clamp(to_int(split_string(rows[1], " ")[1]), 16, 512), 0.25)
   l.n = made.n
@@ -131,7 +131,7 @@ fn read_land(l, text) then       # fills l with what the text says
         l.grass[i] = to_int(w[i + 1])
       end
     elif what == "size" then
-      l.size = [to_float(w[1]), to_float(w[2]), to_float(w[3])]
+      l.size = [clamp(to_float(w[1]), 0.01, 100000), clamp(to_float(w[2]), 0.01, 100000), clamp(to_float(w[3]), 0.01, 100000)]
     elif what == "slope" then
       l.slope = to_float(w[1])
     elif what == "wind" then
@@ -151,13 +151,19 @@ fn load_land(name) then          # gives a Model like load_mesh
   end_list()
   var l = Land()
   l.name = name
+  var good = false
   if exists(asset_file("models", name)) then
-    read_land(l, read_text(asset_file("models", name)))
+    try                                 # a damaged file shows as a flat terrain and stops nothing
+      good = read_land(l, join(split_string(read_text(asset_file("models", name)), "\r"), "")) != null
+    catch problem then
+      print(name + " is damaged: " + problem)
+    end
   else
     print("Terrain not found: " + name)
-    var made = fresh_land(16, 0.25)
-    made.name = name
-    l = made
+  end
+  if not good then
+    l = fresh_land(16, 0.25)
+    l.name = name
     l.stale = [0, l.n]
   end
   m.land = l

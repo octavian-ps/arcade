@@ -520,6 +520,19 @@ fn sound_path(file) then
   end
   return path
 end
+# For components: the path of their sound file, or "" and one note when it is missing. A forgotten file does not end the game.
+var missed_sounds = []
+fn part_sound(file, t) then
+  var path = asset_file("sounds", file)
+  if ends_with(file, ".wav") and exists(path) then
+    return path
+  end
+  if not contains(missed_sounds, file) then
+    append_list(missed_sounds, file)
+    print("Sound file not found: " + file + " (on " + t.name + "). Choose a .wav file from Sounds in its component.")
+  end
+  return ""
+end
 # a .wav file, or one of the sounds that are built in: "coin" "jump" "hurt" "shot" "boom" "click" "win" "lose" "laser" "power" "step" "door"
 fn sound(file) then
   if ends_with(file, ".wav") then
@@ -1044,11 +1057,12 @@ fn load_text(name, usual) then
 end
 
 # ---- the machinery ----
-fn read_number(s) then
+fn read_number(s) then             # a value that is no number counts as 0 and never stops the game
+  var v = file_number(s)
   if find_in(s, ".") >= 0 then
-    return to_float(s)
+    return v
   end
-  return to_int(s)
+  return to_int(v)
 end
 fn read_vector(s) then
   var out = []
@@ -1135,7 +1149,14 @@ fn open_scene(name) then
   next_scene = ""
   scene_count = scene_count + 1
   crowd = -1
+  updaters = []                    # or the scripts of the scene before would run once more
+  laters = []
+  feelers = []
+  roots = []
   scene_from(read_text(path), null)
+  for t in things then               # models and pictures are read now, not when they first come into view: that made the game stand still
+    dress(t)                         # shortcut: a prefab whose model is not in the scene is still read at its first spawn, read prefabs here when that shows
+  end
   load_light(name)
   world.gravity = world.gravity * GRAVITY_TIMES
   camera = null

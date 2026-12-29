@@ -724,7 +724,7 @@ fn states_from(name, words) then
           append_list(conds, [c[0], c[1], to_float(c[2])])
         end
       end
-      append_list(s.ways, [w[1], w[2], to_float(w[3]), to_int(w[4]), conds])
+      append_list(s.ways, [w[1], w[2], to_float(w[3]), to_int(file_number(w[4])), conds])
     end
   end
   return s

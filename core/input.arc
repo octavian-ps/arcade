@@ -62,6 +62,9 @@ fn key_word(number) then         # the name of a key, "" when it has none
   return ""
 end
 fn key_number(name) then
+  if name == "" then               # an empty key field means: no key. Number 0 is never pressed.
+    return 0
+  end
   if len_of(name) == 1 then
     return char_at(name, 0)
   end
