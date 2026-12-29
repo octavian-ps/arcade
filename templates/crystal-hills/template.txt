@@ -1,0 +1,4 @@
+name = Crystal Hills
+kind = Nature
+order = 10
+description = Walk through hills with grass, trees, rain and fireflies, and find eight crystals. Made with the terrain tools, the Particles panel and the UI panel.

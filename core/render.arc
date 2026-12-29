@@ -1,6 +1,9 @@
 # Everything that is seen: shapes, models with pictures, light, shadows and the last touch to the picture.
 import "./scene.arc"
 import "./light.arc"
+import "./land.arc"
+import "./effects.arc"
+import "./screens.arc"
 
 # ---- pictures for models and surfaces: .webp and .png ----
 var pictures = []                # [path, texture]
@@ -126,6 +129,7 @@ class Model
   var buffer = 0
   var index = 0
   var moves = []                 # [name, first pose, how many, poses per second]
+  var land = null                # only for terrains, see land.arc
 end
 var models_ready = []            # every shape and model that was needed so far
 fn new_shape(name) then
@@ -143,6 +147,8 @@ fn model_of(shape) then
   end
   if ends_with(shape, ".mesh") then
     return load_mesh(shape)
+  elif ends_with(shape, ".land") then
+    return load_land(shape)
   end
   load_model(shape)
   return models_ready[len_of(models_ready) - 1]
@@ -583,6 +589,9 @@ fn apply_graphics() then
   SUN_SHADOWS = setting("sun_shadows")
   LAMP_SHADOWS = setting("lamp_shadows")
   SHADOW_SOFT = setting("shadow_soft")
+  LAND_GRASS_ON = setting("land_grass")
+  LAND_GRASS_FAR = setting("land_grass_far")
+  LAND_WIND = setting("land_wind")
   REACH = clamp(setting("shadow_reach"), 2.0, 500.0)
   BLOOM_ON = setting("bloom_on")
   BLOOM_TIMES = setting("bloom_times")
@@ -740,6 +749,12 @@ fn dress(t) then
   end
   t.look_n = look_number(t.look)
   t.pic = 0
+  if t.model != null then
+    if t.model.land != null then
+      t.look_n = 97
+      return 0
+    end
+  end
   if t.look_n == 0 and t.look != "plain" then
     t.pic = picture_named(asset_file("textures", t.look))
   end
@@ -795,6 +810,10 @@ end
 # What has not changed for a while is kept as one ready command on the graphics card.
 var draw_turn = 0                # counts pictures: a thing in several passes is only compared once
 fn draw_shape(t, m, blend) then
+  if m.land != null then
+    draw_land(t, m, true)
+    return 0
+  end
   if t.key_turn == draw_turn and t.baked > 0 then
     c_run(calllist_f, SIG_I, [t.baked])
     return 0
@@ -835,6 +854,10 @@ fn unbake(t) then
   end
 end
 fn draw_fresh(t, m, blend) then
+  if m.land != null then
+    draw_land(t, m, false)
+    return 0
+  end
   c_run(push_f, SIG_V, NONE)
   c_run(color_f, SIG_FFF, [t.r, t.g, t.b])
   c_run(texcoord_f, SIG_FF, [t.glow, t.look_n])
@@ -867,6 +890,7 @@ end
 var seen_least = 0.0             # smaller than this part of its distance: too small to see
 fn seen_from_here(x, y, z, m, wide, high, far) then
   var out = []
+  land_see = ["view", m, x, y, z, wide, high, far]
   var rx = m[0][0]
   var ry = m[0][1]
   var rz = m[0][2]
@@ -915,6 +939,7 @@ end
 # The same for the sun: a box with sides of 2 * reach around the middle. tall: also what is far above it.
 fn lit_by_sun(c, m, reach, tall) then
   var out = []
+  land_see = ["sun", m, c[0], c[1], c[2], reach, tall]
   var ax = m[0][0]
   var ay = m[0][1]
   var az = m[0][2]
@@ -1177,6 +1202,9 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   if draw_extra != null then
     draw_extra()
   end
+  if not wireframe then
+    draw_fx(cam, vx, vy, vw, vh)
+  end
   if sheet != null then
     draw_sheets(sheet, cam, m, wide, open, vx, vy)
   end
@@ -1359,6 +1387,7 @@ end
 # A small picture of a few things, in pixels of the window. Used by the project browser.
 var THUMB_TURN = 32
 fn draw_portrait(list, vx, vy, vw, vh) then
+  land_see = null
   draw_turn = draw_turn + 1
   var lo = [100000.0, 100000.0, 100000.0]
   var hi = [-100000.0, -100000.0, -100000.0]

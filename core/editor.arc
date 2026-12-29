@@ -3,7 +3,7 @@ import "./addons.arc"
 import "./extras.arc"
 import "./sound.arc"
 import "./assets.arc"
-import "./lighting.arc"
+import "./ui_panel.arc"
 
 var saved = ""                  # the scene as it is on disk
 var snapshot = null             # [text, ids] after the last finished change, for undo
@@ -46,6 +46,9 @@ fn refresh_files() then
   for m in with_addons("models", ".obj") then
     append_list(models, m)
   end
+  for m in with_addons("models", ".land") then
+    append_list(models, m)
+  end
   texture_files = list_files(PROJECT + "/textures", ".webp")
   for p in list_files(PROJECT + "/textures", ".png") then
     append_list(texture_files, p)
@@ -54,6 +57,8 @@ fn refresh_files() then
   sounds_list = with_addons("sounds", ".wav")
   clips = with_addons("animations", ".anim")
   animators = with_addons("animations", ".states")
+  effects_list = with_addons("effects", ".fx")
+  screens_list = with_addons("screens", ".ui")
   portraits = []
   load_catalog(ROOT, PROJECT)
   read_addons()
@@ -141,6 +146,9 @@ fn save_all() then
   keep_clip()
   keep_plan()
   save_code()
+  save_lands()
+  keep_fx()
+  keep_ui()
   if inside_prefab != "" then
     save_prefab()
     return 0
@@ -191,6 +199,8 @@ fn checkpoint() then
   if now != snapshot[0] or films_changed(snapshot, film) then
     keep_clip()
     keep_plan()
+    keep_fx()
+    keep_ui()
     append_list(undo, snapshot)
     var most = clamp(setting("undo_steps"), 1, 100000)
     if len_of(undo) > most then
@@ -206,9 +216,9 @@ fn checkpoint() then
     snapshot = [snapshot[0], snapshot[1], film]        # another clip was opened: nothing to undo
   end
 end
-# The open clip and Animator, for undo: [name, text, name, text]
+# The open clip and Animator, the terrains, the open effect and screen, for undo: [name, text, name, text, terrains, name, text, name, text]
 fn films() then
-  var out = ["", "", "", ""]
+  var out = ["", "", "", "", land_states(), "", "", "", ""]
   if anim != null then
     out[0] = anim.name
     out[1] = clip_text(anim)
@@ -217,6 +227,14 @@ fn films() then
     out[2] = plan.name
     out[3] = states_text(plan)
   end
+  if fxe != null then
+    out[5] = fxe.name
+    out[6] = fx_text(fxe)
+  end
+  if uie != null then
+    out[7] = uie.name
+    out[8] = ui_file_text(uie)
+  end
   return out
 end
 fn films_changed(before, now) then
@@ -224,9 +242,18 @@ fn films_changed(before, now) then
     return 0
   end
   var b = before[2]
+  if lands_changed(b[4], now[4]) then
+    return 1
+  end
+  if (b[5] == now[5] and b[6] != now[6]) or (b[7] == now[7] and b[8] != now[8]) then
+    return 1
+  end
   return (b[0] == now[0] and b[1] != now[1]) or (b[2] == now[2] and b[3] != now[3])
 end
 fn put_films(f) then
+  put_lands(f[4])
+  put_fx([f[5], f[6]])
+  put_ui([f[7], f[8]])
   if f[0] != "" then
     var now = ""
     if anim != null then
@@ -503,6 +530,10 @@ fn add_thing(shape) then
       add_part(t, "physics_body")
     end
   end
+  var ground = ground_under(t.x, t.z)
+  if ground != null and shape != "camera" then
+    t.y = t.y + ground
+  end
   link_things()
   sel = t.id
   return t
@@ -568,6 +599,8 @@ fn add_kit(what) then
     t.g = 0.5
     t.b = 0.28
     add_part(t, "physics_body")
+  elif what == "terrain" then
+    new_terrain()
   elif what == "zone" then
     var t = add_thing("empty")
     t.name = free_name("Trigger Zone")
@@ -613,6 +646,9 @@ fn to_ground(t) then
     if has_mesh(o) and o.on and not contains(ids, o.id) then
       measure(o)
       var high = o.y + o.hy
+      if land_of(o) != null then
+        high = ground_height(t.x, t.z)
+      end
       if abs(o.x - t.x) < o.hx and abs(o.z - t.z) < o.hz and high <= t.y + 0.01 and high > top then
         top = high
       end
@@ -655,6 +691,30 @@ fn put_asset(kind, name, at) then
       t.sz = t.sz * k
     end
     follow(t)                      # its children turn and grow along
+  elif kind == "effect" then
+    t = new_thing(free_name(nice_name(name)), "empty")
+    set_val(add_part(t, "particle_effect"), "effect", name)
+    var f = fx_named(name)
+    if f != null then                     # what falls from the sky begins up there
+      for l in f.layers then
+        if l.v[7] == "box" and l.v[15][1] < -0.5 then
+          at = [at[0], at[1] + clamp(abs(l.v[15][1]) * l.v[2] * 0.6, 0, 12), at[2]]
+          break
+        end
+      end
+    end
+    t.x = at[0] + 0.0
+    t.y = at[1] + 0.05
+    t.z = at[2] + 0.0
+    sel = t.id
+    active_tab = "Scene"
+    return 0
+  elif kind == "screen" then
+    t = new_thing(free_name(nice_name(name)), "empty")
+    set_val(add_part(t, "ui_screen"), "screen", name)
+    sel = t.id
+    active_tab = "Scene"
+    return 0
   else
     t = new_thing(free_name(capital(join(split_string(split_string(name, ".")[0], "_"), " "))), name)
     var real = model_of(name).size
@@ -833,7 +893,7 @@ fn double_asset(a) then
     n = n + 1
   end
   var name = a[2] + "_" + to_string(n)
-  if a[0] == "scene" or a[0] == "prefab" then
+  if contains(["scene", "prefab", "effect", "screen"], a[0]) then
     save_all()
   elif a[0] == "script" then
     save_code()
@@ -903,7 +963,7 @@ fn file_action(what) then
     say(to_string(len_of(ids)) + " copies of " + a[2] + " in this scene.")
   elif what == "use asset" and t == null then
     say("Select an object first.")
-  elif what == "use asset" and (a[0] == "clip" or a[0] == "animator") then
+  elif what == "use asset" and contains(["clip", "animator", "effect", "screen"], a[0]) then
     give_film(t, a[0], a[1])
   elif what == "use asset" and a[0] == "script" then
     give_component(t, a[1])
@@ -1067,6 +1127,16 @@ fn create_file(kind, name) then
     start_prefab(prefab_start, name)
     return 0
   end
+  if kind == "effect" or kind == "screen" then
+    if exists([fx_path(name), screen_path(name)][kind == "screen"]) then
+      complain("There is already one with the name " + name + ".")
+    elif kind == "effect" then
+      create_effect(name)
+    else
+      create_screen(name, screen_start)
+    end
+    return 0
+  end
   if kind == "clip" or kind == "animator" then
     create_film(kind, name)
     return 0
@@ -1140,6 +1210,12 @@ fn open_asset(a) then
       open_clip(a[1])
       show_tab("Animation")
     end
+  elif a[0] == "effect" then
+    open_fx(a[1])
+    show_tab("Particles")
+  elif a[0] == "screen" then
+    open_screen(a[1])
+    show_tab("UI")
   elif a[0] == "animator" then
     follow_plan()
     open_plan(a[1])
@@ -1162,6 +1238,10 @@ fn asset_path(a) then
     return clip_path(a[1])
   elif a[0] == "animator" then
     return states_path(a[1])
+  elif a[0] == "effect" then
+    return fx_path(a[1])
+  elif a[0] == "screen" then
+    return screen_path(a[1])
   end
   return asset_file(a[0] + "s", a[1])
 end
@@ -1186,6 +1266,15 @@ fn trash_asset(a) then
       plan = null
     end
   end
+  if a[0] == "effect" then
+    keep_fx()
+    fxe = null
+    fx_files = []
+  elif a[0] == "screen" then
+    keep_ui()
+    uie = null
+    ui_files = []
+  end
   if asset_path(a) == code_file then
     save_code()
     code_file = ""
@@ -1205,9 +1294,11 @@ fn rename_asset(a, name) then
     complain("Names may only use letters, numbers and _.")
     return 0
   end
-  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav", ".anim", ".states"][index_in(["script", "prefab", "scene", "model", "sound", "clip", "animator"], a[0])]
+  var ending = [".arc", ".prefab", ".scene", ".obj", ".wav", ".anim", ".states", ".fx", ".ui"][index_in(["script", "prefab", "scene", "model", "sound", "clip", "animator", "effect", "screen"], a[0])]
   if ends_with(a[1], ".mesh") then
     ending = ".mesh"
+  elif ends_with(a[1], ".land") then
+    ending = ".land"
   elif a[0] == "picture" then
     ending = cut(a[1], find_in(a[1], "."), len_of(a[1]))
   end
@@ -1265,6 +1356,19 @@ fn rename_asset(a, name) then
       write_text(PROJECT + "/animations/" + f, states_text(s))
     end
   end
+  if a[0] == "screen" then             # buttons name the screens they open
+    for f in list_files(PROJECT + "/screens", ".ui") then
+      var words = read_text(PROJECT + "/screens/" + f)
+      var now = join(split_string(words, "\ntarget\t" + old + "\n"), "\ntarget\t" + new + "\n")
+      if now != words then
+        write_text(PROJECT + "/screens/" + f, now)
+      end
+    end
+  end
+  fxe = null
+  uie = null
+  fx_files = []
+  ui_files = []
   if a[0] == "clip" or a[0] == "animator" then
     anim = null
     plan = null
@@ -1457,13 +1561,13 @@ fn value_of_clip(t) then         # what its Animation plays; an Animator chooses
   return value_of(part_of(t, "animation"), "clip", "")
 end
 fn give_film(t, kind, name) then
-  var part = ["animation", "animator"][kind == "animator"]
+  var part = ["animation", "animator", "particle_effect", "ui_screen"][index_in(["clip", "animator", "effect", "screen"], kind)]
   var p = part_of(t, part)
   if p == null then
     p = add_part(t, part)
   end
-  set_val(p, ["clip", "states"][kind == "animator"], name)
-  say(t.name + " plays " + name + " now.")
+  set_val(p, ["clip", "states", "effect", "screen"][index_in(["clip", "animator", "effect", "screen"], kind)], name)
+  say(t.name + [" plays ", " shows "][kind == "screen"] + name + " now.")
 end
 fn do_action(what) then
   pose_off()
@@ -1531,6 +1635,26 @@ fn do_action(what) then
       name = word + "_" + to_string(n)
     end
     focus_on("new name", name)
+  elif what == "new effect" or (w[0] == "new" and w[1] == "screen") then
+    naming = w[1]
+    screen_start = "Empty"
+    if len_of(rest) > 7 and naming == "screen" then        # "new screen Main Menu"
+      screen_start = cut(rest, 7, len_of(rest))
+    end
+    var word = ["my_effect", ["my_screen", lower(file_name(screen_start))][screen_start != "Empty"]][naming == "screen"]
+    var name = word
+    var n = 1
+    while exists([fx_path(name), screen_path(name)][naming == "screen"]) then
+      n = n + 1
+      name = word + "_" + to_string(n)
+    end
+    focus_on("new name", name)
+  elif w[0] == "fx" then
+    fx_action(rest)
+  elif w[0] == "ui" then
+    ui_action(rest)
+  elif w[0] == "effect" then
+    put_asset("effect", rest, spot_ahead())
   elif w[0] == "anim" then
     anim_action(rest)
   elif w[0] == "plan" then
@@ -1801,7 +1925,7 @@ fn menu_entries(name) then
   elif name == "Edit" then
     return [["undo", "Undo"], ["redo", "Redo"], ["-", ""], ["rename", "Rename"], ["copy", "Copy"], ["paste", "Paste"], ["double", "Duplicate"], ["delete", "Delete"], ["select all", "Select All"], ["repeat", "Repeat in a Row..."], ["find", "Search Everything"], ["-", ""], ["settings", "Preferences..."], ["project settings", "Project Settings..."], ["-", ""], ["frame", "Frame Selected"], ["hide", "Hide in Editor"], ["isolate", "Show Only This"], ["show all", "Show All"], ["from front", "View from Front"], ["from side", "View from Side"], ["from top", "View from Top"], ["-", ""], ["play", "Play"], ["pause", "Pause"], ["step", "Step"]]
   elif name == "Assets" then
-    return [["new script", "Create Script..."], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["new clip", "Create Animation Clip..."], ["new animator", "Create Animator..."], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
+    return [["new script", "Create Script..."], ["new scene", "Create Scene..."], ["new prefab", "Create Prefab..."], ["make prefab", "Create Prefab from Selection"], ["new clip", "Create Animation Clip..."], ["new animator", "Create Animator..."], ["new effect", "Create Particle Effect..."], ["new screen", "Create UI Screen..."], ["import", "Import Files..."], ["-", ""], ["show files", "Show in Files"], ["refresh", "Refresh"], ["blender addon", "Blender Add-on..."]]
   elif name == "GameObject" then
     var list = copy_list(ADD_MENU)
     append_list(list, ["-", ""])
@@ -1924,7 +2048,7 @@ fn status_row() then
     words = "Playing, Esc frees the mouse"
   elif running then
     words = "Playing"
-  elif scene_text_now != saved or code_dirty then
+  elif scene_text_now != saved or code_dirty or lands_unsaved() then
     words = "Unsaved changes"
   end
   label(words, ui_w - text_width(f_ui, words) - 12, y + 15, C_DIM)
@@ -1940,7 +2064,7 @@ fn name_window() then
   rect(0, 0, ui_w, ui_h)
   plate(shade("111111"), x - 1, y - 1, 342, 122)
   plate(shade("3C3C3C"), x, y, 340, 120)
-  bold(["New Scene", "New Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab", "New Animation Clip", "New Animator"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab", "clip", "animator"], naming)], x + 16, y + 26, C_WHITE)
+  bold(["New Scene", "New Script", "New Add-on", "Rename", "How many more, and the step x y z", "New Prefab", "New Animation Clip", "New Animator", "New Particle Effect", "New UI Screen"][index_in(["scene", "script", "addon", "rename", "repeat", "prefab", "clip", "animator", "effect", "screen"], naming)], x + 16, y + 26, C_WHITE)
   var sure = ui_button(["Create", "Rename"][naming == "rename"], x + 236, y + 82, 88, 24)
   if ui_button("Cancel", x + 140, y + 82, 88, 24) then
     naming = ""
@@ -1976,8 +2100,8 @@ fn shortcuts() then
   if catching != "" or (len_of(hits) == 0 and len_of(fresh) == 0) then
     return 0
   end
-  var free = not contains(["Script", "Settings", "Viewer", "Animation", "Animator", "Lighting"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
-  var film = contains(["Animation", "Animator"], active_tab) and focus == "" and menu == null and naming == "" and not finder
+  var free = not contains(["Script", "Settings", "Viewer", "Animation", "Animator", "Lighting", "Particles", "UI"], active_tab) and focus == "" and not flying and menu == null and naming == "" and not finder and adder == null
+  var film = contains(["Animation", "Animator", "Particles", "UI", "Lighting"], active_tab) and focus == "" and menu == null and naming == "" and not finder
   for s in all_settings then
     if s.kind == "keys" then
       var o = s.options
@@ -2137,7 +2261,9 @@ fn draw_panel(name, x, y, w, h, dt) then
   elif name == "Hierarchy" then
     hierarchy_panel(x, y, w, h)
   elif name == "Scene" then
+    play_scene_fx(dt)
     scene_panel(x, y, w, h, dt)
+    fx_runs = []
   elif name == "Game" then
     game_panel(x, y, w, h)
   elif name == "Script" then
@@ -2154,6 +2280,10 @@ fn draw_panel(name, x, y, w, h, dt) then
     animator_panel(x, y, w, h)
   elif name == "Lighting" then
     lighting_panel(x, y, w, h)
+  elif name == "Particles" then
+    particles_panel(x, y, w, h, dt)
+  elif name == "UI" then
+    screen_panel(x, y, w, h)
   elif name == "Project" then
     project_panel(x, y, w, h)
   else

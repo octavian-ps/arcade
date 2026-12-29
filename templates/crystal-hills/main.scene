@@ -1,0 +1,5 @@
+world	40	50	1	0.62	0.74	0.88	0.6	0.006	20	0.5
+thing	Terrain	terrain.land	0	7.5	0	0	0	0	140	30	140	1	1	1	plain	0	none	-	0	-	1	-	terrain_collider;1
+thing	Camera	camera	0	9.027	0	-8	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	spinner;1;speed=0,4,0
+thing	Menu	empty	0	0.027	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	ui_screen;1;screen=main_menu
+thing	Leaves	empty	0	8.027	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=leaves

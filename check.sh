@@ -36,6 +36,14 @@ XDG_CONFIG_HOME="$tmp/cfg4" ENGINE_PROJECT="$tmp/n" timeout 60 arc/arc -n core/c
 ( cp -r templates/light-show "$tmp/h"; cp core/check_show.arc "$tmp/h/scripts/checkshow.arc"
   for f in "$tmp"/h/*.scene; do printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckshow;1\n' >> "$f"; done
   TEST_FRAMES=5000 timeout 100 ./play.sh "$tmp/h" ) > "$tmp/3 show" 2>&1 &
+# the terrain tools, the Particles panel, the UI panel, what they make in a game, and the template Crystal Hills
+cp -r templates/spark-hunt "$tmp/o"
+XDG_CONFIG_HOME="$tmp/cfg6" ENGINE_PROJECT="$tmp/o" timeout 90 arc/arc -n core/check_worlds.arc > "$tmp/1 worlds" 2>&1 &
+( cp -r core/check_play "$tmp/p"
+  TEST_FRAMES=420 TEST_SHOT="$tmp/p.ppm" timeout 60 ./play.sh "$tmp/p" ) > "$tmp/3 play" 2>&1 &
+( cp -r templates/crystal-hills "$tmp/k"; cp core/check_hills.arc "$tmp/k/scripts/checkhills.arc"
+  for f in "$tmp"/k/*.scene; do printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckhills;1\n' >> "$f"; done
+  TEST_FRAMES=5000 timeout 100 ./play.sh "$tmp/k" ) > "$tmp/3 hills" 2>&1 &
 # a robot plays the horror game to the end
 ( LIMIT=90 tools/dead_circuit/test.sh win "$tmp" ) > "$tmp/3 horror" 2>&1 &
 ( LIMIT=60 tools/dead_circuit/test.sh weep "$tmp" ) > "$tmp/3 weeper" 2>&1 &
@@ -52,6 +60,9 @@ grep -q "all checks passed" "$tmp/1 settings" || { bad=1; cat "$tmp/1 settings";
 grep -q "all checks passed" "$tmp/1 looks" || { bad=1; cat "$tmp/1 looks"; }
 grep -q "all checks passed" "$tmp/1 light" || { bad=1; cat "$tmp/1 light"; }
 grep -q "all checks passed" "$tmp/1 timeline" || { bad=1; cat "$tmp/1 timeline"; }
+grep -q "all checks passed" "$tmp/1 worlds" || { bad=1; cat "$tmp/1 worlds"; }
+grep -q "everything plays" "$tmp/3 play" || { bad=1; cat "$tmp/3 play"; }
+{ grep -q "^HILLS done" "$tmp/3 hills" && ! grep -q "FAILED" "$tmp/3 hills"; } || { bad=1; cat "$tmp/3 hills"; }
 grep -q "all animations work" "$tmp/3 motion" || { bad=1; cat "$tmp/3 motion"; }
 { grep -q "^WORKSHOP done" "$tmp/3 workshop" && ! grep -q "FAILED" "$tmp/3 workshop"; } || { bad=1; cat "$tmp/3 workshop"; }
 { grep -q "^SHOW done" "$tmp/3 show" && ! grep -q "FAILED" "$tmp/3 show"; } || { bad=1; cat "$tmp/3 show"; }

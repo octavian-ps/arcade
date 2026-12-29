@@ -411,6 +411,21 @@ fn draw_bits() then
   gl_i("glDisable", 3042)
 end
 
+# An effect made in the Particles panel, once at a place:  play_effect("explosion", me.x, me.y, me.z)
+# What it gives can be changed while it plays: .size  .speed  .tint = [1, 0, 0]  .x .y .z  and  .of = me  takes it along.
+fn play_effect(name, x, y, z) then
+  var r = fx_start(name, x, y, z)
+  if r == null then
+    print("Effect not found: " + name)
+  end
+  return r
+end
+fn stop_effect(r) then           # sends out no more, the last ones live to their end
+  if r != null then
+    r.stop = clamp(r.clock, 0, r.stop)
+  end
+end
+
 # ---- numbers that stay when the game is closed, such as a best time ----
 fn save_number(name, value) then
   save_line(name, num(value))
@@ -581,8 +596,25 @@ fn make_way_map(y) then          # y: height of the knees
   var z0 = 1000000.0
   var x1 = -1000000.0
   var z1 = -1000000.0
-  for h in loose then
-    if h.trigger == 0 and h.kind != "ground_collider" and h.moving == 0 and h.y1 > y and h.y0 < y + 1.2 then
+  var ground = null
+  var solid = []
+  for h in with_all(loose, plant_hulls) then
+    if h.land != null then
+      ground = h
+      x0 = clamp(h.x0, -400, x0)
+      z0 = clamp(h.z0, -400, z0)
+      x1 = clamp(h.x1, x1, 400)
+      z1 = clamp(h.z1, z1, 400)
+    elif h.trigger == 0 and h.kind != "ground_collider" and h.moving == 0 and h.t.on then
+      append_list(solid, h)
+    end
+  end
+  for h in solid then
+    var up = y
+    if ground != null then       # knees are as high above the hills as above a floor
+      up = y + ground_height(h.x, h.z)
+    end
+    if h.y1 > up and h.y0 < up + 1.2 then
       x0 = clamp(h.x0, -400, x0)
       z0 = clamp(h.z0, -400, z0)
       x1 = clamp(h.x1, x1, 400)
@@ -606,8 +638,23 @@ fn make_way_map(y) then          # y: height of the knees
   for i in range(0, nx * nz) then
     append_list(map, 0)
   end
-  for h in loose then
-    if h.trigger == 0 and h.kind != "ground_collider" and h.moving == 0 and h.t.on and h.y1 > y and h.y0 < y + 1.2 then
+  if ground != null then         # too steep to walk
+    for b in range(0, nz) then
+      for a in range(0, nx) then
+        if ground_under(x0 + (a + 0.5) * way_cell, z0 + (b + 0.5) * way_cell) != null then
+          if slope_x * slope_x + slope_z * slope_z > 1.2 then
+            map[b * nx + a] = 1
+          end
+        end
+      end
+    end
+  end
+  for h in solid then
+    var up = y
+    if ground != null then
+      up = y + ground_height(h.x, h.z)
+    end
+    if h.y1 > up and h.y0 < up + 1.2 then
       # every square whose middle is closer than way_width
       var a0 = clamp(floor((h.x0 - way_width - x0) / way_cell + 0.5), 0, nx)
       var a1 = clamp(floor((h.x1 + way_width - x0) / way_cell + 0.5), 0, nx)
@@ -1084,6 +1131,8 @@ fn open_scene(name) then
   beam = 0.0
   stop_voices()
   bits = []
+  clear_fx()
+  clear_ui()
   shake = 0.0
   time_scale = 1.0
   for t in things then
@@ -1303,6 +1352,13 @@ fn step_game(real_dt) then
     show("Paused", 50, 50, 9)
     return 0
   end
+  if ui_step(real_dt) then             # a menu is open that lets the game rest
+    notes = []
+    if next_scene != "" then
+      open_scene(next_scene)
+    end
+    return 0
+  end
   if F10_AGAIN and key_hit("f10") then
     load_scene(scene_name)
   end
@@ -1387,6 +1443,7 @@ fn step_game(real_dt) then
   end
   tell_touches()
   move_bits(dt)
+  move_fx(dt)
   move_actors(dt)
   move_fade(real_dt)
   var ears = camera
@@ -1743,6 +1800,7 @@ fn draw_game() then
     text(note_font, n[0], -w / 2, 0)
     pop()
   end
+  draw_screens()
   if want_picture then
     save_png()
   end
@@ -1815,6 +1873,7 @@ fn run_game(name) then
   end
   setup_scene_drawing()
   note_font = make_font(font_path(setting("hud_font")), 48)
+  ui_live = true
   open_sound()
   apply_project()
   typing(false)
@@ -1894,7 +1953,7 @@ fn run_window() then
   var frames = 0
   while not quit then
     read_events()
-    if was_hit(fresh, "esc") and setting("esc_quits") then
+    if was_hit(fresh, "esc") and setting("esc_quits") and not ui_wants_esc() then
       if setting("quit_asks") and perf_counter() - asked_at > 3 then
         asked_at = perf_counter()
         say("Press Esc again to leave.", 3)

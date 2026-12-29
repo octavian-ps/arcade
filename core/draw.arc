@@ -156,6 +156,9 @@ fn compile_shader(kind, path) then
   var f = open_file(path, "r")
   var text = read_file(f)
   close_file(f)
+  if find_in(text, "//LAND") > 0 then          # the part both programs with corners of a terrain share
+    text = join(split_string(text, "//LAND"), read_text(ROOT + "/shaders/land.glsl"))
+  end
   var sh = call(gl, "glCreateShader", [I, I], [kind])
   # glShaderSource wants a pointer to a pointer. posix_memalign writes one for us.
   var slot = alloc(8)
@@ -185,7 +188,9 @@ end
 fn uniform(p, name) then
   return call(gl, "glGetUniformLocation", [I, I, S], [p, name])
 end
+var prog_now = 0
 fn use_program(p) then
+  prog_now = p
   gl_i("glUseProgram", p)
 end
 

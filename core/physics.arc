@@ -4,7 +4,7 @@
 # on its own surface. Two colliders touch when points of one are inside the other. That one rule covers all pairs.
 import "./render.arc"
 
-var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider"]
+var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider", "terrain_collider"]
 
 class Hull                       # one collider in the running game
   var t = null                   # the thing it sits on
@@ -22,6 +22,7 @@ class Hull                       # one collider in the running game
   var points = []                # [x, y, z, radius]
   var planes = []                # ramp: [nx, ny, nz, distance]
   var tris = []                  # mesh: see make_triangles
+  var land = null                # terrain: see land.arc
   var m = null                   # directions of its three axes
   var x = 0.0                    # its middle in the world
   var y = 0.0
@@ -199,6 +200,11 @@ fn make_hull(t, kind, center, size, radius, height) then
     h.ex = 100000.0
     h.ey = 100000.0
     h.ez = 100000.0
+  elif kind == "terrain_collider" then
+    h.land = land_of(t)
+    h.ex = abs(sx) / 2
+    h.ey = abs(sy) / 2
+    h.ez = abs(sz) / 2
   elif kind == "mesh_collider" then
     # the simple shapes have a faster and exact form
     var same_as = [["box", "box_collider"], ["ball", "ball_collider"], ["cylinder", "drum_collider"], ["cone", "cone_collider"], ["ramp", "ramp_collider"], ["capsule", "capsule_collider"]]
@@ -426,6 +432,15 @@ fn probe(h, x, y, z) then
     q_x = 0.0
     q_y = 1.0
     q_z = 0.0
+  elif h.land != null and abs(x) <= h.ex and abs(z) <= h.ez then
+    q_d = y - land_high(h.land, x, z, h.ex * 2, h.ey * 2, h.ez * 2)
+    q_y = 1.0 / (1 + slope_x * slope_x + slope_z * slope_z) ^ 0.5
+    q_x = 0 - slope_x * q_y
+    q_z = 0 - slope_z * q_y
+    q_d = q_d * q_y
+    if q_d < -4 then             # so deep below: a cellar, not somebody who fell through
+      q_d = 1000000.0
+    end
   else
     q_d = 1000000.0
   end
@@ -500,7 +515,7 @@ fn contacts_of(a, b, slack) then
     return out
   end
   points_in(a, b, slack, 1, out)
-  if len_of(out) < 4 and b.kind != "ground_collider" and a.kind != "mesh_collider" then
+  if len_of(out) < 4 and b.kind != "ground_collider" and b.kind != "terrain_collider" and a.kind != "mesh_collider" then
     points_in(b, a, slack, -1, out)
   end
   return out
@@ -611,6 +626,7 @@ end
 fn clear_physics() then
   hulls = []
   loose = []
+  plant_hulls = []
   rigs = []
   fixed_big = []
   movers = []
@@ -655,7 +671,7 @@ fn add_hull(t, kind, c) then
   var height = 1.0
   if kind == "box_collider" or kind == "ramp_collider" then
     size = c.size
-  elif kind != "mesh_collider" and kind != "ground_collider" then
+  elif kind != "mesh_collider" and kind != "ground_collider" and kind != "terrain_collider" then
     radius = c.radius
     if kind != "ball_collider" then
       height = c.height
@@ -675,9 +691,53 @@ fn add_hull(t, kind, c) then
   if h.rig == null then
     append_list(loose, h)
     add_fixed(h)
+    if h.land != null then
+      if c.solid_plants then
+        add_plants(h)
+      end
+    end
   else
     append_list(h.rig.hulls, h)
     weigh(h.rig)
+  end
+end
+# Trunks and boulders of a terrain: colliders that never move and cost nothing until somebody comes near.
+var plant_hulls = []
+fn add_plants(ground) then
+  var t = ground.t
+  var l = ground.land
+  for p in l.plants then
+    var f = plant_facts(p[0])
+    if f[3] > 0 then
+      var h = Hull()
+      h.t = t
+      h.grip = ground.grip
+      var r = f[3] * p[3]
+      var x = (p[1] - 0.5) * t.sx
+      var z = (p[2] - 0.5) * t.sz
+      var y = land_high(l, x, z, t.sx, t.sy, t.sz)
+      h.ex = r
+      h.ez = r
+      h.cx = x
+      h.cz = z
+      if f[4] > 0 then
+        h.kind = "capsule_collider"
+        h.ey = f[4] * p[3] / 2
+        h.cy = y + h.ey - r
+        for i in range(0, 6) then
+          append_list(h.points, [0.0, (h.ey - r) * (i / 2.5 - 1), 0.0, r])
+        end
+      else
+        h.kind = "ball_collider"
+        h.ey = r
+        h.cy = y + r * 0.35
+        h.points = [[0.0, 0.0, 0.0, r]]
+      end
+      place_hull(h)
+      append_list(hulls, h)
+      append_list(plant_hulls, h)
+      add_fixed(h)
+    end
   end
 end
 # How hard a body is to turn follows from the size of its colliders.
@@ -1655,6 +1715,12 @@ fn ray_hull(h, x, y, z, dx, dy, dz, near, far) then
     if not found then
       return null
     end
+  elif h.land != null then
+    at = land_ray(h.land, o[0], o[1], o[2], d[0], d[1], d[2], far, h.ex * 2, h.ey * 2, h.ez * 2)
+    if at < 0 then
+      return null
+    end
+    probe(h, o[0] + d[0] * at, o[1] + d[1] * at, o[2] + d[2] * at)
   else
     # step forward by the distance to the surface until it is reached
     var done = false

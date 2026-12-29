@@ -1,0 +1,53 @@
+arcade-screen	1	mouse	pause
+item	1	0	panel	Dark	1
+w	360
+h	240
+stretch	both
+comes	fades in
+color	0 0 0
+clear	0.6
+item	2	0	panel	Box	1
+anchor	middle
+w	380
+h	380
+comes	from below
+color	0.1 0.11 0.15
+clear	0.95
+round	18
+border	2
+border_color	0.28 0.32 0.42
+item	3	2	text	Title	1
+anchor	top
+y	28
+w	340
+h	50
+words	Paused
+letters	40
+clear	0
+item	4	2	button	Continue	1
+anchor	top
+y	104
+w	300
+words	Continue
+color	0.16 0.42 0.3
+shade	0.25
+round	8
+action	close
+item	5	2	button	Start Again	1
+anchor	top
+y	182
+w	300
+words	Start Again
+color	0.16 0.3 0.5
+shade	0.25
+round	8
+action	start again
+item	6	2	button	Quit	1
+anchor	top
+y	260
+w	300
+words	Quit
+color	0.3 0.17 0.19
+shade	0.25
+round	8
+action	quit game

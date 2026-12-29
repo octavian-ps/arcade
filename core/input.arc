@@ -252,7 +252,17 @@ fn typing(on) then
     call(sdl, "SDL_StopTextInput", [V], [])
   end
 end
+var grab_want = 0              # what the game asked for last
+var grab_off = false           # a menu needs the mouse
+fn free_mouse(yes) then
+  if yes != grab_off then
+    grab_off = yes
+    grab_mouse(grab_want)
+  end
+end
 fn grab_mouse(on) then
+  grab_want = on
+  on = 0 + (on and not grab_off)
   if remote then
     share_set(44, on)
     return 0

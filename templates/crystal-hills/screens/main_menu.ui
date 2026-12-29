@@ -1,0 +1,52 @@
+arcade-screen	1	mouse	
+item	1	0	panel	Background	1
+w	360
+h	240
+stretch	both
+comes	fades in
+color	0.04 0.05 0.08
+clear	0.3
+item	2	0	text	Title	1
+anchor	top
+y	120
+w	900
+h	90
+comes	from above
+words	Crystal Hills
+letters	72
+clear	0
+item	3	0	button	Play	1
+anchor	middle
+y	-20
+w	300
+h	62
+comes	from below
+words	Play
+color	0.16 0.42 0.3
+shade	0.25
+round	8
+action	open scene
+target	hills
+item	4	0	button	Settings	1
+anchor	middle
+y	58
+w	300
+h	62
+comes	from below
+words	Settings
+color	0.16 0.3 0.5
+shade	0.25
+round	8
+action	show screen
+target	settings
+item	5	0	button	Quit	1
+anchor	middle
+y	136
+w	300
+h	62
+comes	from below
+words	Quit
+color	0.3 0.17 0.19
+shade	0.25
+round	8
+action	quit game

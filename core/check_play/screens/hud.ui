@@ -1,0 +1,47 @@
+arcade-screen	1		
+item	1	0	bar	Health	1
+x	28
+y	28
+w	320
+h	30
+words	{Walker.health.points}
+letters	16
+value	Walker.health.points
+shade	0.35
+round	8
+border	2
+border_color	0 0 0
+item	2	0	text	Coins	1
+anchor	top right
+x	28
+y	24
+w	300
+h	40
+words	Coins  {coin}
+letters	30
+ink	1 0.85 0.35
+align	right
+clear	0
+item	3	0	text	Time	1
+anchor	top
+y	24
+h	40
+words	{time}
+letters	28
+clear	0
+item	4	0	panel	Key	1
+anchor	bottom right
+x	28
+y	28
+w	120
+h	44
+when	key
+clear	0.7
+round	10
+item	5	4	text	Key Words	1
+w	300
+h	40
+stretch	both
+words	Key
+letters	22
+clear	0

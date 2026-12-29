@@ -70,7 +70,7 @@ fn with_keys(list) then
   end
   return out
 end
-var ADD_MENU = [["add empty", "Create Empty"], ["-", ""], ["", "3D Object"], ["add box", "Cube"], ["add ball", "Sphere"], ["add capsule", "Capsule"], ["add cylinder", "Cylinder"], ["add cone", "Cone"], ["add ramp", "Ramp"], ["add pyramid", "Pyramid"], ["add ring", "Ring"], ["-", ""], ["", "Light and Camera"], ["add light", "Point Light"], ["add spot", "Spot Light"], ["kit area", "Area Light"], ["kit mirror", "Reflection Probe"], ["kit volume", "Light Volume"], ["add camera", "Camera"], ["-", ""], ["", "Ready to Play"], ["kit third", "Third Person Player"], ["kit first", "First Person Player"], ["kit crate", "Crate"], ["kit zone", "Trigger Zone"], ["kit fire", "Fire"]]
+var ADD_MENU = [["add empty", "Create Empty"], ["-", ""], ["", "3D Object"], ["add box", "Cube"], ["add ball", "Sphere"], ["add capsule", "Capsule"], ["add cylinder", "Cylinder"], ["add cone", "Cone"], ["add ramp", "Ramp"], ["add pyramid", "Pyramid"], ["add ring", "Ring"], ["kit terrain", "Terrain"], ["-", ""], ["", "Effects and UI"], ["effect fire", "Particle Effect"], ["window Particles", "Effects..."], ["window UI", "UI Screens..."], ["-", ""], ["", "Light and Camera"], ["add light", "Point Light"], ["add spot", "Spot Light"], ["kit area", "Area Light"], ["kit mirror", "Reflection Probe"], ["kit volume", "Light Volume"], ["add camera", "Camera"], ["-", ""], ["", "Ready to Play"], ["kit third", "Third Person Player"], ["kit first", "First Person Player"], ["kit crate", "Crate"], ["kit zone", "Trigger Zone"], ["kit fire", "Fire"]]
 fn hierarchy_panel(x, y, w, h) then
   if icon_button("plus", x + 4, y + 4, 22, 20, false, "Create") then
     open_menu("action", ADD_MENU, x + 4, y + 26, 170)
@@ -210,7 +210,7 @@ fn hierarchy_panel(x, y, w, h) then
       elif dropped_on("script", x, ry, w, 19) then
         give_component(t, carry[1])
         sel = t.id
-      elif dropped_on("clip", x, ry, w, 19) or dropped_on("animator", x, ry, w, 19) then
+      elif dropped_on("clip", x, ry, w, 19) or dropped_on("animator", x, ry, w, 19) or dropped_on("effect", x, ry, w, 19) or dropped_on("screen", x, ry, w, 19) then
         give_film(t, carry[0], carry[1])
         sel = t.id
       end
@@ -337,7 +337,7 @@ fn inspector_panel(x, y, w, h) then
     end
   end
   if t != null then
-    for kind in ["clip", "animator"] then
+    for kind in ["clip", "animator", "effect", "screen"] then
       if dropped_on(kind, x, y, w, h) and carry != null then
         give_film(t, kind, carry[1])
       end
@@ -462,6 +462,8 @@ fn thing_cards(t) then
       end
       ins_y = ins_y + 2 + paragraph("The game shows the first active camera.", ins_x + 18, ins_y, ins_w - 30, C_DIM)
     end
+  elif land_of(t) != null then
+    terrain_cards(t)
   elif t.shape != "empty" then
     if card("Mesh Renderer", "mesh", [["remove mesh", "Remove Component"]], null, "The visible form of the object.") then
       var shapes = copy_list(SHAPE_WORDS)
@@ -534,7 +536,7 @@ fn part_card(t, p, i) then
   if not card(e.title, e.icon, part_menu(t, p, i), p, e.about) then
     return 0
   end
-  if contains(COLLIDER_KINDS, p.kind) and p.kind != "mesh_collider" and p.kind != "ground_collider" then
+  if contains(COLLIDER_KINDS, p.kind) and p.kind != "mesh_collider" and p.kind != "ground_collider" and p.kind != "terrain_collider" then
     var q = row("Edit Shape", "Shows handles in the Scene to pull the collider into shape.")
     if icon_button("scale", q[0], q[1], 28, 20, edit_shape == i, "Pull the green squares in the Scene") then
       if edit_shape == i then
@@ -640,7 +642,7 @@ fn value_row(id, words, kind, now, usual, says, options) then
       end
       new = ui_choice(id, now, capital(now), list, q[0], q[1], q[2], 18)
     elif contains(VAR_KINDS, kind) then
-      new = ui_pick(id, now, kind, ["thing", kind][contains(["prefab", "sound", "clip", "animator"], kind)], q[0], q[1], q[2], 19)
+      new = ui_pick(id, now, kind, ["thing", kind, "picture"][contains(["prefab", "sound", "clip", "animator", "effect", "screen"], kind) + (kind == "texture") * 2], q[0], q[1], q[2], 19)
     else
       new = ui_text(id, now, q[0], q[1], q[2], 19)
     end
@@ -684,6 +686,16 @@ fn words_for(kind) then
   elif kind == "animator" then
     for f in animators then
       append_list(out, [cut(f, 0, len_of(f) - 7), cut(f, 0, len_of(f) - 7)])
+    end
+  elif kind == "effect" then
+    out = with_first(out, effect_options())
+  elif kind == "screen" then
+    for f in screens_list then
+      append_list(out, [cut(f, 0, len_of(f) - 3), cut(f, 0, len_of(f) - 3)])
+    end
+  elif kind == "texture" then
+    for f in texture_files then
+      append_list(out, [f, f])
     end
   elif kind == "sound" then
     for f in sounds_list then
@@ -932,7 +944,7 @@ fn adder_window() then
 end
 
 # ---- Project ----
-var FOLDERS = ["Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds", "Animations"]
+var FOLDERS = ["Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds", "Animations", "Effects", "Screens"]
 var own_scripts = []            # without those of add-ons
 var folder = "Assets"
 var asset_find = ""
@@ -945,13 +957,16 @@ var models = []
 var prefabs = []
 var sounds_list = []
 var clips = []                  # .anim files in the folder animations
+var screens_list = []           # .ui files in the folder screens
 var animators = []              # and .states files
 fn file_icon(kind) then
   if kind == "clip" then
     return "film"
   elif kind == "animator" then
     return "states"
-  elif contains(["script", "scene", "model", "sound"], kind) then
+  elif kind == "effect" then
+    return "burst"
+  elif contains(["script", "scene", "model", "sound", "screen"], kind) then
     return kind
   end
   return "cube"
@@ -960,7 +975,7 @@ var portraits = []              # [name, things]
 var THUMB_BACK = [0.176, 0.176, 0.176]
 fn assets_in(place) then        # [kind, name, words]
   var out = []
-  for s in [["Scenes", "scene", scenes, 6], ["Prefabs", "prefab", prefabs, 7], ["Scripts", "script", scripts, 4], ["Models", "model", models, 0], ["Textures", "picture", texture_files, 0], ["Sounds", "sound", sounds_list, 0], ["Animations", "clip", clips, 5], ["Animations", "animator", animators, 7]] then
+  for s in [["Scenes", "scene", scenes, 6], ["Prefabs", "prefab", prefabs, 7], ["Scripts", "script", scripts, 4], ["Models", "model", models, 0], ["Textures", "picture", texture_files, 0], ["Sounds", "sound", sounds_list, 0], ["Animations", "clip", clips, 5], ["Animations", "animator", animators, 7], ["Effects", "effect", effects_list, 3], ["Screens", "screen", screens_list, 3]] then
     if place == s[0] or place == "" then
       for f in s[2] then
         append_list(out, [s[1], cut(f, 0, len_of(f) - s[3]), split_string(f, ".")[0]])
@@ -1016,7 +1031,7 @@ fn project_panel(x, y, w, h) then
   fill(C_LINE, x + left, y, 1, h)
   window_clip(x, y, left, h)
   var ry = y + 4
-  for f in ["Assets", "Scenes", "Prefabs", "Scripts", "Models", "Textures", "Sounds", "Animations"] then
+  for f in with_first(["Assets"], FOLDERS) then
     var inset = 0
     if f != "Assets" then
       inset = 14
@@ -1131,8 +1146,10 @@ fn project_panel(x, y, w, h) then
             c = shade("8CC7A0")
           elif a[0] == "sound" then
             c = shade("E0A458")
-          elif a[0] == "clip" or a[0] == "animator" then
+          elif a[0] == "clip" or a[0] == "animator" or a[0] == "screen" then
             c = shade("8FB7EC")
+          elif a[0] == "effect" then
+            c = shade("F0B45A")
           end
           icon(file_icon(a[0]), px + thumb * 0.22, ay + 2 + thumb * 0.20, thumb * 0.56, c)
         end
@@ -1166,6 +1183,8 @@ fn project_panel(x, y, w, h) then
           hint(a[1], "Double-click to open it alone, drag it into the Scene")
         elif a[0] == "script" then
           hint(a[1], "Double-click to edit, drag onto an object to use")
+        elif a[0] == "effect" or a[0] == "screen" then
+          hint(a[1], "Double-click to edit, drag into the Scene to use")
         elif a[0] == "clip" or a[0] == "animator" then
           hint(a[1], "Double-click to edit, drag onto an object to use")
         elif a[0] == "sound" then
@@ -1222,6 +1241,8 @@ fn create_menu(place) then
   append_list(out, ["new scene", "Scene..."])
   append_list(out, ["new clip", "Animation Clip..."])
   append_list(out, ["new animator", "Animator..."])
+  append_list(out, ["new effect", "Particle Effect..."])
+  append_list(out, ["new screen", "UI Screen..."])
   append_list(out, ["-", ""])
   if place != "Models" and place != "Textures" and place != "Sounds" then
     append_list(out, ["import", "Import Files..."])
@@ -1242,6 +1263,8 @@ fn file_menu(a) then
     out = [["open asset", "Edit"], ["use asset", "Add to Selection"]]
   elif kind == "scene" then
     out = [["open asset", "Open"], ["first scene", "Start the Game Here"]]
+  elif kind == "effect" or kind == "screen" then
+    out = [["open asset", "Edit"], ["place asset", "Place in Scene"], ["use asset", "Use on Selection"]]
   elif kind == "clip" or kind == "animator" then
     out = [["open asset", "Edit"], ["use asset", "Use on Selection"]]
   elif kind == "sound" then
@@ -1288,6 +1311,10 @@ fn empty_words() then
     return "Drop .wav files onto the window to import them."
   elif folder == "Animations" then
     return "Select an object and create a clip in the Animation panel."
+  elif folder == "Effects" then
+    return "Right-click here and choose Particle Effect, or open a ready one in the Particles panel."
+  elif folder == "Screens" then
+    return "Right-click here and choose UI Screen, or begin with a ready one in the UI panel."
   end
   return "Nothing here."
 end

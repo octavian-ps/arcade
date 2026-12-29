@@ -2,6 +2,9 @@
 #extension GL_ARB_texture_cube_map_array : enable
 in vec3 vPos, vNormal, vLocal, vColor, vFlat;
 in vec2 vUv;
+in vec4 vPaint;                              // how much of the four layers over the first one lies here
+uniform vec3 uLayers[5];                     // colours of a terrain: grass, rock, sand, earth, snow
+uniform vec3 uLayerMore;                     // from which slope on rock shows
 flat in vec2 vMat;
 uniform vec3 uEye, uSunDir, uSunRight, uSunUp, uSky;
 uniform float uSun, uAmbient, uFog, uTime;
@@ -263,7 +266,14 @@ void main() {
   if (look == 99 && uPass > 0.5) { gl_FragColor = vec4(sky(-V) * uAmbient, 1000.0); return; }
   if (look == 99) { gl_FragColor = vec4(tone(heaven(-V)), 1.0); return; }
   vec3 N = normalize(vNormal);
-  if (dot(N, V) < 0.0) N = -N;
+  bool leaf = look == 97 || (look == 96 && vUv.x > 0.015);       // these keep their direction, also seen from behind
+  if (look == 96 && vPaint.z > 0.5) {               // a flat piece that carries leaves (1) or needles (2): what is between them is cut out
+    vec2 q = vPaint.xy * 2.0 - 1.0; float hole;
+    if (vPaint.z < 1.5) { float a = atan(q.y, q.x) + vPaint.w * 6.2832; hole = length(q) - (0.30 + 0.70 * pow(abs(cos(a * 3.5)), 0.8)); }
+    else hole = abs(q.y) < 0.10 ? -1.0 : fract(vPaint.x * 7.0 + abs(q.y) * 1.3) - 0.66 + 0.25 * abs(q.y);
+    if (hole > 0.0 && dist < 90.0) discard;
+  }
+  if (dot(N, V) < 0.0 && !leaf) N = -N;
   vec3 col = pow(vColor, vec3(2.2)); float gloss = 24.0, spec = 0.10, metal = 0.0, glow = vMat.x, clear = 1.0; vec3 p = vLocal / pattern_size, paint = col;
   if (uPics > 0.5) {
     vec2 uv = uPics > 1.5 ? side(vLocal) * uTraits.x : vUv;
@@ -298,13 +308,27 @@ void main() {
   else if (look == 11) { float n = fbm(p * 1.7), v = abs(sin((p.x + p.y * 0.6 + p.z * 0.8) * 2.2 + n * 11.0));                           // marble
     col *= mix(0.42, 1.0, smoothstep(0.0, 0.35, v)) * (0.9 + 0.2 * n); gloss = 120.0; spec = 0.5; }
   else if (look == 12) { gloss = 260.0; spec = 1.6; clear = 1.0 - glass_clear + (glass_clear - 0.15) * pow(1.0 - max(dot(N, V), 0.0), 4.0); }                       // glass
-  if (uPics < 0.5 && look != 10 && look != 12) col = mix(paint, col, pattern_strong);
+  else if (look == 97) {                                                                                                               // the ground of a terrain
+    float n = fbm(vPos * 0.33), k = fbm(vPos * 2.7), g = fbm(vPos * vec3(11.0, 5.0, 11.0)), wide = fbm(vPos * 0.06); vec4 w = vPaint;
+    float steep = smoothstep(uLayerMore.x - 0.12, uLayerMore.x + 0.12, 1.0 - N.y + (k - 0.45) * 0.22) * step(0.001, uLayerMore.x); w = mix(w, vec4(1.0, 0.0, 0.0, 0.0), steep * (1.0 - w.w * 0.4));
+    float base = max(1.0 - dot(w, vec4(1.0)), 0.0) + 0.001; float edge = (k + g * 0.5 - 0.7) * 2.0;
+    float s0 = base * exp(edge * 3.0), s1 = w.x * exp(-edge * 3.0), s2 = w.y * exp(edge * 1.5), s3 = w.z * exp(-edge * 2.0), s4 = w.w * exp(edge * 2.0), all = s0 + s1 + s2 + s3 + s4;
+    vec3 L0 = pow(uLayers[0], vec3(2.2)), L1 = pow(uLayers[1], vec3(2.2)), L2 = pow(uLayers[2], vec3(2.2)), L3 = pow(uLayers[3], vec3(2.2)), L4 = pow(uLayers[4], vec3(2.2));
+    float layers = 0.5 + 0.5 * sin(vPos.y * 5.0 + n * 9.0 + k * 3.0);
+    col *= (s0 * L0 * mix(vec3(1.0), vec3(1.35, 1.12, 0.7), smoothstep(0.35, 0.7, wide)) * (0.45 + 0.6 * n + 0.5 * g) + s1 * L1 * (0.45 + 0.45 * k + 0.35 * g + 0.22 * layers) + s2 * L2 * (0.86 + 0.16 * sin(vPos.x * 3.0 + vPos.z * 1.2 + n * 14.0) * (1.0 - steep) + 0.2 * g)
+      + s3 * L3 * (0.5 + 0.5 * k + 0.45 * g) + s4 * L4 * (0.9 + 0.12 * n)) / all;
+    spec = 0.02 + 0.10 * s4 / all; vec3 q = vPos * 2.7; float e = 0.12, rough = (s1 * 1.0 + s3 * 0.6 + s0 * 0.4 + s2 * 0.15) / all;
+    N = normalize(N + vec3(k - fbm(q + vec3(e, 0, 0)), 0.0, k - fbm(q + vec3(0, 0, e))) * 3.0 * rough); }
+  else if (look == 96) {                                                                                                               // trees, stones and grass
+    if (vUv.x > 0.02) { spec = 0.02; }
+    else { float n = fbm(vPos * vec3(5.0, 2.0, 5.0)), k = fbm(vPos * 13.0); col *= 0.5 + 0.6 * n + 0.45 * k; spec = 0.03; } }
+  if (uPics < 0.5 && look < 90 && look != 10 && look != 12) col = mix(paint, col, pattern_strong);
   if (moss > 0.0) { float k = smoothstep(1.0 - moss, 1.15 - moss, fbm(vPos * 1.3) * 1.07 + 0.12 * N.y); col = mix(col, vec3(0.05, 0.11, 0.025) * (0.6 + 0.8 * fbm(vPos * 9.0)), k); spec *= 1.0 - k; metal *= 1.0 - k; }
   if (wet > 0.0) { col *= 1.0 - 0.45 * wet; spec = mix(spec, 0.9, wet * (0.35 + 0.65 * max(N.y, 0.0))); gloss = mix(gloss, 180.0, wet); }
   if (snow > 0.0) { float k = smoothstep(0.75 - 0.6 * snow, 1.0 - 0.6 * snow, N.y + 0.25 * (fbm(vPos * 2.3) - 0.45)) * min(snow * 3.0, 1.0); col = mix(col, vec3(0.55, 0.59, 0.66), k); spec = mix(spec, 0.08, k); metal *= 1.0 - k; }
   if (one_color > 0.0) { col = mix(col, vec3(0.42), one_color); metal *= 1.0 - one_color; spec = mix(spec, 0.05, one_color); }
   float facing = dot(N, uSunDir), lit = uSun > 0.0 ? mix(1.0, sunOpen(vPos, facing), shadow_dark) : 1.0, corner = uPass > 0.5 ? 1.0 : tucked(vPos);
-  vec3 sunCol = sun_color * uSun * 1.7, R = reflect(-V, N), flatN = normalize(vNormal); flatN *= sign(dot(flatN, V) + 0.00001);
+  vec3 sunCol = sun_color * uSun * 1.7, R = reflect(-V, N), flatN = normalize(vNormal); if (!leaf) flatN *= sign(dot(flatN, V) + 0.00001);
   vec3 around = uAmbient * mix(uSky * vec3(0.35, 0.32, 0.30), uSky, 0.5 + 0.5 * N.y), heavens = sky(R) * uAmbient;
   if (uPass > 0.5) around = vec3(0.0);               // light from nowhere must not get into the probes
   vec4 pr, pg, pb; float inside, rough = sqrt(2.0 / (gloss + 2.0)); rough = sqrt(rough);

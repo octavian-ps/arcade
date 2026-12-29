@@ -15,8 +15,8 @@ fn class_name(code) then
 end
 # The variables of a script's class that the inspector can show: [name, kind, value, tip, options]
 # The comment behind a variable becomes its tip. A note in brackets at the end chooses the field:
-#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)
-var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator"]
+#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)
+var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture"]
 fn class_vars(code) then
   var out = []
   var inside = false
@@ -204,6 +204,7 @@ fn build_project(root, project, scene) then
   var brains = ""
   var hooks = ""
   var setters = ""
+  var getters = ""
   var names = []
   load_catalog(root, project)
   left_out = []
@@ -221,7 +222,9 @@ fn build_project(root, project, scene) then
     imports = imports + "import \"" + e.path + "\"\n"
     brains = brains + "  if name == \"" + e.kind + "\" then\n    return " + cls + "()\n  end\n"
     setters = setters + "  if script == \"" + e.kind + "\" then\n"
+    getters = getters + "  if script == \"" + e.kind + "\" then\n"
     for v in e.vars then
+      getters = getters + "    if name == \"" + v[0] + "\" then\n      return brain." + v[0] + "\n    end\n"
       var value = "value"
       if v[1] == "number" or v[1] == "slider" then
         value = "read_number(value)"
@@ -233,12 +236,13 @@ fn build_project(root, project, scene) then
       setters = setters + "    if name == \"" + v[0] + "\" then\n      brain." + v[0] + " = " + value + "\n    end\n"
     end
     setters = setters + "    return 0\n  end\n"
+    getters = getters + "  end\n"
     var has = []
     for f in ["start", "update", "touch", "leave", "late", "signal"] then
       append_list(has, to_string(find_in(code, "fn " + f + "(") >= 0))
     end
     hooks = hooks + "  if name == \"" + e.kind + "\" then\n    return [" + join(has, ", ") + "]\n  end\n"
   end
-  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nrun_game(\"" + scene + "\")\n")
+  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nfn get_var(script, brain, name) then\n" + getters + "  return null\nend\nrun_game(\"" + scene + "\")\n")
   return ""
 end

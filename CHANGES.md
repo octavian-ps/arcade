@@ -169,3 +169,18 @@
 129. A template, Light Studio
 130. Games look the same as before until you switch the new light on
 131. A template, Light Show: nine scenes to look at, Space goes on to the next
+
+## Terrain, particles and UI
+
+132. Terrains: raise, lower, smooth and flatten hills with a brush, and paint four kinds of ground
+133. Grass, flowers, trees, bushes and stones to paint on, moving in the wind. Trunks and stones are solid
+134. Ready landscapes: Hills, Mountains, Island, Dunes and Flat
+135. A panel Particles: layers, curves, a bar of colours, and a picture that plays while you change it
+136. 12 ready effects: fire, smoke, explosion, magic, rain, snow, sparks, fountain, fireflies, leaves, portal and dust
+137. Particles bounce off objects and terrains, stay there or vanish, and fade softly where they touch something
+138. A panel UI: menus, health bars and inventories with the mouse, snapping, and other window shapes
+139. 7 ready screens: main menu, pause, health and score, inventory, dialog, settings and game over
+140. Screens show values of components, items and settings, and sliders change them
+141. Three components: Terrain Collider, Particle Effect and UI Screen
+142. Scripts: `ground_height`, `play_effect`, `stop_effect`, `show_screen`, `hide_screen`, `screen_open`, `ui_set`, `ui_get` and `ui_pressed`
+143. A template, Crystal Hills

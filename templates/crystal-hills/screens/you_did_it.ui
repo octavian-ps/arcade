@@ -1,0 +1,49 @@
+arcade-screen	1	mouse	pause
+item	1	0	panel	Red	1
+w	360
+h	240
+stretch	both
+comes	fades in
+color	0.03 0.13 0.17
+clear	0.72
+item	2	0	text	Title	1
+anchor	middle
+y	-110
+w	900
+h	100
+comes	from above
+words	You Did It
+letters	80
+clear	0
+item	3	0	button	Again	1
+anchor	middle
+y	30
+w	300
+h	62
+comes	from below
+words	Play Again
+color	0.16 0.3 0.5
+shade	0.25
+round	8
+action	start again
+item	4	0	button	Quit	1
+anchor	middle
+y	110
+w	300
+h	62
+comes	from below
+words	Main Menu
+color	0.44 0.2 0.22
+shade	0.25
+round	8
+action	open scene
+target	main
+item	5	0	text	Time	1
+anchor	middle
+y	-40
+w	600
+h	40
+comes	fades in
+words	All crystals in {won time}
+letters	28
+clear	0

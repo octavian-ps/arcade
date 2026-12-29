@@ -66,6 +66,9 @@ end
 fn ray_hits(t, d) then
   var m = axes(t.rx, t.ry, t.rz)
   var o = [cam.x - t.x, cam.y - t.y, cam.z - t.z]
+  if land_of(t) != null then
+    return land_ray(land_of(t), dot(o, m[0]), dot(o, m[1]), dot(o, m[2]), dot(d, m[0]), dot(d, m[1]), dot(d, m[2]), 2000.0, t.sx, t.sy, t.sz)
+  end
   var size = [abs(t.sx) / 2, abs(t.sy) / 2, abs(t.sz) / 2]
   if not has_mesh(t) then
     var s = ((o[0] ^ 2 + o[1] ^ 2 + o[2] ^ 2) ^ 0.5) * 0.02
@@ -844,9 +847,13 @@ fn scene_panel(x, y, w, h, dt) then
   view = [x, y, w, h]
   var strip = [x + 5, y + 5, 34 * STRIP_ON, 118]
   var inside = over(x, y, w, h) and not in_box(strip) and not in_box([x + w - 100, y, 100, 100 * (COMPASS > 0)])
+  var t = thing_by_id(sel)
+  var brushing = brush_scene(axes(cam.rx, cam.ry, 0), t, inside, dt)      # in ground.arc
+  if brushing and inside and clicked[1] and not held[354] then
+    clicked[1] = 0
+  end
   drive_camera(inside, dt)
   var m = axes(cam.rx, cam.ry, 0)
-  var t = thing_by_id(sel)
 
   # which handle is under the mouse?
   var hot = -1
@@ -861,7 +868,7 @@ fn scene_panel(x, y, w, h, dt) then
         end
       end
     end
-  elif t != null and grab == null and inside and steer == "" and not flying then
+  elif t != null and grab == null and inside and steer == "" and not flying and not brushing then
     if tool == "move" or tool == "scale" then
       for a in handles(m, t) then
         if near_line(a) < 8 then
@@ -933,7 +940,9 @@ fn scene_panel(x, y, w, h, dt) then
           also = []
         end
         var d = mouse_ray(m)
-        grab = ["ground", cam.y + d[1] * found[1], [t.x, t.z], [cam.x + d[0] * found[1], cam.z + d[2] * found[1]], mouse_x, mouse_y, false]
+        if land_of(t) == null then             # a ground is not dragged by accident, only by its arrows
+          grab = ["ground", cam.y + d[1] * found[1], [t.x, t.z], [cam.x + d[0] * found[1], cam.z + d[2] * found[1]], mouse_x, mouse_y, false]
+        end
       else
         t = null
         also = []
@@ -972,6 +981,7 @@ fn scene_panel(x, y, w, h, dt) then
   if grid_on then
     ground_grid()
   end
+  draw_brush(t)
   use_program(0)
   if all_colliders and gizmos_on then
     for o in things then
@@ -1046,7 +1056,7 @@ fn scene_panel(x, y, w, h, dt) then
         ink([0.55 + 0.45 * on, 0.95, 0.5 - 0.3 * on], 1)
         rect(a[2][0] - 4.5, a[2][1] - 4.5, 9, 9)
       end
-    else
+    elif not brushing then
       draw_handles(m, t, hot)
     end
   end
@@ -1079,7 +1089,7 @@ fn scene_panel(x, y, w, h, dt) then
     end
   end
   # things dropped from the project browser
-  for kind in ["prefab", "model", "script", "clip", "animator"] then
+  for kind in ["prefab", "model", "script", "clip", "animator", "effect", "screen"] then
     if dropped_on(kind, x, y, w, h) then
       if kind == "script" or kind == "clip" or kind == "animator" then
         var under = thing_under_mouse(m)

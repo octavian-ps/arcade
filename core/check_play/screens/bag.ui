@@ -1,0 +1,42 @@
+arcade-screen	1	mouse	
+item	1	0	panel	Bag	1
+anchor	middle
+w	560
+h	420
+comes	from below
+color	0.11 0.11 0.14
+clear	0.95
+round	16
+border	2
+border_color	0.35 0.33 0.28
+item	2	1	text	Title	1
+x	30
+y	20
+w	300
+h	44
+words	Inventory
+letters	32
+align	left
+clear	0
+item	3	1	button	Close	1
+anchor	top right
+x	20
+y	20
+w	44
+h	44
+words	x
+letters	24
+color	0.3 0.17 0.19
+round	8
+hover	0.75 0.25 0.25
+action	close
+item	4	1	slots	Slots	1
+anchor	bottom
+y	30
+w	500
+h	310
+letters	15
+rows	3
+gap	10
+color	0.16 0.17 0.21
+round	10

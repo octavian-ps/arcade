@@ -76,6 +76,16 @@ Nine scenes, only to look at: a cathedral, a giant fan, a crystal cave, rooms of
 - **Look at:** select Main Camera in any scene. The component Light Show holds the title, the way of the camera and the settings only this scene uses.
 - **Try this:** open `concert` and give one of the beams another colour or pattern.
 
+## Crystal Hills
+
+![A camp fire in the hills](crystal-hills.webp)
+
+A walk through hills with trees, rain and fireflies. Eight crystals are hidden there, and then a portal opens.
+
+- **Keys:** WASD, mouse, Shift to run, Space to jump, I for the bag, Esc for the menu.
+- **Look at:** select Terrain and paint on the hills. Open the screens `main_menu` and `hud` in the panel [UI](ui.html), and the effect `portal` in the panel [Particles](particles.html).
+- **Try this:** press Ready Landscapes: Mountains, and play again.
+
 ## Light Studio
 
 ![Light Studio](light-studio.webp)

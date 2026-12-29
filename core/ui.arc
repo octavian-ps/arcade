@@ -598,7 +598,7 @@ fn ui_pick(id, value, offer, kind, x, y, w, h) then
     rect(x, y, w, h)
   end
   if dropped_on(kind, x, y, w, h) then
-    value = carry[2]
+    value = carry[1 + (kind != "picture")]            # pictures keep their ending
     carry = null
   end
   if icon_button("down", x + w - 19, y, 19, h, false, "") then

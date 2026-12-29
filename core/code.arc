@@ -18,6 +18,13 @@ var HELP = [
   ["ray(x, y, z, dx, dy, dz, 50, me)", "first thing in a direction: thing, far, x, y, z"],
   ["look_ray(me, 50)", "what is in front of it"],
   ["burst(x, y, z, 20, 5, 1, 0.6, 0.2)", "sparks: count, speed, r, g, b"],
+  ["play_effect(\"explosion\", x, y, z)", "an effect of the Particles panel"],
+  ["stop_effect(effect)", "ends what play_effect gave back"],
+  ["show_screen(\"menu\")", "a screen of the UI panel"],
+  ["hide_screen(\"menu\")", "screen_open(name) tells if it is open"],
+  ["ui_set(\"name\", \"Kim\")", "{name} on a screen shows it, ui_get reads"],
+  ["if ui_pressed(\"Play\") then", "this button was just clicked"],
+  ["ground_height(x, z)", "how high the terrain is there"],
   ["shake = 0.5", "shake the camera"],
   ["time_scale = 0.5", "slow motion"],
   ["save_number(\"best\", 12)", "keep a number for next time"],
@@ -87,7 +94,7 @@ var HELP = [
   ["quit_game()", "end the game"],
   ["print(\"Hello\")", "write to the Console"]
 ]
-var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "to_string", "to_int", "len_of", "append_list", "range", "me", "self", "other", "dt"]
+var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "to_string", "to_int", "len_of", "append_list", "range", "me", "self", "other", "dt"]
 
 var code_file = ""             # path of the open script
 var lines = [""]

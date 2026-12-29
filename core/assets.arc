@@ -347,6 +347,13 @@ fn file_cards(a) then
     prefab_cards(a)
   elif a[0] == "clip" or a[0] == "animator" then
     film_cards(a, path)
+  elif a[0] == "effect" or a[0] == "screen" then
+    if ui_button("Edit", ins_x + 12, ins_y, 90, 21) then
+      open_asset(a)
+      return 0
+    end
+    ins_y = ins_y + 30
+    paragraph(["Drag it into the Scene to use it. By script: play_effect(\"" + a[1] + "\", x, y, z)", "Drag it into the Scene to use it. By script: show_screen(\"" + a[1] + "\")"][a[0] == "screen"], ins_x + 18, ins_y + 8, ins_w - 30, C_DIM)
   elif a[0] == "script" then
     script_cards(a, path)
   else

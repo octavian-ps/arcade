@@ -1,0 +1,74 @@
+arcade-screen	1	mouse	
+item	1	0	panel	Box	1
+anchor	middle
+w	540
+h	400
+comes	fades in
+color	0.1 0.11 0.15
+clear	0.97
+round	18
+border	2
+border_color	0.28 0.32 0.42
+item	2	1	text	Title	1
+anchor	top
+y	22
+w	400
+h	50
+words	Settings
+letters	36
+clear	0
+item	3	1	text	Loud Words	1
+x	40
+y	104
+w	170
+h	40
+words	Volume
+letters	24
+align	left
+clear	0
+item	4	1	slider	Loud	1
+x	230
+y	110
+w	270
+h	28
+value	setting.volume_all
+most	1
+fill	0.24 0.46 0.75
+color	0.25 0.27 0.32
+item	5	1	text	Mouse Words	1
+x	40
+y	164
+w	170
+h	40
+words	Mouse Speed
+letters	24
+align	left
+clear	0
+item	6	1	slider	Mouse	1
+x	230
+y	170
+w	270
+h	28
+value	setting.mouse_times
+most	2
+fill	0.24 0.46 0.75
+color	0.25 0.27 0.32
+item	7	1	tick	Shadows	1
+x	40
+y	232
+w	300
+h	32
+words	Shadows
+letters	22
+value	setting.sun_shadows
+fill	0.24 0.46 0.75
+color	0.18 0.2 0.25
+round	6
+item	8	1	button	Back	1
+anchor	bottom
+y	28
+h	54
+words	Back
+color	0.16 0.3 0.5
+round	8
+action	close
