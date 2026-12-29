@@ -1,0 +1,4 @@
+name = Weather
+version = 1.0
+author = Arcade
+description = Rain, snow and thunderstorms that follow the camera.

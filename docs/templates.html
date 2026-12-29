@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates - Arcade</title><meta name="description" content="Seven projects to start from. Each one is a copy: take it apart, nothing can break."><link rel="icon" href="files/logo.svg"><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li><li><a href="arc-language.html">The Arc language</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="physics.html">Physics and colliders</a></li><li><a href="blender.html">Models from Blender</a></li><li><a href="performance.html">Speed</a></li><li><a href="templates.html" aria-current="page">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>Templates</h1><p class="lead">Seven projects to start from. Each one is a copy: take it apart, nothing can break.</p><h2 id="empty">Empty</h2>
+<p>A floor, a sun and a camera.</p>
+<h2 id="dead-circuit">Dead Circuit</h2>
+<figure><img src="files/dead-circuit.webp" alt="Dead Circuit" loading="lazy"></figure>
+<p>First-person horror. Four floors down in a dead substation, five fuses bring the lift back. The Lineman hears you run. Light burns him, but the battery does not last. The Weeper stands crying in dark corners, and light wakes her: switch it off and get away.</p>
+<ul><li><strong>Keys:</strong> WASD, mouse, Shift to run, Ctrl to duck, F for the torch, E to take and use, P to pause.</li><li><strong>Look at:</strong> <code>lineman.arc</code> wanders, listens, hunts and flees. <code>weeper.arc</code> is shorter and a good place to start. <code>director.arc</code> is the story from the title to the end. The models are made in Blender. The Weeper borrows the figure of the Lineman. Put a <code>weeper.mesh</code> with the movements <code>stand</code>, <code>run</code> and <code>shriek</code> into <code>models</code>, and she gets her own.</li><li><strong>Try this:</strong> select Lineman and change his speeds in the Inspector, or press the light at the top of the scene to see the level without its darkness.</li></ul>
+<h2 id="neon-arena">Neon Arena</h2>
+<figure><img src="files/neon-arena.webp" alt="Neon Arena" loading="lazy"></figure>
+<p>A first-person shooter. Survive waves of machines, choose an upgrade after each, and keep your combo alive.</p>
+<ul><li><strong>Keys:</strong> WASD, mouse, Space to jump, Shift to run, left button to shoot, 1 to 3 to choose.</li><li><strong>Look at:</strong> <code>waves.arc</code> sends the enemies. The enemies themselves are prefabs made only of components: Hunter, Health, Damage, Turret.</li><li><strong>Try this:</strong> open the prefab Runner and double its speed.</li></ul>
+<h2 id="castle-crusher">Castle Crusher</h2>
+<figure><img src="files/castle-crusher.webp" alt="Castle Crusher" loading="lazy"></figure>
+<p>Bring three castles down on the goblins inside. Every stone is a physics body.</p>
+<ul><li><strong>Keys:</strong> aim with the mouse, hold the left button to charge, B for a bomb, R to start again.</li><li><strong>Look at:</strong> <code>siege.arc</code> is the cannon and the rules, <code>goblin.arc</code> decides when a goblin gives up.</li><li><strong>Try this:</strong> duplicate <code>level2</code>, build your own castle, and enter its name as Next Level in the third scene.</li></ul>
+<h2 id="drift-rush">Drift Rush</h2>
+<figure><img src="files/drift-rush.webp" alt="Drift Rush" loading="lazy"></figure>
+<p>Five laps against three rivals. Drifting fills the boost.</p>
+<ul><li><strong>Keys:</strong> W and S, A and D, Space to drift, Shift to boost, R to get back on the road.</li><li><strong>Look at:</strong> the object Track holds a row of points. The rivals follow them, and the race counts laps with them.</li><li><strong>Try this:</strong> change Top Speed of the rivals to make it harder.</li></ul>
+<h2 id="spark-hunt">Spark Hunt</h2>
+<figure><img src="files/spark-hunt.webp" alt="Spark Hunt" loading="lazy"></figure>
+<p>A small platformer. Its scripts are short and full of comments, so it is the best place to learn from.</p>
+<h2 id="physics-playground">Physics Playground</h2>
+<figure><img src="files/playground.webp" alt="Physics Playground" loading="lazy"></figure>
+<p>Ropes, magnets, water, a conveyor belt, a seesaw and more, all without a script. Walk up to a sign to read which component does the work.</p>
+<nav class="next" aria-label="Previous and next page"><a href="performance.html"><span>Previous</span>Speed</a><a href="add-ons.html"><span>Next</span>Making add-ons</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#empty">Empty</a></li><li><a href="#dead-circuit">Dead Circuit</a></li><li><a href="#neon-arena">Neon Arena</a></li><li><a href="#castle-crusher">Castle Crusher</a></li><li><a href="#drift-rush">Drift Rush</a></li><li><a href="#spark-hunt">Spark Hunt</a></li><li><a href="#physics-playground">Physics Playground</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

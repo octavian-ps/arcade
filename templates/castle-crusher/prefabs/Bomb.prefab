@@ -1,0 +1,1 @@
+thing	Bomb	ball	0	0.5	0	0	0	0	1	1	1	0.6	0.1	0.08	metal	0.25	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=3.0;drag=0.0|explosive;1;reach=4.2;power=15.0;damage=100.0;when=touched;fuse=0.05|trail;1;size=0.35;seconds=0.4;trail_color=1,0.4,0.1

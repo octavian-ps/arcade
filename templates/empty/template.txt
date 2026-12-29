@@ -1,0 +1,4 @@
+name = Empty
+kind = Blank project
+order = 1
+description = A floor, a sun and a camera. Start here when you know what you want.

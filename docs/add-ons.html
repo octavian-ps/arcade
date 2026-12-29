@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making add-ons - Arcade</title><meta name="description" content="Add-ons bring new components, prefabs, models and sounds into a project. Anyone can make one and share it on GitHub."><link rel="icon" href="files/logo.svg"><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li><li><a href="arc-language.html">The Arc language</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="physics.html">Physics and colliders</a></li><li><a href="blender.html">Models from Blender</a></li><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html" aria-current="page">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>Making add-ons</h1><p class="lead">Add-ons bring new components, prefabs, models and sounds into a project. Anyone can make one and share it on GitHub.</p><h2 id="install-one">Install one</h2>
+<ol><li>Open the <strong>Add-ons</strong> tab at the bottom of the editor.</li><li>Type its address, for example <code>someone/arcade-rain</code>, or the full GitHub link.</li><li>Press <strong>Install</strong> and confirm.</li></ol>
+<p>Its components are in the Add Component window right away. <strong>Find on GitHub</strong> opens a list of add-ons that others have published. In the same tab you can update, switch off or remove each one.</p>
+<p class="note">An add-on is a program. When you press Play, it can do everything you can do on your computer. Install only add-ons from people you trust, and look at the code if you are not sure.</p>
+<p>The add-on <strong>Weather</strong> comes with the engine. It is a good example to read.</p>
+<h2 id="make-one">Make one</h2>
+<ol><li>In the Add-ons tab, press <strong>Create Add-on...</strong> and give it a name.</li><li>The engine creates a folder with a component in it that already works:</li></ol>
+<pre class="code"><code>addons/my_magic/
+  addon.txt           name, version, author, description
+  README.md           what people see on GitHub
+  components/         one .arc file per component
+  prefabs/
+  models/             .obj files
+  sounds/             .wav files</code></pre>
+<ol><li>Change the component, or add more files to <code>components</code>.</li></ol>
+<h2 id="the-component-file">The component file</h2>
+<p>It looks like a script, with a few lines at the top for the Add Component window.</p>
+<pre class="code"><code><span class="c"># Blinker</span>
+<span class="c"># @group My Magic</span>
+<span class="c"># @icon light</span>
+<span class="c"># @needs box_collider</span>
+<span class="c"># Switches the object on and off.</span>
+<span class="k">class</span> Blinker
+  <span class="k">var</span> seconds = <span class="n">0.5</span>        <span class="c"># Time between two changes. (0.1 to 5)</span>
+  <span class="k">var</span> clock = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    self.clock = self.clock + dt
+    <span class="k">if</span> self.clock &gt; self.seconds <span class="k">then</span>
+      self.clock = <span class="n">0.0</span>
+      me.visible = <span class="k">not</span> me.visible
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<div class="wide"><table><thead><tr><th scope="col">Line</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>first line</td><td>the title</td></tr><tr><td><code>@group</code></td><td>the group in the Add Component window. Use the name of your add-on</td></tr><tr><td><code>@icon</code></td><td>a small picture. Use the names that you find in <code>core/components</code></td></tr><tr><td><code>@needs</code></td><td>components that are added with it, separated by spaces. Leave it out if there are none</td></tr><tr><td>other lines</td><td>the description</td></tr></tbody></table></div>
+<p>The class name is the file name in capitals: <code>my_blinker.arc</code> holds <code>class MyBlinker</code>. Pick names that nobody else uses, best with the name of your add-on in front.</p>
+<h2 id="publish-it">Publish it</h2>
+<p>You need a free account at GitHub.</p>
+<ol><li>Create a new, public and empty repository there. A good name is <code>arcade-</code> and the name of your add-on.</li><li>Open a terminal in the folder of your add-on, and type these lines with your own names:</li></ol>
+<pre class="code"><code>git init -b main
+git add .
+git commit -m "First version"
+git remote add origin https://github.com/YOUR-NAME/arcade-my-magic.git
+git push -u origin main</code></pre>
+<ol><li>On the page of the repository, click the gear next to <strong>About</strong> and add the topic <code>arcade-engine-addon</code>. Now others find it with <strong>Find on GitHub</strong>.</li></ol>
+<p>To publish a change, raise the version in <code>addon.txt</code>, then:</p>
+<pre class="code"><code>git commit -am "What is new"
+git push</code></pre>
+<p>Everybody who has the add-on gets it with <strong>Update</strong>.</p>
+<h2 id="before-you-share">Before you share</h2>
+<ul><li>Try it in a new project from the template Empty.</li><li>Write into the README what each component does. A picture helps.</li><li>Add a licence. GitHub offers one when you create the repository.</li><li>Use only sounds and models that you made or that you are allowed to share.</li></ul>
+<nav class="next" aria-label="Previous and next page"><a href="templates.html"><span>Previous</span>Templates</a><a href="publishing.html"><span>Next</span>Putting it on GitHub</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#install-one">Install one</a></li><li><a href="#make-one">Make one</a></li><li><a href="#the-component-file">The component file</a></li><li><a href="#publish-it">Publish it</a></li><li><a href="#before-you-share">Before you share</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

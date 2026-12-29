@@ -1,0 +1,20 @@
+# your own projects stay with you
+/projects/
+# built for one computer only
+/arc/arc
+/arc/build/
+# written while working
+.run.arc
+.run-*
+.layout
+.editor
+.save
+__pycache__/
+.chosen
+.import
+.out
+.log
+.pid
+.check
+# a figure bought in the Unity Asset Store: may be used in games, not passed on as a file
+/templates/dead-circuit/models/weeper*

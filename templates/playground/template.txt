@@ -1,0 +1,4 @@
+name = Physics Playground
+kind = Sandbox
+order = 6
+description = Walk through a park full of ropes, magnets, water, belts and explosives. Every machine is built from ready components, without a single line of code.

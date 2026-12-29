@@ -1,0 +1,88 @@
+world	200	35	0.35	0.06	0.04	0.16	0.62	0.015	20	0.8
+thing	Game	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	waves;1
+thing	Player	capsule	0	0.95	12	0	0	0	0.8	1.8	0.8	0.2	0.5	0.9	plain	0	none	-	0	-	1	-	capsule_collider;1|physics_body;1|first_person;1;speed=7.0;run_speed=10.0;jump_power=8.5|gun;1;damage=34.0;every=0.2;sound_name=laser;beam_color=0.1,0.85,1|health;1;safe_seconds=0.35;at_zero=nothing;show=bar on screen|crosshair;1;mark_color=0.6,1,1|footsteps;1|fall_limit;1
+thing	Main Camera	camera	0	1.6	12	0	0	0	1.12	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Blaster	box	0.32	1.32	11.35	0	0	0	0.13	0.16	0.62	0.16	0.15	0.26	metal	0	none	-	3	-	1	-	-
+thing	Barrel	cylinder	0.32	1.36	11	90	0	0	0.07	0.36	0.07	0.3	0.3	0.4	metal	0	none	-	4	-	1	-	-
+thing	Cell	box	0.32	1.41	11.4	0	0	0	0.05	0.04	0.34	0.1	0.85	1	plain	1	none	-	4	-	1	-	-
+thing	Grip	box	0.32	1.2	11.55	-18	0	0	0.09	0.2	0.12	0.1	0.1	0.17	metal	0	none	-	4	-	1	-	-
+thing	Floor	box	0	-0.5	0	0	0	0	42	1	42	0.13	0.12	0.21	checks	0	none	-	0	-	1	-	box_collider;1
+thing	Floor Line	box	-16.5	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	-16.5	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	-11	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	-11	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	-5.5	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	-5.5	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	5.5	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	5.5	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	11	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	11	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	16.5	0.01	0	0	0	0	0.05	0.03	40	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Floor Line	box	0	0.01	16.5	0	0	0	40	0.03	0.05	0.12	0.16	0.5	plain	0.8	none	-	0	-	1	-	-
+thing	Wall	box	0	2	-20	0	0	0	41	5	1	0.1	0.1	0.17	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	0	0.6	-19.45	0	0	0	40	0.09	0.09	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	0	3.9	-19.45	0	0	0	40	0.09	0.09	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Wall	box	0	2	20	0	0	0	41	5	1	0.1	0.1	0.17	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	0	0.6	19.45	0	0	0	40	0.09	0.09	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	0	3.9	19.45	0	0	0	40	0.09	0.09	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Wall	box	-20	2	0	0	90	0	41	5	1	0.1	0.1	0.17	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-19.45	0.6	0	0	90	0	40	0.09	0.09	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	-19.45	3.9	0	0	90	0	40	0.09	0.09	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Wall	box	20	2	0	0	90	0	41	5	1	0.1	0.1	0.17	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	19.45	0.6	0	0	90	0	40	0.09	0.09	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	19.45	3.9	0	0	90	0	40	0.09	0.09	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Tower	box	-16.5	4	-16.5	0	0	0	3.4	8	3.4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-16.5	2	-16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	-16.5	4	-16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	-16.5	6	-16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Beacon	cone	-16.5	9	-16.5	0	0	0	2	2	2	1	0.15	0.7	plain	0.9	none	-	0	-	1	-	spinner;1|pulse;1;low=0.4
+thing	Corner Light	light	-13	4	-13	0	0	0	1.7	1.4	1	1	0.15	0.7	plain	0	none	-	0	-	1	-	-
+thing	Tower	box	-16.5	4	16.5	0	0	0	3.4	8	3.4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-16.5	2	16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	-16.5	4	16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	-16.5	6	16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Beacon	cone	-16.5	9	16.5	0	0	0	2	2	2	0.1	0.85	1	plain	0.9	none	-	0	-	1	-	spinner;1|pulse;1;low=0.4
+thing	Corner Light	light	-13	4	13	0	0	0	1.7	1.4	1	0.1	0.85	1	plain	0	none	-	0	-	1	-	-
+thing	Tower	box	16.5	4	-16.5	0	0	0	3.4	8	3.4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	16.5	2	-16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	16.5	4	-16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	16.5	6	-16.5	0	0	0	3.5	0.12	3.5	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Beacon	cone	16.5	9	-16.5	0	0	0	2	2	2	0.1	0.85	1	plain	0.9	none	-	0	-	1	-	spinner;1|pulse;1;low=0.4
+thing	Corner Light	light	13	4	-13	0	0	0	1.7	1.4	1	0.1	0.85	1	plain	0	none	-	0	-	1	-	-
+thing	Tower	box	16.5	4	16.5	0	0	0	3.4	8	3.4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	16.5	2	16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	16.5	4	16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Neon	box	16.5	6	16.5	0	0	0	3.5	0.12	3.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	-
+thing	Beacon	cone	16.5	9	16.5	0	0	0	2	2	2	1	0.15	0.7	plain	0.9	none	-	0	-	1	-	spinner;1|pulse;1;low=0.4
+thing	Corner Light	light	13	4	13	0	0	0	1.7	1.4	1	1	0.15	0.7	plain	0	none	-	0	-	1	-	-
+thing	Stage	box	0	0.75	0	0	0	0	8	1.5	8	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	0	1.47	0	0	0	0	8.1	0.08	8.1	0.1	0.85	1	plain	1	none	-	0	-	1	-	-
+thing	Stage Top	box	0	1.53	0	0	0	0	7.8	0.04	7.8	0.1	0.1	0.17	checks	0	none	-	0	-	1	-	-
+thing	Ramp	ramp	0	0.75	6	0	0	0	3	1.5	4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	ramp_collider;1
+thing	Ramp	ramp	0	0.75	-6	0	180	0	3	1.5	4	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	ramp_collider;1
+thing	Core	ball	0	4.6	0	0	0	0	1.5	1.5	1.5	1	0.15	0.7	plain	1	none	-	0	-	1	-	floater;1;height=0.3|pulse;1;low=0.5|particles;1;style=magic;per_second=16.0;spread=0.8
+thing	Core Ring	ring	0	4.6	0	0	0	0	3.2	3.2	3.2	0.1	0.85	1	plain	0.9	none	-	0	-	1	-	spinner;1;speed=60,40,0
+thing	Core Ring	ring	0	4.6	0	0	0	0	4	4	4	1	0.15	0.7	plain	0.7	none	-	0	-	1	-	spinner;1;speed=-40,20,30
+thing	Core Light	light	0	4.2	0	0	0	0	2.2	1.6	1	1	0.3	0.9	plain	0	none	-	0	-	1	-	flicker;1;strength=0.15
+thing	Cover	box	-10	0.7	5	0	0	0	1.2	1.4	5	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-10	1.42	5	0	0	0	1.25	0.07	5.05	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Cover	box	10	0.7	-5	0	0	0	1.2	1.4	5	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	10	1.42	-5	0	0	0	1.25	0.07	5.05	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Cover	box	-8	0.7	-11	0	0	0	5	1.4	1.2	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-8	1.42	-11	0	0	0	5.05	0.07	1.25	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Cover	box	8	0.7	11	0	0	0	5	1.4	1.2	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	8	1.42	11	0	0	0	5.05	0.07	1.25	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Cover	box	11	0.7	6	0	0	0	1.6	1.4	1.6	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	11	1.42	6	0	0	0	1.65	0.07	1.65	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Cover	box	-11	0.7	-5	0	0	0	1.6	1.4	1.6	0.16	0.15	0.26	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Neon	box	-11	1.42	-5	0	0	0	1.65	0.07	1.65	1	0.26	0.02	plain	1	none	-	0	-	1	-	-
+thing	Jump Pad	cylinder	-13	0.1	13	0	0	0	2.2	0.2	2.2	0.3	1	0.45	plain	0.9	none	-	0	-	1	-	drum_collider;1|jump_pad;1;power=13.0
+thing	Jump Pad	cylinder	13	0.1	-13	0	0	0	2.2	0.2	2.2	0.3	1	0.45	plain	0.9	none	-	0	-	1	-	drum_collider;1|jump_pad;1;power=13.0
+thing	Barrel	cylinder	-5	0.6	13	0	0	0	0.8	1.2	0.8	1	0.3	0.05	metal	0.35	none	-	0	-	1	-	drum_collider;1|physics_body;1;mass=2.0;start_asleep=true|explosive;1;reach=6.0;damage=120.0;power=16.0
+thing	Barrel	cylinder	5	0.6	-13	0	0	0	0.8	1.2	0.8	1	0.3	0.05	metal	0.35	none	-	0	-	1	-	drum_collider;1|physics_body;1;mass=2.0;start_asleep=true|explosive;1;reach=6.0;damage=120.0;power=16.0
+thing	Barrel	cylinder	14	0.6	2	0	0	0	0.8	1.2	0.8	1	0.3	0.05	metal	0.35	none	-	0	-	1	-	drum_collider;1|physics_body;1;mass=2.0;start_asleep=true|explosive;1;reach=6.0;damage=120.0;power=16.0
+thing	Barrel	cylinder	-14	0.6	-2	0	0	0	0.8	1.2	0.8	1	0.3	0.05	metal	0.35	none	-	0	-	1	-	drum_collider;1|physics_body;1;mass=2.0;start_asleep=true|explosive;1;reach=6.0;damage=120.0;power=16.0
+thing	Gate	ring	0	1.6	-17	90	0	0	3.4	3.4	3.4	1	0.26	0.02	plain	1	none	-	0	-	1	-	pulse;1;speed=3.0;low=0.3
+thing	Gate	ring	0	1.6	17	90	0	0	3.4	3.4	3.4	1	0.26	0.02	plain	1	none	-	0	-	1	-	pulse;1;speed=3.0;low=0.3
+thing	Gate	ring	-17	1.6	0	90	90	0	3.4	3.4	3.4	1	0.26	0.02	plain	1	none	-	0	-	1	-	pulse;1;speed=3.0;low=0.3
+thing	Gate	ring	17	1.6	0	90	90	0	3.4	3.4	3.4	1	0.26	0.02	plain	1	none	-	0	-	1	-	pulse;1;speed=3.0;low=0.3

@@ -1,0 +1,4 @@
+name = Neon Arena
+kind = First-person shooter
+order = 2
+description = Survive wave after wave of glowing machines. Choose an upgrade after every wave, keep your combo alive and beat your best score.

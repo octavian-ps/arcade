@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - Arcade</title><meta name="description" content="Install the engine, start from a template, and make your first small game. It takes about ten minutes."><link rel="icon" href="files/logo.svg"><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><ul><li><a href="getting-started.html" aria-current="page">Getting started</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li><li><a href="arc-language.html">The Arc language</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="physics.html">Physics and colliders</a></li><li><a href="blender.html">Models from Blender</a></li><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>Getting started</h1><p class="lead">Install the engine, start from a template, and make your first small game. It takes about ten minutes.</p><h2 id="what-you-need">What you need</h2>
+<ul><li>A computer with <strong>Linux</strong> and a graphics chip that can do OpenGL 3.</li><li>These packages. Most desktops already have the first three.</li></ul>
+<p>On Fedora:</p>
+<pre class="code"><code>sudo dnf install SDL2 mesa-libGL freetype openal-soft git gcc make libffi-devel</code></pre>
+<p>On Ubuntu or Debian:</p>
+<pre class="code"><code>sudo apt install libsdl2-2.0-0 libgl1 libfreetype6 libopenal1 git gcc make libffi-dev</code></pre>
+<p>Arcade is tested on Fedora. Windows and macOS are not supported.</p>
+<h2 id="start-it">Start it</h2>
+<p>Open a terminal in the engine folder and type:</p>
+<pre class="code"><code>./editor.sh</code></pre>
+<p>The first start builds the Arc language, which takes a few seconds. Then the <strong>Hub</strong> opens. Press <strong>Add to App Menu</strong> at the bottom left, and from now on you find Arcade next to your other programs.</p>
+<figure><img src="files/hub.webp" alt="The Hub with seven templates to choose from" loading="lazy"></figure>
+<h2 id="create-a-project">Create a project</h2>
+<ol><li>Click <strong>New Project</strong>.</li><li>Choose a template. <strong>Empty</strong> is right for this page, the <a href="templates.html">other ones</a> are finished games you can take apart.</li><li>Give it a name and a folder, and press <strong>Create Project</strong>.</li></ol>
+<p>The editor opens. Your project is a normal folder: copy it to make a backup.</p>
+<h2 id="build-a-player">Build a player</h2>
+<ol><li>In the menu bar, open <strong>GameObject</strong> and click <strong>Capsule</strong>. It appears in the scene and in the Hierarchy.</li><li>In the <strong>Inspector</strong> on the right, change its name to <code>Player</code>.</li><li>Press <strong>Add Component</strong>, type <code>third</code> and press Enter. <strong>Third Person</strong> arrives, and brings a Physics Body and a collider along.</li><li>Click <strong>Main Camera</strong> in the Hierarchy. Add the component <strong>Follow Camera</strong>.</li><li>Press the <strong>Play</strong> button at the top. Walk with WASD, look around with the mouse, jump with Space.</li></ol>
+<p>Press Esc to get your mouse back, and Play again to stop.</p>
+<p class="note">Changes you make while the game runs are gone when it stops. Stop first, then build.</p>
+<h2 id="add-something-to-collect">Add something to collect</h2>
+<ol><li>Add a <strong>Sphere</strong>, and drag it with the arrows to where the player can reach it. Give it a colour, and pull <strong>Emission</strong> up so it glows.</li><li>Add the components <strong>Collectible</strong> and <strong>Spinner</strong>.</li><li>In its Ball Collider, tick <strong>Trigger</strong>: now one can walk into it instead of bumping against it.</li><li>Press Ctrl+D a few times and move the copies around.</li><li>Create an empty object, call it <code>Score</code>, and add <strong>Score Board</strong>. Set <strong>Goal</strong> to the number of spheres.</li></ol>
+<p>Play again. The board counts what you pick up.</p>
+<h2 id="write-your-first-script">Write your first script</h2>
+<p>Components cover a lot. For your own ideas there are scripts.</p>
+<ol><li>Click one of the spheres, press <strong>Add Component</strong>, choose <strong>New Script...</strong> and call it <code>wobble</code>.</li><li>The Script tab opens. Replace what is there with this:</li></ol>
+<pre class="code"><code><span class="k">class</span> Wobble
+  <span class="k">var</span> height = <span class="n">0.5</span>       <span class="c"># How far it moves. (0 to 2)</span>
+  <span class="k">var</span> speed = <span class="n">3.0</span>        <span class="c"># How fast.</span>
+  <span class="k">var</span> home = <span class="n">0.0</span>
+
+  <span class="k">fn</span> <span class="f">start</span>(self, me) <span class="k">then</span>
+    self.home = me.y
+  <span class="k">end</span>
+
+  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    me.y = self.home + <span class="f">sin</span>(game_time * self.speed) * self.height
+  <span class="k">end</span>
+<span class="k">end</span></code></pre>
+<ol><li>Press Ctrl+S, then Play. The sphere bobs up and down.</li><li>Look at the Inspector: <strong>Height</strong> and <strong>Speed</strong> are there now, with a slider for the height. Every object with this script can have its own values.</li></ol>
+<p><code>start</code> runs once, <code>update</code> runs for every picture, about 60 times a second. <code>me</code> is the object the script sits on. <code>dt</code> is the time since the last picture: multiply speeds by it, and the game runs equally fast on every computer.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul><li>Never programmed before? Read <a href="arc-language.html">The Arc language</a>.</li><li>Want to know what the buttons do? Read <a href="editor.html">The editor</a>.</li><li>Looking for a certain component? There is <a href="components.html">a page with all of them</a>.</li></ul>
+<nav class="next" aria-label="Previous and next page"><a href="editor.html"><span>Next</span>The editor</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#start-it">Start it</a></li><li><a href="#create-a-project">Create a project</a></li><li><a href="#build-a-player">Build a player</a></li><li><a href="#add-something-to-collect">Add something to collect</a></li><li><a href="#write-your-first-script">Write your first script</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

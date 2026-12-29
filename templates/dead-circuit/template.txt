@@ -1,0 +1,4 @@
+name = Dead Circuit
+kind = First person horror
+order = 1
+description = Four floors down, five fuses, and two of them down there. Light burns the Lineman, but it wakes the Weeper. A complete horror game with 40 models, 3D sound and real shadows.

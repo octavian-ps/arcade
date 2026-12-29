@@ -1,0 +1,11 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	checkgame;1
+thing	Camera	camera	0	3	12	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	camera_effects;1
+thing	Player	capsule	0	1	6	0	0	0	0.6	1.8	0.6	1	1	1	plain	0	none	-	0	-	1	-	capsule_collider;1|physics_body;1;stay_upright=true
+thing	Ground	box	0	-0.5	0	0	0	0	40	1	40	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	0	1.5	0	0	0	0	16	3	1	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Room	box	15	1.5	-15	0	0	0	1	3	6	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Man	lineman.mesh	3	1.3	-5	0	0	0	1	2.5	2.4	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=walk
+thing	Hunter	capsule	0	1	-6	0	0	0	0.6	1.8	0.6	1	1	1	plain	0	none	-	0	-	1	-	stalker;1;wander_speed=0;chase_speed=6;sees=0;tell=Trial;send_signal=caught;catches_at=1.4
+thing	Door	box	-10	1	8	0	0	0	1	2	0.2	1	1	1	plain	0	none	-	0	-	1	-	counter;1;goal=2;tell=Trial;send_signal=counted
+thing	Clock	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	timer;1;seconds=0.5;tell=Trial;send_signal=tick

@@ -1,0 +1,4 @@
+name = Castle Crusher
+kind = Physics puzzle
+order = 3
+description = Aim the cannon, hold to charge and bring three castles down on the goblins inside. Every stone is a real physics body.

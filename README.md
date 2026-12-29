@@ -1,0 +1,64 @@
+# Arcade
+
+A free 3D game engine for Linux. The engine, its editor and your scripts are all written in the language [Arc](arc/docs/index.md).
+
+![The editor](docs/files/editor.webp)
+
+> **Made with AI, and honest about it.** Arcade was built with Claude. The language Arc was not: that is the work of Void. [More about this](#who-made-what)
+
+- **Hub** with seven templates: a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, and an empty project
+- **Editor** with movable panels, prefabs, undo, a code editor and a live game view
+- **471 settings** for the editor and your game, 82 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
+- **96 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
+- **Physics** with stacking, ropes, hinges, springs and magnets
+- **Blender**: drop `.blend`, `.glb` or `.fbx` files onto the editor, textures and movements included
+- **Add-ons** that install straight from GitHub
+
+## Install
+
+Fedora:
+
+```sh
+sudo dnf install SDL2 mesa-libGL freetype openal-soft git gcc make libffi-devel
+```
+
+Ubuntu or Debian:
+
+```sh
+sudo apt install libsdl2-2.0-0 libgl1 libfreetype6 libopenal1 git gcc make libffi-dev
+```
+
+Then start it. The first start builds Arc, which takes a few seconds.
+
+```sh
+./editor.sh
+```
+
+## Manual
+
+Open `docs/index.html`, or press **Learn** in the Hub. Begin with *Getting started*. New to programming? *The Arc language* starts from zero.
+
+## Tests
+
+```sh
+./check.sh
+python3 docs/source/build.py --check
+```
+
+The first tests the engine, the Hub and all templates without opening a window. The second runs every example in the manual.
+
+What changed is listed in [CHANGES.md](CHANGES.md). `./bench.sh` measures the speed.
+
+## Who made what
+
+**Arc, the programming language, is by Void.** Void started it completely independently of this project, and AI played next to no part in it. The language, its compiler and its virtual machine are Void's work, and the credit for them belongs there.
+
+**Arcade, the game engine, is made with AI.** I got a Claude subscription and wanted to do something nice with it for Void: a game engine and a few more things, built in Void's own language, to show what Arc can do. So the ideas, the wishes and the testing by hand are mine, and practically all of the code, the templates, the sounds, the models and the manual were made by Claude.
+
+**The copy of Arc in the folder `arc` is not the original.** In December 2026, Claude changed it for Arcade: it runs loops and function calls faster, and a few bugs are fixed. If something is wrong in there, please do not blame Void.
+
+Is a game engine written by AI the same as one that people put years into? No. But it is better than no engine for Arc at all, it runs, it is tested, and you may take it apart, improve it, or throw out whatever you do not like.
+
+## Licence
+
+GNU General Public License, version 3. See [LICENSE](LICENSE). The folder `arc` holds a changed copy of the Arc language 0.7.0 by Void, under the same licence. The manual uses the fonts Comfortaa and Cantarell (SIL Open Font License).

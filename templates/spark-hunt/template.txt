@@ -1,0 +1,4 @@
+name = Spark Hunt
+kind = 3D platformer
+order = 5
+description = Jump across floating islands, collect the sparks and open the gate. All scripts are short and full of comments, good for learning.

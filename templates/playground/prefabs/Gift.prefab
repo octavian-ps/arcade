@@ -1,0 +1,2 @@
+thing	Gift	box	0	0.35	0	0	0	0	0.7	0.7	0.7	0.6	0.3	0.9	metal	0.1	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4|remove_after;1;seconds=14.0
+thing	Ribbon	box	0	0.35	0	0	0	0	0.72	0.72	0.16	1	0.75	0.1	plain	0.3	none	-	1	-	1	-	-

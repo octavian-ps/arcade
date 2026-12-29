@@ -1,0 +1,4 @@
+name = Drift Rush
+kind = Arcade racing
+order = 4
+description = Five laps against three rivals. Drift through the corners to fill your boost, then let it burn on the straights.

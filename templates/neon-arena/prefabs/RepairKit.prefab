@@ -1,0 +1,1 @@
+thing	Repair Kit	box	0	0.6	0	0	0	0	0.55	0.55	0.55	0.2	1	0.45	plain	0.8	none	-	0	-	1	-	box_collider;1;trigger=true;size=2,2,2|heal;1;amount=25.0|spinner;1|floater;1|remove_after;1;seconds=14.0

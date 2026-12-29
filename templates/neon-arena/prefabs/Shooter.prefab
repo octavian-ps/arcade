@@ -1,0 +1,3 @@
+thing	Enemy	ball	0	0.6	0	0	0	0	1.1	1.1	1.1	0.12	0.4	0.7	metal	0.15	none	-	0	-	1	-	ball_collider;1|physics_body;1;stay_upright=true|hunter;1;speed=2.6;stop_at=9.0|health;1;points=60.0;show=bar above;tell=Game;send_signal=kill|turret;1;bullet=Bolt;reach=22.0;every=1.9
+thing	Eye	ball	0	0.7	-0.42	0	0	0	0.42	0.42	0.42	0.1	0.85	1	plain	1	none	-	1	-	1	-	-
+thing	Halo	ring	0	0.6	0	0	0	0	1.7	1.7	1.7	0.1	0.85	1	plain	0.8	none	-	1	-	1	-	-

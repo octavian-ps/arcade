@@ -1,0 +1,57 @@
+Seven projects to start from. Each one is a copy: take it apart, nothing can break.
+
+## Empty
+
+A floor, a sun and a camera.
+
+## Dead Circuit
+
+![Dead Circuit](dead-circuit.webp)
+
+First-person horror. Four floors down in a dead substation, five fuses bring the lift back. The Lineman hears you run. Light burns him, but the battery does not last. The Weeper stands crying in dark corners, and light wakes her: switch it off and get away.
+
+- **Keys:** WASD, mouse, Shift to run, Ctrl to duck, F for the torch, E to take and use, P to pause.
+- **Look at:** `lineman.arc` wanders, listens, hunts and flees. `weeper.arc` is shorter and a good place to start. `director.arc` is the story from the title to the end. The models are made in Blender. The Weeper borrows the figure of the Lineman. Put a `weeper.mesh` with the movements `stand`, `run` and `shriek` into `models`, and she gets her own.
+- **Try this:** select Lineman and change his speeds in the Inspector, or press the light at the top of the scene to see the level without its darkness.
+
+## Neon Arena
+
+![Neon Arena](neon-arena.webp)
+
+A first-person shooter. Survive waves of machines, choose an upgrade after each, and keep your combo alive.
+
+- **Keys:** WASD, mouse, Space to jump, Shift to run, left button to shoot, 1 to 3 to choose.
+- **Look at:** `waves.arc` sends the enemies. The enemies themselves are prefabs made only of components: Hunter, Health, Damage, Turret.
+- **Try this:** open the prefab Runner and double its speed.
+
+## Castle Crusher
+
+![Castle Crusher](castle-crusher.webp)
+
+Bring three castles down on the goblins inside. Every stone is a physics body.
+
+- **Keys:** aim with the mouse, hold the left button to charge, B for a bomb, R to start again.
+- **Look at:** `siege.arc` is the cannon and the rules, `goblin.arc` decides when a goblin gives up.
+- **Try this:** duplicate `level2`, build your own castle, and enter its name as Next Level in the third scene.
+
+## Drift Rush
+
+![Drift Rush](drift-rush.webp)
+
+Five laps against three rivals. Drifting fills the boost.
+
+- **Keys:** W and S, A and D, Space to drift, Shift to boost, R to get back on the road.
+- **Look at:** the object Track holds a row of points. The rivals follow them, and the race counts laps with them.
+- **Try this:** change Top Speed of the rivals to make it harder.
+
+## Spark Hunt
+
+![Spark Hunt](spark-hunt.webp)
+
+A small platformer. Its scripts are short and full of comments, so it is the best place to learn from.
+
+## Physics Playground
+
+![Physics Playground](playground.webp)
+
+Ropes, magnets, water, a conveyor belt, a seesaw and more, all without a script. Walk up to a sign to read which component does the work.

@@ -1,0 +1,114 @@
+world	135	42	1.15	0.52	0.72	0.95	0.65	0.007	18	0.4
+thing	Ground	box	0	-0.5	-12	0	0	0	64	1	64	0.55	0.6	0.66	checks	0	none	-	0	-	1	-	box_collider;1
+thing	Player	capsule	0	0.95	12	0	0	0	0.8	1.8	0.8	0.95	0.5	0.1	metal	0	none	-	0	-	1	-	capsule_collider;1|physics_body;1|third_person;1;jumps=2;speed=6.0;run_speed=9.5|fall_limit;1|footsteps;1
+thing	Main Camera	camera	0	4	18	-15	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	follow_camera;1;distance_back=7.0;height=3.2
+thing	Hello	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	screen_text;1;words=WASD walk   Space jump (twice)   Shift run   Mouse look;seconds=9.0;y=96.0
+thing	Sign Post	box	-9	0.7	5	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	-9	1.45	5	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	5	-	1	-	sign;1;words=Crates: walk into them. The barrel goes off when it is hit hard.;reach=5.0
+thing	Crate	box	-13	0.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-11.95	0.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-10.9	0.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-9.85	0.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-12.48	1.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-11.43	1.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-10.38	1.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-11.96	2.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-10.91	2.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Crate	box	-11.44	3.5	1	0	0	0	1	1	1	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Barrel	cylinder	-7.5	0.6	0	0	0	0	0.9	1.2	0.9	0.95	0.25	0.18	metal	0.2	none	-	0	-	1	-	drum_collider;1|physics_body;1;start_asleep=true|explosive;1;when=touched;fuse=1.2;reach=7.0;power=15.0
+thing	Sign Post	box	8	0.7	5	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	8	1.45	5	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	18	-	1	-	sign;1;words=Rope Joint: three heavy balls on ropes.;reach=5.0
+thing	Beam	box	11	6.3	0	0	0	0	9	0.3	0.4	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Post	box	6.8	3.1	0	0	0	0	0.3	6.2	0.4	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Post	box	15.2	3.1	0	0	0	0	0.3	6.2	0.4	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Hook 1	empty	8.6	6.1	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Wrecking Ball	ball	6.4	3.4	0	0	0	0	1.3	1.3	1.3	0.2	0.2	0.24	metal	0	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=6.0;drag=0.0|rope_joint;1;other=Hook 1;length=4.6
+thing	Hook 2	empty	11	6.1	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Wrecking Ball	ball	13.6	3.4	0	0	0	0	1.3	1.3	1.3	0.2	0.2	0.24	metal	0	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=6.0;drag=0.0|rope_joint;1;other=Hook 2;length=4.6
+thing	Hook 3	empty	13.4	6.1	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Wrecking Ball	ball	11.2	3.4	0	0	0	0	1.3	1.3	1.3	0.2	0.2	0.24	metal	0	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=6.0;drag=0.0|rope_joint;1;other=Hook 3;length=4.6
+thing	Sign Post	box	-11	0.7	-6	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	-11	1.45	-6	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	29	-	1	-	sign;1;words=Jump Pad: up to the coins!;reach=5.0
+thing	Trampoline	cylinder	-14	0.15	-9	0	0	0	3	0.3	3	0.2	1	0.5	plain	0.6	none	-	0	-	1	-	drum_collider;1|jump_pad;1;power=17.0
+thing	Coin	cylinder	-14	4	-9	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-14	5.1	-9	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-14	6.2	-9	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-14	7.3	-9	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Sign Post	box	9	0.7	-6	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	9	1.45	-6	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	36	-	1	-	sign;1;words=Conveyor Belt, Spawner and Magnet: a little factory.;reach=5.0
+thing	Belt	box	13	0.5	-10	0	0	0	1.8	0.3	9	0.16	0.16	0.2	metal	0	none	-	0	-	1	-	box_collider;1|conveyor_belt;1;speed=3.0
+thing	Maker	box	13	4.6	-6.6	0	0	0	1.4	0.8	1.4	0.2	0.5	0.95	metal	0	none	-	0	-	1	-	spawner;1;prefab=Gift;every=1.6;most=9
+thing	Magnet	ring	13	3.6	-15.4	0	0	0	1.8	1.8	1.8	0.95	0.25	0.18	metal	0.4	none	-	0	-	1	-	magnet;1;strength=30.0;reach=4.5|spinner;1
+thing	Sign Post	box	-11	0.7	-17	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	-11	1.45	-17	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	41	-	1	-	sign;1;words=Water: wood floats, metal does not.;reach=5.0
+thing	Rim	box	-18	0.6	-22	0	0	0	0.4	1.2	9	0.55	0.57	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Rim	box	-9	0.6	-22	0	0	0	0.4	1.2	9	0.55	0.57	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Rim	box	-13.5	0.6	-26.3	0	0	0	9.4	1.2	0.4	0.55	0.57	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Rim	box	-13.5	0.6	-17.7	0	0	0	9.4	1.2	0.4	0.55	0.57	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Pool	box	-13.5	0.5	-22	0	0	0	8.6	1	8.2	0.15	0.5	0.85	metal	0.15	none	-	0	-	1	-	water;1;lift=2.2
+thing	Float	box	-16	2	-22	0	0	0	0.8	0.5	0.8	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4
+thing	Float	box	-14.8	2.5	-20	0	0	0	0.8	0.5	0.8	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4
+thing	Float	box	-13.6	3	-22	0	0	0	0.8	0.5	0.8	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4
+thing	Float	box	-12.4	3.5	-20	0	0	0	0.8	0.5	0.8	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4
+thing	Float	box	-11.2	4	-22	0	0	0	0.8	0.5	0.8	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.4
+thing	Steel Ball	ball	-13	3	-20	0	0	0	0.8	0.8	0.8	0.3	0.3	0.34	metal	0	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=5.0;gravity=2.2
+thing	Sign Post	box	1	0.7	-5	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	1	1.45	-5	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	54	-	1	-	sign;1;words=Hinge Joint: a seesaw and a swinging door.;reach=5.0
+thing	Seesaw Stand	pyramid	3	0.4	-9	0	0	0	1	0.8	1.2	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	-
+thing	Seesaw	box	3	1	-9	0	0	0	6	0.2	1.6	1	0.75	0.1	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=2.0|hinge_joint;1;point=0,0,0;axis=forward
+thing	Weight	box	5.3	2	-9	0	0	0	0.9	0.9	0.9	0.95	0.25	0.18	metal	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=2.5
+thing	Door Post	box	-5.4	1.4	-9	0	0	0	0.25	2.8	0.25	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Door Post	box	-2.4	1.4	-9	0	0	0	0.25	2.8	0.25	0.55	0.57	0.62	metal	0	none	-	0	-	1	-	box_collider;1
+thing	Swing Door	box	-3.9	1.35	-9	0	0	0	2.5	2.4	0.14	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=1.0;gravity=0.0;spin_drag=1.0|hinge_joint;1
+thing	Sign Post	box	4	0.7	-17	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	4	1.45	-17	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	62	-	1	-	sign;1;words=Wind Zone: lean into it, or fly.;reach=5.0
+thing	Fan	cylinder	6	0.2	-21	0	0	0	3	0.4	3	0.4	0.45	0.5	metal	0	none	-	0	-	1	-	drum_collider;1
+thing	Blades	box	6	0.45	-21	0	0	0	2.6	0.06	0.4	0.85	0.88	0.92	metal	0	none	-	0	-	1	-	spinner;1;speed=0,900,0
+thing	Wind	empty	6	3	-21	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	wind_zone;1;force=0,26,0;reach=3.0
+thing	Balloon	ball	5	2	-21	0	0	0	0.7	0.7	0.7	1	0.3	0.4	metal	0.15	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=0.3;gravity=0.6;drag=0.8
+thing	Balloon	ball	5.7	2.6	-20.4	0	0	0	0.7	0.7	0.7	0.3	0.8	1	metal	0.15	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=0.3;gravity=0.6;drag=0.8
+thing	Balloon	ball	6.4	3.2	-21	0	0	0	0.7	0.7	0.7	1	0.8	0.2	metal	0.15	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=0.3;gravity=0.6;drag=0.8
+thing	Balloon	ball	7.1	3.8	-20.4	0	0	0	0.7	0.7	0.7	0.5	1	0.4	metal	0.15	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=0.3;gravity=0.6;drag=0.8
+thing	Sign Post	box	15	0.7	-20	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	15	1.45	-20	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	71	-	1	-	sign;1;words=Ramp Collider: let it roll. Dominoes at the end.;reach=5.0
+thing	Ramp	ramp	19	1.5	-30	0	0	0	3.2	3	7	0.2	0.5	0.95	metal	0	none	-	0	-	1	-	ramp_collider;1
+thing	Rolling Ball	ball	19	4.6	-33	0	0	0	1.2	1.2	1.2	1	0.75	0.1	metal	0.2	none	-	0	-	1	-	ball_collider;1|physics_body;1;mass=3.0
+thing	Domino	box	19	0.9	-24.5	0	0	0	1.1	1.8	0.25	0.95	0.25	0.18	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-23.5	0	0	0	1.1	1.8	0.25	1	0.75	0.1	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-22.5	0	0	0	1.1	1.8	0.25	0.2	0.5	0.95	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-21.5	0	0	0	1.1	1.8	0.25	0.95	0.25	0.18	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-20.5	0	0	0	1.1	1.8	0.25	1	0.75	0.1	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-19.5	0	0	0	1.1	1.8	0.25	0.2	0.5	0.95	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-18.5	0	0	0	1.1	1.8	0.25	0.95	0.25	0.18	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-17.5	0	0	0	1.1	1.8	0.25	1	0.75	0.1	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Domino	box	19	0.9	-16.5	0	0	0	1.1	1.8	0.25	0.2	0.5	0.95	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1;mass=0.5;start_asleep=true
+thing	Sign Post	box	-2	0.7	-26	0	0	0	0.12	1.4	0.12	0.75	0.5	0.28	wood	0	none	-	0	-	1	-	-
+thing	Sign	box	-2	1.45	-26	0	0	0	1.7	0.7	0.12	0.75	0.5	0.28	wood	0	none	-	84	-	1	-	sign;1;words=Pressure Plate: stand on it to start the lift.;reach=5.0
+thing	Plate	box	1	0.06	-29	0	0	0	1.8	0.12	1.8	0.3	1	0.5	plain	0.2	none	-	0	-	1	-	box_collider;1;trigger=true;size=1,8,1;center=0,3,0|pressure_plate;1;tell=Lift
+thing	Lift	box	-3	0.15	-31	0	0	0	3	0.3	3	0.2	0.5	0.95	metal	0	none	-	0	-	1	-	box_collider;1|mover;1;way=0,7,0;seconds=4.0;running=false
+thing	View	box	-3	6.9	-36	0	0	0	9	0.5	6	0.55	0.57	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Fountain	cone	-3	7.6	-36	0	0	0	1.2	1	1.2	0.2	0.5	0.95	metal	0	none	-	0	-	1	-	particles;1;style=fountain;per_second=60.0;spread=0.1
+thing	Coin	cylinder	-0.6	7.9	-36	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-1.8	7.9	-34.268	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-4.2	7.9	-34.268	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-5.4	7.9	-36	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-4.2	7.9	-37.732	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Coin	cylinder	-1.8	7.9	-37.732	90	0	0	0.7	0.12	0.7	1	0.75	0.1	metal	0.6	none	-	0	-	1	-	ball_collider;1;trigger=true;radius=0.8|collectible;1|spinner;1
+thing	Score	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	score_board;1;words=Coins;goal=10;tell=Winner;x=88.0;y=7.0
+thing	Winner	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	win_zone;1;words=All coins found!
+thing	Tree	cylinder	-28	1.2	8	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	-28	4	8	0	0	0	4	4.4	4	0.25	0.55	0.3	grass	0	none	-	98	-	1	-	-
+thing	Tree	cylinder	28	1.2	6	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	28	4	6	0	0	0	4	4.4	4	0.2	0.5	0.3	grass	0	none	-	100	-	1	-	-
+thing	Tree	cylinder	-29	1.2	-14	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	-29	4	-14	0	0	0	4	4.4	4	0.3	0.6	0.3	grass	0	none	-	102	-	1	-	-
+thing	Tree	cylinder	29	1.2	-12	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	29	4	-12	0	0	0	4	4.4	4	0.25	0.5	0.28	grass	0	none	-	104	-	1	-	-
+thing	Tree	cylinder	-27	1.2	-34	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	-27	4	-34	0	0	0	4	4.4	4	0.2	0.55	0.3	grass	0	none	-	106	-	1	-	-
+thing	Tree	cylinder	28	1.2	-36	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	28	4	-36	0	0	0	4	4.4	4	0.3	0.6	0.25	grass	0	none	-	108	-	1	-	-
+thing	Tree	cylinder	12	1.2	16	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	12	4	16	0	0	0	4	4.4	4	0.25	0.55	0.3	grass	0	none	-	110	-	1	-	-
+thing	Tree	cylinder	-14	1.2	17	0	0	0	0.6	2.4	0.6	0.4	0.26	0.15	wood	0	none	-	0	-	1	-	drum_collider;1
+thing	Leaves	ball	-14	4	17	0	0	0	4	4.4	4	0.3	0.55	0.25	grass	0	none	-	112	-	1	-	-

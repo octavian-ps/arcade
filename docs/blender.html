@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models from Blender - Arcade</title><meta name="description" content="Use your own 3D models, with textures and movements. Arcade reads them through [Blender](https://www.blender.org), which is free."><link rel="icon" href="files/logo.svg"><link rel="stylesheet" href="files/style.css"></head>
+<body class="manual"><a class="skip" href="#main">Skip to the text</a>
+<header class="side"><a class="home" href="index.html"><img src="files/logo.svg" alt="" width="34" height="34">Arcade</a>
+<button class="menu" aria-expanded="false" aria-controls="pages">Menu</button><nav id="pages" aria-label="Manual"><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="editor.html">The editor</a></li><li><a href="settings.html">Settings</a></li><li><a href="arc-language.html">The Arc language</a></li><li><a href="scripting.html">Scripting reference</a></li><li><a href="components.html">All components</a></li><li><a href="physics.html">Physics and colliders</a></li><li><a href="blender.html" aria-current="page">Models from Blender</a></li><li><a href="performance.html">Speed</a></li><li><a href="templates.html">Templates</a></li><li><a href="add-ons.html">Making add-ons</a></li><li><a href="publishing.html">Putting it on GitHub</a></li></ul></nav></header>
+<main id="main"><h1>Models from Blender</h1><p class="lead">Use your own 3D models, with textures and movements. Arcade reads them through <a href="https://www.blender.org">Blender</a>, which is free.</p><h2 id="drop-a-file-onto-the-window">Drop a file onto the window</h2>
+<p>Drop a <code>.blend</code>, <code>.glb</code>, <code>.gltf</code>, <code>.fbx</code>, <code>.stl</code> or <code>.ply</code> file onto the editor. Blender opens in the background, works for a few seconds, and the model appears under <strong>Models</strong> in the Project panel. Drag it from there into the scene. It arrives in its real size.</p>
+<p>Blender must be installed for this. <code>.obj</code> and <code>.mesh</code> files work without it.</p>
+<h2 id="export-from-blender">Export from Blender</h2>
+<ol><li>In Arcade, choose <strong>Assets</strong> and <strong>Blender Add-on</strong>. A folder opens.</li><li>In Blender, choose <strong>Edit</strong>, <strong>Preferences</strong>, <strong>Add-ons</strong>, <strong>Install from Disk</strong>, and pick <code>arcade_export.py</code> from that folder.</li><li>Select your objects, then choose <strong>File</strong>, <strong>Export</strong>, <strong>Arcade Model</strong>. Save into the <code>models</code> folder of your project.</li></ol>
+<p>The selected objects become one model. A second export over the same file replaces it.</p>
+<h2 id="what-is-kept">What is kept</h2>
+<div class="wide"><table><thead><tr><th scope="col">In Blender</th><th scope="col">In Arcade</th></tr></thead><tbody><tr><td>All materials, also procedural ones</td><td>baked into a picture, <code>name.webp</code></td></tr><tr><td>Bumps and normal maps</td><td><code>name_n.webp</code></td></tr><tr><td>Roughness, metal, glow</td><td><code>name_k.webp</code></td></tr><tr><td>Dark corners</td><td>baked in, so rooms look real without costing time</td></tr><tr><td>Modifiers</td><td>applied</td></tr><tr><td>Actions of an armature</td><td>movements with the same name</td></tr></tbody></table></div>
+<p>Glass and see-through materials are not kept. Use the material <strong>Glass</strong> in Arcade for that.</p>
+<h2 id="movements">Movements</h2>
+<p>Give an armature one action for each movement, for example <code>stand</code>, <code>walk</code> and <code>run</code>. In Arcade the model gets the component Animation Player. Scripts change the movement:</p>
+<pre class="code"><code>  <span class="k">fn</span> <span class="f">update</span>(self, me, dt) <span class="k">then</span>
+    <span class="k">if</span> <span class="f">key</span>(<span class="s">"w"</span>) <span class="k">then</span>
+      <span class="f">animate</span>(me, <span class="s">"walk"</span>, <span class="n">1</span>)
+    <span class="k">else</span>
+      <span class="f">animate</span>(me, <span class="s">"stand"</span>, <span class="n">1</span>)
+    <span class="k">end</span>
+  <span class="k">end</span></code></pre>
+<p>The change from one to the next is blended. A character should look along +Y in Blender, then it walks forward in Arcade.</p>
+<p class="note">Every pose is stored as a whole model. Keep movements short: 12 poses per second are enough for walking. The number <code>poses_per_second</code> on an action changes that.</p>
+<h2 id="without-a-window">Without a window</h2>
+<pre class="code"><code>blender -b chair.blend -P tools/arcade_export.py -- models
+blender -b -P tools/arcade_export.py -- chair.glb models 1024</code></pre>
+<p>The number at the end is the size of the pictures. 39 models of Dead Circuit are made this way, by the Python files in <code>tools/dead_circuit</code>.</p>
+<nav class="next" aria-label="Previous and next page"><a href="physics.html"><span>Previous</span>Physics and colliders</a><a href="performance.html"><span>Next</span>Speed</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#drop-a-file-onto-the-window">Drop a file onto the window</a></li><li><a href="#export-from-blender">Export from Blender</a></li><li><a href="#what-is-kept">What is kept</a></li><li><a href="#movements">Movements</a></li><li><a href="#without-a-window">Without a window</a></li></ul></nav></aside>
+<script src="files/manual.js"></script></body></html>

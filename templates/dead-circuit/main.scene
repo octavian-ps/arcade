@@ -1,0 +1,918 @@
+world	40	50	0	0.010	0.013	0.017	0.9	0.028	18	0.55
+thing	Director	empty	21	0	21	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	director;1|pause_menu;1|room_echo;1;strength=0.22;seconds=2.6
+thing	Player	capsule	21	0.9	25.5	0	0	0	0.6	1.76	0.6	1	1	1	plain	0	none	-	0	-	1	-	first_person;1;speed=2.7;run_speed=5;jump_power=0;eye_height=0.72;crouch_speed=1.35;stamina=5.5;loud_steps=true;bobbing=0.035;mouse_speed=0.11|physics_body;1;stay_upright=true;mass=1.5|capsule_collider;1;grip=0|steps;1
+thing	Camera	camera	21	1.62	25.5	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	camera_effects;1;corners=0.75;grain=0.06;fringe=0.25;colour=0.85;contrast=1.08
+thing	Torch	spot	21.2	1.35	25.4	0	0	0	0.15	11	0.78	1	0.93	0.8	plain	0	none	-	0	-	1	-	flashlight;1;minutes=2.9;dust=0.016;right=0.24;down=0.22
+thing	Torch in the hand	torch.mesh	21.2	1.35	25.584	0	0	0	0.074	0.074	0.294	1	1	1	plain	0.8	none	-	4	-	1	-	-
+thing	Lineman	empty	45	0	3	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lineman;1
+thing	Lineman body	lineman.mesh	45.0001	1.2762	2.6407	0	0	0	1.046	2.5536	2.4428	1	1	1	plain	1.4	none	-	6	-	1	-	-
+thing	Lineman light	light	45	1.75	2.15	0	0	0	0	0.7	1	1	0.72	0.5	plain	0	none	-	6	-	1	-	-
+thing	Weeper	empty	3	0	39	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	weeper;1
+thing	Weeper body	lineman.mesh	3.0001	1.0975	38.691	0	0	0	0.8996	2.1961	2.1008	0.72	0.86	1	plain	0	none	-	9	-	1	-	-
+thing	Weeper light	light	3	1.6	38.1	0	0	0	0	0.7	1	0.75	0.9	1	plain	0	none	-	9	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	0	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	0	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	0	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	0	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	0	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	0	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	0	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	0	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	0	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	0	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	0	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	0	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	21	-0.0998	0	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	0	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	0	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	24	3.095	0	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	0	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	27	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	0	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	0	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	0	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	0	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	0	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	0	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	45	3.205	0	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	3	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	3	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	3	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	3	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	3	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	3	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	3	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	15	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	3	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	3	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	3	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	3	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	3	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	3	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	3	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	6	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	6	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	6	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	6	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	6	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	6	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	6	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	6	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	6	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	6	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	6	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	6	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	6	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	6	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	9	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	3	3.095	9	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	9	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	9	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	9	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	27	3.205	9	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	9	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	9	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	9	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	45	3.205	9	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	12	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	12	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	12	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	3	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	12	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	12	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	12	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	9	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	12	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	12	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	15	-0.1	12	0	180	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	15	3.205	12	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	12	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	18	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	21	-0.1	12	0	180	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	12	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	12	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	27	-0.1	12	0	180	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	12	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	30	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	12	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	12	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	12	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	36	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	12	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	39	3.095	12	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	12	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	12	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	45	-0.1	12	0	180	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	12	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	15	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	15	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	15	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	15	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	15	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	15	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	15	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	15	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	18	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	18	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	18	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	18	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	18	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	18	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	12	3.095	18	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	18	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	18	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	18	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	27	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	18	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	18	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	18	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	18	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	18	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	42	3.095	18	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	18	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	45	3.205	18	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	21	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	21	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	21	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	21	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	15	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	21	-0.0998	21	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	21	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	21	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	21	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	21	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	21	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	21	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	21	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	21	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	21	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	21	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	24	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	3	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	24	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	24	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	9	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	24	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	21	-0.0998	24	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	21	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	24	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	24	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	24	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	24	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	24	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	24	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	36	3.205	24	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	24	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	39	3.205	24	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	24	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	24	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	27	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	15	-0.0998	27	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	27	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	27	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	21	-0.0998	27	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	21	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	27	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	27	-0.0998	27	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	27	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	27	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	45	3.205	27	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	0	-0.1	30	0	90	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	30	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	30	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	3	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	30	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	30	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	30	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	9	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	30	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	12	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	15	-0.1	30	0	90	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	15	3.205	30	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	18	-0.0998	30	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	18	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	21	-0.0998	30	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	24	-0.0998	30	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	30	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	27	-0.1	30	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	30	-0.0998	30	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	30	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	30	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	33	3.205	30	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_grate.mesh	36	-0.1	30	0	180	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	36	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	30	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	39	3.095	30	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	30	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	30	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	30	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	30	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	33	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	33	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	12	-0.0998	33	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	33	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	33	-0.0998	33	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	33	3.095	33	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	33	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	33	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	36	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	0	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	12	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	15	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	36	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	18	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	21	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	36	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	24	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	27	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	36	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	30	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	33	-0.1	36	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	33	3.095	36	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	36	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	45	3.205	36	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	0	-0.0998	39	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	0	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	3	-0.0998	39	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	3	3.095	39	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	6	-0.0998	39	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	6	3.205	39	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	39	0	180	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	9	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	12	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	39	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	15	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	18	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	39	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	21	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	24	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	39	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	27	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	30	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	39	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	33	-0.1	39	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	33	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	39	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	36	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	39	-0.0998	39	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	39	3.095	39	0	90	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	42	-0.0998	39	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	42	3.205	39	0	90	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	45	-0.0998	39	0	0	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	45	3.095	39	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	9	-0.0998	42	0	270	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	9	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	12	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	12	3.205	42	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	15	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	15	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	18	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	18	3.205	42	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	21	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	21	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	24	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	24	3.205	42	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	27	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	27	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	30	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_plain.mesh	30	3.205	42	0	0	0	3	0.39	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_wet.mesh	33	-0.1	42	0	0	0	3	0.2	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	33	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor_plain.mesh	36	-0.0998	42	0	90	0	3.006	0.2005	3.006	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ceiling	ceiling_pipes.mesh	36	3.095	42	0	0	0	3	0.61	3	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	0	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-1.4575	1.6	-0	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	3	1.6	-1.332	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	6	1.6	-1.4575	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	9	1.6	-1.332	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	12	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	13.332	1.6	0	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	15	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.5775	1.6	-0	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	18	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	18	1.6	1.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	21	1.6	-1.4575	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	21	1.6	1.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	24	1.5622	-1.276	0	0	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	24	1.6	1.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	27	1.5622	-1.276	0	0	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	28.4575	1.6	-0	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	30	1.6	-1.4575	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	28.724	1.5622	0	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	33	1.5622	-1.276	0	0	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	36	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	39	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	42	1.6	-1.4225	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	43.276	1.5622	0	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	45	1.6	-1.4575	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	43.668	1.6	0	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	46.2685	1.6	0	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	-1.332	1.6	3	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	13.5	1.5995	3	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	16.2685	1.6	3	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	25.724	1.5622	3	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	28.5	1.5995	3	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	43.4575	1.6	3	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	43.5775	1.6	3	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	3	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	-0	1.6	7.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	-1.332	1.6	6	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	6	1.6	7.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	9	1.6	7.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	12	1.6	7.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.4225	1.6	6	0	-90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	15	1.6	7.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.5775	1.6	6	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	16.276	1.5622	6	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	25.724	1.5622	6	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	28.2685	1.6	6	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	30	1.5622	7.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	28.724	1.5622	6	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	33	1.6	7.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	39	1.5622	7.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	42	1.6	7.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	43.5	1.5995	6	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	46.276	1.5622	6	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	3	1.5995	7.5	0	0	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	1.668	1.6	9	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	4.2685	1.6	9	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	7.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	16.724	1.5622	9	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	19.332	1.6	9	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	25.7315	1.6	9	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	28.2685	1.6	9	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	36	1.5995	7.5	0	0	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	34.5775	1.6	9	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	37.4575	1.6	9	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	43.5775	1.6	9	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	9	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	0	1.6	10.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	-1.2685	1.6	12	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	3	1.6	13.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	6	1.6	10.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	6	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	9	1.6	10.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	9	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	12	1.5622	10.724	0	0	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	12	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	15	1.6	10.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	13.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	21	1.6	10.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	21	1.6	13.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	24	1.6	10.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	24	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	30	1.6	10.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	30	1.6	13.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	33	1.6	10.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	33	1.6	13.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	36	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	39	1.6	10.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	39	1.5622	13.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	42	1.6	10.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	42	1.6	13.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	12	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	-1.4225	1.6	15	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	1.332	1.6	15	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.5775	1.6	15	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	16.276	1.5622	15	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	25.5425	1.6	15	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	28.4575	1.6	15	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	43.724	1.5622	15	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	15	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	-1.276	1.5622	18	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	1.276	1.5622	18	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	3	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	1.5775	1.6	18	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	6	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	9	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	10.5	1.5995	18	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	12	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	12	1.6	19.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	16.4575	1.6	18	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	25.7315	1.6	18	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	28.4575	1.6	18	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	33	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	31.668	1.6	18	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	36	1.6	16.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	39	1.6	16.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	40.5	1.5995	18	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	42	1.6	16.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	42	1.6	19.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	46.332	1.6	18	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	-1.276	1.5622	21	0	90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	1.5	1.5995	21	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	10.4575	1.6	21	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.5775	1.6	21	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	16.4575	1.6	21	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	19.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	16.5425	1.6	21	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Lift frame	lift_frame.mesh	21	1.6	19.58	0	0	0	3	3.2	0.34	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	24	1.6	19.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	25.4575	1.6	21	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	25.668	1.6	21	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	28.2685	1.6	21	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	31.5425	1.6	21	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	40.4575	1.6	21	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	43.5425	1.6	21	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	46.276	1.5622	21	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	-1.4225	1.6	24	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	1.2685	1.6	24	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	3	1.6	25.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	1.5775	1.6	24	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	6	1.6	25.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	9	1.6	25.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	10.4225	1.6	24	0	-90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	13.5775	1.6	24	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	16.4225	1.6	24	0	-90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	16.5425	1.6	24	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	25.4575	1.6	24	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	25.5775	1.6	24	0	90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	30	1.6	22.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	30	1.6	25.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	31.5	1.5995	24	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	33	1.6	25.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	36	1.6	25.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	39	1.6	25.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	40.4575	1.6	24	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	43.668	1.6	24	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	24	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-1.4575	1.6	27	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	1.4225	1.6	27	0	-90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	13.668	1.6	27	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	16.4225	1.6	27	0	-90	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	28.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	16.5425	1.6	27	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	24	1.6	28.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	25.4575	1.6	27	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	25.7315	1.6	27	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	28.276	1.5622	27	0	-90	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	43.5425	1.6	27	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	46.332	1.6	27	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-1.4575	1.6	30	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	3	1.6	28.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	3	1.6	31.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	6	1.6	28.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	6	1.6	31.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	9	1.6	28.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	9	1.6	31.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	12	1.5622	28.724	0	0	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	15	1.6	31.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	18	1.6	28.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	18	1.6	31.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	21	1.5995	28.5	0	0	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	21	1.6	31.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	24	1.6	28.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	24	1.6	31.332	0	180	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	27	1.6	31.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	30	1.6	28.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	30	1.5622	31.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	33	1.6	28.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	36	1.6	28.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	36	1.6	31.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	39	1.6	28.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	39	1.6	31.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	42	1.6	28.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	42	1.5622	31.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	46.2685	1.6	30	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	-1.332	1.6	33	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	1.2685	1.6	33	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	10.668	1.6	33	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	13.4575	1.6	33	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	31.7315	1.6	33	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	34.2685	1.6	33	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	43.668	1.6	33	0	90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	46.2685	1.6	33	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-1.4575	1.6	36	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	1.332	1.6	36	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	12	1.5995	34.5	0	0	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	10.7315	1.6	36	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	15	1.6	34.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	34.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	21	1.6	34.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	24	1.6	34.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	27	1.6	34.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	30	1.6	34.7315	0	0	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	33	1.5995	34.5	0	0	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	34.2685	1.6	36	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	43.5425	1.6	36	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	46.332	1.6	36	0	-90	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-0	1.6	40.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	-1.4575	1.6	39	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	3	1.6	37.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	3	1.6	40.4225	0	180	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_vent.mesh	6	1.6	37.5775	0	0	0	3.01	3.2	0.315	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	6	1.6	40.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	9	1.6	37.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	10.5	1.5995	39	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Door frame	door_frame.mesh	34.5	1.5995	39	0	-90	0	3	3.201	0.484	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	36	1.6	37.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	39	1.6	37.5425	0	0	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	39	1.6	40.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_cables.mesh	42	1.6	37.668	0	0	0	3.01	3.2	0.496	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	42	1.6	40.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	45	1.6	40.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	46.4575	1.6	39	0	-90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_broken.mesh	9	1.5622	43.276	0	180	0	3.01	3.2756	0.6079	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	7.7315	1.6	42	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	10.2685	1.6	42	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	12	1.6	43.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	10.5425	1.6	42	0	90	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	15	1.6	43.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	18	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	21	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	24	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	27	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	30	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	33	1.6	43.2685	0	180	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	34.2685	1.6	42	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_plain.mesh	36	1.6	43.4575	0	180	0	3.01	3.2	0.245	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	34.7315	1.6	42	0	90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Wall	wall_pipes.mesh	37.2685	1.6	42	0	-90	0	3.01	3.2	0.623	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Pillar	pillar.mesh	34.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	13.5	1.6	19.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	25.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	13.5	1.6	28.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	28.5	1.6	25.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	31.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	19.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	37.5	1.6	40.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	16.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	13.5	1.6	16.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	10.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	25.5	1.6	1.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	25.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	4.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	28.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	37.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	28.5	1.6	22.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	1.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	1.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	16.5	1.6	1.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	19.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	16.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	37.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	28.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	34.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	7.5	1.6	40.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	13.5	1.6	13.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	13.5	1.6	31.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	28.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	1.5	1.6	10.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	28.5	1.6	28.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	1.5	1.6	37.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	43.5	1.6	16.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Pillar	pillar.mesh	1.5	1.6	28.5	0	0	0	0.62	3.2	0.62	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Ground	empty	22.5	-0.5	21	0	0	0	60	1	60	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Solid	empty	22.5	1.6	-3	0	0	0	54.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	-3	1.6	21	0	0	0	3.24	3.2	45.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	48	1.6	21	0	0	0	3.24	3.2	45.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	21	1.6	4.5	0	0	0	9.24	3.2	6.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	0	1.6	9	0	0	0	3.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	10.5	1.6	9	0	0	0	12.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	22.5	1.6	9	0	0	0	6.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	31.5	1.6	9	0	0	0	6.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	40.5	1.6	9	0	0	0	6.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	7.5	1.6	15	0	0	0	12.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	21	1.6	15	0	0	0	9.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	36	1.6	15	0	0	0	15.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	18	1.6	18	0	0	0	3.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	24	1.6	18	0	0	0	3.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	30	1.6	19.5	0	0	0	3.24	3.2	6.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	12	1.6	24	0	0	0	3.24	3.2	9.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	42	1.6	24	0	0	0	3.24	3.2	9.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	6	1.6	27	0	0	0	9.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	34.5	1.6	27	0	0	0	12.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	6	1.6	34.5	0	0	0	9.24	3.2	6.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	22.5	1.6	33	0	0	0	18.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	39	1.6	34.5	0	0	0	9.24	3.2	6.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	3	1.6	42	0	0	0	9.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	42	1.6	42	0	0	0	9.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Solid	empty	22.5	1.6	45	0	0	0	36.24	3.2	3.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	13.5	1.6	0	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	28.5	1.6	0	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	43.5	1.6	0	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	13.5	1.6	1.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	13.5	1.6	4.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	28.5	1.6	1.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	28.5	1.6	4.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	43.5	1.6	3	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	13.5	1.6	6	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	28.5	1.6	6	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	43.5	1.6	4.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	43.5	1.6	7.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	1.82	1.6	7.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	4.18	1.6	7.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	34.82	1.6	7.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	37.18	1.6	7.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	1.5	1.6	18	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	10.5	1.6	16.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	10.5	1.6	19.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	40.5	1.6	16.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	40.5	1.6	19.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	1.5	1.6	19.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	1.5	1.6	22.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	16.5	1.6	21	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	25.5	1.6	21	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	1.5	1.6	24	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	16.5	1.6	24	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	25.5	1.6	24	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	31.5	1.6	22.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	31.5	1.6	25.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	16.5	1.6	27	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	25.5	1.6	27	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	18	1.6	28.5	0	0	0	3	3.2	0.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	19.82	1.6	28.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	22.18	1.6	28.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	24	1.6	28.5	0	0	0	3	3.2	0.24	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	10.82	1.6	34.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	13.18	1.6	34.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	31.82	1.6	34.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	34.18	1.6	34.5	0	0	0	0.66	3.2	0.4	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	10.5	1.6	37.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	10.5	1.6	40.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	34.5	1.6	37.82	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Door side	empty	34.5	1.6	40.18	0	0	0	0.4	3.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	10.5	1.6	42	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Thin wall	empty	34.5	1.6	42	0	0	0	0.24	3.2	3	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Lift side	empty	19	1.6	18.025	0	0	0	2	3.2	3.25	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Lift side	empty	23	1.6	18.025	0	0	0	2	3.2	3.25	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Lift back	empty	21	1.6	16.5	0	0	0	6	3.2	0.6	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;grip=0.1
+thing	Lift	empty	21	1.2	18.07	0	0	0	1.9	2.4	0.9	1	1	1	plain	0	none	-	0	-	1	-	lift;1|box_collider;1;trigger=true
+thing	Lift cabin	lift_cabin.mesh	21	1.25	18.4	0	0	0	2.2	2.7	2	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Lift lamp	light	21	2.2	18.52	0	0	0	0	1.1	1	1	0.93	0.78	plain	0	none	-	0	-	1	-	-
+thing	Lift door left	lift_door.mesh	20.62	1.2	19.49	0	0	0	0.76	2.4	0.064	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Lift door right	lift_door.mesh	21.38	1.2	19.49	0	0	0	0.76	2.4	0.064	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Lift barrier	empty	21	1.2	19.49	0	0	0	1.6	2.4	0.12	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Breaker	breaker.mesh	16.7463	1.5537	24	0	90	0	1.7	3.1074	0.3175	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Lever	lever.mesh	16.88	1.25	23.55	0	90	-50	0.1	0.93	0.067	1	1	1	plain	0	none	-	0	-	1	-	breaker;1
+thing	Fuse in the breaker	fuse.mesh	16.9	1.3	24.61	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.5	none	-	0	-	1	-	-
+thing	Fuse in the breaker	fuse.mesh	16.9	1.3	24.43	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.5	none	-	0	-	1	-	-
+thing	Fuse in the breaker	fuse.mesh	16.9	1.3	24.25	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.5	none	-	0	-	1	-	-
+thing	Fuse in the breaker	fuse.mesh	16.9	1.3	24.07	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.5	none	-	0	-	1	-	-
+thing	Fuse in the breaker	fuse.mesh	16.9	1.3	23.89	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.5	none	-	0	-	1	-	-
+thing	Fuse box	fuse_box.mesh	-1.1924	1.575	0.2054	0	90	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	-1.26	1.45	0	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	12.2054	1.575	7.1924	0	180	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	12	1.45	7.26	0	180	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	29.7946	1.575	-1.1924	0	0	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	30	1.45	-1.26	0	0	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	42.2054	1.575	7.1924	0	180	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	42	1.45	7.26	0	180	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	9.2054	1.575	25.1924	0	180	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	9	1.45	25.26	0	180	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	40.1924	1.575	20.7946	0	-90	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	40.26	1.45	21	0	-90	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	21.2054	1.575	43.1924	0	180	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	21	1.45	43.26	0	180	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	-1.1924	1.575	39.2054	0	90	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	-1.26	1.45	39	0	90	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	44.7946	1.575	-1.1924	0	0	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	45	1.45	-1.26	0	0	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Fuse box	fuse_box.mesh	45.2054	1.575	40.1924	0	180	0	0.9108	0.91	0.3351	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Fuse	fuse.mesh	45	1.45	40.26	0	180	0	0.084	0.38	0.084	1	1	1	plain	0.55	none	-	0	-	1	-	fuse;1
+thing	Lamp	light	21	2.72	24	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	21	2.985	24	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	743	-	1	-	-
+thing	Lamp	light	15	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	15	2.985	30	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	745	-	1	-	-
+thing	Lamp	light	27	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	27	2.985	30	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	747	-	1	-	-
+thing	Lamp	light	6	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	6	2.985	30	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	749	-	1	-	-
+thing	Lamp	light	36	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	36	2.985	30	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	751	-	1	-	-
+thing	Lamp	light	45	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	45	2.985	30	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	753	-	1	-	-
+thing	Lamp	light	0	2.72	30	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	0	2.985	30	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	755	-	1	-	-
+thing	Lamp	light	0	2.72	21	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	0	2.985	21	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	757	-	1	-	-
+thing	Lamp	light	0	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	0	2.985	12	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	759	-	1	-	-
+thing	Lamp	light	6	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	6	2.985	12	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	761	-	1	-	-
+thing	Lamp	light	15	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	15	2.985	12	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	763	-	1	-	-
+thing	Lamp	light	21	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	21	2.985	12	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	765	-	1	-	-
+thing	Lamp	light	27	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	27	2.985	12	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	767	-	1	-	-
+thing	Lamp	light	36	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	36	2.985	12	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	769	-	1	-	-
+thing	Lamp	light	45	2.72	12	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	45	2.985	12	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	771	-	1	-	-
+thing	Lamp	light	45	2.72	21	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	45	2.985	21	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	773	-	1	-	-
+thing	Lamp	light	15	2.72	21	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	15	2.985	21	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	775	-	1	-	-
+thing	Lamp	light	27	2.72	21	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	27	2.985	21	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	777	-	1	-	-
+thing	Lamp	light	15	2.72	3	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	15	2.985	3	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	779	-	1	-	-
+thing	Lamp	light	27	2.72	3	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	27	2.985	3	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	781	-	1	-	-
+thing	Lamp	light	21	2.72	0	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	21	2.985	0	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	783	-	1	-	-
+thing	Lamp	light	45	2.72	3	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	45	2.985	3	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	785	-	1	-	-
+thing	Lamp	light	3	2.72	3	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	3	2.985	3	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	787	-	1	-	-
+thing	Lamp	light	9	2.72	3	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	9	2.985	3	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	789	-	1	-	-
+thing	Lamp	light	33	2.72	3	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	33	2.985	3	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	791	-	1	-	-
+thing	Lamp	light	39	2.72	3	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	39	2.985	3	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	793	-	1	-	-
+thing	Lamp	light	6	2.72	21	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	6	2.985	21	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	795	-	1	-	-
+thing	Lamp	light	36	2.72	21	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	36	2.985	21	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	797	-	1	-	-
+thing	Lamp	light	15	2.72	39	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	15	2.985	39	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	799	-	1	-	-
+thing	Lamp	light	24	2.72	39	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	24	2.985	39	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	801	-	1	-	-
+thing	Lamp	light	30	2.72	39	0	0	0	0.3	1.9	1	0.8	0.92	1	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	30	2.985	39	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	803	-	1	-	-
+thing	Lamp	light	3	2.72	39	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=on
+thing	Lamp tubes	lamp.mesh	3	2.985	39	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	805	-	1	-	-
+thing	Lamp	light	42	2.72	39	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=flicker
+thing	Lamp tubes	lamp.mesh	42	2.985	39	0	0	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	807	-	1	-	-
+thing	Lamp	light	0	2.72	36	0	0	0	0.3	1.9	1	1	0.86	0.62	plain	0	none	-	0	-	1	-	lamp;1;state=dead
+thing	Lamp tubes	lamp.mesh	0	2.985	36	0	90	0	1.3	0.19	0.3121	1	1	1	plain	0.9	none	-	809	-	1	-	-
+thing	Alarm lamp	alarm_lamp.mesh	25.28	2.05	24	90	-90	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	13.72	2.05	27	90	90	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	28.28	2.05	15	90	-90	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	-1.28	2.05	15	90	90	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	46.28	2.05	24	90	-90	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	6	2.1	-1.28	90	0	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	39	2.1	-1.28	90	0	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	18	2.05	43.28	90	180	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	6	2.05	31.28	90	180	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Alarm lamp	alarm_lamp.mesh	21	2.05	31.28	90	180	0	0.2	0.2	0.2	1	1	1	plain	0	none	-	0	-	1	-	alarm;1
+thing	Transformer	transformer.mesh	3.01	1.2975	3.216	0	0	0	2.42	2.595	1.572	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,0.95
+thing	Transformer	transformer.mesh	9.19	1.2975	3.184	0	180	0	2.42	2.595	1.572	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,0.95
+thing	Cabinet	cabinet.mesh	3	1.1	-1	0	0	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Cabinet open	cabinet_open.mesh	6.0742	1.0837	-0.31	0	0	0	2.1236	2.2326	2.0492	1	1	1	plain	0	none	-	0	-	1	-	sparks;1|box_collider;1;size=0.55,1,0.35
+thing	Cabinet	cabinet.mesh	9	1.1	-1	0	0	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Cabinet	cabinet.mesh	-1	1.1	3	0	90	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Sign danger	sign_danger.mesh	9	1.7	7.36	0	180	0	0.6	0.42	0.02	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Shelf	shelf.mesh	33.4	1	3.4	0	90	0	1.86	2	0.56	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Shelf	shelf.mesh	36.2	1	3.2	0	90	0	1.86	2	0.56	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Shelf	shelf.mesh	39.6	1	3.4	0	90	0	1.86	2	0.56	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Crate	crate.mesh	30.0009	0.4285	6.2042	0	12	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Crate	crate.mesh	30.8978	0.4285	6.5037	0	-30	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Crate	crate.mesh	30.4028	1.2885	6.3033	0	40	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Barrel	barrel.mesh	42.2	0.4527	0	0	0	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Barrel	barrel.mesh	41.5	0.4527	-0.5	0	60	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Locker	locker.mesh	3	0.955	16.9504	0	0	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Locker	locker.mesh	6	0.955	16.9504	0	0	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Locker	locker.mesh	9	0.955	16.9504	0	0	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Locker	locker.mesh	3	0.955	25.0496	0	180	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Locker	locker.mesh	6	0.955	25.0496	0	180	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Chairs	chairs.mesh	6.2025	0.4303	21.535	0	30	0	1.6562	0.8626	1.1001	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.8,1,0.7
+thing	Body bag	body_bag.mesh	7.6239	0.134	22.6657	0	20	0	1.05	0.3027	2.2897	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Desk	desk.mesh	36	0.61	17.4694	0	0	0	1.5	1.22	1.5789	1	1	1	plain	0.55	none	-	0	-	1	-	box_collider;1;size=1,0.75,0.6
+thing	Screen light	light	36	1.2	18.2	0	0	0	0.035	0.7	1	0.3	1	0.55	plain	0	none	-	0	-	1	-	flicker;1;strength=0.25
+thing	Cabinet	cabinet.mesh	32	1.1	21	0	90	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Cabinet	cabinet.mesh	40	1.1	24	0	-90	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Shelf	shelf.mesh	36	1	25.06	0	180	0	1.86	2	0.56	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Pump	pump.mesh	15.3875	0.6476	37.6	0	90	0	1.9	1.2951	0.975	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Pump	pump.mesh	21.2875	0.6476	38.2	0	90	0	1.9	1.2951	0.975	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Pump	pump.mesh	27.4875	0.6476	37.4	0	90	0	1.9	1.2951	0.975	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Pump	pump.mesh	24.4	0.6476	41.4875	0	0	0	1.9	1.2951	0.975	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Water	box	22.5	0.045	39	0	0	0	23.8	0.05	8.8	0.05	0.075	0.07	water	0	none	-	0	-	1	-	-
+thing	Dripping	empty	18	2.5	40	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=drip.wav;loud=0.7;reach=14
+thing	Dripping	empty	28	2.5	38	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=drip.wav;loud=0.6;reach=14;pitch=0.87
+thing	Chairs	chairs.mesh	24.8671	0.4303	26.944	0	-40	0	1.6562	0.8626	1.1001	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.8,1,0.7
+thing	Cabinet	cabinet.mesh	25	1.1	21	0	-90	0	1.1	2.2	0.66	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Barrel	barrel.mesh	0.9	0.4527	11.2	0	0	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Crate	crate.mesh	45.8015	0.4285	28.604	0	20	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Cabinet open	cabinet_open.mesh	45.18	1.0837	13.6742	0	-90	0	2.1236	2.2326	2.0492	1	1	1	plain	0	none	-	0	-	1	-	sparks;1|box_collider;1;size=0.35,1,0.55
+thing	Barrel	barrel.mesh	-0.9	0.4527	39.6	0	0	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Crate	crate.mesh	16.001	0.4285	1.1042	0	14	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Locker	locker.mesh	27.8296	0.955	17	0	-90	0	1.195	1.91	0.6208	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Chairs	chairs.mesh	35.535	0.4303	30.1975	0	120	0	1.6562	0.8626	1.1001	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.7,1,0.6
+thing	Body bag	body_bag.mesh	45.2097	0.134	21.0692	0	8	0	1.05	0.3027	2.2897	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Crate	crate.mesh	5.4023	0.4285	11.0036	0	33	0	0.88	0.857	0.8835	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=1,1,1
+thing	Barrel	barrel.mesh	44	0.4527	0.9	0	0	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Barrel	barrel.mesh	14.1	0.4527	22.9	0	30	0	0.608	0.8895	0.608	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.9,1,0.9
+thing	Hanging cables	cables.mesh	9.3241	2.439	12.5	0	0	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	33.3241	2.439	30.5	0	0	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	27.3	2.439	6.4759	0	90	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	45.3	2.439	18.4759	0	90	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	0.3	2.439	24.4759	0	90	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	39.3241	2.439	3.5	0	0	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	21.3241	2.439	36.5	0	0	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Hanging cables	cables.mesh	15.3	2.439	18.4759	0	90	0	2.6753	1.5058	0.32	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Sign danger	sign_danger.mesh	18	1.75	13.358	0	180	0	0.6	0.42	0.02	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Sign danger	sign_danger.mesh	42	1.75	31.358	0	180	0	0.6	0.42	0.02	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Sign danger	sign_danger.mesh	-1.358	1.75	27	0	90	0	0.6	0.42	0.02	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Sign danger	sign_danger.mesh	28.358	1.75	18	0	-90	0	0.6	0.42	0.02	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Battery	battery.mesh	36.5006	0.86	17.5517	0	20	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	33.4018	0.895	3.0003	0	80	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	4.2003	0.095	25.0018	0	10	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	7.6012	0.095	6.9014	0	40	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	46.0003	0.095	39.8018	0	10	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	0.6017	0.095	28.9006	0	70	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	26.0005	0.095	0.9017	0	15	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	17	0.155	41.9018	0	0	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Battery	battery.mesh	43.9014	0.095	13.2012	0	50	0	0.18	0.19	0.1235	1	1	1	plain	0.8	none	-	0	-	1	-	item;1;item_name=Battery;count=0.55;words=E  Take the battery;sound_name=fuse.wav;tell=Torch;send_signal=charge;reach=1.9
+thing	Note	note.mesh	16.64	1.5	22.85	90	90	0	0.24	0.028	0.33	1	1	1	plain	0	none	-	0	-	1	-	note;1;title=Night shift, line 4;words=The lift is dead again. Five fuses are gone from the main breaker.%2They must be in the yellow boxes on the walls.%2Put them back and pull the lever, then the lift comes.%2%2If you hear breathing behind you: do not run.%2He hears running.;reach=1.9
+thing	Note	note.mesh	37.15	1.5	16.64	90	0	0	0.24	0.028	0.33	1	1	1	plain	0	none	-	0	-	1	-	note;1;title=Report 0317;words=Lineman R. Halvorsen was tied to pole 4 when the line went live.%2He hung there for nineteen minutes.%2We could not switch it off. Nobody found the fuses.%2%2They were in his pockets.;reach=1.9
+thing	Note	note.mesh	10.36	1.5	21	90	-90	0	0.24	0.028	0.33	1	1	1	plain	0	none	-	0	-	1	-	note;1;title=Page torn from a diary;words=He cannot stand light. Keep the torch on his face and he burns.%2But the battery empties faster while he does.%2%2Duck with Ctrl. On quiet feet he walks right past you.%2I have two minutes of light left.;reach=1.9
+thing	Note	note.mesh	25.64	1.5	15	90	90	0	0.24	0.028	0.33	1	1	1	plain	0	none	-	0	-	1	-	note;1;title=Letter, never sent;words=Anna Halvorsen came for her husband. We let her in.%2She has been down here since that night.%2%2She stands in the corners and cries. Leave her alone.%2Do not shine a light on her and do not run past her.%2If she stops crying: light off, and get out of her way.;reach=1.9
+thing	Note	note.mesh	36.6	1.5	-1.36	90	0	0	0.24	0.028	0.33	1	1	1	plain	0	none	-	0	-	1	-	note;1;title=Delivery slip;words=1 x hard hat, yellow. Returned. Burnt on one side.%21 x safety vest, orange. Returned. Do not open the bag.%2%2The bag was empty this morning.;reach=1.9
+thing	Arrow	arrow.mesh	18	0.004	30.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	15.7	0.004	27	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	27.7	0.004	27	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	30	0.004	29.3	0	90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	6	0.004	30.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	32.3	0.004	33	0	0	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	15.7	0.004	15	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	27.7	0.004	15	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	42	0.004	29.3	0	90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	12	0.004	12.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	3	0.004	39.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	0.7	0.004	24	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	-0.7	0.004	36	0	0	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	24	0.004	12.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	39	0.004	38.3	0	90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	44.3	0.004	33	0	0	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	27.7	0.004	3	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	36	0.004	11.3	0	90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	42	0.004	17.3	0	90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	45.7	0.004	21	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	0	0.004	12.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	24	0.004	0.7	0	-90	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	45.7	0.004	9	0	180	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Arrow	arrow.mesh	14.3	0.004	3	0	0	0	0.6041	0.006	0.8146	1	1	1	plain	0	none	-	0	-	1	-	-
