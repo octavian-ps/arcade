@@ -1,0 +1,62 @@
+arcade-tiles 1
+stand 1
+size 40 20
+cell 1
+speed 6
+sheet 32 0 ready_tiles.png
+tile auto 0 1 1 Grass
+tile auto 4 1 1 Stone
+tile auto 8 1 1 Sand
+tile auto 12 1 1 Snow
+tile auto 64 1 1 Lake
+tile auto 68 0 1 Path
+tile auto 72 1 1 Castle Wall
+tile auto 76 1 1 Brick Wall
+tile pic 128 1 1 Crate
+tile pic 129 1 1 Planks
+tile pic 130 1 1 Metal
+tile pic 131 1 1 Star Block
+tile pic 132 1 1 Glass
+tile pic 133 0 1 Door
+tile pic 134 0 1 Window
+tile pic 135 0 1 Ladder
+tile pic 136 0 1 Spikes
+tile pic 137 0 1 Fence
+tile pic 138 0 1 Sign
+tile pic 139 0 1 Rock
+tile pic 140 0 1 Bush
+tile pic 141 0 1 Mushroom
+tile pic 142 0 1 Cloud Left
+tile pic 143 0 1 Cloud Right
+tile pic 144 0 4 Coin
+tile pic 148 0 4 Gem
+tile pic 152 0 4 Torch
+tile pic 156 0 4 Water
+tile pic 160 0 4 Lava
+tile pic 164 0 1 Tall Grass
+tile pic 165 0 1 Red Flower
+tile pic 166 0 1 Blue Flower
+tile pic 167 0 1 White Flower
+tile pic 176 0 1 Meadow
+tile pic 177 0 1 Meadow Dark
+tile pic 178 0 1 Meadow Yellow
+tile pic 179 0 1 Meadow Pink
+tile pic 180 0 1 Earth
+tile pic 181 0 1 Beach
+tile pic 182 0 1 Snow Floor
+tile pic 183 0 1 Gravel
+tile pic 184 0 1 Wood Floor
+tile pic 185 0 1 Dark Wood
+tile pic 186 0 1 Carpet
+tile pic 187 0 1 Chess Floor
+tile pic 188 0 1 Warm Floor
+row 0 13*1 4*0 23*1
+row 1 13*1 4*0 23*1
+row 2 13*1 4*0 23*1
+row 3 13*1 4*0 23*1
+row 4 20*0 4*25 2*0 2*2 8*0 1*9 3*0
+row 5 26*0 2*2 8*0 1*9 3*0
+row 6 36*0 1*9 3*0
+row 7 36*0 1*9 3*0
+row 8 36*0 1*9 3*0
+row 9 36*0 1*9 3*0

@@ -1,0 +1,7 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	postbot;1
+thing	Camera	camera	0	1.6	6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	gun;1;bullet_holes=true;every=0.02
+thing	Ground	box	0	-0.5	0	0	0	0	30	1	30	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	0	1.5	0	0	0	0	16	3	0.2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Look	empty	0	1.5	6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	post_volume;1;everywhere=false;width=2;height=4;depth=2;blend_distance=2;use_color=true;saturation=0;use_focus=true;focus_on=Wall
+thing	Sign	empty	-1.5	1.6	0.1	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	decal;1;points=forward;pattern=stripes

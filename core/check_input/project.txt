@@ -1,0 +1,1 @@
+actions	jump=space pad_a;fire=mouse1 pad_rt

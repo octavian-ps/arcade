@@ -18,6 +18,7 @@ var HELP = [
   ["ray(x, y, z, dx, dy, dz, 50, me)", "first thing in a direction: thing, far, x, y, z"],
   ["look_ray(me, 50)", "what is in front of it"],
   ["burst(x, y, z, 20, 5, 1, 0.6, 0.2)", "sparks: count, speed, r, g, b"],
+  ["stamp_decal(\"bullet\", x, y, z, nx, ny, nz, 0.2, 30)", "a mark on a surface: what, place, direction, size, seconds"],
   ["play_effect(\"explosion\", x, y, z)", "an effect of the Particles panel"],
   ["stop_effect(effect)", "ends what play_effect gave back"],
   ["show_screen(\"menu\")", "a screen of the UI panel"],
@@ -25,7 +26,15 @@ var HELP = [
   ["ui_set(\"name\", \"Kim\")", "{name} on a screen shows it, ui_get reads"],
   ["if ui_pressed(\"Play\") then", "this button was just clicked"],
   ["ground_height(x, z)", "how high the terrain is there"],
+  ["tile_at(\"Tilemap\", 3, 5)", "name of the tile in column 3, row 5, or \"\""],
+  ["set_tile(\"Tilemap\", 3, 5, \"Crate\")", "changes a tile, \"\" takes it away"],
+  ["tile_of_place(\"Tilemap\", x, y, z)", "[column, row] of a place, or null"],
   ["shake = 0.5", "shake the camera"],
+  ["camera_shake(me.x, me.y, me.z, 1, 0.5)", "weaker from far away: strength, secs"],
+  ["use_camera(\"Name\")", "show a Virtual Camera, \"\" lets it go"],
+  ["live_camera()", "name of the Virtual Camera that is seen"],
+  ["set_material(me, \"speed\", 2)", "a property of its Shader Graph material"],
+  ["material_value(me, \"speed\")", "what that property is now"],
   ["time_scale = 0.5", "slow motion"],
   ["save_number(\"best\", 12)", "keep a number for next time"],
   ["load_number(\"best\", 0)", "read it again, or 0"],
@@ -33,6 +42,10 @@ var HELP = [
   ["save_text(\"name\", \"Kim\")", "keep words, load_text reads them"],
   ["find_path(me.x, me.z, x, z)", "the way around walls: list of [x, z]"],
   ["far_place(x, z, 12)", "a free spot at least that far away"],
+  ["nav_go(me, x, y, z)", "a NavMesh Agent walks there, over stairs too"],
+  ["nav_follow(me, other)", "it follows an object, nav_stop(me) ends it"],
+  ["if nav_arrived(me) then", "the agent is where it should go"],
+  ["find_way(ax, ay, az, bx, by, bz)", "the way on the NavMesh: list of [x, z, y]"],
   ["can_see(me, 0.5, other, 0)", "nothing in between? With heights"],
   ["make_noise(x, y, z, 10)", "Stalkers this near will hear it"],
   ["if looking_at(me, 3) then", "the camera points at it, reach 3"],
@@ -57,6 +70,11 @@ var HELP = [
   ["sound_at(\"ding.wav\", x, y, z, 1, 20)", "3D sound: loud, reach"],
   ["loop_at(\"hum.wav\", x, y, z, 1, 12)", "the same, again and again"],
   ["echo(0.5, 2)", "echo of the room: strength, secs"],
+  ["mixer_volume(\"Music\", 0.5, 1)", "a group of the Mixer: loud, secs"],
+  ["mixer_snapshot(\"Underwater\", 1)", "blend the Mixer, \"Normal\" goes back"],
+  ["sound_in(\"Voices\", \"hello.wav\")", "a sound in a group of the Mixer"],
+  ["ragdoll(me)", "goes limp and falls, stand_up(me) ends it"],
+  ["ragdoll_push(me, 0, 3, -8)", "the same with a push: x, y, z"],
   ["show_bar(3, 93, 24, 2, 0.5)", "a bar: x, y, width, height, part"],
   ["me.x = me.x + 1 * dt", "position: x, y, z"],
   ["me.ry = me.ry + 90 * dt", "rotation: rx, ry, rz"],
@@ -67,6 +85,10 @@ var HELP = [
   ["if key(\"w\") then", "key is held"],
   ["if key_hit(\"space\") then", "key was just pressed"],
   ["if mouse_hit() then", "left mouse button"],
+  ["axis(\"move_x\")", "keys or stick, -1 to 1. Also move_y, look_x, look_y"],
+  ["rumble(0.5, 0.2)", "shake the gamepad: strength, secs"],
+  ["rebind(\"jump\", \"j\")", "another key, kept for next time"],
+  ["binding_of(\"jump\")", "words for its key: Space"],
   ["look_x", "mouse movement, also look_y"],
   ["grab_mouse(true)", "capture the mouse"],
   ["move(me, 0, 0, -3 * dt)", "move, stops at walls"],
@@ -101,7 +123,7 @@ var HELP = [
   ["quit_game()", "end the game"],
   ["print(\"Hello\")", "write to the Console"]
 ]
-var API = ["key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "to_string", "to_int", "len_of", "append_list", "range", "share", "shared", "nearest", "walk_towards", "hunt_towards", "face_object", "angle_to", "spawn_ahead", "push_away", "sees", "usable", "random_whole", "random_of", "shuffled", "sorted", "sum_of", "smaller", "larger", "remainder", "mixed", "wave", "rounded", "entry_in", "put_entry", "take_out", "place_of", "words_of", "list_words", "me", "self", "other", "dt"]
+var API = ["set_material", "material_value", "key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "stamp_decal", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "nav_go", "nav_follow", "nav_stop", "nav_arrived", "find_way", "nav_high", "nav_random", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "mixer_volume", "mixer_mute", "mixer_snapshot", "sound_in", "voice_group", "ragdoll", "ragdoll_push", "is_limp", "stand_up", "leave_body", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "tile_at", "set_tile", "tile_of_place", "to_string", "to_int", "len_of", "append_list", "range", "share", "shared", "nearest", "walk_towards", "hunt_towards", "face_object", "angle_to", "spawn_ahead", "push_away", "sees", "usable", "random_whole", "random_of", "shuffled", "sorted", "sum_of", "smaller", "larger", "remainder", "mixed", "wave", "rounded", "entry_in", "put_entry", "take_out", "place_of", "words_of", "list_words", "axis", "gamepad", "rumble", "rebind", "binding_of", "forget_keys", "use_camera", "live_camera", "camera_shake", "me", "self", "other", "dt"]
 
 var code_file = ""             # path of the open script
 var lines = [""]

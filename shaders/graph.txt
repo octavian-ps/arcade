@@ -1,0 +1,82 @@
+# The blocks of the Shader panel. One line each:  id | Title | inputs | outputs | GLSL that is worked out first, or nothing | help
+# inputs: kind:Label=usual, divided by ;   outputs: kind:Label=GLSL, divided by ;   $1 an input, @ the name of what was worked out first
+# kinds: number, color, vector, any (a number or a vector, whatever is connected), place (a vector that can also say uv, object, world or side)
+== Material | 2F6FB5 | What the surface looks like in the end.
+output | Material | color:Color=0.8, 0.8, 0.8; color:Glow=0, 0, 0; number:Glow Power=1; number:Roughness=0.6; number:Metal=0; number:Bump=0; number:Bump Power=1; vector:Normal=; number:Opacity=1; vector:Move=0, 0, 0; bare cut out,see-through:Where Thin=cut out; bare lit,not lit:Light=lit | | | The surface. Color, Glow and so on take what the blocks have worked out. Move shifts the corners of the mesh, in metres.
+== Values | 9C4F7C | Numbers and colours. Properties can be changed for every object.
+prop_number | Number Property | text:Name=speed; number:Value=1; text:From=0; text:To=5 | number:Value=$2 | | A number with a name. It appears in the Inspector of every object with this material, and scripts change it with set_material.
+prop_color | Color Property | text:Name=tint; color:Value=1, 0.5, 0.2 | color:Value=$2 | | A colour with a name. It appears in the Inspector of every object with this material, and scripts change it with set_material.
+number | Number | number:Value=1 | number:Value=$1 | | A number.
+color | Color | color:Value=1, 0.5, 0.2 | color:Value=$1 | | A colour. Click on it to choose another one.
+vector | X Y Z | number:X=0; number:Y=1; number:Z=0 | vector:Vector=vec3($1, $2, $3) | | Three numbers together.
+own_color | Object Color | | color:Color=gBase; number:Emission=gEmit | | The colour set in the Inspector, together with the picture of a model that has one. And its Emission.
+random | Random per Object | number:From=0; number:To=1 | number:Number=mix($1, $2, #random) | | Another number for every object, always the same one for the same object.
+== Place and View | 3F7FA6 | Where the point is, and how one looks at it.
+world | World Position | | vector:Position=gWorld; number:X=gWorld.x; number:Y=gWorld.y; number:Z=gWorld.z | | The place in the scene, in metres. A pattern built on it runs on from one object to the next.
+local | Object Position | | vector:Position=gLocal; number:X=gLocal.x; number:Y=gLocal.y; number:Z=gLocal.z | | The place on the object, in metres from its middle. A pattern built on it moves along with the object.
+uv | UV | | vector:UV=gUv; number:U=gUv.x; number:V=gUv.y | | The place on the picture, 0 to 1. A shape without a picture gets one square on every side.
+normal | Normal | | vector:Normal=gN; number:Up=gN.y | | The way the surface faces. Up is 1 on top, 0 on walls and -1 underneath.
+facing | Faces a Direction | vector:Direction=0, 1, 0 | number:Amount=max(dot(gN, gNormalize($1)), 0.0) | | 1 where the surface faces this way, 0 where it is turned away. For snow, dust and moss.
+view | View Direction | | vector:Direction=gV | | From the surface to the camera.
+fresnel | Rim | number:Sharpness=3 | number:Amount=pow(clamp(1.0 - abs(dot(gN, gV)), 0.0, 1.0), max($1, 0.01)) | | 1 at the outline, 0 where one looks straight at it. Also called Fresnel.
+distance | Distance to Camera | number:From=0; number:To=20 | number:Metres=length(uEye - gWorld); number:Part=clamp((length(uEye - gWorld) - $1) / max($2 - $1, 0.0001), 0.0, 1.0) | | How far away the camera is. Part goes from 0 to 1 between the two distances.
+object_at | Object | | vector:Position=gAt; vector:Size=gSize | | Where the middle of the object is, and how large it is.
+sunlight | Sunlight | | number:Amount=max(dot(gN, uSunDir), 0.0) * step(0.0001, uSun); number:With Shadow=gInSun() | | How much the sun shines on this place. For looks that work out their own light, such as a cartoon.
+== Time | 8A6A2F | What moves by itself.
+time | Time | number:Speed=1 | number:Seconds=uTime * $1; number:Up and Down=(0.5 + 0.5 * sin(uTime * $1)); number:Once per Second=fract(uTime * $1) | | Runs all the time. Up and Down swings between 0 and 1, Once per Second starts again from 0.
+pan | Move the Pattern | place:Place=uv; vector:Direction=0, 1, 0; number:Speed=1 | vector:Place=$1 - $2 * ($3 * uTime) | | Lets a pattern or picture flow in one direction. Speed is in metres or pictures per second.
+flicker | Flicker | number:Speed=8; number:From=0.6; number:To=1 | number:Amount=mix($2, $3, gNoise(vec3(uTime * $1, 3.7, 9.1))) | | Restless like a flame or a broken lamp.
+waves | Waves | place:Place=world; number:Wave Length=2; number:Height=0.15; number:Speed=1.5 | number:Height=@; vector:Move=vec3(0.0, @, 0.0) | float @ = gWaves($1 * 6.2832 / max($2, 0.001), uTime * $4) * $3; | Water that goes up and down. Put Move into Move of the material. The mesh needs enough triangles, such as Fine Plane.
+wind | Wind | number:Strength=0.1; number:Speed=1 | vector:Move=gWind(gWorld, max(gLocal.y + gSize.y * 0.5, 0.0), $1, uTime * $2) | | Bends the object in the wind, the top more than the bottom. Put it into Move of the material.
+== Pictures | 2F8F83 | Textures of the project.
+picture | Picture | picture:Picture=; place:Place=uv; number:Tiling=1 | color:Color=@; number:Brightness=dot(@, vec3(0.3, 0.59, 0.11)) | vec3 @ = gTex($1, $2.xy * $3).rgb; | A picture of the project. Tiling 2 repeats it twice.
+prop_picture | Picture Property | text:Name=picture; picture:Picture=; place:Place=uv; number:Tiling=1 | color:Color=@; number:Brightness=dot(@, vec3(0.3, 0.59, 0.11)) | vec3 @ = gTex($2, $3.xy * $4).rgb; | A picture every object can choose for itself in the Inspector.
+all_sides | Picture from All Sides | picture:Picture=; place:Place=world; number:Metres=2 | color:Color=@; number:Brightness=dot(@, vec3(0.3, 0.59, 0.11)) | vec3 @ = gAllSides($1, $2 / max($3, 0.001), gN); | Lays the picture over the object from three sides, so it fits any form. Metres is the size of one picture.
+normal_map | Normal Map | picture:Picture=; place:Place=uv; number:Tiling=1; number:Strength=1 | vector:Normal=gBent($1, $2.xy * $3, $4) | | A bluish picture that holds small bumps. Put it into Normal of the material.
+== Patterns | 6E8B3D | Made without pictures, as fine as one looks at them.
+noise | Noise | place:Place=object; number:Size=1 | number:Amount=gNoise($1 / max($2, 0.0001)) | | Soft spots by chance, 0 to 1. Size is in metres.
+clouds | Clouds | place:Place=object; number:Size=1; number:Detail=4 | number:Amount=gClouds($1 / max($2, 0.0001), $3) | | Noise with finer and finer detail, for smoke, dirt and stone. Detail is 1 to 6.
+cells | Cells | place:Place=object; number:Size=0.5; number:Disorder=1 | number:Distance=@.x; number:Edge=@.y; number:Random=@.z | vec3 @ = gCells($1 / max($2, 0.0001), $3); | Cells like scales, cracks or soap (Voronoi). Edge is 0 at the border, Random differs from cell to cell.
+checker | Checker | place:Place=object; number:Size=0.5; any:A=0; any:B=1 | any:Result=mix($3, $4, gChecker($1 / max($2, 0.0001))) | | Two values in turn, like a chess board.
+stripes | Stripes | number:Value=0; number:Per Metre=4; number:Width=0.5; number:Softness=0 | number:Amount=gStripes($1 * $2, $3, $4) | | Stripes along any number, for example Y of the Object Position.
+grid | Grid Lines | place:Place=object; number:Size=0.5; number:Width=0.05 | number:Amount=gLines($1 / max($2, 0.0001), $3) | | Thin lines that cross each other.
+dots | Dots | place:Place=object; number:Size=0.3; number:Diameter=0.5 | number:Amount=gDots($1 / max($2, 0.0001), $3) | | Round dots in rows.
+bricks | Bricks | place:Place=object; number:Width=0.44; number:Height=0.15; number:Joint=0.008; number:Shift=0.5 | number:Joint=@.x; number:Random=@.y | vec3 @ = gBricks($1, $2, $3, $4, $5); | A wall. Joint is 1 between the stones, Random differs from stone to stone. Shift 0 makes tiles.
+rings | Rings | place:Place=object | number:Distance=gRing($1) | | How far away from the middle. Put it into Stripes for rings, or into Gradient for a glow.
+gradient | Gradient | number:At=0.5; color:From=0.1, 0.1, 0.2; color:Middle=0.8, 0.3, 0.2; color:To=1, 0.9, 0.6 | color:Color=gGradient($1, $2, $3, $4) | | Turns a number from 0 to 1 into a colour.
+== Change the Place | 6B6B75 | Turns, stretches and bends patterns and pictures.
+tiling | Tiling and Offset | place:Place=uv; vector:Tiling=2, 2, 2; vector:Offset=0, 0, 0 | vector:Place=$1 * $2 + $3 | | Repeats and shifts a pattern.
+turn | Turn | place:Place=uv; vector:Middle=0.5, 0.5, 0; number:Degrees=45 | vector:Place=gTurn($1, $2, radians($3)) | | Turns a picture or a flat pattern around a point.
+twirl | Twirl | place:Place=uv; vector:Middle=0.5, 0.5, 0; number:Strength=1 | vector:Place=gTwirl($1, $2, $3) | | Winds a picture up like a whirl.
+bend | Bend | place:Place=object; number:Amount=0.5; number:Strength=0.3 | vector:Place=$1 + ($2 - 0.5) * $3 | | Shifts the place by a number. With Noise in Amount, straight lines become crooked.
+pixels | Large Pixels | place:Place=uv; number:Pixels=16 | vector:Place=(floor($1 * $2) + 0.5) / max($2, 0.0001) | | Everything built on it looks as if it had only few pixels.
+== Calculate | 7A5AA8 | Numbers, vectors and colours alike.
+add | Add | any:A=0; any:B=1 | any:Result=$1 + $2 | | A + B
+subtract | Subtract | any:A=1; any:B=0 | any:Result=$1 - $2 | | A - B
+multiply | Multiply | any:A=1; any:B=1 | any:Result=$1 * $2 | | A * B. Two colours make a darker one.
+divide | Divide | any:A=1; any:B=2 | any:Result=$1 / ($2 + step(abs($2), %(0.0)) * 0.00001) | | A / B
+power | Power | any:A=0.5; any:B=2 | any:Result=pow(max($1, %(0.0)), $2) | | A to the power of B. Makes soft edges steep.
+min | Smaller | any:A=0; any:B=1 | any:Result=min($1, $2) | | The smaller of both.
+max | Larger | any:A=0; any:B=1 | any:Result=max($1, $2) | | The larger of both.
+clamp | Clamp | any:Value=0.5; number:Lowest=0; number:Highest=1 | any:Result=clamp($1, $2, max($3, $2)) | | Never below Lowest, never above Highest.
+mix | Mix | any:A=0, 0, 0; any:B=1, 1, 1; number:Amount=0.5 | any:Result=mix($1, $2, $3) | | 0 gives A, 1 gives B, 0.5 half of each.
+soft_step | Soft Step | number:Value=0.5; number:From=0.4; number:To=0.6 | number:Result=clamp(($1 - $2) / (abs($3 - $2) < 0.00001 ? 0.00001 : $3 - $2), 0.0, 1.0) * clamp(($1 - $2) / (abs($3 - $2) < 0.00001 ? 0.00001 : $3 - $2), 0.0, 1.0) * (3.0 - 2.0 * clamp(($1 - $2) / (abs($3 - $2) < 0.00001 ? 0.00001 : $3 - $2), 0.0, 1.0)) | | 0 below From, 1 above To, softly in between.
+step | Hard Step | number:Value=0.5; number:Border=0.5 | number:Result=step($2, $1) | | 0 below the border, 1 above it.
+compare | If Larger | number:A=0; number:B=0.5; any:Then=1; any:Else=0 | any:Result=($1 > $2 ? $3 : $4) | | Then where A is larger than B, Else everywhere else.
+abs | Without Sign | any:Value=0 | any:Result=abs($1) | | -3 becomes 3.
+sine | Sine | any:Value=0 | any:Result=sin($1) | | A wave between -1 and 1.
+fract | After the Point | any:Value=0 | any:Result=fract($1) | | 2.7 becomes 0.7. Starts again and again.
+floor | Round Down | any:Value=0 | any:Result=floor($1) | | 2.7 becomes 2.
+steps | Steps | any:Value=0.5; number:Steps=4 | any:Result=floor($1 * $2) / max($2 - 1.0, 1.0) | | Few levels instead of a soft change, for cartoon looks.
+remap | Remap | number:Value=0.5; number:From=0; number:To=1; number:New From=0; number:New To=2 | number:Result=$4 + ($1 - $2) / (abs($3 - $2) < 0.00001 ? 0.00001 : $3 - $2) * ($5 - $4) | | Moves a number from one range into another.
+invert | One Minus | any:Value=0 | any:Result=1.0 - $1 | | 0 becomes 1, 1 becomes 0. Turns a pattern around.
+split | Split | vector:Vector=0, 0, 0 | number:X or Red=$1.x; number:Y or Green=$1.y; number:Z or Blue=$1.z | | The three parts of a vector or colour.
+combine | Combine | number:X or Red=0; number:Y or Green=0; number:Z or Blue=0 | vector:Vector=vec3($1, $2, $3) | | Three numbers become a vector or a colour.
+dot | Dot Product | vector:A=0, 1, 0; vector:B=0, 1, 0 | number:Result=dot($1, $2) | | 1 when both point the same way, 0 across, -1 against each other.
+length | Length | vector:A=0, 0, 0; vector:B=0, 0, 0 | number:Metres=length($1 - $2) | | How far A and B are apart.
+normalize | Length 1 | vector:Vector=0, 1, 0 | vector:Direction=gNormalize($1) | | Keeps the direction and makes the length 1.
+formula | Own Formula | text:Formula=a * b + 0.1; any:a=1; any:b=1; number:c=1 | any:Result=@ | formula | Write it yourself in GLSL. a, b and c are the inputs, for example  sin(a * 6.0) * b
+== Colors | B0632A | Changes what is there already.
+bright | Brightness and Contrast | color:Color=0.5, 0.5, 0.5; number:Brightness=1; number:Contrast=1 | color:Color=max(($1 - 0.5) * $3 + 0.5, 0.0) * $2 | | 1 changes nothing.
+saturate | Saturation | color:Color=0.5, 0.5, 0.5; number:Amount=1 | color:Color=gSaturate($1, $2) | | 0 is grey, 1 changes nothing, 2 is glaring.
+hue | Turn the Hue | color:Color=1, 0.3, 0.2; number:Turn=0.5 | color:Color=gHue($1, $2) | | 0.33 makes green out of red, 1 comes back to the start.

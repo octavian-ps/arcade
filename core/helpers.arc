@@ -259,14 +259,18 @@ fn hunt_towards(t, goal, speed, near, dt) then      # around walls, true when it
     return walk_towards(t, goal, speed, near, dt)
   end
   if game_time - h[3] > 0.6 or game_time < h[3] then
-    h[1] = find_path(t.x, t.z, goal.x, goal.z)
+    h[1] = way_to(t, goal.x, goal.y, goal.z)
     h[2] = 0
     h[3] = game_time
   end
   if h[2] < len_of(h[1]) then
     var p = h[1][h[2]]
-    turn_to(t, p[0], p[1])
-    walk(t, speed * dt, 0)
+    if len_of(p) > 2 then
+      nav_step(t, p, speed * pace_of(t), 720, nav_foot(t), dt)
+    else
+      turn_to(t, p[0], p[1])
+      walk(t, speed * dt, 0)
+    end
     if abs(t.x - p[0]) + abs(t.z - p[1]) < 0.5 then
       h[2] = h[2] + 1
     end
@@ -317,4 +321,153 @@ fn usable(t, reach) then
     use_next = t.id
   end
   return use_now == t.id
+end
+# ---- walking on the NavMesh, see nav.arc ----
+var nav_tried = ""
+fn nav_here() then                 # a scene that was not baked gets its NavMesh now
+  if nav == null and nav_tried != scene_name + to_string(scene_count) then
+    nav_tried = scene_name + to_string(scene_count)
+    var list = with_all(loose, plant_hulls)
+    if nav_start(list, "live") then
+      while not nav_work(10) then
+      end
+    end
+    if nav_note != "" then
+      print(nav_note)
+    end
+  end
+  return nav != null
+end
+var nav_spent = 0.0                # seconds the agents have searched in this picture, so that a crowd does not make the game jerk
+var nav_spent_at = -1.0
+fn nav_search_for(t, foot, g) then      # the way to [x, y, z], or null: ask again in the next picture
+  if nav_spent_at != game_time then
+    nav_spent_at = game_time
+    nav_spent = 0.0
+  end
+  if nav_spent > 0.003 then
+    return null
+  end
+  var from = perf_counter()
+  var out = find_way(t.x, t.y - foot + 0.2, t.z, g[0], g[1] + 0.2, g[2])
+  nav_spent = nav_spent + perf_counter() - from
+  return out
+end
+fn nav_foot(t) then                # how far its feet are below its middle
+  var low = t.y
+  var found = false
+  for b in branch(t) then
+    if b.hulls != null then
+      for h in b.hulls then
+        if h.trigger == 0 then
+          place_hull(h)
+          if h.y0 < low then
+            low = h.y0
+          end
+          found = true
+        end
+      end
+    end
+  end
+  if not found then
+    for b in branch(t) then
+      if has_mesh(b) then
+        measure(b)
+        if b.y - b.hy < low then
+          low = b.y - b.hy
+        end
+      end
+    end
+  end
+  return t.y - low
+end
+fn nav_put_at(t, x, y, z) then
+  t.x = x
+  t.y = y
+  t.z = z
+  t.on_ground = 1
+  if t.rig != null then
+    t.speed_x = 0.0
+    t.speed_y = 0.0
+    t.speed_z = 0.0
+    t.rig.calm = 0.0
+    t.rig.asleep = 0
+  end
+end
+fn nav_stand(t, foot, dt) then     # keeps the feet on the ground
+  var y = nav_high(t.x, t.y - foot + 0.2, t.z)
+  if y != null then
+    nav_put_at(t, t.x, towards(t.y, y + foot, 6 * dt), t.z)
+  end
+end
+# One moment of walking to p = [x, z, y]. true when it is there.
+fn nav_step(t, p, speed, turning, foot, dt) then
+  var dx = p[0] - t.x
+  var dz = p[1] - t.z
+  var far = (dx * dx + dz * dz) ^ 0.5
+  if far > 0.05 and turning > 0 then
+    t.ry = turn_towards(t.ry, atan2(0 - dx, 0 - dz) * 180 / PI, turning * dt)
+  end
+  var step = clamp(speed * dt, 0, far)
+  if far > 0.0001 then
+    t.x = t.x + dx / far * step
+    t.z = t.z + dz / far * step
+  end
+  var y = nav_high(t.x, t.y - foot + 0.2, t.z)
+  if y != null then
+    nav_put_at(t, t.x, towards(t.y, y + foot, clamp(speed, 1, 1000) * 2 * dt), t.z)
+  end
+  return far - step < 0.08
+end
+var nav_crowd = []                 # everybody with a NavMesh Agent, looked up once per picture
+var nav_crowd_at = -1.0
+fn nav_apart(t, room, foot, dt) then
+  if nav_crowd_at != game_time then
+    nav_crowd_at = game_time
+    nav_crowd = find_with("nav_agent")
+  end
+  for o in nav_crowd then
+    if o.id != t.id and abs(o.y - t.y) < 1.5 then
+      var dx = t.x - o.x
+      var dz = t.z - o.z
+      var far = (dx * dx + dz * dz) ^ 0.5
+      if far < room then
+        if far < 0.001 then
+          dx = 0.01 * (1 + t.id)
+          far = dx
+        end
+        var push = (room - far) * clamp(4 * dt, 0, 0.5)
+        var x = t.x + dx / far * push
+        var z = t.z + dz / far * push
+        if nav_spot(x, t.y - foot + 0.2, z, nav.cell * 0.4) >= 0 then      # never off the ground
+          t.x = x
+          t.z = z
+        end
+      end
+    end
+  end
+end
+# For scripts: an object with a NavMesh Agent gets an order.
+fn nav_go(t, x, y, z) then
+  send(t, "go_to", [x, y, z])
+end
+fn nav_follow(t, other) then
+  send(t, "follow", other)
+end
+fn nav_stop(t) then
+  send(t, "stop", 1)
+end
+fn nav_arrived(t) then
+  var a = part(t, "nav_agent")
+  if a == null then
+    return false
+  end
+  return a.here
+end
+# The way for everybody else: over the NavMesh when there is one, else over the flat map. Corners are [x, z] or [x, z, y].
+fn way_to(t, x, y, z) then
+  if nav != null then
+    return find_way(t.x, t.y - nav_foot(t) + 0.2, t.z, x, y, z)
+  end
+  return find_path(t.x, t.z, x, z)
 end

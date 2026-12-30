@@ -1,0 +1,10 @@
+material	1
+node	1	mat:output	400	0	0, 0, 0	0, 0, 0	1	1	0	0	1		1	0, 0, 0	cut out	not lit
+node	2	mat:prop_color	0	0	tint	1, 0, 0
+node	3	mat:prop_number	0	100	seen	1	0	1
+node	4	mat:prop_number	0	240	up	0	0	5
+node	5	mat:combine	200	200	0	0	0
+wire	2	0	1	0
+wire	3	0	1	8
+wire	4	0	5	1
+wire	5	0	1	9

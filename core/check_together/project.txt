@@ -1,0 +1,2 @@
+occlusion	true
+lod_auto	1

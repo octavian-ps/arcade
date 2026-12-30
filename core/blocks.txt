@@ -143,6 +143,10 @@ face | Look At Object | do | object:Object=me; object:At=Player | | | face_objec
 face_slowly | Turn Towards Object | do | object:Object=me; object:To=Player; number:Speed=180 | | | face_object($1, $2, ($3) * dt) | So many degrees per second. For turrets and heads.
 follow | Walk Towards Object | do | object:Object=me; object:To=Player; number:Speed=3; number:Stop At=1.5 | bool:Arrived | | %1 = walk_towards($1, $2, $3, $4, dt) | Straight ahead, stops at walls. Use it every frame.
 hunt | Find the Way to Object | do | object:Object=me; object:To=Player; number:Speed=3; number:Stop At=1.5 | bool:Arrived | | %1 = hunt_towards($1, $2, $3, $4, dt) | Goes around walls. Use it every frame.
+nav_go | Agent Goes to Place | do | object:Agent=me; number:X=0; number:Y=0; number:Z=0 | | | nav_go($1, $2, $3, $4) | Its NavMesh Agent walks there by itself, around walls and over stairs. Once is enough.
+nav_follow | Agent Follows Object | do | object:Agent=me; object:Object=Player | | | nav_follow($1, $2) | Its NavMesh Agent follows the object by itself. Once is enough.
+nav_stop | Agent Stops | do | object:Agent=me | | | nav_stop($1) | Its NavMesh Agent stands still and waits.
+nav_arrived | Agent Has Arrived | value | object:Agent=me | bool:Answer | | nav_arrived($1) | Is it where it was sent, or as near as it gets?
 wasd | Walk With Keys | do | object:Object=me; number:Speed=5 | | | walk($1, (key("w") - key("s")) * ($2) * dt, (key("d") - key("a")) * ($2) * dt) | W, A, S and D, in the direction it is facing. Use it every frame.
 mouse_look | Look With the Mouse | do | object:Object=me; number:Speed=0.15 | | | var o# = $1 ;; grab_mouse(true) ;; o#.ry = o#.ry - look_x * ($2) ;; o#.rx = clamp(o#.rx - look_y * ($2), -85, 85) | Use it every frame on a camera or a player.
 ahead | Direction It Faces | value | object:Object=me | number:X; number:Y; number:Z | | ahead($1)[0] ;; ahead($1)[1] ;; ahead($1)[2] | As a step of one metre.

@@ -1,8 +1,8 @@
 # Keyboard, mouse and window events.
-import "./render.arc"
+import "./pads.arc"
 
 var held = []                  # held[key] is 1 while the key is down
-for i in range(0, 512) then
+for i in range(0, 560) then           # above 512 is always 0: the buttons of gamepads, see pads.arc
   append_list(held, 0)
 end
 var hits = []                  # keys pressed since the last frame, including auto-repeat
@@ -23,21 +23,41 @@ var events = 0
 var KEY_NAMES = [["enter", 13], ["esc", 27], ["backspace", 8], ["tab", 9], ["space", 32], ["delete", 127],
   ["right", 207], ["left", 208], ["down", 209], ["up", 210], ["home", 202], ["pageup", 203], ["end", 205], ["pagedown", 206],
   ["ctrl", 352], ["shift", 353], ["alt", 354], ["f2", 187], ["f3", 188], ["f5", 190], ["f6", 191], ["f7", 192], ["f11", 196],
-  ["f1", 186], ["f4", 189], ["f8", 193], ["f9", 194], ["f10", 195], ["f12", 197], ["mouse1", 501], ["mouse2", 502], ["mouse3", 503]]
-var ACTIONS = []               # [name, key]: names the project gives to keys
-# "jump=space;fire=mouse1" -> ACTIONS
+  ["f1", 186], ["f4", 189], ["f8", 193], ["f9", 194], ["f10", 195], ["f12", 197], ["mouse1", 501], ["mouse2", 502], ["mouse3", 503], ["semicolon", 59], ["equals", 61]]
+for p in PAD_NAMES then
+  append_list(KEY_NAMES, [p[0], p[1]])
+end
+var ACTIONS = []               # [name, first key, all its keys]: names the project gives to keys
+# "jump=space pad_a;fire=mouse1" -> ACTIONS
 fn read_actions(words) then
   ACTIONS = []
+  many_keys = false
   var list = []
   for one in split_string(words, ";") then
     var p = split_string(one, "=")
     if len_of(p) == 2 then
-      if is_key(p[1]) then
-        append_list(list, [p[0], key_number(p[1])])
+      var codes = codes_from(p[1])
+      if len_of(codes) > 0 then
+        append_list(list, [p[0], codes[0], codes])
+        many_keys = many_keys or len_of(codes) > 1
       end
     end
   end
   ACTIONS = list
+  key_paths()
+end
+fn key_by_number(name) then      # "key246", a key without a name of its own: its number, or 0
+  if cut(name, 0, 3) != "key" or len_of(name) < 4 or len_of(name) > 6 then
+    return 0
+  end
+  var n = 0
+  for c in cut(name, 3, 6) then
+    if char_at(c, 0) < 48 or char_at(c, 0) > 57 then
+      return 0
+    end
+    n = n * 10 + char_at(c, 0) - 48
+  end
+  return n * (n < 512)
 end
 fn is_key(name) then
   if len_of(name) == 1 then
@@ -48,7 +68,7 @@ fn is_key(name) then
       return 1
     end
   end
-  return 0
+  return key_by_number(name) > 0
 end
 fn key_word(number) then         # the name of a key, "" when it has none
   for k in KEY_NAMES then
@@ -77,6 +97,9 @@ fn key_number(name) then
     if a[0] == name then
       return a[1]
     end
+  end
+  if key_by_number(name) > 0 then
+    return key_by_number(name)
   end
   RuntimeError("Unknown key: " + name)
 end
@@ -185,6 +208,7 @@ fn read_events() then
       if code > 0 and code < 512 then
         held[code] = kind == 768
         if kind == 768 then
+          pad_last = false
           append_list(hits, code)
           if byte_at(ev, 13) == 0 then
             append_list(fresh, code)
@@ -199,6 +223,7 @@ fn read_events() then
         button[n] = kind == 1025
         if kind == 1025 then
           clicked[n] = 1
+          pad_last = false
           clicks = byte_at(ev, 18)
         else
           released[n] = 1
@@ -236,6 +261,9 @@ fn read_events() then
       end
     end
   end
+  if PAD_ON then
+    read_pads()
+  end
 end
 fn was_hit(list, name) then
   var k = key_number(name)
@@ -272,6 +300,10 @@ fn grab_mouse(on) then
   end
   call(sdl, "SDL_SetRelativeMouseMode", [I, I], [on])
 end
+var NO_SCREEN = getenv("SDL_VIDEODRIVER") == "offscreen"
 fn show_frame() then
   call(sdl, "SDL_GL_SwapWindow", [V, P], [window])
+  if NO_SCREEN or not WIN_VSYNC then        # nothing holds the game back then: it ran far ahead of the graphics card, and the NVIDIA driver crashed
+    call(gl, "glFinish", SIG_V, NONE)
+  end
 end

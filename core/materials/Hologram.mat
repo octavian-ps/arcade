@@ -1,0 +1,46 @@
+material	1
+about	A flickering picture made of light, with lines that wander.
+node	1	mat:prop_color	2048	11	color	0.15, 0.75, 1
+node	2	mat:world	0	444
+node	3	mat:prop_number	0	578	speed	0.05	0	1
+node	4	mat:time	256	465	1
+node	5	mat:add	512	434	0	1
+node	6	mat:prop_number	512	547	lines	28	2	80
+node	7	mat:stripes	768	423	0	4	0.45	0.3
+node	8	mat:fresnel	1024	321	1.6
+node	9	mat:flicker	1792	423	11	0.7	1
+node	10	mat:multiply	256	712	1	0.35
+node	11	mat:time	256	825	0.25
+node	12	mat:subtract	512	702	1	0
+node	13	mat:fract	768	578	0
+node	14	mat:soft_step	1024	526	0.5	0.9	1
+node	15	mat:multiply	1024	413	1	0.28
+node	16	mat:add	1280	310	0	1
+node	17	mat:multiply	1280	423	1	0.3
+node	18	mat:add	1536	300	0	1
+node	19	mat:clamp	1792	289	0.5	0	1
+node	20	mat:multiply	2048	279	1	1
+node	21	mat:prop_number	2048	124	power	1.4	0	5
+node	22	mat:output	2304	0	0, 0, 0	0, 0, 0	1	1	0	0	1		1	0, 0, 0	see-through	not lit
+wire	3	0	4	0
+wire	2	2	5	0
+wire	4	0	5	1
+wire	5	0	7	0
+wire	6	0	7	1
+wire	7	0	15	0
+wire	8	0	16	0
+wire	15	0	16	1
+wire	2	2	10	0
+wire	10	0	12	0
+wire	11	0	12	1
+wire	12	0	13	0
+wire	13	0	14	0
+wire	14	0	17	0
+wire	16	0	18	0
+wire	17	0	18	1
+wire	18	0	19	0
+wire	19	0	20	0
+wire	9	0	20	1
+wire	1	0	22	1
+wire	21	0	22	2
+wire	20	0	22	8

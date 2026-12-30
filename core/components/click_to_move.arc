@@ -2,7 +2,7 @@
 # @group Player
 # @icon hand
 # @needs physics_body capsule_collider
-# Walks to the place that is clicked with the mouse.
+# Walks to the place that is clicked with the mouse. With a NavMesh Agent on the same object it finds its way around walls.
 class PartClickToMove
   var speed = 5.0                   # Metres per second.
   var goal = null
@@ -14,7 +14,11 @@ class PartClickToMove
     if mouse_hit() then
       var hit = mouse_ray_hit(200)
       if hit != null then
-        self.goal = [hit.x, hit.z]
+        if part(me, "nav_agent") != null then
+          nav_go(me, hit.x, hit.y, hit.z)       # it knows the way around walls
+        else
+          self.goal = [hit.x, hit.z]
+        end
         burst(hit.x, hit.y + 0.1, hit.z, 6, 2, 0.4, 1, 0.6)
       end
     end

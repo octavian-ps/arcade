@@ -19,15 +19,15 @@ class PartStalker
   var lost = 0.0
   var think = 0.0
 
-  fn go_to(self, me, x, z) then
+  fn go_to(self, me, x, y, z) then
     self.goal = [x, z]
-    self.path = find_path(me.x, me.z, x, z)
+    self.path = way_to(me, x, y, z)
   end
   fn signal(self, me, name, value) then
     if name == "noise" and self.mode != "chase" and self.hears > 0 then
       if ((value[0] - me.x) ^ 2 + (value[2] - me.z) ^ 2) ^ 0.5 < 25 * self.hears then
         self.mode = "check"
-        self.go_to(self, me, value[0], value[2])
+        self.go_to(self, me, value[0], value[1], value[2])
       end
     end
   end
@@ -56,10 +56,15 @@ class PartStalker
         self.lost = 0.0
       end
       if self.mode == "chase" and self.lost < 1 then
-        self.go_to(self, me, t.x, t.z)
+        self.go_to(self, me, t.x, t.y, t.z)
       elif self.mode == "wander" and len_of(self.path) == 0 and self.wander_speed > 0 then
-        var p = far_place(me.x, me.z, 18)
-        self.go_to(self, me, p[0], p[1])
+        if nav != null then
+          var p = nav_random(me.x, me.y, me.z, 18)
+          self.go_to(self, me, p[0], p[2], p[1])
+        else
+          var p = far_place(me.x, me.z, 18)
+          self.go_to(self, me, p[0], me.y, p[1])
+        end
       end
     end
     var speed = self.wander_speed
@@ -92,8 +97,12 @@ class PartStalker
         self.path = rest
       else
         me.ry = turn_towards(me.ry, atan2(0 - dx, 0 - dz) * 180 / PI, 360 * dt)
-        var step = clamp(speed * pace_of(me) * dt, 0, far)
-        move(me, dx / far * step, 0, dz / far * step)
+        if len_of(p) > 2 then
+          nav_step(me, p, speed * pace_of(me), 0, nav_foot(me), dt)
+        else
+          var step = clamp(speed * pace_of(me) * dt, 0, far)
+          move(me, dx / far * step, 0, dz / far * step)
+        end
       end
     end
   end

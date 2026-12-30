@@ -1,0 +1,40 @@
+material	1
+about	A shield of glowing cells, brightest at its outline.
+node	1	mat:prop_color	2560	11	color	0.2, 0.5, 1
+node	2	mat:fresnel	1792	310	2.2
+node	3	mat:prop_number	0	539	speed	0.15	0	2
+node	4	mat:pan	256	486	object	0.2, 1, 0	1
+node	5	mat:prop_number	256	620	size	0.35	0.05	2
+node	6	mat:cells	512	434	object	0.5	0.35
+node	7	mat:soft_step	1280	423	0.5	0.02	0.16
+node	8	mat:invert	1536	413	0
+node	9	mat:multiply	768	578	1	6.28
+node	10	mat:time	768	691	2
+node	11	mat:add	1024	568	0	1
+node	12	mat:sine	1280	557	0
+node	13	mat:remap	1536	505	0.5	-1	1	0.15	0.8
+node	14	mat:multiply	1792	402	1	1
+node	15	mat:prop_number	2560	124	power	2	0	6
+node	16	mat:add	2048	300	0	1
+node	17	mat:add	2304	289	0	0.06
+node	18	mat:clamp	2560	279	0.5	0	1
+node	19	mat:output	2816	0	0, 0, 0	0, 0, 0	1	0.6	0	0	1		1	0, 0, 0	see-through	not lit
+wire	3	0	4	2
+wire	4	0	6	0
+wire	5	0	6	1
+wire	6	1	7	0
+wire	7	0	8	0
+wire	6	2	9	0
+wire	9	0	11	0
+wire	10	0	11	1
+wire	11	0	12	0
+wire	12	0	13	0
+wire	8	0	14	0
+wire	13	0	14	1
+wire	2	0	16	0
+wire	14	0	16	1
+wire	16	0	17	0
+wire	17	0	18	0
+wire	1	0	19	1
+wire	15	0	19	2
+wire	18	0	19	8

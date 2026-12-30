@@ -34,7 +34,7 @@ fn update(self, me, dt) then
 end
 ```
 
-If you want another key later, you change it in one place.
+If you want another key later, you change it in one place. An action can have several keys, mouse buttons and gamepad buttons, see [Keys and gamepads](input.html).
 
 ## Change settings while the game runs
 

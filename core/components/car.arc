@@ -2,7 +2,7 @@
 # @group Player
 # @icon car
 # @needs physics_body box_collider
-# Drive with WASD, drift with Space.
+# Drive with WASD, drift with Space. Gamepad: triggers, left stick and A.
 class PartCar
   var top_speed = 22.0              # Metres per second.
   var power = 14.0                  # How fast it speeds up.
@@ -26,6 +26,12 @@ class PartCar
     if self.controlled then
       self.gas = clamp(key("w") + key("up"), 0, 1) - clamp(key("s") + key("down"), 0, 1)
       self.turn = clamp(key("a") + key("left"), 0, 1) - clamp(key("d") + key("right"), 0, 1)
+      if pad_axis[0] != 0 then
+        self.turn = 0 - pad_axis[0]
+      end
+      if pad_axis[4] + pad_axis[5] > 0 then
+        self.gas = pad_axis[5] - pad_axis[4]
+      end
     end
     var f = ahead(me)
     var s = [0 - f[2], 0, f[0]]

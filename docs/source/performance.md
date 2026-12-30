@@ -2,7 +2,7 @@ How fast Arcade is, how it was measured, and what to do when a game is slow.
 
 ## See it in your game
 
-Press **F3** while the game runs. It shows the pictures per second, how much is drawn, and the components that take the most time. In the editor, **How Much Is Drawn** in the menu **View** at the top right of the scene does the same for the scene.
+Press **F3** while the game runs. It shows the pictures per second, how much is drawn, and the components that take the most time. In the editor, **How Much Is Drawn** in the menu **View** at the top right of the scene does the same for the scene. The [Profiler](profiler.html) shows curves over time and finds the one picture that took too long.
 
 ## Measured
 
@@ -53,5 +53,6 @@ On the page **Graphics** of the project settings, the strongest first:
 - **Quality**: Lowest to Best with one choice.
 - **Renew Shadows Every**: 2 or 3 pictures. Hardly visible, unless something races past.
 - **Skip Tiny Things**: 4 leaves out what is only a few pixels large.
+- **Skip Hidden Things** in buildings, and **Simpler From Afar** for heavy models. See [Draw less](lod.html).
 - **View Distance**, **Lights at Once**, **Sharpness**.
 - On the page **Physics**, **Bodies Rest Beyond**: what is far away from the camera stops being calculated.

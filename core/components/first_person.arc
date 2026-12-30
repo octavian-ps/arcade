@@ -30,8 +30,8 @@ class PartFirstPerson
     me.ry = me.ry - look_x * self.mouse_speed
     self.look_up = clamp(self.look_up - look_y * self.mouse_speed, -88, 88)
     var v = self.speed
-    var a = key("w") - key("s")
-    var b = key("d") - key("a")
+    var a = axis("move_y")
+    var b = axis("move_x")
     var low = false
     if self.crouch_key != "" then
       low = key(self.crouch_key) == 1
@@ -56,7 +56,7 @@ class PartFirstPerson
         end
       end
     end
-    if a != 0 and b != 0 then
+    if abs(a) + abs(b) > 1.5 then       # two keys at once. A stick never leaves its circle
       v = v * 0.707
     end
     walk(me, a * v * dt, b * v * dt)

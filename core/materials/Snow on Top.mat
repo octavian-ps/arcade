@@ -1,0 +1,43 @@
+material	1
+about	Keeps the colour and picture of the object and lays snow on everything that faces up.
+node	1	mat:prop_number	256	176	amount	0.5	0	1
+node	2	mat:clouds	0	363	world	0.6	4
+node	3	mat:normal	512	74
+node	4	mat:subtract	256	352	1	0.5
+node	5	mat:multiply	512	342	1	0.7
+node	6	mat:add	768	63	0	1
+node	7	mat:remap	512	166	0.5	0	1	1.1	0
+node	8	mat:add	768	176	0	0.12
+node	9	mat:soft_step	1024	53	0.5	0.4	0.6
+node	10	mat:noise	1024	413	world	0.03
+node	11	mat:own_color	1536	11
+node	12	mat:prop_color	1536	103	snow	0.93, 0.95, 1
+node	13	mat:mix	1792	0	0, 0, 0	1, 1, 1	0.5
+node	14	mat:mix	1792	134	0.6	0.75	0.5
+node	15	mat:multiply	1536	279	1	0.8
+node	16	mat:multiply	1280	402	1	1
+node	17	mat:multiply	1536	392	1	0.12
+node	18	mat:add	1792	268	0	1
+node	19	mat:output	2048	11	0.8, 0.8, 0.8	0, 0, 0	1	0.6	0	0	1		1	0, 0, 0	cut out	lit
+wire	2	0	4	0
+wire	4	0	5	0
+wire	3	1	6	0
+wire	5	0	6	1
+wire	1	0	7	0
+wire	7	0	8	0
+wire	6	0	9	0
+wire	7	0	9	1
+wire	8	0	9	2
+wire	11	0	13	0
+wire	12	0	13	1
+wire	9	0	13	2
+wire	9	0	14	2
+wire	9	0	15	0
+wire	10	0	16	0
+wire	9	0	16	1
+wire	16	0	17	0
+wire	15	0	18	0
+wire	17	0	18	1
+wire	13	0	19	0
+wire	14	0	19	3
+wire	18	0	19	5

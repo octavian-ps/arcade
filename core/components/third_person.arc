@@ -22,9 +22,9 @@ class PartThirdPerson
     if key("shift") then
       v = self.run_speed
     end
-    var a = key("w") - key("s")
-    var b = key("d") - key("a")
-    if a != 0 and b != 0 then
+    var a = axis("move_y")
+    var b = axis("move_x")
+    if abs(a) + abs(b) > 1.5 then       # two keys at once. A stick never leaves its circle
       v = v * 0.707
     end
     walk(me, a * v * dt, b * v * dt)

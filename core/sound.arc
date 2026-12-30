@@ -1,5 +1,5 @@
 # Sound through OpenAL: simple tones made on the spot, and .wav files.
-import "./clib.arc"
+import "./mixer.arc"
 
 var sound_on = false
 var BYTES = []
@@ -7,7 +7,7 @@ for i in range(0, 256) then
   append_list(BYTES, char_to_string(i))
 end
 var RATE = 16000
-var sounds = []             # [name, source, buffer, traits]
+var sounds = []             # [name, source, buffer, traits, loudness, mixer group, bytes to measure, facts about them]
 # How a file is used, from its own settings: [volume, pitch, how much the pitch varies, group, echo, reach]
 var PLAIN_TRAITS = [1.0, 1.0, 0.0, "auto", 1, 1.0]
 var SOUND_ON = 1                # these come from the project settings
@@ -47,6 +47,9 @@ fn apply_sound() then
   SOUND_WALLS = setting("sound_walls")
   SOUND_FADE = setting("sound_fade")
   ECHO_BRIGHT = setting("echo_bright")
+  if mix_for != PROJECT then
+    mix_load()
+  end
   if sound_on then
     call(al, "alDistanceModel", [V, I], [[53252, 53250][setting("sound_fall") == "natural"]])
   end
@@ -69,11 +72,18 @@ fn sound_traits(path) then
   var f = mark_name(path)
   return [mark_number(f, "volume", 1.0), mark_number(f, "pitch", 1.0), mark_number(f, "vary", 0.0), mark_of(f, "group", "auto"), mark_of(f, "echo", "true") == "true", mark_number(f, "reach", 1.0)]
 end
-fn group_volume(traits, music) then
-  if traits[3] == "music" or (traits[3] == "auto" and music) then
-    return VOL_MUSIC
+fn group_volume(bus) then
+  return bus.out * [VOL_SOUNDS, VOL_MUSIC][bus.is_music]
+end
+var next_group = ""                # see sound_in
+# The same, but the sound belongs to a group of the Mixer: a wish of a component or script comes before the settings of the file.
+fn group_wanted(traits) then
+  var g = next_group
+  next_group = ""
+  if g == "" or g == "auto" then
+    return traits[3]
   end
-  return VOL_SOUNDS
+  return g
 end
 fn pitch_of(traits) then
   return clamp(traits[1] * (1 + (randint(2000) / 1000.0 - 1) * (traits[2] + VARY_ALL)), 0.1, 4)
@@ -111,7 +121,7 @@ fn sound_source(name, format, data, bytes, rate, data_type) then
   var src = int_at(id)
   call(al, "alSourcei", [V, I, I, I], [src, 4105, buf])
   call(al, "alSourcei", [V, I, I, I], [src, 514, 1])       # belongs to the ears, not to a place
-  append_list(sounds, [name, src, buf, PLAIN_TRAITS])
+  append_list(sounds, [name, src, buf, PLAIN_TRAITS, 0.0, null, null, [bytes, rate, [2, 1][format == 4352]]])
   return src
 end
 fn sound_named(name) then
@@ -127,11 +137,179 @@ fn start_sound(src, loud) then
   for s in sounds then
     if s[1] == src then
       traits = s[3]
+      s[4] = loud * traits[0]
+      s[5] = mix_bus(group_wanted(traits), false)
+      s[7] = [s[7][0], s[7][1], s[7][2], pitch_of(traits)]
+      sound_mixed(s)
     end
   end
-  call(al, "alSourcef", [V, I, I, F], [src, 4106, loud * traits[0] * group_volume(traits, false)])
-  call(al, "alSourcef", [V, I, I, F], [src, 4099, clamp(pitch_of(traits) * PITCH_ALL * slowed, 0.1, 4)])
   call(al, "alSourcePlay", [V, I], [src])
+end
+# Gives a sound that belongs to the ears what its group says.
+fn sound_mixed(s) then
+  var bus = s[5]
+  var gain = s[4] * group_volume(bus)
+  if bus.out > 1 then                    # louder than 1 has to be allowed first
+    call(al, "alSourcef", AL_IF, [s[1], 4110, bus.out])
+  end
+  call(al, "alSourcef", AL_IF, [s[1], 4106, gain])
+  call(al, "alSourcef", AL_IF, [s[1], 4099, clamp(s[7][3] * PITCH_ALL * slowed * bus.tune, 0.1, 4)])
+  var touched = len_of(s[7]) > 4
+  if bus.open < 0.999 or zones_on or touched then
+    var pair = [0, 0]
+    if bus.open < 0.999 or bus.wet < 0.999 then
+      pair = bus_filters(bus)
+    end
+    call(al, "alSourcei", AL_II, [s[1], 131077, pair[0]])
+    call(al, "alSource3i", [V, I, I, I, I, I], [s[1], 131078, echo_slot * zones_on * s[3][4], 0, pair[1]])
+    s[7] = [s[7][0], s[7][1], s[7][2], s[7][3], 1]
+  end
+end
+var filters_of = []                # [group name, filter, filter for its echo]
+fn bus_filters(bus) then
+  var f = null
+  for o in filters_of then
+    if o[0] == bus.name then
+      f = o
+    end
+  end
+  if f == null then
+    f = [bus.name, new_filter(), new_filter()]
+    append_list(filters_of, f)
+  end
+  set_filter(f[1], 1.0, bus.open)
+  set_filter(f[2], bus.wet, bus.open)
+  return [f[1], f[2]]
+end
+fn new_filter() then
+  call(al, "alGenFilters", [V, I, P], [1, al_box])
+  var id = int_at(al_box)
+  call(al, "alFilteri", AL_II, [id, 32769, 1])       # lets low tones through
+  return id
+end
+fn set_filter(id, gain, high) then
+  call(al, "alFilterf", AL_IF, [id, 1, clamp(gain, 0, 1)])
+  call(al, "alFilterf", AL_IF, [id, 2, clamp(high, 0, 1)])
+end
+# The Mixer has changed: everything that plays gets its new numbers.
+fn mix_apply() then
+  if not sound_on then
+    return 0
+  end
+  for v in voices then
+    if not v.free then
+      voice_volume(v, v.loud)
+      voice_pitch(v, v.asked)
+      voice_tone(v)
+    end
+  end
+  for s in sounds then
+    if s[5] != null then
+      if source_plays(s[1]) then
+        sound_mixed(s)
+      end
+    end
+  end
+end
+fn mix_rebind() then               # the groups were made anew
+  for v in voices then
+    v.bus = mix_bus(v.want, v.flat and v.loop)
+  end
+  for s in sounds then
+    if s[5] != null then
+      s[5] = mix_bus(s[5].name, false)
+    end
+  end
+  mix_apply()
+end
+fn voice_reaches(v) then           # how much of a voice arrives at the ears
+  var k = v.loud * v.wall * v.traits[0] * v.bus.out
+  if not v.flat then
+    var far = ((v.x - ear_x) ^ 2 + (v.y - ear_y) ^ 2 + (v.z - ear_z) ^ 2) ^ 0.5
+    k = k * VOL_PLACES * clamp(1 - far / (v.reach + 0.01), 0, 1)
+  end
+  return k
+end
+fn source_plays(src) then
+  call(al, "alGetSourcei", [V, I, I, P], [src, 4112, al_box])
+  return int_at(al_box) == 4114
+end
+fn mix_heard(top) then             # does anything of this group play right now?
+  for v in voices then
+    if not v.free then
+      if mix_is_under(v.bus, top) and voice_reaches(v) > 0.02 then
+        if source_plays(v.src) then
+          return true
+        end
+      end
+    end
+  end
+  for s in sounds then
+    if s[5] != null then
+      if mix_is_under(s[5], top) and source_plays(s[1]) then
+        return true
+      end
+    end
+  end
+  return false
+end
+# ---- how loud every group is, for the meters: looked up in the file, OpenAL does not tell ----
+fn sound_peak(s) then              # 0 to 1, at the place the sound has reached
+  call(al, "alGetSourcei", [V, I, I, P], [s[0], 4134, al_box])      # bytes
+  var at = int_at(al_box)
+  var f = s[1][7]
+  if s[1][6] == null then          # made by the engine: they all fade away
+    return clamp(1 - at / (f[0] + 1.0), 0, 1) * 0.6
+  end
+  var high = 0.0
+  for i in range(0, 24) then       # a few samples of the next twentieth of a second
+    var spot = to_int((at + i * f[1] * 0.0021 * 4) / 4) * 4
+    if spot < f[0] - 4 then
+      var v = int_at(offset(s[1][6], spot))
+      if f[2] == 2 then
+        v = abs(floor(v / 65536.0)) / 32768.0
+      else
+        v = abs(floor(v / 16777216.0) + 256 * (v < 0) - 128) / 128.0
+      end
+      if v > high then
+        high = v
+      end
+    end
+  end
+  return clamp(high, 0, 1)
+end
+fn mix_measure() then
+  for g in mix_groups then
+    g.level = 0.0
+  end
+  if not sound_on then
+    return 0
+  end
+  for v in voices then
+    if not v.free and v.sound != null then
+      if source_plays(v.src) then
+        mix_note(v.bus, sound_peak([v.src, v.sound]) * voice_reaches(v) * [VOL_SOUNDS, VOL_MUSIC][v.bus.is_music])
+      end
+    end
+  end
+  for s in sounds then
+    if s[5] != null then
+      if source_plays(s[1]) then
+        mix_note(s[5], sound_peak([s[1], s]) * s[4] * group_volume(s[5]))
+      end
+    end
+  end
+end
+fn mix_note(g, level) then         # a group shows the loudest of what is in it
+  for i in range(0, 20) then
+    if g == null then
+      return 0
+    end
+    if level > g.level then
+      g.level = level
+    end
+    g = mix_group(g.under)
+  end
 end
 
 # A beep that slides from one pitch (in hertz) to another.
@@ -299,7 +477,9 @@ fn load_wav(path) then             # 0 when the file cannot be played
     end
     var part = cut_sound(path, pointer_at(data), int_at(bytes), int_at(spec), channels * bits / 8, bits)
     src = sound_source(path, 4352 + (bits == 16) + (channels - 1) * 2, part[0], part[1], int_at(spec), P)
-    sounds[len_of(sounds) - 1][3] = sound_traits(path)
+    var made = sounds[len_of(sounds) - 1]
+    made[3] = sound_traits(path)
+    made[6] = part[0]                                    # SDL leaves the samples where they are
   end
   return src
 end
@@ -320,6 +500,11 @@ class Voice
   var traits = null
   var asked = 1.0                  # what a script asked for with voice_pitch
   var tune = 1.0                   # the pitch from the settings of its file
+  var bus = null                   # its group in the Mixer
+  var want = "auto"
+  var over = false
+  var sound = null                 # its entry in the list of sounds
+  var send = 0                     # the filter in front of the echo, made when it is needed
 end
 var voices = []
 var echo_slot = 0
@@ -335,10 +520,12 @@ fn take_voice(path, loop, loud) then
   end
   var buf = 0
   var traits = PLAIN_TRAITS
+  var entry = null
   for s in sounds then
     if s[0] == path then
       buf = s[2]
       traits = s[3]
+      entry = s
     end
   end
   var v = null
@@ -361,9 +548,7 @@ fn take_voice(path, loop, loud) then
     v = Voice()
     call(al, "alGenSources", [V, I, P], [1, al_box])
     v.src = int_at(al_box)
-    call(al, "alGenFilters", [V, I, P], [1, al_box])
-    v.filter = int_at(al_box)
-    call(al, "alFilteri", AL_II, [v.filter, 32769, 1])       # lets low tones through
+    v.filter = new_filter()
     append_list(voices, v)
   end
   v.free = 0
@@ -373,13 +558,15 @@ fn take_voice(path, loop, loud) then
   v.flat = 0
   v.loud = loud
   v.wall = 1.0
+  v.sound = entry
+  v.want = group_wanted(traits)
+  v.bus = mix_bus(v.want, false)
   call(al, "alSourceStop", [V, I], [v.src])
   call(al, "alSourcei", AL_II, [v.src, 4105, buf])
   call(al, "alSourcei", AL_II, [v.src, 4103, loop])
   voice_volume(v, loud)
   voice_pitch(v, 1.0)
-  call(al, "alSourcei", AL_II, [v.src, 131077, 0])
-  call(al, "alSource3i", [V, I, I, I, I, I], [v.src, 131078, echo_slot * traits[4], 0, 0])
+  voice_tone(v)
   return v
 end
 var al_box = alloc(24)
@@ -404,7 +591,7 @@ fn wav_flat(path, loud, loop) then       # the same everywhere: music, wind, a h
     return null
   end
   v.flat = 1
-  voice_volume(v, loud)
+  voice_group(v, v.want)
   call(al, "alSourcei", AL_II, [v.src, 514, 1])
   call(al, "alSource3f", [V, I, I, F, F, F], [v.src, 4100, 0, 0, 0])
   call(al, "alSourcePlay", [V, I], [v.src])
@@ -421,13 +608,17 @@ end
 fn voice_volume(v, loud) then
   if v != null then
     v.loud = loud
-    call(al, "alSourcef", AL_IF, [v.src, 4106, loud * v.wall * v.traits[0] * group_volume(v.traits, v.flat and v.loop) * [VOL_PLACES, 1.0][v.flat]])
+    if v.bus.out > 1 or v.over then      # louder than 1 has to be allowed first
+      v.over = true
+      call(al, "alSourcef", AL_IF, [v.src, 4110, clamp(v.bus.out, 1, 100)])
+    end
+    call(al, "alSourcef", AL_IF, [v.src, 4106, loud * v.wall * v.traits[0] * group_volume(v.bus) * [VOL_PLACES, 1.0][v.flat]])
   end
 end
 fn voice_pitch(v, pitch) then            # 1 = as recorded, 2 = an octave higher
   if v != null then
     v.asked = pitch
-    call(al, "alSourcef", AL_IF, [v.src, 4099, clamp(pitch * v.tune * PITCH_ALL * slowed, 0.1, 4)])
+    call(al, "alSourcef", AL_IF, [v.src, 4099, clamp(pitch * v.tune * PITCH_ALL * slowed * v.bus.tune, 0.1, 4)])
   end
 end
 fn voice_wall(v, open) then              # 1 = nothing in between, 0.3 = behind a thick wall
@@ -435,11 +626,38 @@ fn voice_wall(v, open) then              # 1 = nothing in between, 0.3 = behind 
     open = clamp(1 - (1 - open) * SOUND_WALLS, 0.02, 1)
     if abs(open - v.wall) > 0.01 then
       v.wall = open
-      call(al, "alFilterf", AL_IF, [v.filter, 1, 1])
-      call(al, "alFilterf", AL_IF, [v.filter, 2, open * open])
-      call(al, "alSourcei", AL_II, [v.src, 131077, v.filter])
+      voice_tone(v)
       voice_volume(v, v.loud)
     end
+  end
+end
+fn voice_tone(v) then                    # its filter and its part in the echo: the wall in between and the Mixer together
+  if v.wall < 0.999 or v.bus.open < 0.999 then
+    set_filter(v.filter, 1.0, v.wall * v.wall * v.bus.open)
+    call(al, "alSourcei", AL_II, [v.src, 131077, v.filter])
+  else
+    call(al, "alSourcei", AL_II, [v.src, 131077, 0])
+  end
+  var send = 0
+  if v.bus.wet < 0.999 or v.bus.open < 0.999 then
+    if v.send == 0 then
+      v.send = new_filter()
+    end
+    send = v.send
+    set_filter(send, v.bus.wet, v.bus.open)
+  end
+  call(al, "alSource3i", [V, I, I, I, I, I], [v.src, 131078, echo_slot * v.traits[4], 0, send])
+end
+fn voice_group(v, name) then             # moves a voice to a group of the Mixer
+  if v != null then
+    if name == "" or name == "auto" then
+      name = v.traits[3]
+    end
+    v.want = name
+    v.bus = mix_bus(name, v.flat and v.loop)
+    voice_volume(v, v.loud)
+    voice_pitch(v, v.asked)
+    voice_tone(v)
   end
 end
 fn voice_stop(v) then
@@ -455,7 +673,14 @@ fn stop_voices() then
   end
 end
 # Where the ears are: the camera. m: its directions, from axes()
+var ear_x = 0.0
+var ear_y = 0.0
+var ear_z = 0.0
 fn ears_at(x, y, z, m) then
+  ear_x = x
+  ear_y = y
+  ear_z = z
+  blend_zones()
   if sound_on then
     call(al, "alListener3f", [V, I, F, F, F], [4100, x, y, z])
     if len_of(voices) > 0 then
@@ -495,10 +720,22 @@ fn master_volume(loud) then
   end
 end
 # How much every placed sound echoes, and for how many seconds. 0 = outdoors.
+var echo_asked = [0.0, 1.5]              # what room_echo or a script asked for last
 fn echo(strength, secs) then
+  echo_asked = [strength, secs]
+  if len_of(zone_sent) > 0 then
+    zone_sent = [0]                      # the zones have to speak up again
+  end
   if not sound_on or not ECHO_ON then
     return 0
   end
+  open_echo()
+  call(al, "alEffectf", AL_IF, [echo_effect, 5, clamp(secs, 0.1, 20)])
+  call(al, "alEffectf", AL_IF, [echo_effect, 3, clamp(strength, 0, 1)])
+  call(al, "alEffectf", AL_IF, [echo_effect, 4, ECHO_BRIGHT])
+  call(al, "alAuxiliaryEffectSloti", AL_II, [echo_slot, 1, echo_effect])
+end
+fn open_echo() then
   if echo_slot == 0 then
     call(al, "alGenEffects", [V, I, P], [1, al_box])
     echo_effect = int_at(al_box)
@@ -506,8 +743,83 @@ fn echo(strength, secs) then
     call(al, "alGenAuxiliaryEffectSlots", [V, I, P], [1, al_box])
     echo_slot = int_at(al_box)
   end
-  call(al, "alEffectf", AL_IF, [echo_effect, 5, clamp(secs, 0.1, 20)])
-  call(al, "alEffectf", AL_IF, [echo_effect, 3, clamp(strength, 0, 1)])
-  call(al, "alEffectf", AL_IF, [echo_effect, 4, ECHO_BRIGHT])
+end
+
+# ---- reverb zones: rooms that sound different, blended by how far the ears are inside. See reverb_zone.arc ----
+# strength, seconds, bright, dull (how much faster high tones die), first echoes, late echoes
+var ROOMS = [
+  ["Bathroom", [0.45, 1.1, 0.95, 0.9, 0.6, 1.4]], ["Living Room", [0.16, 0.5, 0.6, 0.5, 0.2, 0.5]], ["Corridor", [0.35, 1.6, 0.8, 0.6, 0.5, 1.2]],
+  ["Hall", [0.35, 3.2, 0.85, 0.7, 0.15, 1.3]], ["Church", [0.5, 6.5, 0.75, 0.55, 0.08, 1.5]], ["Cave", [0.55, 4.5, 0.65, 1.1, 0.4, 1.5]],
+  ["Tunnel", [0.5, 2.6, 0.7, 0.5, 0.7, 1.6]], ["Forest", [0.12, 1.5, 0.35, 0.3, 0.05, 0.6]], ["Street", [0.18, 1.3, 0.8, 0.6, 0.25, 0.4]],
+  ["Underwater", [0.6, 1.8, 0.15, 0.2, 0.3, 2.0]]
+]
+var PLAIN_ROOM = [0.83, 0.05, 1.26]      # what OpenAL uses itself for the last three
+var zones_on = 0                         # there is or was a zone in this game
+var zone_sum = []                        # [how far inside, room], collected anew in every picture
+var zone_sent = []
+fn room_named(name) then
+  for r in ROOMS then
+    if r[0] == name then
+      return r[1]
+    end
+  end
+  return null
+end
+fn in_zone(part, room) then
+  append_list(zone_sum, [part, room])
+end
+fn blend_zones() then
+  if (len_of(zone_sum) == 0 and len_of(zone_sent) == 0) or not sound_on or not ECHO_ON then
+    zone_sum = []
+    return 0
+  end
+  var all = 0.0
+  for z in zone_sum then
+    all = all + z[0]
+  end
+  var share = 1.0 / clamp(all, 1, 1000)
+  var mix = [[1 - clamp(all, 0, 1), [echo_asked[0], echo_asked[1], ECHO_BRIGHT, PLAIN_ROOM[0], PLAIN_ROOM[1], PLAIN_ROOM[2]]]]
+  for z in zone_sum then
+    append_list(mix, [z[0] * share, z[1]])
+  end
+  var out = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  var weight = 0.0001
+  for m in mix then
+    out[0] = out[0] + m[0] * m[1][0]
+    var k = m[0] * (m[1][0] + 0.0001)      # a room that hardly echoes says little about the rest
+    weight = weight + k
+    for i in range(1, 6) then
+      out[i] = out[i] + k * m[1][i]
+    end
+  end
+  for i in range(1, 6) then
+    out[i] = out[i] / weight
+  end
+  var same = len_of(zone_sent) == 6
+  if same then
+    for i in range(0, 6) then
+      same = same and abs(out[i] - zone_sent[i]) < 0.004
+    end
+  end
+  var gone = len_of(zone_sum) == 0
+  zone_sum = []
+  if same and not gone then
+    return 0
+  end
+  open_echo()
+  var fresh = not zones_on
+  zones_on = 1
+  var low = [0.0, 0.1, 0.0, 0.1, 0.0, 0.0]
+  var high = [1.0, 20.0, 1.0, 2.0, 3.16, 10.0]
+  for i in range(0, 6) then
+    call(al, "alEffectf", AL_IF, [echo_effect, [3, 5, 4, 6, 7, 9][i], clamp(out[i], low[i], high[i])])
+  end
   call(al, "alAuxiliaryEffectSloti", AL_II, [echo_slot, 1, echo_effect])
+  zone_sent = out
+  if gone then
+    zone_sent = []
+  end
+  if fresh then                          # what already plays joins in
+    mix_apply()
+  end
 end

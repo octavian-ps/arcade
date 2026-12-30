@@ -1,0 +1,53 @@
+material	1
+about	Dark crust with glowing cracks that flow slowly.
+node	1	mat:prop_number	0	137	speed	1	0	5
+node	2	mat:multiply	256	126	1	0.12
+node	3	mat:pan	512	74	world	0.3, 0.2, 0.5	1
+node	4	mat:noise	768	95	object	0.5
+node	5	mat:bend	1024	63	object	0.5	0.35
+node	6	mat:cells	1280	218	object	0.6	1
+node	7	mat:soft_step	1536	208	0.5	0.03	0.28
+node	8	mat:clouds	2304	53	object	0.25	4
+node	9	mat:invert	1792	197	0
+node	10	mat:multiply	1536	394	1	1.3
+node	11	mat:time	1792	342	1
+node	12	mat:multiply	2048	310	1	1
+node	13	mat:multiply	2304	187	1	0.75
+node	14	mat:multiply	2304	300	1	0.2
+node	15	mat:add	2560	145	0	1
+node	16	mat:prop_color	2560	258	glow	1, 0.22, 0.02
+node	17	mat:gradient	2816	134	0.5	0, 0, 0	0.8, 0.3, 0.2	1, 0.85, 0.3
+node	18	mat:mix	2816	0	0.03, 0.02, 0.02	0.2, 0.14, 0.12	0.5
+node	19	mat:prop_number	2816	289	power	1.6	0	6
+node	20	mat:multiply	2560	455	1	1.2
+node	21	mat:multiply	2560	568	1	0.5
+node	22	mat:add	2816	444	0	1
+node	23	mat:output	3072	11	0.8, 0.8, 0.8	0, 0, 0	1	0.85	0	0	1		1	0, 0, 0	cut out	lit
+wire	1	0	2	0
+wire	2	0	3	2
+wire	3	0	4	0
+wire	3	0	5	0
+wire	4	0	5	1
+wire	5	0	8	0
+wire	8	0	18	2
+wire	5	0	6	0
+wire	6	1	7	0
+wire	7	0	9	0
+wire	9	0	13	0
+wire	1	0	10	0
+wire	10	0	11	0
+wire	9	0	12	0
+wire	11	1	12	1
+wire	12	0	14	0
+wire	13	0	15	0
+wire	14	0	15	1
+wire	15	0	17	0
+wire	16	0	17	2
+wire	7	0	20	0
+wire	8	0	21	0
+wire	20	0	22	0
+wire	21	0	22	1
+wire	18	0	23	0
+wire	17	0	23	1
+wire	19	0	23	2
+wire	22	0	23	5

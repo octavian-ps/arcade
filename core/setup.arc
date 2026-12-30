@@ -12,6 +12,8 @@ fn apply_prefs() then
   gizmos_on = setting("gizmos_on")
   all_colliders = setting("all_colliders")
   view_stats = setting("view_stats")
+  lod_view = setting("lod_view")
+  lod_next = 0
   snap_on = setting("snap_on")
   snap_size = clamp(setting("snap_size"), 0.001, 10000)
   local_axes = setting("local_axes")
@@ -291,7 +293,7 @@ fn keys_row(s) then
     end
   end
 end
-# "jump=space;fire=mouse1", one row for each
+# "jump=space pad_a;fire=mouse1", one row for each: its name and a button for every key. A click on it waits for the new one.
 fn actions_rows(s) then
   var out = []
   var i = 0
@@ -299,19 +301,23 @@ fn actions_rows(s) then
   bold(s.title, ins_x + 18, ins_y + 12, C_TEXT)
   ins_y = ins_y + 18
   ins_y = ins_y + 6 + paragraph(s.tip, ins_x + 18, ins_y, ins_w - 30, C_DIM)
+  var waits = cut(catching, 0, 7) == "action "
+  if waits != PAD_ON then          # gamepads are only listened to while a key is waited for
+    PAD_ON = waits
+    PAD_PLAYS = 0
+    close_pads()
+  end
   for one in split_string(s.now, ";") then
     var p = split_string(one, "=")
     if len_of(p) == 2 then
-      var name = ui_text("act name " + to_string(i), p[0], ins_x + 18, ins_y, 150, 19)
+      var name = ui_text("act name " + to_string(i), p[0], ins_x + 18, ins_y, 130, 19)
       if not only_letters(name, "") or name == "" or is_key(name) then
         name = p[0]
       end
-      var k = ui_pick("act key " + to_string(i), p[1], "key", "none", ins_x + 176, ins_y, 150, 19)
-      if not is_key(k) then
-        k = p[1]
-      end
-      if not icon_button("close", ins_x + 332, ins_y, 20, 19, false, "Remove") then
-        append_list(out, name + "=" + k)
+      var gone = icon_button("close", ins_x + ins_w - 4, ins_y, 20, 19, false, "Remove this action")
+      var keys = action_keys(i, split_string(p[1], " "))
+      if not gone then
+        append_list(out, name + "=" + join(keys, " "))
       end
       i = i + 1
       ins_y = ins_y + 23
@@ -326,4 +332,70 @@ fn actions_rows(s) then
   end
   ins_y = ins_y + 28
   change_opt(s, join(out, ";"))
+end
+fn action_keys(i, keys) then       # gives the keys as they are after this picture
+  var out = []
+  var x = ins_x + 156
+  for n in range(0, len_of(keys) + 1) then
+    var id = "action " + to_string(i) + " " + to_string(n)
+    var words = "+"
+    if n < len_of(keys) then
+      words = pretty_key(codes_from(keys[n] + " space")[0])
+      if not is_key(keys[n]) then
+        words = keys[n] + "?"
+      end
+      append_list(out, keys[n])
+    end
+    if catching == id then
+      words = "Press it..."
+    end
+    var w = clamp(text_width(f_ui, words) + 18, 26, 200)
+    if x + w > ins_x + ins_w - 12 and x > ins_x + 156 then
+      x = ins_x + 156
+      ins_y = ins_y + 23
+    end
+    if catching == id then
+      var new = caught_key(over(x, ins_y, w, 19))
+      if new == "backspace" then
+        if n < len_of(keys) and len_of(keys) > 1 then
+          out = trim_end(out)
+        end
+      elif new != "" and new != "esc" and not contains(keys, new) then
+        if n < len_of(keys) then
+          out[len_of(out) - 1] = new
+        else
+          append_list(out, new)
+        end
+      end
+      if new != "" then
+        catching = ""
+      end
+      ui_button(words, x, ins_y, w, 19)
+    elif ui_button(words, x, ins_y, w, 19) and catching == "" then
+      catching = id
+    end
+    if over(x, ins_y, w, 19) then
+      hint(id, ["Another key, mouse button or gamepad button for this action", "Click, then press the new one. Backspace removes it, Esc keeps it. A second click means the left mouse button."][n < len_of(keys)])
+    end
+    x = x + w + 4
+  end
+  return out
+end
+fn trim_end(list) then
+  var out = []
+  for i in range(0, len_of(list) - 1) then
+    append_list(out, list[i])
+  end
+  return out
+end
+# The key, mouse button or gamepad button pressed just now by its name, "" when there is none. "esc" also when the mouse clicked elsewhere.
+fn caught_key(inside) then
+  for k in fresh then
+    if k == 27 or (k == 501 and not inside) then
+      return "esc"
+    elif bind_word(k) != "" then
+      return bind_word(k)
+    end
+  end
+  return ""
 end

@@ -410,7 +410,9 @@ fn shape_of(v, n) then
   end
   var b = block_named(n.type)
   var head = split_string(n.type, ":")
-  if b == null and head[0] == "own" then
+  if b == null and head[0] == "mat" then       # the page of the Shader panel
+    b = graph_block(cut(n.type, 4, len_of(n.type)))
+  elif b == null and head[0] == "own" then
     for o in own_blocks then
       if o.id == n.type then
         b = o

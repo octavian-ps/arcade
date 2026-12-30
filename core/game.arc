@@ -1,9 +1,10 @@
 # Runs a game: loads the scene, gives every thing its script and calls it every frame.
 # The functions further down are the commands a script can use.
 import "./input.arc"
-import "./physics.arc"
+import "./cameras.arc"
 import "./motion.arc"
 import "./helpers.arc"
+import "./profile.arc"
 MOTION_LIVE = true
 
 var game_time = 0.0
@@ -21,13 +22,13 @@ var step_cost = 0.0              # seconds one physics step takes
 
 # ---- commands for scripts ----
 fn key(name) then
-  if KEY_RULES then
+  if KEY_RULES or KEY_MORE then
     return ruled_key(name, false)
   end
   return held[key_number(name)]
 end
 fn key_hit(name) then
-  if KEY_RULES then
+  if KEY_RULES or KEY_MORE then
     return ruled_key(name, true)
   end
   return was_hit(fresh, name)
@@ -45,19 +46,19 @@ fn ruled_key(name, hit) then
   var i = index_in(["w", "a", "s", "d"], name)
   if i >= 0 then
     var k = char_to_string(char_at(WALK_KEYS, i))
-    var out = held[key_number(k)]
-    if hit then
-      out = was_hit(fresh, k)
+    var out = any_key(k, hit)
+    if k != name and not out and pad_held[key_number(name)] then      # the stick means the walking keys, whatever they are called
+      out = [1, was_hit(fresh, name)][hit]
     end
     if ARROWS_WALK and not out then
       var arrow = ["up", "left", "down", "right"][i]
-      out = [held[key_number(arrow)], was_hit(fresh, arrow)][hit]
+      out = any_key(arrow, hit)
     end
     return out
   elif hit then
-    return was_hit(fresh, name)
+    return any_key(name, true)
   elif name == "shift" then
-    var on = held[353]
+    var on = any_key(name, false)
     if RUN_STAYS then
       on = run_on
     end
@@ -65,9 +66,12 @@ fn ruled_key(name, hit) then
   elif name == "ctrl" and DUCK_STAYS then
     return duck_on
   end
-  return held[key_number(name)]
+  return any_key(name, false)
 end
 fn mouse_hit() then
+  if KEY_MORE then
+    return clicked[1] or any_key("mouse1", true)
+  end
   return clicked[1]
 end
 var known = []                   # what find() found lately: scripts ask for the same few things every frame
@@ -192,6 +196,11 @@ fn send(t, name, value) then
       end
     elif name == "heal" and HEAL_TIMES != 1 then
       value = value * HEAL_TIMES
+    end
+    if name == "hurt" and now_thing != null then
+      if now_thing.id != t.id then
+        hurt_from = [t.id, now_thing.x, now_thing.y, now_thing.z]
+      end
     end
     for p in t.parts then
       if p.brain != null and p.hooks != null and not t.gone then
@@ -480,10 +489,10 @@ fn remove(t) then
   end
 end
 fn show(words, x, y, size) then
-  append_list(notes, [words, x, y, size, note_color])
+  append_list(notes, [key_words(words), x, y, size, note_color])
 end
 fn show_left(words, x, y, size) then     # x is where the text begins
-  append_list(notes, [words, x, y, size, note_color, "left"])
+  append_list(notes, [key_words(words), x, y, size, note_color, "left"])
 end
 # A bar such as a health bar: x and y of its left end, width and height in percent, part from 0 to 1
 fn show_bar(x, y, w, h, part) then
@@ -540,6 +549,12 @@ fn sound(file) then
   elif file != "" then
     effect(file)
   end
+end
+# The same, but it belongs to a group of the Mixer: sound_in("Voices", "hello.wav")
+fn sound_in(group, file) then
+  next_group = group
+  sound(file)
+  next_group = ""
 end
 # A sound file at a place in the world: gone after "reach" metres. Gives a voice for voice_volume and the like.
 fn sound_at(file, x, y, z, loud, reach) then
@@ -1161,6 +1176,9 @@ fn open_scene(name) then
   world.gravity = world.gravity * GRAVITY_TIMES
   camera = null
   clear_physics()
+  clear_decals()
+  tiles_reset()                    # in tiles.arc
+  nav_load(name)
   way_map = null
   way_cell = 1.0
   way_width = 0.35
@@ -1177,7 +1195,9 @@ fn open_scene(name) then
   bits = []
   clear_fx()
   clear_ui()
+  mixer_snapshot("Normal", 0)
   shake = 0.0
+  clear_cameras()
   time_scale = 1.0
   for t in things then
     if t.shape == "camera" and t.on and camera == null then
@@ -1270,7 +1290,7 @@ fn show_costs(dt) then
   cost_frames = cost_frames + 1
   if cost_time > 0.5 then
     var n = cost_frames + 0.0
-    cost_lines = [to_string(to_int(n / cost_time + 0.5)) + " pictures per second", to_string(len_of(things)) + " objects, " + to_string(drawn) + " drawn, " + to_string(drawn_tris) + " triangles", "Physics " + num(to_int(step_cost * 100000) / 100.0) + " ms per step, " + to_string(len_of(rigs)) + " bodies"]
+    cost_lines = [to_string(to_int(n / cost_time + 0.5)) + " pictures per second", to_string(len_of(things)) + " objects, " + to_string(drawn) + " drawn, " + ["", to_string(drawn_not) + " hidden, "][OCCLUSION != 0] + to_string(drawn_tris) + " triangles", "Physics " + num(to_int(step_cost * 100000) / 100.0) + " ms per step, " + to_string(len_of(rigs)) + " bodies"]
     for i in range(0, 8) then            # the most expensive first
       var best = null
       for c in costs then
@@ -1317,7 +1337,7 @@ fn run_hook(n, dt) then            # 1 update, 4 late
         if p.brain != null and t.on then
           if p.hooks[n] then
             var from = 0.0
-            if profiling then
+            if profiling or prof_on then
               from = perf_counter()
             end
             now_part = p
@@ -1330,6 +1350,9 @@ fn run_hook(n, dt) then            # 1 update, 4 late
             end
             if profiling then
               cost_of(p.kind, perf_counter() - from)
+            end
+            if prof_on then
+              prof_cost(p, t, perf_counter() - from)
             end
           end
         end
@@ -1456,6 +1479,10 @@ fn step_game(real_dt) then
   use_score = -1.0
   look_x = look_x * MOUSE_X
   look_y = look_y * MOUSE_Y
+  if KEY_MORE then               # the right stick turns like the mouse, finer near the middle
+    look_x = look_x + pad_axis[2] * abs(pad_axis[2]) ^ 0.5 * PAD_LOOK * real_dt
+    look_y = look_y - pad_axis[3] * abs(pad_axis[3]) ^ 0.5 * PAD_LOOK * real_dt * [0.7, -0.7][PAD_FLIP]
+  end
   if MOUSE_SOFT > 0 then
     soft_x = soft_x + (look_x - soft_x) * (1 - MOUSE_SOFT)
     soft_y = soft_y + (look_y - soft_y) * (1 - MOUSE_SOFT)
@@ -1465,6 +1492,7 @@ fn step_game(real_dt) then
   frame_time = dt
   game_time = game_time + dt
   scene_time = game_time
+  tiles_tick()
   notes = []
   strings = []
   note_color = [1, 1, 1]
@@ -1486,10 +1514,16 @@ fn step_game(real_dt) then
       step_physics(dt / steps, i == 0)
       follow_roots()
     end
-    step_cost = step_cost * 0.9 + (perf_counter() - from) / steps * 0.1
+    prof_physics = perf_counter() - from
+    step_cost = step_cost * 0.9 + prof_physics / steps * 0.1
   end
   run_hook(4, dt)
   follow_roots()
+  if len_of(vcams) + len_of(quakes) > 0 then
+    vcam_far = CAM_BACK
+    move_cameras(dt)
+    follow_roots()                 # what hangs on the camera
+  end
   if F3_COSTS and key_hit("f3") then
     profiling = not profiling
     costs = []
@@ -1502,14 +1536,10 @@ fn step_game(real_dt) then
   move_bits(dt)
   move_fx(dt)
   move_actors(dt)
+  doll_update(dt)
   move_fade(real_dt)
-  var ears = camera
-  if EARS_PLAYER then
-    ears = find("Player")
-    if ears == null then
-      ears = camera
-    end
-  end
+  var ears = who_hears()
+  mix_update(real_dt)
   ears_at(ears.x, ears.y, ears.z, axes(camera.rx, camera.ry, camera.rz))
   if BOTTOM > 0 then
     for g in rigs then
@@ -1619,7 +1649,7 @@ fn draw_small() then
   unclip()
   begin_2d()
   gl_ii("glBindTexture", 3553, small_tex)
-  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 32849, 0, 0, w, h, 0])
+  copy_screen(small_tex, 32849, 0, 0, w, h)
   tex_filter([9729, 9728][PIXEL_LOOK], [9729, 9728][PIXEL_LOOK])
   gl_i("glDisable", 3042)
   image_2d(small_tex, 0, ui_h, ui_w, 0 - ui_h, [1, 1, 1])
@@ -1768,6 +1798,16 @@ fn apply_project() then
   MAX_FPS = setting("max_fps")
   BITS_MAX = setting("bits_max")
   read_actions(setting("actions"))
+  read_own_keys()
+  PAD_ON = setting("pad_on")
+  PAD_PLAYS = setting("pad_plays")
+  PAD_DEAD = setting("pad_dead")
+  PAD_LOOK = setting("pad_look")
+  PAD_FLIP = setting("pad_flip")
+  PAD_SHAKES = setting("pad_rumble")
+  if not PAD_ON then
+    close_pads()
+  end
   apply_graphics()
   apply_sound()
 end
@@ -1786,7 +1826,7 @@ fn draw_game() then
   draw_extra = draw_bits
   wireframe = GAME_WIRE
   var keep = [camera.x, camera.y, camera.rz]
-  var shake = shake * SHAKE_TIMES
+  var shake = (shake + quake) * SHAKE_TIMES
   if shake > 0.001 then
     camera.x = camera.x + random(-1, 1) * shake * 0.25
     camera.y = camera.y + random(-1, 1) * shake * 0.25
@@ -1800,6 +1840,7 @@ fn draw_game() then
   camera.x = keep[0]
   camera.y = keep[1]
   camera.rz = keep[2]
+  prof_seen_at = perf_counter()
   unclip()
   begin_2d()
   for n in notes then
@@ -1967,6 +2008,59 @@ fn fit_share() then
   ui_w = win_w
   ui_h = win_h
 end
+fn who_hears() then
+  if EARS_PLAYER then
+    var t = find("Player")
+    if t != null then
+      return t
+    end
+  end
+  return camera
+end
+# The Mixer panel and the running game: 4032 counts changes of mixer.txt, 4036 the meters are looked at, 4040 which groups are on solo,
+# 4044 the snapshot that is on, from 4048 on the meters: four groups in one number, 0 to 100 each.
+var mixer_seen = 0
+fn talk_to_mixer() then
+  mix_meters = share_get(4036) > 0       # the panel sets it anew as long as it is shown
+  if mix_meters then
+    share_set(4036, share_get(4036) - 1)
+  end
+  if share_get(4032) != mixer_seen then
+    mixer_seen = share_get(4032)
+    mix_load()
+    var bits = share_get(4040)
+    for g in mix_groups then
+      g.solo = bits - to_int(bits / 2) * 2
+      bits = to_int(bits / 2)
+    end
+    if mix_total() then
+      mix_apply()
+    end
+  end
+  if mix_meters then
+    mix_busy = true
+    var spot = 0
+    for m in mix_moods then
+      spot = spot + 1
+      if m.name == mix_mood then
+        share_set(4044, spot)
+      end
+    end
+    if mix_mood == "Normal" then
+      share_set(4044, 0)
+    end
+    for i in range(0, 12) then
+      var word = 0
+      for k in [3, 2, 1, 0] then
+        word = word * 256
+        if i * 4 + k < len_of(mix_groups) then
+          word = word + to_int(clamp(mix_groups[i * 4 + k].level, 0, 1) * 100)
+        end
+      end
+      share_set(4048 + i * 4, word)
+    end
+  end
+end
 fn run_inside_editor() then
   var last = perf_counter()
   var steps = 0
@@ -1982,7 +2076,10 @@ fn run_inside_editor() then
       dt = 1 / 60.0
     end
     fit_share()
+    prof_begin()
+    talk_to_mixer()
     if paused then
+      prof_on = false
       sleep(15)
     else
       read_events()
@@ -1990,11 +2087,14 @@ fn run_inside_editor() then
         return 0
       end
     end
+    prof_mark(1)
     if not guarded("draw", 0) then
       return 0
     end
+    prof_mark(2)
     # no waiting picture is overwritten: two take turns
     call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 32993, 5121, picture_slot(drawn + 1)])
+    prof_mark(3)
     share_set(36, win_w)
     share_set(40, win_h)
     hold_back(last)
@@ -2008,6 +2108,7 @@ fn run_inside_editor() then
     if waited >= 40 and access(editor, 0) != 0 then     # the editor is gone
       quit = true
     end
+    prof_tell()
   end
 end
 # Waits when there would be more pictures per second than the project wants.

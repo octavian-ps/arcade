@@ -555,7 +555,7 @@ fn draw_fx(cam, vx, vy, vw, vh) then
   end
   use_program(fx_prog)
   bind_texture(18, fx_deep)              # how far away everything is that was drawn so far
-  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 33190, vx, vy, vw, vh, 0])
+  copy_screen(fx_deep, 33190, vx, vy, vw, vh)
   tex_filter(9728, 9728)
   call(gl, "glTexParameteri", [V, I, I, I], [3553, 34892, 0])
   set3(fx_u[16], vx, vy, 0)

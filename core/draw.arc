@@ -152,6 +152,7 @@ fn read_window_size() then
 end
 
 # ---- shaders ----
+var SHADER_EXTRA = ""            # stands in for //EXTRA in a shader: one file can make two programs, see decals.arc
 fn compile_shader(kind, path) then
   var f = open_file(path, "r")
   var text = read_file(f)
@@ -159,6 +160,12 @@ fn compile_shader(kind, path) then
   if find_in(text, "//LAND") > 0 then          # the part both programs with corners of a terrain share
     text = join(split_string(text, "//LAND"), read_text(ROOT + "/shaders/land.glsl"))
   end
+  if SHADER_EXTRA != "" then
+    text = join(split_string(text, "//EXTRA"), SHADER_EXTRA)
+  end
+  return compile_text(kind, text, path)
+end
+fn compile_text(kind, text, path) then
   var sh = call(gl, "glCreateShader", [I, I], [kind])
   # glShaderSource wants a pointer to a pointer. posix_memalign writes one for us.
   var slot = alloc(8)
@@ -166,6 +173,7 @@ fn compile_shader(kind, path) then
   call(libc, "strcpy", [P, P, S], [pointer_at(slot), text])
   call(gl, "glShaderSource", [V, I, I, P, P], [sh, 1, slot, null])
   gl_i("glCompileShader", sh)
+  call(libc, "free", [V, P], [pointer_at(slot)])
   call(gl, "glGetShaderiv", [V, I, I, P], [sh, 35713, size_buf])
   if int_at(size_buf) == 0 then
     var log = alloc(4096)
@@ -175,13 +183,22 @@ fn compile_shader(kind, path) then
   return sh
 end
 fn make_program(vert, frag) then
+  return link_program(compile_shader(35633, vert), compile_shader(35632, frag), frag)
+end
+fn link_later(vert, frag) then   # whether it worked is asked for later
   var p = call(gl, "glCreateProgram", [I], [])
-  gl_ii("glAttachShader", p, compile_shader(35633, vert))
-  gl_ii("glAttachShader", p, compile_shader(35632, frag))
+  gl_ii("glAttachShader", p, vert)
+  gl_ii("glAttachShader", p, frag)
   gl_i("glLinkProgram", p)
+  gl_i("glDeleteShader", vert)
+  gl_i("glDeleteShader", frag)
+  return p
+end
+fn link_program(vert, frag, name) then
+  var p = link_later(vert, frag)
   call(gl, "glGetProgramiv", [V, I, I, P], [p, 35714, size_buf])
   if int_at(size_buf) == 0 then
-    RuntimeError("Could not link " + frag)
+    RuntimeError("Could not link " + name)
   end
   return p
 end
@@ -206,6 +223,27 @@ end
 fn tex_image(tex, inner, w, h, format, kind, data) then
   gl_ii("glBindTexture", 3553, tex)
   call(gl, "glTexImage2D", [V, I, I, I, I, I, I, I, I, S], [3553, 0, inner, w, h, 0, format, kind, data])
+end
+# Copies a piece of the finished picture (or its depth, inner 33190) into the texture that is bound, tex is its number.
+# The memory is kept as long as the size stays.
+var copied = []                  # [texture, inner, w, h]
+fn copy_screen(tex, inner, x, y, w, h) then
+  for c in copied then
+    if c[0] == tex then
+      if c[1] == inner and c[2] == w and c[3] == h then
+        call(gl, "glCopyTexSubImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 0, 0, x, y, w, h])
+        return true
+      end
+      c[1] = inner
+      c[2] = w
+      c[3] = h
+      call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, inner, x, y, w, h, 0])
+      return false
+    end
+  end
+  append_list(copied, [tex, inner, w, h])
+  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, inner, x, y, w, h, 0])
+  return false
 end
 fn tex_filter(low, high) then
   call(gl, "glTexParameteri", [V, I, I, I], [3553, 10241, low])

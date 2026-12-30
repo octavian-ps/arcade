@@ -11,14 +11,22 @@ class PartGun
   var from_camera = true            # Off shoots where the object faces.
   var beam_color = [1.0, 0.75, 0.3]     # Colour of the shot.
   var sound_name = "shot"           # (sound)
+  var bullet_holes = false          # Leaves a hole in what it hits. Things that move stay clean.
+  var hole_size = 0.16              # Metres.
+  var sound_group = "auto"          # Its group in the Mixer. (group)
   var clock = 1.0
   var beam = null
 
+  fn start(self, me) then
+    if self.bullet_holes then
+      ready_decals()
+    end
+  end
   fn update(self, me, dt) then
     self.clock = self.clock + dt
-    if button[1] and self.clock * GUN_RATE > self.every then
+    if key("mouse1") and self.clock * GUN_RATE > self.every then
       self.clock = 0.0
-      sound(self.sound_name)
+      sound_in(self.sound_group, self.sound_name)
       var c = self.beam_color
       var from = me
       if self.from_camera then
@@ -40,6 +48,9 @@ class PartGun
         send(hit.thing, "hurt", self.damage)
         shove(hit.thing, d[0] * self.kick, d[1] * self.kick, d[2] * self.kick)
         burst(hit.x + hit.nx * 0.1, hit.y + hit.ny * 0.1, hit.z + hit.nz * 0.1, 7, 4, c[0], c[1], c[2])
+        if self.bullet_holes then
+          stamp_decal("bullet", hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, self.hole_size, 0)
+        end
       end
       self.beam = [muzzle, end_at, 0.05]
       shake = clamp(shake + 0.06, 0, 0.3)

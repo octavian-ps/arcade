@@ -17,8 +17,8 @@ end
 # The variables of a script's class that the inspector can show: [name, kind, value, tip, options]
 # The comment behind a variable becomes its tip. A note in brackets at the end chooses the field:
 #   (hidden) keeps it out of the Inspector
-#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)
-var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture", "color"]
+#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)  (group)  (snapshot)
+var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture", "color", "model", "group", "snapshot"]
 fn class_vars(code) then
   var out = []
   var inside = false
@@ -321,6 +321,9 @@ fn build_project(root, project, scene) then
       return "Two scripts use the class name " + cls + ". Rename one of them (" + e.kind + ".arc)."
     end
     append_list(names, cls)
+    if e.from != "" and find_in(code, "stamp_decal(") >= 0 then
+      imports = imports + "decals_early = true\n"
+    end
     var path = e.path
     if tracing and e.from == "project" then
       var n = len_of(traced) + 1

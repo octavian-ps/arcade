@@ -1,0 +1,4 @@
+material	1
+node	1	mat:output	400	0
+node	2	mat:formula	0	0	this is ( wrong
+wire	2	0	1	0

@@ -1,0 +1,18 @@
+material	1
+about	Bends in the wind, the top more than the bottom.
+node	1	mat:clouds	0	237	object	0.5	4
+node	2	mat:prop_color	0	11	dark	0.08, 0.22, 0.05
+node	3	mat:prop_color	0	124	light	0.35, 0.55, 0.12
+node	4	mat:mix	256	0	0, 0, 0	1, 1, 1	0.5
+node	5	mat:prop_number	0	371	wind	0.12	0	1
+node	6	mat:prop_number	0	526	speed	1	0	5
+node	7	mat:wind	256	189	0.1	1
+node	8	mat:output	512	11	0.8, 0.8, 0.8	0, 0, 0	1	0.8	0	0	0.6		1	0, 0, 0	cut out	lit
+wire	2	0	4	0
+wire	3	0	4	1
+wire	1	0	4	2
+wire	5	0	7	0
+wire	6	0	7	1
+wire	4	0	8	0
+wire	1	0	8	5
+wire	7	0	8	9

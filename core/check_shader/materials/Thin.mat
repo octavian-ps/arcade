@@ -1,0 +1,4 @@
+material	1
+node	1	mat:output	400	0	0, 0, 1	0, 0, 0	1	1	0	0	1		0.5	0, 0, 0	see-through	not lit
+node	2	mat:prop_number	0	0	thick	0.5	0	1
+wire	2	0	1	8

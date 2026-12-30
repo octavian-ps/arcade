@@ -165,7 +165,10 @@ fn draw_square(l, side) then
   call(gl, "glScissor", [V, I, I, I, I], [(n - row * LAMP_GRID) * px, row * px, px, px])
   gl_i("glClear", 256)
   for t in seen_from_here(l.t.x, l.t.y, l.t.z, m, l.open, l.open, clamp(l.far, 1, 45)) then
-    if t.look_n != 12 and (t.glow < 0.3 or l.t.shape == "spot") then      # the bulb around a lamp does not darken it
+    if t.look_n != 12 and not t.sheer and (t.glow < 0.3 or l.t.shape == "spot") then      # the bulb around a lamp does not darken it
+      if t.mat != null then
+        use_graph(t)
+      end
       draw_shape(t, t.model, u_blend2)
       drawn = drawn + 1
     end
@@ -336,7 +339,7 @@ fn draw_sheets(s, cam, m, wide, high, vx, vy) then
   gl_i("glDisable", 2929)
   gl_i("glDisable", 3042)
   bind_texture(8, s.depth)
-  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 33190, vx, vy, s.w, s.h, 0])
+  copy_screen(s.depth, 33190, vx, vy, s.w, s.h)
   tex_filter(9728, 9728)
   call(gl, "glTexParameteri", [V, I, I, I], [3553, 34892, 0])
   if AO_STRONG > 0 then
@@ -499,10 +502,11 @@ fn compile_scenery(list, old) then
     next_list = next_list + 1
   end
   for t in list then
-    if t.shape != t.shape_was or t.look != t.look_was then
+    if t.shape != t.shape_was or t.look != t.look_was or t.lod > 0 then
       dress(t)
     end
   end
+  graph_now = -1
   gl_ii("glNewList", n, 4864)
   matrix_mode(5888)
   gl_i("glDepthMask", 0)
@@ -520,13 +524,21 @@ fn compile_scenery(list, old) then
     if t.pic != 0 then
       use_pictures(2, m, t.pic)
     elif m.pic != 0 then
-      use_pictures(1, m, m.pic)
+      use_pictures(m.mode, m, m.pic)
     else
       use_pictures(0, m, 0)
     end
-    draw_fresh(t, m, u_blend)
+    if t.mat != null then
+      use_graph(t)
+    end
+    if m.skins == null then
+      draw_fresh(t, m, u_blend)
+    else
+      draw_skins(t, m)
+    end
   end
   end_list()
+  graph_now = -1
   pics_now = -1
   pic_now = 0
   return n
@@ -674,10 +686,10 @@ fn scenery_list() then
   var out = []
   for t in things then
     if is_scenery(t) then
-      if t.shape != t.shape_was or t.look != t.look_was then
+      if t.shape != t.shape_was or t.look != t.look_was or t.lod > 0 then
         dress(t)
       end
-      if t.model != null and t.look_n != 12 and t.look_n != 10 and t.pose == null then
+      if t.model != null and t.look_n != 12 and t.look_n != 10 and not t.sheer and t.pose == null then
         append_list(out, t)
       end
     end
@@ -801,6 +813,7 @@ end
 var gi_bake = null
 fn start_bake() then
   var list = scenery_list()
+  graph_ready()
   var box = probe_box(list)
   if box == null then
     gi_note = "There is nothing to bake: no object stands still in this scene."
@@ -990,6 +1003,11 @@ fn scene_key() then
     if counts then
       n = n + 1
       sum = sum + (t.x * 1.13 + t.y * 2.37 + t.z * 3.71 + t.rx * 0.417 + t.ry * 0.733 + t.rz * 0.911 + t.sx * 5.19 + t.sy * 6.83 + t.sz * 7.57 + t.r * 8.09 + t.g * 9.31 + t.b * 10.7 + t.glow * 11.9) * (1 + n * 0.0137)
+      if t.model != null then
+        if t.model.own != null then
+          sum = sum + own_stamp(t.model.own) * n
+        end
+      end
     end
   end
   return num(sum) + " " + to_string(n) + " " + num(world.sun * 7 + world.sun_height + world.sun_turn * 1.7 + world.ambient * 3) + " " + num(world.r + world.g * 3 + world.b * 7)
@@ -1160,14 +1178,15 @@ fn scenery_now() then            # everything that can be seen, also what moves
       if t.shape != t.shape_was or t.look != t.look_was then
         dress(t)
       end
-      if t.model != null and t.look_n != 12 and t.look_n != 10 and t.pose == null then
+      if t.model != null and t.look_n != 12 and t.look_n != 10 and not t.sheer and t.pose == null then
         append_list(out, t)
       end
     end
   end
   return out
 end
-fn setup_light() then
+fn light_places() then           # where the scene shader keeps its values about light
+  u_lamp = []
   for i in range(0, 32) then
     var n = "[" + to_string(i) + "]"
     var u = []
@@ -1187,6 +1206,8 @@ fn setup_light() then
     gl_ii("glUniform1i", uniform(scene_prog, n), unit)
     unit = unit + 1
   end
+end
+fn setup_light() then
   # units 6 and 7 read the depth itself, although the pictures there are made for comparing
   call(gl, "glGenSamplers", [V, I, P], [1, size_buf])
   var plain = int_at(size_buf)

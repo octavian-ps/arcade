@@ -31,7 +31,7 @@ var VIZ_INK = [["number", shade("8FD18A")], ["bool", shade("E06C6C")], ["words",
 var READY_FOLDER = ROOT + "/core/visuals"
 
 fn viz_ink(kind) then
-  for k in VIZ_INK then
+  for k in [VIZ_INK, MAT_INK][mat_on] then
     if k[0] == kind then
       return k[1]
     end
@@ -224,7 +224,7 @@ fn viz_port(n, b, side, i) then  # where a line begins or ends
   return [n.x, n.y + VIZ_HEAD + (viz_named_ways(b) + len_of(b.outs) + i + 0.5) * VIZ_ROW]
 end
 fn viz_takes_line(kind) then     # can a value come through a line?
-  return not contains(["bare", "namebare", "variable", "function", "name", "names", "code", "text", "component"], kind)
+  return not contains(["bare", "namebare", "variable", "function", "name", "names", "code", "text", "component", "picture"], kind)
 end
 fn viz_fits(from, to) then       # kinds: does this value make sense there?
   if not viz_takes_line(to) then
@@ -496,6 +496,7 @@ fn viz_part(ids) then            # these blocks and the lines between them, as t
 end
 fn viz_insert(text, x, y) then   # puts such a text in, its upper left corner at this place
   var v = visual_from("", text)
+  mat_only(v)
   if len_of(v.nodes) == 0 then
     return 0
   end
@@ -543,7 +544,7 @@ end
 fn viz_delete(ids) then
   var left = []
   for n in viz.nodes then
-    if not contains(ids, n.id) then
+    if not contains(ids, n.id) or n.type == "mat:output" then
       append_list(left, n)
     end
   end
@@ -631,6 +632,10 @@ end
 # ---- arranging: events on the left, what follows to the right, values in front of the block that needs them ----
 var viz_placed = []
 fn viz_arrange() then
+  if mat_on then
+    mat_arrange()
+    return 0
+  end
   viz_placed = []
   var y = 0.0
   var first = []
@@ -881,6 +886,10 @@ end
 # [type, title, group, colour, help, words to put into the fields, Block or null]
 fn viz_make_offers() then
   viz_offers = []
+  if mat_on then
+    mat_offers()
+    return 0
+  end
   for r in ready_visuals() then
     append_list(viz_offers, ["ready:" + r[0], r[1], "Ready Parts", "2F8F83", r[2], [], null])
   end
@@ -945,7 +954,7 @@ fn viz_offer_fits(o, link) then  # can this block be put at the end of the line?
   if link[1] == "out" then
     var kind = shape_of(viz, vnode(viz, link[0])).outs[link[2]][0]
     for i in b.ins then
-      if viz_fits(kind, i[0]) and (i[0] != "any" or kind == "any" or b.kind == "do" or contains(["Logic", "Words", "Lists"], b.group)) then
+      if viz_fits(kind, i[0]) and (i[0] != "any" or kind == "any" or b.kind == "do" or mat_on or contains(["Logic", "Words", "Lists"], b.group)) then
         return true
       end
     end
@@ -1050,7 +1059,7 @@ fn blocks_window() then
   draw_typing(x + 8, y + 8, w - 16, 24)
   focus = "viz find"
   if focus_text == "" then
-    label("Search all blocks, for example: jump, open door, every second", x + 16, y + 24, C_DIM)
+    label(["Search all blocks, for example: jump, open door, every second", "Search all blocks, for example: noise, rim, multiply"][mat_on], x + 16, y + 24, C_DIM)
   end
   if focus_text != viz_need then
     viz_need = focus_text
@@ -1059,9 +1068,9 @@ fn blocks_window() then
   end
   var groups = viz_groups()
   if viz_group == "" and viz_find[4] == null then
-    viz_group = "Events"
+    viz_group = ["Events", "Values"][mat_on]
     if len_of(viz.nodes) > 2 then
-      viz_group = "Flow"
+      viz_group = ["Flow", "Patterns"][mat_on]
     end
   end
   var key = viz_need + "|" + viz_group
@@ -1130,7 +1139,7 @@ fn blocks_window() then
   end
   window_unclip()
   if len_of(viz_rows) == 0 then
-    label("Nothing found. The block Arc Code can do everything else.", lx + 14, y + 20, C_DIM)
+    label("Nothing found. The block " + ["Arc Code", "Own Formula"][mat_on] + " can do everything else.", lx + 14, y + 20, C_DIM)
   end
   fill(C_LINE, x, y + room, w, 1)
   if viz_at < len_of(viz_rows) then
@@ -1239,7 +1248,7 @@ fn viz_shown(kind, s) then       # what a field shows
   return s
 end
 fn viz_has_list(kind) then
-  return contains(["object", "objectname", "signalname", "key", "prefab", "sound", "scene", "clip", "effect", "screen", "texture", "component", "variable", "function", "pick", "bare"], kind)
+  return contains(["object", "objectname", "signalname", "key", "prefab", "sound", "scene", "clip", "effect", "screen", "texture", "component", "variable", "function", "pick", "bare", "place", "picture"], kind)
 end
 fn viz_draw_node(n, bad) then
   var b = shape_of(viz, n)
@@ -1298,6 +1307,11 @@ fn viz_draw_node(n, bad) then
 end
 fn viz_draw_field(n, i, kind, x, y, w, h) then
   var s = n.vals[i]
+  if mat_on then
+    if mat_field(kind, s, x, y, w, h) then
+      return 0
+    end
+  end
   if kind == "bool" and (s == "true" or s == "false") then
     plate(C_FIELD_EDGE, x, y + 1, 15, 15)
     plate(C_FIELD, x + 1, y + 2, 13, 13)
@@ -1475,7 +1489,7 @@ end
 # The field being typed into is drawn large enough to read, however small the blocks are.
 fn viz_typing() then
   var n = vnode(viz, viz_field[0])
-  if n == null or focus != "viz field" then
+  if n == null or focus != ["viz field", "mat field"][mat_on] then
     viz_field = null
     return 0
   end
@@ -1507,7 +1521,7 @@ var viz_from_field = 0
 fn viz_type_into(n, i) then
   viz_field = [n.id, i]
   viz_from_field = i
-  focus_on("viz field", n.vals[i])
+  focus_on(["viz field", "mat field"][mat_on], n.vals[i])
 end
 fn viz_set(n, i, words) then     # writes a field, and what depends on it
   words = vis_plain(words)
@@ -1536,6 +1550,9 @@ fn viz_set(n, i, words) then     # writes a field, and what depends on it
 end
 fn viz_options(kind, b, i) then
   var known = []
+  if kind == "place" or kind == "picture" then
+    return mat_options(kind)
+  end
   if kind == "bare" or kind == "pick" then
     var out = []
     for o in b.ins[i][3] then
@@ -1600,14 +1617,19 @@ fn viz_click_field(n, i) then
   end
   var kind = b.ins[i][0]
   var fx = viz_mx - n.x - VIZ_LEFT
+  if mat_on then
+    if mat_click(n, i, kind) then
+      return 0
+    end
+  end
   if kind == "bool" and (n.vals[i] == "true" or n.vals[i] == "false") and fx < 19 then
     viz_set(n, i, ["true", "false"][n.vals[i] == "true"])
     return 0
   end
   if viz_has_list(kind) then
-    if contains(["bare", "pick", "variable", "function"], kind) or fx > VIZ_W - VIZ_LEFT - 24 then
+    if contains(["bare", "pick", "variable", "function", "place", "picture"], kind) or fx > VIZ_W - VIZ_LEFT - 24 then
       viz_menu = [n.id, i]
-      open_menu("viz field", viz_options(kind, b, i), mouse_x - 20, mouse_y + 10, 130)
+      open_menu(["viz field", "mat field"][mat_on], viz_options(kind, b, i), mouse_x - 20, mouse_y + 10, 130)
       return 0
     end
   end
@@ -1826,10 +1848,15 @@ fn viz_right_click(at) then
   append_list(out, ["viz copy", "Copy", "Ctrl+C"])
   append_list(out, ["viz cut", "Remove All Its Lines"])
   append_list(out, ["viz delete", "Delete", "Del"])
+  if mat_on then
+    for o in out then
+      o[0] = join(split_string(o[0], "viz "), "mat ")
+    end
+  end
   open_menu("action", out, mouse_x, mouse_y, 170)
 end
 fn viz_drops(x, y, w, h) then    # things from the other panels become blocks
-  for d in [["prefab", "spawn", 0], ["sound", "sound", 0], ["thing", "find", 0], ["clip", "clip_play", 1], ["effect", "effect", 0], ["screen", "screen_show", 0], ["scene", "scene", 0], ["picture", "show_picture", 0], ["variable", "", 0]] then
+  for d in [[["prefab", "spawn", 0], ["sound", "sound", 0], ["thing", "find", 0], ["clip", "clip_play", 1], ["effect", "effect", 0], ["screen", "screen_show", 0], ["scene", "scene", 0], ["picture", "show_picture", 0], ["variable", "", 0]], [["picture", "mat:picture", 0]]][mat_on] then
     if carried_over(d[0], x, y, w, h) then
       ink(C_ACCENT, 0.12)
       rect(x, y, w, h)
@@ -1850,7 +1877,7 @@ fn viz_drops(x, y, w, h) then    # things from the other panels become blocks
           append_list(out, ["viz drop flip " + words, "Flip " + words])
         end
         open_menu("action", out, mouse_x, mouse_y, 130)
-      elif viz_fill != null and (d[0] == "thing" or d[0] == "prefab" or d[0] == "sound") then
+      elif viz_fill != null and (d[0] == "thing" or d[0] == "prefab" or d[0] == "sound" or mat_on) then
         if viz_fill[1] == "field" then
           viz_set(viz_fill[0], viz_fill[2], words)          # onto a field: written into it
         end
@@ -1863,7 +1890,7 @@ fn viz_drops(x, y, w, h) then    # things from the other panels become blocks
   end
 end
 fn viz_keys() then
-  if active_tab != "Visual" or focus != "" or menu != null or naming != "" or finder or viz_find != null or tap then
+  if active_tab != ["Visual", "Shader"][mat_on] or focus != "" or menu != null or naming != "" or finder or viz_find != null or tap then
     return 0
   end
   if held[352] then

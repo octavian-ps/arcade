@@ -173,7 +173,7 @@ var SOUND_OPTS = [
   ["volume", "Volume", "slider", "1.0", "Times what a component or script says.", [0, 3]],
   ["pitch", "Pitch", "slider", "1.0", "2 is an octave higher and twice as fast.", [0.25, 4]],
   ["vary", "Vary the Pitch", "slider", "0.0", "A little different every time, so steps and shots do not sound the same.", [0, 0.5]],
-  ["group", "Belongs To", "choice", "auto", "Which volume in Settings > Sound counts. Auto: loops that play everywhere are music.", ["auto", "sounds", "music"]],
+  ["group", "Belongs To", "group", "auto", "Its group in the Mixer. Auto: loops that play everywhere are music, the rest are effects.", null],
   ["reach", "Reach", "slider", "1.0", "Times the reach a component or script says.", [0.1, 5]],
   ["echo", "Echo", "bool", "true", "Takes part in the echo of a room.", null]]
 var CUT_OPTS = [
@@ -354,6 +354,8 @@ fn file_cards(a) then
     end
     ins_y = ins_y + 30
     paragraph(["Drag it into the Scene to use it. By script: play_effect(\"" + a[1] + "\", x, y, z)", "Drag it into the Scene to use it. By script: show_screen(\"" + a[1] + "\")"][a[0] == "screen"], ins_x + 18, ins_y + 8, ins_w - 30, C_DIM)
+  elif a[0] == "material" then
+    material_cards(a)
   elif a[0] == "script" then
     script_cards(a, path)
   else
@@ -754,7 +756,7 @@ fn build_studio(a) then
   var high = 1.5
   var wide = 3.4
   var side = 1.7
-  if a[0] == "picture" then
+  if a[0] == "picture" or a[0] == "material" then
     for s in [["box", -0.95], ["ball", 0.95]] then
       var t = studio_thing(s[0], s[1], 0.75, 0, 1.5, 1.5, 1.5)
       t.look = a[1]
@@ -927,7 +929,7 @@ fn viewer_panel(x, y, w, h, dt) then
   if a[0] == "model" then
     var o = model_of(a[1])
     facts = [to_string(o.tris) + " triangles", num(round_to(studio[0].sx, 0.01)) + " x " + num(round_to(studio[0].sy, 0.01)) + " x " + num(round_to(studio[0].sz, 0.01)) + " m"]
-  else
+  elif a[0] == "picture" then
     var f = facts_of(picture_named(asset_path(a)))
     if f != null then
       facts = [to_string(f[1]) + " x " + to_string(f[2]) + " pixels", num(round_to(1 / f[4], 0.01)) + " m per picture"]

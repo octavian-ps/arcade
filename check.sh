@@ -61,6 +61,43 @@ PATH="$tmp/bin:$PATH" XDG_CONFIG_HOME="$tmp/cfg8" ENGINE_PROJECT="$tmp/v" timeou
   printf 'thing\tBot\tempty\t0\t0\t0\t0\t0\t0\t1\t1\t1\t1\t1\t1\tplain\t0\tnone\t-\t0\t-\t1\t-\tcheckquest;1\n' >> "$tmp/z/main.scene"
   BUILD_NAME="A Game" tools/export_game.sh "$tmp/z" "$tmp/away/A Game.arc"; rm -r "$tmp/z"; cd "$tmp/away"
   env -u ENGINE_ROOT -u ENGINE_PROJECT XDG_DATA_HOME="$tmp/data" TEST_FRAMES=6000 timeout 100 "$ENGINE_ROOT/arc/arc" -n "A Game.arc" ) > "$tmp/3 one file" 2>&1 &
+# the NavMesh: baking it in the editor, and somebody who walks on it
+cp -r core/check_nav "$tmp/nav1"; cp -r core/check_nav "$tmp/nav2"
+XDG_CONFIG_HOME="$tmp/cfg9" ENGINE_PROJECT="$tmp/nav1" timeout 60 arc/arc -n core/check_nav.arc > "$tmp/1 nav" 2>&1 &
+( TEST_FRAMES=2500 TEST_SHOT="$tmp/nav.ppm" timeout 60 ./play.sh "$tmp/nav2" ) > "$tmp/3 nav" 2>&1 &
+# simpler models from afar, what is hidden behind walls, and the Profiler panel
+cp -r templates/dead-circuit "$tmp/lod1"; cp -r core/check_lod "$tmp/lod2"; cp -r templates/castle-crusher "$tmp/prof"
+XDG_CONFIG_HOME="$tmp/cfg-lod" ENGINE_PROJECT="$tmp/lod1" timeout 60 arc/arc -n core/check_lod.arc > "$tmp/1 lod" 2>&1 &
+( TEST_FRAMES=300 TEST_SHOT="$tmp/lod.ppm" timeout 60 ./play.sh "$tmp/lod2" ) > "$tmp/3 lod" 2>&1 &
+XDG_CONFIG_HOME="$tmp/cfg-prof" ENGINE_PROJECT="$tmp/prof" timeout 60 arc/arc -n core/check_profiler.arc > "$tmp/1 profiler" 2>&1 &
+# Post Processing Volumes and Decals
+cp -r templates/empty "$tmp/post1"; cp -r core/check_post "$tmp/post2"
+XDG_CONFIG_HOME="$tmp/cfg10" ENGINE_PROJECT="$tmp/post1" timeout 60 arc/arc -n core/check_post.arc > "$tmp/1 post" 2>&1 &
+( TEST_FRAMES=60 TEST_SHOT="$tmp/post.ppm" timeout 60 ./play.sh "$tmp/post2" ) > "$tmp/3 post" 2>&1 &
+# gamepads, own keys and smart cameras
+cp -r core/check_input "$tmp/in1"; cp -r core/check_input "$tmp/in2"; cp -r core/check_cameras "$tmp/ca1"; cp -r core/check_cameras "$tmp/ca2"
+XDG_CONFIG_HOME="$tmp/cfg_in" ENGINE_PROJECT="$tmp/in1" timeout 90 arc/arc -n core/check_input.arc > "$tmp/1 input" 2>&1 &
+( TEST_FRAMES=9000 TEST_SHOT="$tmp/input.ppm" timeout 60 ./play.sh "$tmp/in2" ) > "$tmp/3 input" 2>&1 &
+XDG_CONFIG_HOME="$tmp/cfg_ca" ENGINE_PROJECT="$tmp/ca1" timeout 60 arc/arc -n core/check_cameras.arc > "$tmp/1 cameras" 2>&1 &
+( TEST_FRAMES=4000 TEST_SHOT="$tmp/cameras.ppm" timeout 60 ./play.sh "$tmp/ca2" ) > "$tmp/3 cameras" 2>&1 &
+# building levels and tilemaps
+cp -r templates/spark-hunt "$tmp/lv"; cp -r templates/spark-hunt "$tmp/ti"; cp -r core/check_tiles "$tmp/tg"
+XDG_CONFIG_HOME="$tmp/cfglv" ENGINE_PROJECT="$tmp/lv" timeout 60 arc/arc -n core/check_level.arc > "$tmp/1 level" 2>&1 &
+XDG_CONFIG_HOME="$tmp/cfgti" ENGINE_PROJECT="$tmp/ti" timeout 60 arc/arc -n core/check_tiles.arc > "$tmp/1 tiles" 2>&1 &
+( TEST_FRAMES=2500 TEST_SHOT="$tmp/tg.ppm" timeout 60 ./play.sh "$tmp/tg" ) > "$tmp/3 tiles" 2>&1 &
+# materials made of blocks
+cp -r templates/empty "$tmp/sh1"; cp -r core/check_shader "$tmp/sh2"
+PATH="$tmp/bin:$PATH" XDG_CONFIG_HOME="$tmp/cfg-sh" ENGINE_PROJECT="$tmp/sh1" timeout 100 arc/arc -n core/check_shader.arc > "$tmp/1 shader" 2>&1 &
+( TEST_FRAMES=600 TEST_SHOT="$tmp/sh.ppm" timeout 60 ./play.sh "$tmp/sh2" ) > "$tmp/3 shader" 2>&1 &
+# the mixer, and figures that go limp
+for n in mixer ragdoll; do cp -r core/check_$n "$tmp/${n}1"; cp -r core/check_$n "$tmp/${n}2"; done
+for n in 1 2; do mkdir -p "$tmp/ragdoll$n/models"; cp templates/dead-circuit/models/lineman* "$tmp/ragdoll$n/models/"; done
+XDG_CONFIG_HOME="$tmp/cfg-mix" ENGINE_PROJECT="$tmp/mixer1" timeout 60 arc/arc -n core/check_mixer.arc > "$tmp/1 mixer" 2>&1 &
+XDG_CONFIG_HOME="$tmp/cfg-rag" ENGINE_PROJECT="$tmp/ragdoll1" timeout 60 arc/arc -n core/check_ragdoll.arc > "$tmp/1 ragdoll" 2>&1 &
+( TEST_FRAMES=1400 TEST_SHOT="$tmp/mixer.ppm" timeout 60 ./play.sh "$tmp/mixer2" ) > "$tmp/3 mixer" 2>&1 &
+( TEST_FRAMES=1400 TEST_FAST=1 TEST_SHOT="$tmp/ragdoll.ppm" timeout 60 ./play.sh "$tmp/ragdoll2" ) > "$tmp/3 ragdoll" 2>&1 &
+# all of them in one scene
+( cp -r core/check_together "$tmp/tog"; TEST_FRAMES=600 TEST_SHOT="$tmp/tog.ppm" timeout 60 ./play.sh "$tmp/tog" ) > "$tmp/3 together" 2>&1 &
 # a robot plays the horror game to the end
 ( LIMIT=90 tools/dead_circuit/test.sh win "$tmp" ) > "$tmp/3 horror" 2>&1 &
 ( LIMIT=60 tools/dead_circuit/test.sh weep "$tmp" ) > "$tmp/3 weeper" 2>&1 &
@@ -80,6 +117,10 @@ grep -q "all checks passed" "$tmp/1 light" || { bad=1; cat "$tmp/1 light"; }
 grep -q "all checks passed" "$tmp/1 timeline" || { bad=1; cat "$tmp/1 timeline"; }
 grep -q "all checks passed" "$tmp/1 worlds" || { bad=1; cat "$tmp/1 worlds"; }
 grep -q "all checks passed" "$tmp/1 blocks" || { bad=1; cat "$tmp/1 blocks"; }
+grep -q "all checks passed" "$tmp/1 nav" || { bad=1; cat "$tmp/1 nav"; }
+{ grep -q "^NAV done" "$tmp/3 nav" && ! grep -q "FAILED" "$tmp/3 nav"; } || { bad=1; cat "$tmp/3 nav"; }
+for n in lod profiler post input cameras level tiles shader mixer ragdoll; do grep -q "all checks passed" "$tmp/1 $n" || { bad=1; cat "$tmp/1 $n"; }; done
+for n in lod post input cameras tiles shader mixer ragdoll together; do { grep -qi "^$n done" "$tmp/3 $n" && ! grep -q "FAILED" "$tmp/3 $n"; } || { bad=1; cat "$tmp/3 $n"; }; done
 grep -q "all blocks work" "$tmp/3 visual" || { bad=1; cat "$tmp/3 visual"; }
 { grep -q "^QUEST done" "$tmp/3 quest" && ! grep -q "FAILED" "$tmp/3 quest"; } || { bad=1; cat "$tmp/3 quest"; }
 { grep -q "^QUEST done" "$tmp/3 one file" && ! grep -q "FAILED" "$tmp/3 one file"; } || { bad=1; cat "$tmp/3 one file"; }

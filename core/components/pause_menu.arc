@@ -5,6 +5,7 @@
 class PartPauseMenu
   var open_key = "p"                # (key)
   var title = "Paused"
+  var snapshot = ""                 # A snapshot of the Mixer while the menu is open. (snapshot)
   var open = false
   var row = 0
   var loud = 1.0
@@ -13,10 +14,16 @@ class PartPauseMenu
     self.loud = load_number("volume", 1.0)
     master_volume(self.loud)
   end
+  fn blend(self) then
+    if self.snapshot != "" then
+      mixer_snapshot(["Normal", self.snapshot][self.open], 0.3)
+    end
+  end
   fn update(self, me, dt) then
     if key_hit(self.open_key) and (self.open or time_scale > 0) then
       self.open = not self.open
       time_scale = 1.0 - self.open
+      self.blend(self)
       sound("click")
     end
     if self.open then
@@ -43,6 +50,7 @@ class PartPauseMenu
         if self.row == 0 then
           self.open = false
           time_scale = 1.0
+          self.blend(self)
         elif self.row == 1 then
           load_scene(scene_name)
         elif self.row == 3 then

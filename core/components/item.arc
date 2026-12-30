@@ -9,12 +9,13 @@ class PartItem
   var reach = 2.0                   # How near one has to be to press the key.
   var words = "E  Take"             # Shown when it can be taken.
   var sound_name = "power"          # (sound)
+  var sound_group = "auto"          # Its group in the Mixer. (group)
   var tell = ""                     # Told when it is taken. (object)
   var send_signal = "add"           # The signal.
 
   fn got(self, me) then
     give(self.item_name, self.count)
-    sound(self.sound_name)
+    sound_in(self.sound_group, self.sound_name)
     send_to(self.tell, self.send_signal, self.count)
     remove(me)
   end

@@ -4,7 +4,7 @@
 # Shows a title and waits for Enter before the game begins.
 class PartStartScreen
   var title = "My Game"             # Big letters.
-  var words = "Press Enter to play" # Small letters.
+  var words = "Press {enter} to play" # Small letters.
   var waiting = true
 
   fn start(self, me) then

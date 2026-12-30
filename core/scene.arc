@@ -62,14 +62,23 @@ class Thing
   var model = null
   var look_n = 0
   var pic = 0
+  var mat = null                   # its material made of blocks, see material.arc
+  var sheer = false                # and whether one can see through it
+  var mat_set = null               # values a script gave it: [name, value]
+  var mat_over = null              # what differs from the material, ready for the card
   var said = null                  # its numbers as text, see thing_line()
   var key = 0.0
   var key_turn = -1
   var still = 0
   var baked = 0                    # display list that draws it completely, 0 = none
+  var loose = false                # it moves, so decals leave it alone, see is_loose()
+  var loose_turn = -1
   var moves = null                 # animated models: [movement, pose, speed, seconds, pose before], see animate()
   var motion = null                # a clip that plays on it, see motion.arc
   var pose = null                  # animated models: [pose, next pose, how far between them]
+  var lod = 0                      # how coarse it is drawn, see lod.arc
+  var lod_turn = -1
+  var hid = false                  # it was behind something in the last picture, see occlusion.arc
 end
 # One component of a thing. kind is the name of its file without .arc
 class Part
@@ -78,6 +87,9 @@ class Part
   var vals = []                    # values that differ from the file: [name, text]
   var brain = null                 # the running script object
   var hooks = null
+  var cost = 0.0                 # only for the Profiler, see profile.arc
+  var cost_turn = -1
+  var cost_top = false
 end
 class World
   var sun_turn = 40.0

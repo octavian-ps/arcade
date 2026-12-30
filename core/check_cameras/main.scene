@@ -1,0 +1,17 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	cambot;1
+thing	Camera	camera	-15	8	-3	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	camera_brain;1
+thing	Ground	box	0	-0.5	0	0	0	0	80	1	80	0.3	0.5	0.3	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Player	capsule	0	0.9	0	0	0	0	0.8	1.8	0.8	0.2	0.5	0.9	plain	0	none	-	0	-	1	-	capsule_collider;1
+thing	Wall	box	0	2	60	0	0	0	8	4	0.3	0.8	0.4	0.3	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Back	empty	0	3	9	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;body=behind;offset=0,1.6,6;priority=20
+thing	Fixed	empty	10	5	10	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;follow=;look_at=Player;priority=1;view=40
+thing	Rail Camera	empty	0	5	-9	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;body=rail;rail=Rail;look_at=Player;priority=30;at_start=false
+thing	Rail	empty	0	4	-6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Side Camera	empty	8	1	-20	0	90	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;body=frame;offset=0,0.1,8;dead_zone=0.3;at_start=false;priority=0
+thing	Zone	empty	0	1	-20	0	0	0	6	4	10	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	camera_trigger;1;camera_name=Side Camera
+thing	Orbit Camera	empty	0	2	5	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;body=orbit;offset=0,0.3,5;priority=1;at_start=false
+thing	Boom	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	camera_impulse;1
+thing	P1	empty	-10	4	-6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	9	-	1	-	-
+thing	P2	empty	0	4	-6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	9	-	1	-	-
+thing	P3	empty	10	4	-6	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	9	-	1	-	-

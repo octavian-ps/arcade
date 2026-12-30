@@ -4,7 +4,7 @@
 # on its own surface. Two colliders touch when points of one are inside the other. That one rule covers all pairs.
 import "./render.arc"
 
-var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider", "terrain_collider"]
+var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider", "terrain_collider", "tile_collider"]
 
 class Hull                       # one collider in the running game
   var t = null                   # the thing it sits on
@@ -23,6 +23,7 @@ class Hull                       # one collider in the running game
   var planes = []                # ramp: [nx, ny, nz, distance]
   var tris = []                  # mesh: see make_triangles
   var land = null                # terrain: see land.arc
+  var chunk = -1                 # tilemap: the part of it, see tiles.arc
   var m = null                   # directions of its three axes
   var x = 0.0                    # its middle in the world
   var y = 0.0
@@ -62,6 +63,8 @@ class Rig                        # one physics body
   var hold_z = 0
   var hulls = []
   var size = 0.5                 # smallest half size: faster than this per step needs a closer look
+  var band = null                # bodies that rest together, see ragdoll.arc
+  var skips = []                 # ids of the things it does not bump into
   var asleep = 0
   var calm = 0.0                 # how long it has been still
   var was = null
@@ -576,13 +579,16 @@ fn points_in(a, b, slack, way, out) then
 end
 
 # ---- which colliders are near? ----
-fn cell_of(cx, cz) then
+fn index_of_cell(cx, cz) then
   var n = cx * 73 + cz * 179
   n = n - to_int(n / 1021) * 1021
   if n < 0 then
     n = n + 1021
   end
-  return cells[n]
+  return n
+end
+fn cell_of(cx, cz) then
+  return cells[index_of_cell(cx, cz)]
 end
 fn add_fixed(h) then
   var wide = (h.x1 - h.x0) * (h.z1 - h.z0)
@@ -651,6 +657,7 @@ fn clear_physics() then
   fixed_big = []
   movers = []
   joints = []
+  forget_dolls()
   for i in range(0, 1021) then
     cells[i] = []
   end
@@ -686,6 +693,10 @@ fn rig_above(t) then
   return null
 end
 fn add_hull(t, kind, c) then
+  if kind == "tile_collider" then
+    add_tile_hulls(t, c, null)           # in tiles.arc
+    return 0
+  end
   var size = [1.0, 1.0, 1.0]
   var radius = 0.5
   var height = 1.0
@@ -978,7 +989,7 @@ fn solve_row(r) then
     low = -high
   end
   var old = r.sum
-  if high == 0 and old == 0 then        # friction of a contact that presses on nothing
+  if high == 0 and low == 0 and old == 0 then        # friction of a contact that presses on nothing
     return 0
   end
   var a = r.a
@@ -1279,6 +1290,9 @@ fn step_physics(h, first) then
   for g in awake then
     advance(g, h)
   end
+  if len_of(bands) > 0 then
+    rest_bands()
+  end
 end
 # Bodies are kept in order from left to right, so each one only looks at the few that begin before it ends.
 fn body_pairs(h, rows, grips) then
@@ -1318,6 +1332,11 @@ fn body_pairs(h, rows, grips) then
         break
       end
       if g.asleep != 1 or o.asleep != 1 then
+        if len_of(g.skips) > 0 then
+          if contains(g.skips, o.t.id) then
+            continue
+          end
+        end
         var a = g
         var b = o
         if a.asleep or (b.asleep == 0 and b.t.id < a.t.id) then
@@ -1369,6 +1388,13 @@ fn advance(g, h) then
   if way > g.size and len_of(g.hulls) > 0 then
     if g.hulls[0].trigger == 0 then
       var hit = ray_from(t.x, t.y, t.z, vx, vy, vz, way + g.size, t)
+      if hit != null and g.band != null then
+        if rig_above(hit.thing) != null then
+          if band_has(g.band, rig_above(hit.thing)) then      # an arm of its own body is no wall
+            hit = null
+          end
+        end
+      end
       if hit != null then
         part = clamp((hit.far - g.size * 0.8) / way, 0, 1)
       end
@@ -1530,6 +1556,10 @@ fn add_joint(kind, a, b, p, q, long) then
   append_list(joints, [kind, a, b, seen_from(a, p[0], p[1], p[2]), seen_from(b, q[0], q[1], q[2]), long])
 end
 fn joint_rows(j, h, rows) then
+  if j[0] == "ball" then
+    ball_rows(j, h, rows)            # in ragdoll.arc
+    return 0
+  end
   var a = j[1]
   var b = j[2]
   if a.gone or a.t.on == 0 then

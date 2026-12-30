@@ -6,7 +6,7 @@ class PartUseButton
   var who = "Player"                # (object)
   var reach = 2.5                   # How near the player has to be.
   var use_key = "e"                 # (key)
-  var words = "Press E"             # Shown when it can be used.
+  var words = "Press {e}"           # Shown when it can be used.
   var tell = ""                     # (object)
   var send_signal = "toggle"        # The signal.
 

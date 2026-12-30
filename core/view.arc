@@ -1,7 +1,7 @@
 # The Scene view with its tools, and the Game view.
 import "./code.arc"
 import "./build.arc"
-import "./physics.arc"
+import "./cameras.arc"
 import "./prefs.arc"
 
 var sel = 0                     # id of the selected thing, 0 = the scene itself
@@ -68,6 +68,9 @@ fn ray_hits(t, d) then
   var o = [cam.x - t.x, cam.y - t.y, cam.z - t.z]
   if land_of(t) != null then
     return land_ray(land_of(t), dot(o, m[0]), dot(o, m[1]), dot(o, m[2]), dot(d, m[0]), dot(d, m[1]), dot(d, m[2]), 2000.0, t.sx, t.sy, t.sz)
+  end
+  if own_shape(t) != null or tiles_of(t) != null then
+    return own_ray(t, [cam.x, cam.y, cam.z], d)
   end
   var size = [abs(t.sx) / 2, abs(t.sy) / 2, abs(t.sz) / 2]
   if not has_mesh(t) then
@@ -414,7 +417,7 @@ fn outline(list) then
   gl_i("glEnable", 2929)
 end
 fn draw_plain(t) then
-  if has_mesh(t) and t.on then
+  if has_mesh(t) and t.on and tiles_of(t) == null then
     push()
     place_thing(t)
     scale(t.sx, t.sy, t.sz)
@@ -505,7 +508,11 @@ fn collider_lines(t, chosen) then
       var a = h.ex
       var b = h.ey
       var d = h.ez
-      if p.kind == "mesh_collider" and has_mesh(t) then
+      if p.kind == "tile_collider" then
+        pop()
+        push()
+        tile_lines(t, p)             # in tile_panel.arc
+      elif p.kind == "mesh_collider" and has_mesh(t) then
         gl_ii("glPolygonMode", 1032, 6913)
         scale(abs(t.sx) * 1.002, abs(t.sy) * 1.002, abs(t.sz) * 1.002)
         draw_list(mesh_for(t.shape))
@@ -568,6 +575,25 @@ fn lines_3d(list) then
   end_shape()
 end
 # Shows what a component reaches: zones, ways, the light of a lamp, the view of a camera.
+fn zone_lines(t, p) then         # where a room sounds, and lighter where it fades away
+  for more in [0, to_float(val_of(p, "edge", "2"))] then
+    ink([0.45, 0.75, 1.0], 0.8 - 0.5 * (more > 0))
+    push()
+    translate(t.x, t.y, t.z)
+    if val_of(p, "shape", "box") == "ball" then
+      for k in [0, 1, 2] then
+        hoop(k, to_float(val_of(p, "width", "10")) / 2 + more, 0, 0, 0, 0, 360)
+      end
+    else
+      turn_to_axes(axes(t.rx, t.ry, t.rz))
+      var a = to_float(val_of(p, "width", "10")) / 2 + more
+      var b = to_float(val_of(p, "height", "5")) / 2 + more
+      var c = to_float(val_of(p, "depth", "10")) / 2 + more
+      edges_of(a, b, c)
+    end
+    pop()
+  end
+end
 fn reach_lines(t) then
   use_program(0)
   call(gl, "glLineWidth", SIG_F, [1.4 * win_w / (ui_w + 0.0)])
@@ -602,6 +628,11 @@ fn reach_lines(t) then
       end
     end
   end
+  box_lines(t)
+  var seen_from = camera_lines(t)         # a virtual camera: where it will stand
+  if seen_from != null then
+    t = seen_from
+  end
   if t.shape == "camera" or t.shape == "spot" then
     ink([1, 0.9, 0.6], 0.8)
     push()
@@ -618,6 +649,19 @@ fn reach_lines(t) then
       lines_3d([[0, 0, 0, r, 0, 0 - far], [0, 0, 0, 0 - r, 0, 0 - far], [0, 0, 0, 0, r, 0 - far], [0, 0, 0, 0, 0 - r, 0 - far]])
     end
     pop()
+  end
+  for p in t.parts then
+    if p.kind == "reverb_zone" then
+      zone_lines(t, p)
+    elif p.kind == "ragdoll" or p.kind == "character_joint" then       # both are in ragdoll.arc, and are seen through the body
+      gl_i("glDisable", 2929)
+      if p.kind == "ragdoll" then
+        ragdoll_lines(t, p)
+      else
+        joint_lines(t, p)
+      end
+      gl_i("glEnable", 2929)
+    end
   end
   for kind in ["reflection_probe", "light_volume", "light_settings"] then      # rooms and shining panels
     var p = part_of(t, kind)
@@ -640,6 +684,45 @@ fn reach_lines(t) then
       end
       pop()
     end
+  end
+end
+# The box of a Post Processing Volume, with a second one where it begins to fade in, and the box of a Decal with its direction.
+fn box_lines(t) then
+  var p = part_of(t, "post_volume")
+  if p != null then
+    var b = post_from_text(p)
+    if not b.everywhere then
+      push()
+      place_thing(t)
+      ink([0.80, 0.65, 1.0], 0.9)
+      edge_lines(b.width / 2.0, b.height / 2.0, b.depth / 2.0)
+      ink([0.80, 0.65, 1.0], 0.35)
+      var more = b.blend_distance
+      edge_lines(b.width / 2.0 + more, b.height / 2.0 + more, b.depth / 2.0 + more)
+      pop()
+    end
+  end
+  p = part_of(t, "decal")
+  if p != null then
+    var d = Decal()
+    decal_from(t, p, d)
+    push()
+    place_thing(d)
+    if d.down then
+      rotate(-90, 1, 0, 0)
+    end
+    translate(0, 0, 0 - d.before)
+    ink([1.0, 0.7, 0.35], 0.9)
+    edge_lines(d.wide / 2.0, d.high / 2.0, d.deep / 2.0)
+    var k = clamp(d.deep, 0.1, 1.0) * 0.15
+    var far = 0 - d.deep / 2.0
+    lines_3d([[0, 0, 0 - far, 0, 0, far], [k, 0, far + k, 0, 0, far], [0 - k, 0, far + k, 0, 0, far]])
+    pop()
+  end
+end
+fn edge_lines(a, b, c) then
+  for s in [-1, 1] then
+    lines_3d([[0 - a, s * b, c, a, s * b, c], [0 - a, s * b, 0 - c, a, s * b, 0 - c], [s * a, 0 - b, c, s * a, b, c], [s * a, 0 - b, 0 - c, s * a, b, 0 - c], [a, s * b, 0 - c, a, s * b, c], [0 - a, s * b, 0 - c, 0 - a, s * b, c]])
   end
 end
 fn draw_ghost(t) then
@@ -797,7 +880,7 @@ fn scene_toolbar(x, y, w) then
     put_setting("snap_size", num(step))
   end
   var list = [["", "Show"]]
-  for o in [["flip grid_on", "Grid", grid_on], ["flip gizmos_on", "Gizmos and Icons", gizmos_on], ["flip all_colliders", "All Colliders", all_colliders], ["wire", "Wireframe", wireframe], ["work light", "Work Light for Dark Scenes", work_light], ["flip view_stats", "How Much Is Drawn", view_stats]] then
+  for o in [["flip grid_on", "Grid", grid_on], ["flip gizmos_on", "Gizmos and Icons", gizmos_on], ["flip all_colliders", "All Colliders", all_colliders], ["wire", "Wireframe", wireframe], ["work light", "Work Light for Dark Scenes", work_light], ["flip lod_view", "Simpler From Afar", lod_view], ["flip view_stats", "How Much Is Drawn", view_stats]] then
     append_list(list, [o[0], o[1], ["", "on"][o[2] != 0]])
   end
   if ui_choice("action", "", "View", list, x + w - 70, y + 4, 64, 19) != "" then
@@ -835,6 +918,9 @@ fn scene_panel(x, y, w, h, dt) then
   var inside = over(x, y, w, h) and not in_box(strip) and not in_box([x + w - 100, y, 100, 100 * (COMPASS > 0)])
   var t = thing_by_id(sel)
   var brushing = brush_scene(axes(cam.rx, cam.ry, 0), t, inside, dt)      # in ground.arc
+  if level_scene(axes(cam.rx, cam.ry, 0), t, inside, dt) then             # in level.arc
+    brushing = true
+  end
   if brushing and inside and clicked[1] and not held[354] then
     clicked[1] = 0
   end
@@ -926,7 +1012,7 @@ fn scene_panel(x, y, w, h, dt) then
           also = []
         end
         var d = mouse_ray(m)
-        if land_of(t) == null then             # a ground is not dragged by accident, only by its arrows
+        if land_of(t) == null and tiles_of(t) == null then             # a ground is not dragged by accident, only by its arrows
           grab = ["ground", cam.y + d[1] * found[1], [t.x, t.z], [cam.x + d[0] * found[1], cam.z + d[2] * found[1]], mouse_x, mouse_y, false]
         end
       else
@@ -963,11 +1049,13 @@ fn scene_panel(x, y, w, h, dt) then
   var k = win_w / (ui_w + 0.0)
   var from = perf_counter()
   draw_lit(to_int(x * k), to_int((ui_h - y - h) * k), to_int(w * k), to_int(h * k))
-  var facts = [drawn, drawn_tris, perf_counter() - from]
+  var facts = [drawn, drawn_tris, perf_counter() - from, drawn_not]
   if grid_on then
     ground_grid()
   end
+  draw_nav()                     # in nav_panel.arc
   draw_brush(t)
+  draw_level(t)
   use_program(0)
   if all_colliders and gizmos_on then
     for o in things then
@@ -976,7 +1064,7 @@ fn scene_panel(x, y, w, h, dt) then
       end
     end
   end
-  if t != null then
+  if t != null and lvl_mode == "" then
     var chosen = []
     for p in picks() then
       for b in branch(p) then
@@ -1046,20 +1134,22 @@ fn scene_panel(x, y, w, h, dt) then
       draw_handles(m, t, hot)
     end
   end
+  level_over(m)
   if compass(m, x + w - 52, y + 52) then
     grab = null
   end
   tool_strip(x + 8, y + 8)
   if view_stats then
     ink([0, 0, 0], 0.55)
-    rect(x + 48, y + 6, 196, 62)
-    label(to_string(len_of(things)) + " objects, " + to_string(facts[0]) + " drawn", x + 56, y + 22, C_OVER)
+    rect(x + 48, y + 6, 196 + 60 * (OCCLUSION != 0), 62)
+    label(to_string(len_of(things)) + " objects, " + to_string(facts[0]) + " drawn" + ["", ", " + to_string(facts[3]) + " hidden"][OCCLUSION != 0], x + 56, y + 22, C_OVER)
     label(to_string(facts[1]) + " triangles", x + 56, y + 40, C_OVER)
     label(num(round_to(facts[2] * 1000, 0.1)) + " ms per picture", x + 56, y + 58, C_OVER)
   end
   window_unclip()
   if t != null then
-    if t.shape == "camera" and setting("cam_preview") then      # what the selected camera sees
+    var eye = camera_seen_by(t)
+    if eye != null and setting("cam_preview") then      # what the selected camera sees
       var pw = to_int(clamp(w * setting("preview_size"), 120, w - 30))
       var ph = to_int(pw * 9 / 16)
       var px = x + w - pw - 12
@@ -1068,16 +1158,22 @@ fn scene_panel(x, y, w, h, dt) then
       label(t.name, px + 6, py - 6, C_TEXT)
       var wire = wireframe
       wireframe = false
-      draw_scene(t, to_int(px * k), to_int((ui_h - py - ph) * k), to_int(pw * k), to_int(ph * k))
+      draw_scene(eye, to_int(px * k), to_int((ui_h - py - ph) * k), to_int(pw * k), to_int(ph * k))
       wireframe = wire
       unclip()
       begin_2d()
     end
   end
   # things dropped from the project browser
-  for kind in ["prefab", "model", "script", "clip", "animator", "effect", "screen"] then
+  for kind in ["prefab", "model", "script", "clip", "animator", "effect", "screen", "material"] then
     if dropped_on(kind, x, y, w, h) then
-      if kind == "script" or kind == "clip" or kind == "animator" then
+      if kind == "material" then
+        var under = thing_under_mouse(m)[0]
+        if under != null then
+          under.look = carry[1]
+          sel = under.id
+        end
+      elif kind == "script" or kind == "clip" or kind == "animator" then
         var under = thing_under_mouse(m)
         if under[0] != null then
           if kind == "script" then
@@ -1306,6 +1402,9 @@ fn route_input() then
     send_event()
   end
   tap = game_focus
+  if share_mem != null then
+    share_set(56, 0 + tap)                # gamepads follow the keyboard, see pads.arc
+  end
   var want = false
   if running and game_focus then
     want = share_get(44) == 1

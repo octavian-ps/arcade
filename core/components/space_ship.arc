@@ -22,9 +22,9 @@ class PartSpaceShip
     end
     me.ry = me.ry - look_x * self.mouse_speed
     me.rx = clamp(me.rx - look_y * self.mouse_speed, -80, 80)
-    me.rz = me.rz + ((key("a") - key("d")) * 35 + clamp(look_x, -30, 30) * -0.6 - me.rz) * clamp(dt * 5, 0, 1)
-    me.ry = me.ry + (key("a") - key("d")) * 45 * dt
-    self.speed = clamp(self.speed + (key("w") - key("s")) * self.power * dt, 0, self.top_speed)
+    me.rz = me.rz + (0 - axis("move_x") * 35 + clamp(look_x, -30, 30) * -0.6 - me.rz) * clamp(dt * 5, 0, 1)
+    me.ry = me.ry - axis("move_x") * 45 * dt
+    self.speed = clamp(self.speed + axis("move_y") * self.power * dt, 0, self.top_speed)
     var d = ahead(me)
     wake_rig(me.rig)
     me.speed_x = d[0] * self.speed

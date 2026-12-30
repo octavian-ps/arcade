@@ -1,0 +1,36 @@
+material	1
+about	Waves that move and reflect. Best on a Fine Plane.
+node	1	mat:prop_number	0	179	speed	1	0	5
+node	2	mat:prop_number	1280	418	height	0.12	0	1
+node	3	mat:waves	1536	344	world	3	0.15	1.5
+node	4	mat:multiply	256	168	1	0.35
+node	5	mat:pan	512	116	world	0.6, 1, 0.3	1
+node	6	mat:clouds	768	105	object	0.7	3
+node	7	mat:fresnel	1024	247	2.5
+node	8	mat:soft_step	1024	339	0.5	0.62	0.78
+node	9	mat:prop_color	1024	21	deep	0.02, 0.2, 0.3
+node	10	mat:prop_color	1024	134	shallow	0.2, 0.55, 0.6
+node	11	mat:mix	1280	11	0, 0, 0	1, 1, 1	0.5
+node	12	mat:prop_number	1024	473	foam	0.35	0	1
+node	13	mat:multiply	1280	145	1	1
+node	14	mat:mix	1536	0	0, 0, 0	0.85, 0.95, 1	0.5
+node	15	mat:remap	1536	168	0.5	0	1	0.72	0.97
+node	16	mat:output	1792	11	0.8, 0.8, 0.8	0, 0, 0	1	0.06	0	0	1.6		1	0, 0, 0	see-through	lit
+wire	9	0	11	0
+wire	10	0	11	1
+wire	7	0	11	2
+wire	1	0	4	0
+wire	4	0	5	2
+wire	5	0	6	0
+wire	6	0	8	0
+wire	8	0	13	0
+wire	12	0	13	1
+wire	11	0	14	0
+wire	13	0	14	2
+wire	7	0	15	0
+wire	2	0	3	2
+wire	1	0	3	3
+wire	14	0	16	0
+wire	6	0	16	5
+wire	15	0	16	8
+wire	3	1	16	9

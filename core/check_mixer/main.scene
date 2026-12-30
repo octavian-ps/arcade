@@ -1,0 +1,7 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	mixbot;1
+thing	Camera	camera	0	2	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Tune	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	music;1;sound_name=note.wav;loud=0.5;fade_seconds=0.01
+thing	Bird	box	0	0	-5	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=note.wav;group=Birds;walls_dampen=false
+thing	Room	empty	20	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	reverb_zone;1;room=Church;edge=4;snapshot=Underwater
+thing	Ball	empty	-20	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	reverb_zone;1;room=Own;shape=ball;width=6;edge=0;own_strength=0.3;own_seconds=1;own_bright=0.5

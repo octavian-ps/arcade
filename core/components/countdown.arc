@@ -31,7 +31,7 @@ class PartCountdown
     end
     if self.over and self.at_zero == "show game over" then
       show("Game over", 50, 45, 13)
-      show("Press Enter", 50, 56, 5)
+      show("Press {enter}", 50, 56, 5)
       if key_hit("enter") then
         load_scene(scene_name)
       end

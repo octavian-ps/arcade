@@ -9,7 +9,7 @@ run() {
   sed -i '$d' "$1/.run.arc"; echo "import \"$ENGINE_ROOT/core/bench_run.arc\"" >> "$1/.run.arc"
   (cd "$1" && ENGINE_PROJECT=$1 "$ENGINE_ROOT/arc/arc" -n .run.arc) 2>&1
 }
-cp -r templates/empty "$tmp/p"
+cp -r templates/empty "$tmp/p"; mkdir -p "$tmp/p/models"
 # one after the other on purpose: side by side they would slow each other down
 run "$tmp/p" > "$tmp/out"
 for t in templates/*/; do

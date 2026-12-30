@@ -27,7 +27,7 @@ class PartWinZone
   fn update(self, me, dt) then
     if self.won then
       show(self.words, 50, 45, 13)
-      show("Press Enter", 50, 56, 5)
+      show("Press {enter}", 50, 56, 5)
       if key_hit("enter") then
         if self.next_scene_name == "" then
           load_scene(scene_name)

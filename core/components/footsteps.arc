@@ -5,6 +5,7 @@
 class PartFootsteps
   var step_length = 1.9             # Metres between two steps.
   var sound_name = "step"           # (sound)
+  var group = "auto"                # Its group in the Mixer. (group)
   var way = 0.0
   var last = null
 
@@ -13,7 +14,7 @@ class PartFootsteps
       self.way = self.way + ((me.x - self.last[0]) ^ 2 + (me.z - self.last[1]) ^ 2) ^ 0.5
       if self.way > self.step_length then
         self.way = 0.0
-        sound(self.sound_name)
+        sound_in(self.group, self.sound_name)
       end
     end
     self.last = [me.x, me.z]

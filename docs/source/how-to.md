@@ -443,7 +443,7 @@ find: line of sight vision detect enemy eyes stealth
 
 ### Find the way around walls
 find: pathfinding navmesh navigation maze path a star
-`find_path` gives the corners of the way as `[x, z]`. It is asked again every half second, not in every picture, because it takes time.
+The easy way without code: give the object a **NavMesh Agent**, see [Navigation](navigation.html). It also climbs stairs. In your own script, `find_path` gives the corners of the way as `[x, z]`. It is asked again every half second, not in every picture, because it takes time.
 
 ```hook
   var way = []

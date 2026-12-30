@@ -777,6 +777,9 @@ fn clear_ui() then               # a new scene begins without open screens, the 
   end
 end
 fn ui_wants_esc() then
+  if keys_waiting then
+    return true
+  end
   for k in ui_keys then
     if k[0] == "esc" then
       return true
@@ -802,7 +805,7 @@ end
 fn ui_look(dt) then
   if ui_typing == 0 then
     for k in ui_keys then
-      if was_hit(fresh, k[0]) then
+      if any_key(k[0], true) or (k[0] == "esc" and was_hit(fresh, "pad_start")) then
         if screen_open(k[1]) then
           hide_screen(k[1])
         else
@@ -834,6 +837,8 @@ fn ui_look(dt) then
   end
   look_x = 0                     # the mouse belongs to the menu, not to the view
   look_y = 0
+  pad_axis[2] = 0.0
+  pad_axis[3] = 0.0
   # what is under the mouse: the screens from front to back, and in each the last element first
   var k = ui_scale(ui_w, ui_h)
   var mx = mouse_x / k
@@ -964,7 +969,7 @@ fn ui_walk(mx, my) then
   if ui_typing != 0 then
     return 0
   end
-  var way = (was_hit(fresh, "down") or was_hit(fresh, "right")) - (was_hit(fresh, "up") or was_hit(fresh, "left"))
+  var way = (was_hit(fresh, "down") or was_hit(fresh, "right") or was_hit(fresh, "stick_down")) - (was_hit(fresh, "up") or was_hit(fresh, "left") or was_hit(fresh, "stick_up"))
   var s = null
   for o in ui_open then
     if o.mouse == true then

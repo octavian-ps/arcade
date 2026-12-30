@@ -7,6 +7,7 @@ class PartMusic
   var loud = 0.6                    # (0 to 1.5)
   var fade_seconds = 3.0            # To get louder and quieter.
   var playing = true                # Plays from the start.
+  var group = "auto"                # Its group in the Mixer. (group)
   var voice = null
   var now = 0.0
 
@@ -20,6 +21,7 @@ class PartMusic
       if self.voice == null then
         var path = part_sound(self.sound_name, me)
         if path != "" then
+          next_group = self.group
           self.voice = wav_flat(path, 0.0, 1)
         end
       end

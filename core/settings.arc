@@ -106,7 +106,7 @@ opt("player_jump", "Jump of the Player", "slider", "1.0", "Times the usual stren
 opt("extra_jumps", "Extra Jumps in the Air", "slider", "0", "For the Third Person and Side Scroller players.", [0, 5])
 opt("late_jump", "Late Jumps Count", "slider", "0.12", "Seconds after the edge in which one can still jump.", [0, 0.6])
 opt("view_swing", "Head Movement", "slider", "1.0", "The First Person view swings while walking.", [0, 3])
-opt("cam_back", "Camera Distance", "slider", "1.0", "Times what the Follow Camera says.", [0.3, 3])
+opt("cam_back", "Camera Distance", "slider", "1.0", "Times what the Follow Camera and Virtual Cameras say.", [0.3, 3])
 opt("god_mode", "Cannot Be Hurt", "bool", "false", "For trying out a level.", null)
 opt("hurt_player", "Damage to the Player", "slider", "1.0", "", [0, 5])
 opt("heal_times", "Healing", "slider", "1.0", "", [0, 5])
@@ -177,8 +177,11 @@ opt("bloom_times", "Bloom Strength", "slider", "1.0", "Times what each scene say
 opt("effects_on", "Screen Effects", "bool", "true", "What the component Screen Effects and scripts do to the picture.", null)
 opt("dust_on", "Light in the Air", "bool", "true", "The visible beam of a torch.", null)
 opt("bits_max", "Most Particles", "number", "900", "Sparks, smoke and rain at the same time.", null)
+opt("decals_max", "Most Decals", "number", "200", "Bullet holes, stains and what scripts stamp. The oldest disappear first.", null)
 opt("bits_size", "Size of Particles", "slider", "1.0", "", [0.1, 5])
 opt("tiny_out", "Skip Tiny Things", "slider", "0.0", "Things smaller than so many thousandths of the picture are not drawn. Around 4 is hardly seen and much faster.", [0, 20])
+opt("occlusion", "Skip Hidden Things", "bool", "false", "What is behind walls is not drawn. Good for buildings and corridors full of detail, of no use in an open field.", null)
+opt("lod_auto", "Simpler From Afar", "number", "0", "Models with at least so many triangles are drawn coarser when they are small on the screen. 2000 is a good start, 0 is off. The component LOD Group does the same for one object.", null)
 opt("shadow_every", "Renew Shadows Every", "slider", "1", "Pictures. 2 or 3 save a lot, fast things then pull their shadow along.", [1, 6])
 opt("eye_times", "Field of View", "slider", "1.0", "Times what each camera says.", [0.5, 1.8])
 opt("bloom_from", "Bloom Begins At", "slider", "0.8", "How bright something has to be.", [0.1, 1])
@@ -327,6 +330,12 @@ opt("kick_times", "Kicks and Hits", "slider", "1.0", "", [0, 5])
 opt("pile_fast", "Save Time in Big Piles", "bool", "true", "Calculates large collapses less exactly.", null)
 opt("body_far", "Bodies Rest Beyond", "number", "0", "Metres from the camera. Further away nothing falls or rolls: much faster in huge scenes. 0 is off.", null)
 opt("bottom", "Bottom of the World", "number", "0", "Metres below zero. What falls deeper is removed, a Player starts the scene again. 0 is off.", null)
+opt_page = "NavMesh"
+opt("nav_radius", "Radius", "slider", "0.35", "Half as wide as those who walk. They keep this far away from walls.", [0.1, 3])
+opt("nav_height", "Height", "slider", "1.8", "How tall they are. They do not walk where the ceiling is lower.", [0.3, 6])
+opt("nav_step", "Highest Step", "slider", "0.4", "Metres they can climb without a ramp: stairs and curbs.", [0.05, 2])
+opt("nav_slope", "Steepest Slope", "slider", "45", "Degrees.", [5, 75])
+opt("nav_cell", "Detail", "slider", "0.25", "Metres per square. Smaller is more exact and takes longer to bake.", [0.1, 1])
 opt_page = "Sound"
 opt("sound_play", "Sound", "bool", "true", "", null)
 opt("volume_all", "Master Volume", "slider", "1.0", "", [0, 1])
@@ -364,7 +373,14 @@ opt("duck_stays", "Ctrl Switches Ducking", "bool", "false", "", null)
 opt("always_run", "Always Run", "bool", "false", "Shift then walks.", null)
 opt("wheel_times", "Mouse Wheel", "slider", "1.0", "", [0.1, 5])
 opt("wheel_flip", "Turn the Wheel Around", "bool", "false", "", null)
-opt("actions", "Actions", "actions", "", "Names for keys. A script asks key(\"jump\") and you decide here which key that is.", null)
+opt("actions", "Actions", "actions", "", "Names for keys. A script asks key(\"jump\") and you decide here which keys and gamepad buttons that are. Click one, then press the new one. Backspace removes it.", null)
+opt_page = "Gamepad"
+opt("pad_on", "Gamepads", "bool", "true", "Can be plugged in while the game runs.", null)
+opt("pad_plays", "Buttons Act as Keys", "bool", "true", "A is Space and Enter, X is E, the left stick is WASD, RT the left mouse button. Off: only your own actions know the buttons.", null)
+opt("pad_look", "Look Speed", "slider", "900", "Of the right stick.", [100, 3000])
+opt("pad_flip", "Turn Up and Down Around on the Stick", "bool", "false", "", null)
+opt("pad_dead", "Dead Zone", "slider", "0.18", "So much a stick may stand off its middle before it counts. More for worn sticks.", [0, 0.6])
+opt("pad_rumble", "Rumble", "slider", "1.0", "Times what scripts ask for. 0 is off.", [0, 2])
 opt_page = "Build"
 opt("build_name", "Name", "text", "", "Of the file Build Game makes. Empty: the name of the project.", null)
 opt("build_version", "Version", "text", "1.0", "Written into the README.", null)
@@ -517,7 +533,7 @@ fn mark_name(path) then
   var name = last_name(path)          # the same settings in whatever folder the file lies
   if ends_with(name, ".wav") then
     return "sounds/" + name
-  elif ends_with(name, ".mesh") or ends_with(name, ".obj") or ends_with(name, ".land") then
+  elif ends_with(name, ".mesh") or ends_with(name, ".obj") or ends_with(name, ".land") or ends_with(name, ".shape") or ends_with(name, ".tiles") then
     return "models/" + name
   end
   return "textures/" + name

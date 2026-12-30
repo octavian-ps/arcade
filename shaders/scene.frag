@@ -1,7 +1,8 @@
 #version 130
 #extension GL_ARB_texture_cube_map_array : enable
+//EXTRA
 in vec3 vPos, vNormal, vLocal, vColor, vFlat;
-in vec2 vUv;
+in vec2 vUv; centroid in vec2 vTile;
 in vec4 vPaint;                              // how much of the four layers over the first one lies here
 uniform vec3 uLayers[5];                     // colours of a terrain: grass, rock, sand, earth, snow
 uniform vec3 uLayerMore;                     // from which slope on rock shows
@@ -254,7 +255,84 @@ vec3 airLight(vec3 eye, vec3 way, float far, float start) {
   return sum;
 }
 
+#ifdef DECAL
+// ---- decals ----
+// A second program made of the same file draws boxes, see core/decals.arc. The depth tells which surface lies in a box, and from
+// there on that place is lit like any other. vFlat: pattern, strength, steepest side. vUv: variant, shine. vColor: its color.
+vec3 dPos, dNormal, dColor; float dClear = 1.0, dShine = 0.0;
+float deepAt(ivec2 p) { return 60.0 / (600.05 - (texelFetch(uDepth, clamp(p, ivec2(0), textureSize(uDepth, 0) - 1), 0).r * 2.0 - 1.0) * 599.95); }
+vec3 placeAt(ivec2 p, float z) { vec2 k = ((vec2(p) + 0.5) / vec2(textureSize(uDepth, 0)) * 2.0 - 1.0) * uOpen.xy; return uEye + (uViewRight * k.x + uViewUp * k.y - uViewBack) * z; }
+float seg(vec2 p, vec2 a, vec2 b) { vec2 d = b - a, q = p - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)); }
+// p: the place in the box, -1 to 1. Gives its color, and how much of it is there. bump: which way the surface tilts.
+vec4 decalPaint(int kind, vec2 p, float s, vec2 metres, float px, out vec2 bump) {
+  float r = length(p), a = atan(p.y, p.x), n = fbm(vec3(p * 3.0, s)) * 1.07, k = fbm(vec3(p * 11.0, s + 5.0)) * 1.07; bump = vec2(0.0);
+  if (kind == 1) {                                     // crack: branches that run outwards and break off at corners
+    float d = 9.0;
+    for (int i = 0; i < 6; i++) {
+      float w = (float(i) + 0.8 * hash(vec3(s, float(i), 1.0))) * 1.0472; vec2 from = vec2(0.0);
+      for (int j = 0; j < 5; j++) {
+        w += (hash(vec3(s + float(j), float(i), 2.0)) - 0.5) * 1.5; vec2 to = from + vec2(cos(w), sin(w)) * (0.12 + 0.14 * hash(vec3(float(j), s, float(i))));
+        d = min(d, seg(p, from, to) / (1.0 - 0.17 * float(j)));
+        if (j > 0 && hash(vec3(float(i), float(j), s + 3.0)) > 0.45) { float v = w + (hash(vec3(s, float(j), 7.0 + float(i))) > 0.5 ? 0.9 : -0.9); d = min(d, seg(p, from, from + vec2(cos(v), sin(v)) * 0.22) * 1.8); }
+        from = to;
+      }
+    }
+    d += (k - 0.5) * 0.02; float line = smoothstep(0.020 + px, 0.008, d);
+    return vec4(vec3(0.02), max(line * 0.92, 0.22 * smoothstep(0.10, 0.0, d) * n));
+  }
+  if (kind == 2) {                                     // blood, and paint in other colors: a blot, fingers and drops
+    float edge = 0.38 + 0.55 * pow(noise(vec3(cos(a) * 3.0, sin(a) * 3.0, s * 7.0)), 2.5) - r + 0.30 * (n - 0.5), blot = smoothstep(-px, px + 0.015, edge);
+    for (int i = 0; i < 14; i++) { float w = 6.2832 * hash(vec3(s, float(i), 4.0)), f = 0.45 + 0.42 * hash(vec3(float(i), s, 9.0)), big = 0.055 * hash(vec3(s, 3.0, float(i))) + 0.008; float e = big * (1.4 - f) - length(p - vec2(cos(w), sin(w)) * f); blot = max(blot, smoothstep(-px, px + 0.006, e)); edge = max(edge, e * 2.0); }
+    vec3 c = dot(vColor, vec3(1.0)) > 2.99 ? vec3(0.17, 0.004, 0.005) : vec3(0.9);
+    return vec4(c * mix(0.45, 1.0, smoothstep(0.0, 0.05, edge)) * (0.75 + 0.5 * n), blot * 0.97);
+  }
+  if (kind == 3) {                                     // bullet hole: black, a chipped rim, dust around it
+    float q = r * (1.0 + 0.35 * (noise(vec3(cos(a) * 2.5, sin(a) * 2.5, s)) - 0.5)), hole = smoothstep(0.24 + px, 0.18, q), rim = smoothstep(0.52 + px, 0.36, q + 0.35 * (k - 0.45));
+    float ray = smoothstep(0.05 + px, 0.0, abs(sin(a * 2.5 + s + 0.6 * n)) * r) * smoothstep(0.95, 0.5, r); bump = p / max(r, 0.01) * (rim - hole) * -0.35;
+    return vec4(mix(mix(vec3(0.10), vec3(0.24, 0.23, 0.215) * (0.5 + 1.0 * k), rim), vec3(0.004), max(hole, ray * 0.8)), max(max(hole, rim * 0.85), max(ray * 0.7, 0.35 * smoothstep(1.0, 0.4, r) * n)));
+  }
+  if (kind == 4) return vec4(vec3(0.16, 0.115, 0.07) * (0.5 + k), smoothstep(0.35, 0.75, n + 0.35 * k - 0.15) * smoothstep(1.0, 0.35, r + 0.3 * (n - 0.5)) * 0.85);                                        // dirt
+  if (kind == 5) { float e = r + 0.30 * (n - 0.5) + 0.12 * (noise(vec3(cos(a) * 6.0, sin(a) * 6.0, s)) - 0.5); return vec4(vec3(0.012) + 0.05 * k * smoothstep(0.2, 0.7, r), smoothstep(0.92, 0.25, e) * (0.75 + 0.25 * k)); }   // scorch
+  float worn = smoothstep(0.80, 0.62, k + 0.22 * (n - 0.5));                                                                         // paint on a floor has lost a few flecks
+  if (kind == 6) { vec2 q = vec2(abs(p.x), p.y); float shaft = max(q.x - 0.20, max(q.y - 0.12, -0.85 - q.y)), head = max((q.x * 0.80 + (q.y - 0.88) * 0.60), 0.02 - q.y); return vec4(vec3(0.85), smoothstep(px, -px, min(shaft, head)) * worn); }   // arrow
+  if (kind == 7) {                                     // stripes, 45 degrees whatever the shape of the box, 0.25 m wide
+    vec2 m = p * metres * 0.5; float w = (m.x + m.y) / 0.70711 * 2.0, f = abs(fract(w * 0.5) - 0.5) * 2.0 - 0.5, soft = px * min(metres.x, metres.y) * 1.9 + 0.01;
+    return vec4(mix(vec3(0.012), vec3(0.85, 0.50, 0.015), smoothstep(-soft, soft, f)), worn);
+  }
+  if (kind == 8) return vec4(vec3(0.85), max(smoothstep(px, -px, abs(r - 0.84) - 0.10), smoothstep(px, -px, abs(r - 0.42) - 0.05)) * worn);                                                               // ring
+  if (kind == 9) return vec4(vec3(0.015, 0.018, 0.02), smoothstep(-0.02, 0.06, 0.72 + 0.7 * (n - 0.5) - r) * 0.72);                                                                                    // puddle
+  return vec4(0.0);
+}
+bool decal() {
+  vec3 rel = vPos - uEye; float z = -dot(rel, uViewBack); if (z <= 0.0) return false;
+  ivec2 size = textureSize(uDepth, 0), i = ivec2((vec2(dot(rel, uViewRight), dot(rel, uViewUp)) / (z * uOpen.xy) * 0.5 + 0.5) * vec2(size));
+  z = deepAt(i); dPos = placeAt(i, z); vec3 l = (gl_ModelViewMatrixInverse * vec4(dPos, 1.0)).xyz;
+  if (max(abs(l.x), max(abs(l.y), abs(l.z))) > 0.5) return false;
+  // which way the surface faces, from its neighbours: of two the one that lies nearer in depth, so edges stay clean
+  float zl = deepAt(i - ivec2(1, 0)), zr = deepAt(i + ivec2(1, 0)), zd = deepAt(i - ivec2(0, 1)), zu = deepAt(i + ivec2(0, 1));
+  vec3 h = abs(zl - z) < abs(zr - z) ? dPos - placeAt(i - ivec2(1, 0), zl) : placeAt(i + ivec2(1, 0), zr) - dPos, v = abs(zd - z) < abs(zu - z) ? dPos - placeAt(i - ivec2(0, 1), zd) : placeAt(i + ivec2(0, 1), zu) - dPos;
+  dNormal = normalize(cross(h, v)); mat3 box = mat3(gl_ModelViewMatrix); vec3 sides = vec3(length(box[0]), length(box[1]), length(box[2]));
+  float facing = dot(dNormal, box[2] / sides.z), rest = vFlat.y * smoothstep(vFlat.z, min(vFlat.z + 0.15, 1.0), facing) * smoothstep(0.5, 0.42, abs(l.z));
+  if (rest <= 0.0) return false;
+  float one = z * 2.0 * uOpen.y / float(size.y) / max(dot(dNormal, normalize(uEye - dPos)), 0.15); vec4 c; vec2 bump = vec2(0.0);       // metres per pixel
+  if (vFlat.x > 49.5) {
+    vec2 pic = vec2(textureSize(uPic, 0)), q = vec2(l.x + 0.5, 0.5 - l.y), rim = 0.5 / pic;
+    c = textureLod(uPic, clamp(q, rim, 1.0 - rim), log2(max(max(pic.x / sides.x, pic.y / sides.y) * one * 0.6, 1.0))); c.rgb = pow(c.rgb, vec3(2.2));
+  } else c = decalPaint(int(vFlat.x + 0.5), l.xy * 2.0, floor(vUv.x * 64.0 + 0.5) / 64.0 * 1.37 + 0.31, sides.xy, clamp(one / min(sides.x, sides.y) * 1.5, 0.002, 0.3), bump);
+  dNormal = normalize(dNormal + box[0] / sides.x * bump.x + box[1] / sides.y * bump.y);
+  dColor = pow(max(c.rgb, 0.0), vec3(1.0 / 2.2)) * vColor; dClear = c.a * rest; dShine = vUv.y; return dClear > 0.003;
+}
+// what follows works with these, so that a decal can put the place it found into them
+#define vPos dPos
+#define vNormal dNormal
+#define vColor dColor
+#endif
+
+//GRAPH_CODE
 void main() {
+#ifdef DECAL
+  if (!decal()) discard;
+#endif
   vec3 toEye = uEye - vPos; float dist = length(toEye); vec3 V = toEye / dist;
   int look = int(vMat.y + 0.5);
   if (look == 98) { gl_FragColor = vec4(vColor, vMat.x * smoothstep(1.0, 0.45, length(vNormal))); return; }   // particles: a soft dot
@@ -275,7 +353,11 @@ void main() {
   }
   if (dot(N, V) < 0.0 && !leaf) N = -N;
   vec3 col = pow(vColor, vec3(2.2)); float gloss = 24.0, spec = 0.10, metal = 0.0, glow = vMat.x, clear = 1.0; vec3 p = vLocal / pattern_size, paint = col;
-  if (uPics > 0.5) {
+  if (uPics > 2.5) {                                  // a tilemap: what is see-through in its picture is cut out, plain tiles have no picture
+    if (vUv.x > -0.5) { vec4 k = texture2D(uPic, vTile); if (k.a < 0.5) discard; col *= pow(k.rgb, vec3(2.2)); }
+    spec = 0.02;
+  }
+  else if (uPics > 0.5) {
     vec2 uv = uPics > 1.5 ? side(vLocal) * uTraits.x : vUv;
     col *= pow(texture2D(uPic, uv).rgb, vec3(2.2));
     if (uPics < 1.5) {
@@ -322,7 +404,11 @@ void main() {
   else if (look == 96) {                                                                                                               // trees, stones and grass
     if (vUv.x > 0.02) { spec = 0.02; }
     else { float n = fbm(vPos * vec3(5.0, 2.0, 5.0)), k = fbm(vPos * 13.0); col *= 0.5 + 0.6 * n + 0.45 * k; spec = 0.03; } }
+#ifdef DECAL
+  clear = dClear; gloss = 8.0 + 250.0 * dShine; spec = 0.05 + 1.2 * dShine;
+#endif
   if (uPics < 0.5 && look < 90 && look != 10 && look != 12) col = mix(paint, col, pattern_strong);
+  //GRAPH_SURFACE
   if (moss > 0.0) { float k = smoothstep(1.0 - moss, 1.15 - moss, fbm(vPos * 1.3) * 1.07 + 0.12 * N.y); col = mix(col, vec3(0.05, 0.11, 0.025) * (0.6 + 0.8 * fbm(vPos * 9.0)), k); spec *= 1.0 - k; metal *= 1.0 - k; }
   if (wet > 0.0) { col *= 1.0 - 0.45 * wet; spec = mix(spec, 0.9, wet * (0.35 + 0.65 * max(N.y, 0.0))); gloss = mix(gloss, 180.0, wet); }
   if (snow > 0.0) { float k = smoothstep(0.75 - 0.6 * snow, 1.0 - 0.6 * snow, N.y + 0.25 * (fbm(vPos * 2.3) - 0.45)) * min(snow * 3.0, 1.0); col = mix(col, vec3(0.55, 0.59, 0.66), k); spec = mix(spec, 0.08, k); metal *= 1.0 - k; }
@@ -364,7 +450,7 @@ void main() {
   }
   if (uPass > 0.5) {                                  // a light probe or a mirror looks at this place
     float back = dot(vNormal, V) < 0.0 ? -1.0 : 1.0;
-    gl_FragColor = vec4(back < 0.0 ? vec3(0.0) : min(mix(col, F0, metal), 0.92) * light + col * glow * 3.0 * glow_times * bounce_glow, dist * back); return;
+    gl_FragColor = vec4(back < 0.0 ? vec3(0.0) : min(mix(col, F0, metal), 0.92) * light + col * glow * 3.0 * glow_times * bounce_glow/*GRAPH_BOUNCE*/, dist * back); return;
   }
   if (cartoon > 0.5) { float top = max(light.r, max(light.g, light.b)) + 0.0001; light *= (floor(sqrt(top) * cartoon) + 0.5) / cartoon * (floor(sqrt(top) * cartoon) + 0.5) / cartoon / top; shine = step(0.5, shine) * 1.5; }
   shine *= shine_times;
@@ -377,6 +463,7 @@ void main() {
     c = col * light * (1.0 - 0.6 * metal) + shine * spec * mix(vec3(1.0), col, metal) + bounce * mix(0.35, 1.0, metal) + metal * col * heavens * 0.7 * mirror_times;
   }
   c += col * glow * 3.0 * glow_times + edge_color * edge_light * pow(1.0 - max(dot(N, V), 0.0), 3.0);
+  //GRAPH_GLOW
   float air = max(dist - fog_from, 0.0), veil = 1.0 - exp(-air * air * uFog * uFog);
   if (fog_ground > 0.0) veil = 1.0 - (1.0 - veil) * exp(-fog_ground * min(dist, 60.0) * 0.12 * exp(-max(vPos.y, 0.0) / fog_height));
   c = mix(c, mix(uSky, pow(fog_color, vec3(2.2)), fog_own), veil * fog_most);

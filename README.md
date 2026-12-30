@@ -7,7 +7,7 @@ A free 3D game engine for Linux. The engine and its editor are written in the la
 > **Made with AI, and honest about it.** Arcade was built with Claude. The language Arc was not: that is the work of Void. [More about this](#who-made-what)
 
 - **Hub** with twelve templates: a small adventure made of blocks, a horror game, a shooter, a racing game, a physics puzzle, a platformer, a physics playground, an animation workshop, a light studio, a light show, a walk through the hills, and an empty project
-- **Visual Scripting**: 213 blocks for everything from a door to a boss, turned into Arc before the game starts, so they are as fast as code. Your own blocks can be written in Arc
+- **Visual Scripting**: 217 blocks for everything from a door to a boss, turned into Arc before the game starts, so they are as fast as code. Your own blocks can be written in Arc
 - **Editor** with movable panels, prefabs, undo, a code editor and a live game view
 - **A file manager** with your own folders, nothing is prescribed
 - **Terrain and nature**: brushes for hills, grass, trees and stones, and ready landscapes
@@ -16,9 +16,16 @@ A free 3D game engine for Linux. The engine and its editor are written in the la
 - **Errors that explain themselves**: which value was wrong, where it came from, and how to fix it
 - **Animation** with a timeline, recording, curves, signals and ready moves, an Animator with states and blending, and cutscenes
 - **Lighting** with volumetric light, baked light that bounces, soft shadows, area lights and reflections
-- **512 settings** for the editor and your game, 89 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
-- **106 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
-- **Physics** with stacking, ropes, hinges, springs and magnets
+- **531 settings** for the editor and your game, 93 of them keyboard shortcuts, and 13 finished looks from Retro TV to Comic
+- **123 components**: colliders of every shape, joints, water, cars, enemies, doors, weapons, cameras, particles
+- **Physics** with stacking, ropes, hinges, springs, magnets and ragdolls
+- **Building levels** in the editor: rooms, stairs and doors with the mouse, and tilemaps for 2D games
+- **Shader Graph**: your own materials out of 70 blocks, with 12 ready ones such as water, lava and hologram
+- **NavMesh**: enemies that find their way around walls, up stairs and over gaps
+- **Smart cameras, gamepads and keys** that the player can change
+- **Audio Mixer** with groups, snapshots and echo for every room
+- **Post processing and decals**: focus, colours, cracks, stains and bullet holes
+- **Profiler, simpler models from afar and culling** for large scenes
 - **Blender**: drop `.blend`, `.glb` or `.fbx` files onto the editor, textures and movements included
 - **One file**: Build Game turns a whole project into a single `.arc` file that runs without the engine
 - **Add-ons** that install straight from GitHub

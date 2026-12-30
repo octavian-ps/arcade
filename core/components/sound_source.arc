@@ -9,6 +9,7 @@ class PartSoundSource
   var pitch = 1.0                   # 2 is an octave higher. (0.2 to 3)
   var repeat = true                 # Starts again when it ends.
   var from_start = true             # Off waits for the signal on.
+  var group = "auto"                # Its group in the Mixer. (group)
   var walls_dampen = true           # Checks a few times per second whether something is in between.
   var voice = null
   var clock = 0.0
@@ -16,6 +17,7 @@ class PartSoundSource
   fn play(self, me) then
     var path = part_sound(self.sound_name, me)
     if path != "" then
+      next_group = self.group
       self.voice = wav_at(path, me.x, me.y, me.z, self.loud, self.reach, self.repeat)
       voice_pitch(self.voice, self.pitch)
     end

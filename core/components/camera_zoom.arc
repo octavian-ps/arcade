@@ -12,7 +12,7 @@ class PartCameraZoom
   end
   fn late(self, me, dt) then
     var goal = self.usual
-    if button[3] then
+    if key("mouse3") then
       goal = self.usual / self.zoom
     end
     me.sx = me.sx + (goal - me.sx) * clamp(self.speed * dt, 0, 1)

@@ -1,5 +1,5 @@
 # The terrain editor: brushes in the Scene view, and the cards of a terrain in the Inspector. The ground itself is in land.arc.
-import "./lighting.arc"
+import "./profiler_panel.arc"
 
 var LAND_TOOLS = [["raise", "Raise", "up_hill"], ["lower", "Lower", "down_hill"], ["smooth", "Smooth", "wave"], ["flat", "Flatten", "level"], ["paint", "Paint", "brush"], ["grass", "Grass", "blades"], ["plant", "Plants", "tree"], ["erase", "Erase", "close"]]
 var land_brush = ""              # the tool in hand, "" = none
@@ -21,11 +21,14 @@ fn lands_here() then
     if m.land != null then
       append_list(out, m.land)
     end
+    if m.own != null then        # shapes and tilemaps are kept the same way
+      append_list(out, m.own)
+    end
   end
   return out
 end
 fn keep_land(l) then             # after a change
-  append_list(land_texts, land_text(l))
+  append_list(land_texts, own_text(l))
   l.state = len_of(land_texts)
 end
 fn first_state(l) then           # before the first change
@@ -61,7 +64,7 @@ fn put_lands(list) then
   for l in lands_here() then
     for i in range(0, to_int(len_of(list) / 2)) then
       if list[i * 2] == l.name and list[i * 2 + 1] != l.state then
-        read_land(l, land_texts[list[i * 2 + 1] - 1])
+        own_read(l, land_texts[list[i * 2 + 1] - 1])
         l.state = list[i * 2 + 1]
       end
     end

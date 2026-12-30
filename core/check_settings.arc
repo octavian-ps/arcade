@@ -526,7 +526,7 @@ write_text(PROJECT + "/scripts/long.arc", "class Long\n  fn update(self, me, dt)
 open_code(PROJECT + "/scripts/long.arc")
 set_cursor(4, 8, false)
 complain("A mistake")
-var ELSEWHERE = ["ui_font", "code_font", "tips_on", "tip_wait", "edit_msaa", "edit_vsync", "toast_secs", "viewer_spin", "viewer_color", "viewer_light", "work_auto", "code_tab", "code_indent", "code_pairs", "code_wheel", "code_trim", "code_check", "code_app", "whole_prefab", "addon_files", "cam_preview", "preview_size", "work_strong", "grid_step", "live_effects", "explain_errors"]
+var ELSEWHERE = ["ui_font", "lod_view", "code_font", "tips_on", "tip_wait", "edit_msaa", "edit_vsync", "toast_secs", "viewer_spin", "viewer_color", "viewer_light", "work_auto", "code_tab", "code_indent", "code_pairs", "code_wheel", "code_trim", "code_check", "code_app", "whole_prefab", "addon_files", "cam_preview", "preview_size", "work_strong", "grid_step", "live_effects", "explain_errors"]
 var PARTNERS = [["panel_tint", "panel_tinted", "1"], ["zone_ink", "all_colliders", "true"], ["hull_ink", "all_colliders", "true"], ["icon_far", "icon_size", "30"], ["toast_top", "toasts_on", "true"]]
 var editor_seen = 0
 fn seen_change(s) then

@@ -254,3 +254,26 @@
 199. The models and pictures of a scene are read when it loads, so the game does not stand still when something first comes into view
 200. Applying a prefab forgets selected copies that were built again
 201. `check.sh` tries damaged scenes and models
+
+## Twelve systems
+
+202. NavMesh: the Navigation panel bakes the ground one can walk on, also stairs, ramps and upper floors. NavMesh Agent, Obstacle, Link and Area; Stalker and Click To Move use it too
+203. Post Processing Volume: focus, motion blur, bloom, vignette, grain and colours, everywhere or only in one place, with 8 ready looks
+204. Shader Graph: your own materials out of 70 blocks with a live picture, and 12 ready ones such as Water, Lava and Hologram. Every object can have its own values, `set_material` changes them
+205. Gamepads work in every ready player. An action can have several keys and buttons, set by pressing them. Key Menu lets the player choose other keys
+206. Virtual cameras that follow, orbit, ride on rails and fly softly into each other, camera zones and shaking from a place
+207. Audio Mixer: groups with fader, pitch, mute, solo, muffled, echo and ducking, snapshots, and Reverb Zones for rooms
+208. Building levels: draw rooms, walls, stairs and arches in the Scene, change points, edges and faces, cut doors and windows, give every face its own material
+209. Tilemaps, standing for 2D games or lying as floors, with brushes, automatic edges, moving tiles, a ready palette and the Tile Collider
+210. Ragdoll for models, for figures made of objects and for single shapes, and Character Joint with limits for swing and twist
+211. LOD Group and the setting Simpler From Afar draw far models with fewer triangles, which Arcade makes itself. Skip Hidden Things leaves out what is behind walls
+212. Decals: cracks, stains, signs or your own pictures on any solid surface, `stamp_decal` for scripts, and bullet holes for the Gun
+213. Profiler: curves of time, memory, objects and sounds, and which components cost the most
+
+## Fixed on the way
+
+214. Rope Joints hold again. The wrecking balls of the Playground hang on their ropes
+215. Renaming a picture in the Project panel no longer closes the editor
+216. With Wait for the Screen off, the game no longer runs far ahead of the graphics card. Without a screen, that made the NVIDIA driver crash
+217. `bench.sh` works again
+218. `check.sh` tests all of this, alone and together in one scene

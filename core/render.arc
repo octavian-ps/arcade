@@ -1,9 +1,15 @@
 # Everything that is seen: shapes, models with pictures, light, shadows and the last touch to the picture.
 import "./scene.arc"
 import "./light.arc"
+import "./lod.arc"
+import "./occlusion.arc"
+import "./material.arc"
 import "./land.arc"
+import "./shapes.arc"
+import "./tiles.arc"
 import "./effects.arc"
 import "./screens.arc"
+import "./decals.arc"
 
 # ---- pictures for models and surfaces: .webp and .png ----
 var pictures = []                # [path, texture]
@@ -22,6 +28,7 @@ fn picture_named(path) then      # 0 when it cannot be read
   append_list(pictures, [path, tex])
   return tex
 end
+var PIC_LAYERS = 3               # 4 keeps the see-through parts, for decals
 fn load_texture(path) then
   var pixels = null
   var w = 0
@@ -36,8 +43,8 @@ fn load_texture(path) then
     if call(png, "png_image_begin_read_from_file", [I, P, S], [info, path]) then
       w = int_at(offset(info, 12))
       h = int_at(offset(info, 16))
-      put_int(offset(info, 20), 2)
-      pixels = alloc(w * h * 3)
+      put_int(offset(info, 20), PIC_LAYERS - 1)
+      pixels = alloc(w * h * PIC_LAYERS)
       if call(png, "png_image_finish_read", [I, P, P, P, I, P], [info, null, pixels, 0, null]) == 0 then
         call(libc, "free", [V, P], [pixels])
         pixels = null
@@ -49,7 +56,7 @@ fn load_texture(path) then
       webp = dl_open("libwebp.so.7")
     end
     var file = load_bytes(path)
-    pixels = call(webp, "WebPDecodeRGB", [P, P, I, P, P], [file[0], file[1], size_buf, size_buf2])
+    pixels = call(webp, ["WebPDecodeRGB", "WebPDecodeRGBA"][PIC_LAYERS == 4], [P, P, I, P, P], [file[0], file[1], size_buf, size_buf2])
     w = int_at(size_buf)
     h = int_at(size_buf2)
     call(libc, "free", [V, P], [file[0]])
@@ -61,7 +68,7 @@ fn load_texture(path) then
   var tex = gen("glGenTextures")
   gl_ii("glBindTexture", 3553, tex)
   gl_ii("glPixelStorei", 3317, 1)
-  call(gl, "glTexImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, 32849, w, h, 0, 6407, 5121, pixels])
+  call(gl, "glTexImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, [32849, 32856][PIC_LAYERS == 4], w, h, 0, 6404 + PIC_LAYERS, 5121, pixels])
   call(gl, "glGenerateMipmap", [V, I], [3553])
   call(libc, "free", [V, P], [pixels])
   append_list(pic_facts, [tex, w, h, path, 0.5, 0.1, 0.0])
@@ -130,6 +137,10 @@ class Model
   var index = 0
   var moves = []                 # [name, first pose, how many, poses per second]
   var land = null                # only for terrains, see land.arc
+  var lods = null                # its coarser models, see lod.arc
+  var own = null                 # only for shapes and tilemaps, see shapes.arc and tiles.arc
+  var skins = null               # materials of single faces
+  var mode = 1                   # how its picture is laid on, see uPics in scene.frag
 end
 var models_ready = []            # every shape and model that was needed so far
 fn new_shape(name) then
@@ -149,6 +160,13 @@ fn model_of(shape) then
     return load_mesh(shape)
   elif ends_with(shape, ".land") then
     return load_land(shape)
+  elif ends_with(shape, ".shape") then
+    return load_shape(shape)
+  elif ends_with(shape, ".tiles") then
+    return load_tiles(shape)
+  elif shape == "sheet" then
+    make_sheet()
+    return model_of(shape)
   end
   load_model(shape)
   return models_ready[len_of(models_ready) - 1]
@@ -452,6 +470,19 @@ fn make_meshes() then
   end_list()
   remember_triangles("ring", faces)
 end
+fn make_sheet() then             # a flat square of many triangles, for materials that move it. Only made when something uses it
+  var n = 48
+  var faces = []
+  for i in range(0, n) then
+    for j in range(0, n) then
+      var a = i / (n + 0.0) - 0.5
+      var b = j / (n + 0.0) - 0.5
+      var e = 1.0 / n
+      append_list(faces, [[a, 0.0, b + e], [a + e, 0.0, b + e], [a + e, 0.0, b], [a, 0.0, b]])
+    end
+  end
+  flat_mesh("sheet", faces)
+end
 fn flat_mesh(name, faces) then
   new_shape(name)
   begin_shape(4)
@@ -662,6 +693,9 @@ fn apply_graphics() then
   FOG_FROM = setting("fog_from")
   FOG_FULL = setting("fog_most") > 0.99
   TINY_OUT = setting("tiny_out") / 1000
+  LOD_AUTO = setting("lod_auto")
+  OCCLUSION = setting("occlusion")
+  DECAL_MOST = clamp(setting("decals_max"), 0, 5000)
   HALF_TAN = 0.6 * setting("eye_times")
   BLOOM_FROM = setting("bloom_from")
   BLOOM_WIDE = setting("bloom_wide")
@@ -734,6 +768,22 @@ fn setup_scene_drawing() then
   gl_i("glEnable", 32925)
   scene_prog = make_program(ROOT + "/shaders/scene.vert", ROOT + "/shaders/scene.frag")
   shadow_prog = make_program(ROOT + "/shaders/shadow.vert", ROOT + "/shaders/shadow.frag")
+  scene_places()
+  var map = make_shadow_map(SHADOW_SIZE * CASCADES, SHADOW_SIZE)
+  shadow_fb = map[0]
+  shadow_tex = map[1]
+  map = make_shadow_map(lamp_size, lamp_size)
+  spot_fb = map[0]
+  spot_tex = map[1]
+  setup_light()
+  shadow_units(shadow_tex, spot_tex)
+  gl_i("glActiveTexture", 33984)
+  make_meshes()
+end
+fn scene_places() then           # where the two programs keep their values; again after material.arc has made new ones
+  u_scene = []
+  u_shadow = []
+  u_spot = []
   for name in ["uSunDir", "uSunRight", "uSunUp", "uCenter", "uReach"] then
     append_list(u_scene, uniform(scene_prog, name))
     append_list(u_shadow, uniform(shadow_prog, name))
@@ -759,16 +809,7 @@ fn setup_scene_drawing() then
     gl_ii("glUniform1i", uniform(scene_prog, name), unit)
     unit = unit + 1
   end
-  var map = make_shadow_map(SHADOW_SIZE * CASCADES, SHADOW_SIZE)
-  shadow_fb = map[0]
-  shadow_tex = map[1]
-  map = make_shadow_map(lamp_size, lamp_size)
-  spot_fb = map[0]
-  spot_tex = map[1]
-  setup_light()
-  shadow_units(shadow_tex, spot_tex)
-  gl_i("glActiveTexture", 33984)
-  make_meshes()
+  light_places()
 end
 
 fn place_thing(t) then
@@ -798,6 +839,7 @@ end
 fn dress(t) then
   t.shape_was = t.shape
   t.look_was = t.look
+  t.lod = 0
   t.model = null
   unbake(t)
   if has_mesh(t) then
@@ -805,13 +847,17 @@ fn dress(t) then
   end
   t.look_n = look_number(t.look)
   t.pic = 0
+  t.mat = null
+  t.sheer = false
   if t.model != null then
     if t.model.land != null then
       t.look_n = 97
       return 0
     end
   end
-  if t.look_n == 0 and t.look != "plain" then
+  if find_in(t.look, ".mat") > 0 then
+    dress_graph(t)
+  elif t.look_n == 0 and t.look != "plain" then
     t.pic = picture_named(asset_file("textures", t.look))
   end
 end
@@ -829,7 +875,7 @@ fn use_pictures(mode, m, pic) then
       bind_texture(4, m.bump)
       bind_texture(5, m.kind)
       set3(u_traits, m.traits[0], m.traits[1], m.traits[2])
-    else
+    elif mode == 2 then
       var f = facts_of(pic)
       set3(u_traits, f[4], f[5], f[6])
     end
@@ -852,13 +898,20 @@ fn draw_seen(list) then
     if pic != 0 then
       mode = 2
     elif m.pic != 0 then
-      mode = 1
+      mode = m.mode
       pic = m.pic
     end
     if mode != pics_now or pic != pic_now then
       use_pictures(mode, m, pic)
     end
-    draw_shape(t, m, u_blend)
+    if t.mat != null then
+      use_graph(t)
+    end
+    if m.skins == null then
+      draw_shape(t, m, u_blend)
+    else
+      draw_skins(t, m)
+    end
     drawn_tris = drawn_tris + m.tris
   end
   drawn = drawn + len_of(list)
@@ -932,6 +985,14 @@ fn draw_fresh(t, m, blend) then
     c_run(calllist_f, SIG_I, [m.list])
   else
     var p = t.pose
+    if len_of(p) > 3 then               # a piece of a figure, see ragdoll.arc
+      var q = p[3]
+      translate(q[0], q[1], q[2])
+      rotate(q[4], 0, 1, 0)
+      rotate(q[3], 1, 0, 0)
+      rotate(q[5], 0, 0, 1)
+      scale(q[6], q[7], q[8])
+    end
     point_at_pose(m, clamp(p[0], 0, m.poses - 1), clamp(p[1], 0, m.poses - 1))
     set1(blend, p[2])
     scale(1 / 65534.0, 1 / 65534.0, 1 / 65534.0)
@@ -1013,7 +1074,7 @@ fn lit_by_sun(c, m, reach, tall) then
       if t.shape != t.shape_was or t.look != t.look_was then
         dress(t)
       end
-      if t.model != null and t.look_n != 12 then
+      if t.model != null and t.look_n != 12 and not t.sheer then
         var x = t.sx
         var y = t.sy
         var z = t.sz
@@ -1084,6 +1145,9 @@ fn draw_sun_shadow(fb, x, size, sun, c, reach, tall) then
   end
   gl_i("glClear", 256)
   for t in lit_by_sun(c, sun, reach, tall * 300) then
+    if t.mat != null then
+      use_graph(t)
+    end
     draw_shape(t, t.model, u_blend2)
     drawn = drawn + 1
   end
@@ -1100,8 +1164,19 @@ fn cone_of(l) then               # half the angle of a spot light, in degrees
   return clamp(l.sz, 0.05, 1.9) * 45
 end
 # Draws the scene seen from cam (anything with x y z rx ry rz) into a rectangle of the window, in pixels.
+fn draw_most(list, cam) then
+  if OCCLUSION and not wireframe then
+    draw_unhidden(list, cam)
+  else
+    draw_seen(list)
+  end
+end
 fn draw_scene(cam, vx, vy, vw, vh) then
+  graph_ready()
   draw_turn = draw_turn + 1
+  if len_of(tiles_stale) > 0 then
+    draw_stale_tiles()
+  end
   var m = axes(cam.rx, cam.ry, cam.rz)
   var sun = axes(-world.sun_height, world.sun_turn, 0)
   var open = VIEW_TAN
@@ -1109,6 +1184,7 @@ fn draw_scene(cam, vx, vy, vw, vh) then
     open = HALF_TAN * cam.sx
   end
   var wide = open * vw / (vh + 0.0)
+  lod_choose(cam, open)
   # The sun has up to three shadow pictures, the nearest one the sharpest. They move in whole pixels, or the edges would shimmer.
   var reaches = [REACH, REACH, REACH]
   if CASCADES == 2 then
@@ -1130,6 +1206,7 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   gl_i("glDisable", 3089)
   drawn = 0
   drawn_tris = 0
+  drawn_not = 0
   var near = REACH * 0.55
   if world.sun == 0 then         # without a sun the lamps right here matter most
     near = 4.0
@@ -1138,6 +1215,7 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   var lights = choose_lights(cam.x - m[2][0] * near, cam.y - m[2][1] * near, cam.z - m[2][2] * near, m, wide, open, cam)
   # shadows of the sun
   use_program(shadow_prog)
+  graph_shadows(cam)
   matrix_mode(5888)
   sun_age = sun_age + 1
   if SHADOW_EVERY > 1 and sun_kept != null and sun_age < SHADOW_EVERY then
@@ -1239,14 +1317,35 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   seen_least = TINY_OUT * open
   var seen = seen_from_here(cam.x, cam.y, cam.z, m, wide, open, far)
   seen_least = 0.0
+  if graph_dirty and GRAPH_WAIT then       # a new material came into view: once more, now with it
+    gl_ii("glPolygonMode", 1032, 6914)
+    return draw_scene(cam, vx, vy, vw, vh)
+  end
   for t in seen then
-    if t.look_n == 12 or t.look_n == 10 then
+    if t.look_n == 12 or t.look_n == 10 or t.sheer then
       append_list(glassy, t)
     else
       append_list(solid, t)
     end
   end
-  draw_seen(solid)
+  look_for_marks()
+  if len_of(decal_things) + len_of(stamps) > 0 and not wireframe then
+    var still = []
+    var loose = []
+    for t in solid then
+      if is_loose(t) then
+        append_list(loose, t)
+      else
+        append_list(still, t)
+      end
+    end
+    draw_most(still, cam)
+    draw_decals(m, wide, open, vx, vy, vw, vh, len_of(lights), false)
+    draw_seen(loose)
+    draw_decals(m, wide, open, vx, vy, vw, vh, len_of(lights), true)
+  else
+    draw_most(solid, cam)
+  end
   if len_of(glassy) > 0 then
     draw_glass(glassy, cam)
   end
@@ -1264,11 +1363,25 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   if sheet != null then
     draw_sheets(sheet, cam, m, wide, open, vx, vy)
   end
+  var mix = null                 # what Post Processing Volumes want, see post.arc
+  var was = null
+  if len_of(post_things) > 0 and not wireframe and (cam.shape == "camera" or LOOK_ALL) then
+    mix = post_mix(cam)
+  end
+  if mix != null then
+    was = post_on(mix, cam)
+  end
   if world.bloom * BLOOM_TIMES > 0 and BLOOM_ON and not wireframe then
     bloom(vx, vy, vw, vh)
   end
+  if mix != null then
+    lens(mix, cam, m, wide, open, vx, vy, vw, vh)
+  end
   if effects != null or (LOOK != null and (cam.shape == "camera" or LOOK_ALL)) then
     post_effects(vx, vy, vw, vh)
+  end
+  if was != null then
+    post_off(was)
   end
 end
 fn set_sun(u, m, middle) then
@@ -1333,7 +1446,7 @@ fn post_effects(vx, vy, vw, vh) then
   gl_i("glDisable", 2929)
   gl_i("glDisable", 3042)
   gl_ii("glBindTexture", 3553, post_u[6])
-  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 32849, vx, vy, vw, vh, 0])
+  copy_screen(post_u[6], 32849, vx, vy, vw, vh)
   tex_filter(9729, 9729)
   use_program(post_prog)
   if post_sent == 0 then
@@ -1412,7 +1525,7 @@ fn bloom(vx, vy, vw, vh) then
   gl_i("glDisable", 2929)
   gl_i("glDisable", 3042)
   gl_ii("glBindTexture", 3553, bloom_tex[0])
-  call(gl, "glCopyTexImage2D", [V, I, I, I, I, I, I, I, I], [3553, 0, 32849, vx, vy, vw, vh, 0])
+  copy_screen(bloom_tex[0], 32849, vx, vy, vw, vh)
   tex_filter(9729, 9729)
   gl_i("glDisable", 3089)
   use_program(bloom_prog)
@@ -1457,7 +1570,11 @@ fn draw_portrait(list, vx, vy, vw, vh) then
         hi[i] = clamp(c[i] + e[i], hi[i], 100000.0)
       end
     end
+    if t.look != t.look_was then
+      dress(t)
+    end
   end
+  graph_ready()
   if hi[0] < lo[0] then
     return 0
   end

@@ -22,7 +22,7 @@ A tour through the window: what each panel is for, how to move around in 3D, and
 
 You can move every panel. Drag its tab onto another panel to put it there as a tab, or to an edge to split. Double-click a tab to make it fill the window, and again to go back. **Window** and **Reset Layout** brings the standard back.
 
-Only the panels you always need are open at first. The **+** beside the tabs opens the others, such as Script, Particles, UI, Animation and Lighting. Many open by themselves when you double-click a file. The cross on their tab closes them again.
+Only the panels you always need are open at first. The **+** beside the tabs opens the others, such as Script, Particles, UI, Animation, Lighting, Navigation, Mixer, Shader and Profiler. Many open by themselves when you double-click a file. The cross on their tab closes them again.
 
 ## Move around in the scene
 

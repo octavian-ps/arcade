@@ -1,0 +1,22 @@
+material	1
+about	A picture of the project that flows, for waterfalls, belts and signs.
+node	1	mat:prop_number	0	126	sideways	0	-2	2
+node	2	mat:prop_number	0	281	up	0.2	-2	2
+node	3	mat:combine	256	116	0	0	0
+node	4	mat:pan	512	84	uv	0, 1, 0	1
+node	5	mat:prop_number	512	218	tiling	1	0.1	10
+node	6	mat:prop_picture	768	11	picture		uv	1
+node	7	mat:prop_color	768	187	color	1, 1, 1
+node	8	mat:multiply	1024	0	1	1
+node	9	mat:prop_number	1024	113	power	0.3	0	5
+node	10	mat:output	1280	11	0.8, 0.8, 0.8	0, 0, 0	1	0.5	0	0	1		1	0, 0, 0	cut out	lit
+wire	1	0	3	0
+wire	2	0	3	1
+wire	3	0	4	1
+wire	4	0	6	2
+wire	5	0	6	3
+wire	6	0	8	0
+wire	7	0	8	1
+wire	8	0	10	0
+wire	6	0	10	1
+wire	9	0	10	2

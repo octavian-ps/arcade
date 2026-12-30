@@ -1,0 +1,16 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	ragbot;1
+thing	Camera	camera	0	2.2	7	-10	0	0	0.6	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Ground	box	0	-0.5	0	0	0	0	60	1	60	0.35	0.4	0.35	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Man	lineman.mesh	-2.2	1.2768	0	0	0	0	1.046	2.5536	2.4428	1	1	1	plain	0	none	-	0	-	1	-	ragdoll;1;when=only scripts;vanish_after=0|capsule_collider;1
+thing	Pill	capsule	0.4	1	0	0	0	0	0.8	2	0.8	0.3	0.5	0.9	plain	0	none	-	0	-	1	-	ragdoll;1;vanish_after=6|health;1|capsule_collider;1
+thing	Doll	empty	2.4	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	ragdoll;1;when=signal on;get_up_after=4
+thing	Body	box	2.4	1.15	0	0	0	0	0.5	0.65	0.28	0.8	0.3	0.3	plain	0	none	-	6	-	1	-	-
+thing	Head	ball	2.4	1.65	0	0	0	0	0.32	0.34	0.32	0.9	0.7	0.55	plain	0	none	-	6	-	1	-	-
+thing	ArmL	capsule	2.06	1.15	0	0	0	0	0.15	0.65	0.15	0.9	0.7	0.55	plain	0	none	-	6	-	1	-	-
+thing	ArmR	capsule	2.7399999999999998	1.15	0	0	0	0	0.15	0.65	0.15	0.9	0.7	0.55	plain	0	none	-	6	-	1	-	-
+thing	LegL	capsule	2.26	0.42	0	0	0	0	0.19	0.84	0.19	0.2	0.25	0.5	plain	0	none	-	6	-	1	-	-
+thing	LegR	capsule	2.54	0.42	0	0	0	0	0.19	0.84	0.19	0.2	0.25	0.5	plain	0	none	-	6	-	1	-	-
+thing	Eye	ball	2.4699999999999998	1.68	-0.15	0	0	0	0.05	0.05	0.05	0	0	0	plain	0	none	-	6	-	1	-	-
+thing	Upper	box	-6	4	0	0	0	0	0.2	1	0.2	0.8	0.8	0.3	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1|character_joint;1;swing=40;twist=10;stiff=12
+thing	Lower	box	-6	3	0	0	0	0	0.2	1	0.2	0.8	0.5	0.3	plain	0	none	-	0	-	1	-	box_collider;1|physics_body;1|character_joint;1;other=Upper;swing=30;twist=10;stiff=12

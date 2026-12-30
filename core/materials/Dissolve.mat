@@ -1,0 +1,28 @@
+material	1
+about	Burns away: set amount from 0 to 1, or let a script do it.
+node	1	mat:prop_number	0	434	amount	0.45	0	1
+node	2	mat:prop_number	0	279	size	0.35	0.05	3
+node	3	mat:clouds	256	247	object	1	4
+node	4	mat:remap	256	381	0.5	0	1	0.05	0.95
+node	5	mat:subtract	512	237	1	0
+node	6	mat:soft_step	768	226	0.5	0	0.07
+node	7	mat:invert	1024	216	0
+node	8	mat:own_color	1280	0
+node	9	mat:prop_color	1280	92	edge	1, 0.35, 0.05
+node	10	mat:prop_number	1024	308	power	4	0	10
+node	11	mat:multiply	1280	205	1	1
+node	12	mat:step	1280	318	0.5	0
+node	13	mat:output	1536	11	0.8, 0.8, 0.8	0, 0, 0	1	0.6	0	0	1		1	0, 0, 0	cut out	lit
+wire	2	0	3	1
+wire	1	0	4	0
+wire	3	0	5	0
+wire	4	0	5	1
+wire	5	0	6	0
+wire	6	0	7	0
+wire	7	0	11	0
+wire	10	0	11	1
+wire	5	0	12	0
+wire	8	0	13	0
+wire	9	0	13	1
+wire	11	0	13	2
+wire	12	0	13	8

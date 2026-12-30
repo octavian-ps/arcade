@@ -1,0 +1,26 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	navbot;1
+thing	Camera	camera	0	16	18	-45	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Ground	box	0	-0.5	0	0	0	0	30	1	30	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	0	1.5	3	0	0	0	16	3	0.2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Upper	box	8	2.9	-8	0	0	0	8	0.2	8	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step0	box	0.25	0.125	-8	0	0	0	0.35	0.25	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step1	box	0.6	0.25	-8	0	0	0	0.35	0.5	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step2	box	0.95	0.375	-8	0	0	0	0.35	0.75	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step3	box	1.2999999999999998	0.5	-8	0	0	0	0.35	1.0	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step4	box	1.65	0.625	-8	0	0	0	0.35	1.25	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step5	box	2.0	0.75	-8	0	0	0	0.35	1.5	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step6	box	2.3499999999999996	0.875	-8	0	0	0	0.35	1.75	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step7	box	2.6999999999999997	1.0	-8	0	0	0	0.35	2.0	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step8	box	3.05	1.125	-8	0	0	0	0.35	2.25	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step9	box	3.4	1.25	-8	0	0	0	0.35	2.5	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step10	box	3.75	1.375	-8	0	0	0	0.35	2.75	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Step11	box	4.1	1.5	-8	0	0	0	0.35	3.0	2	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Ramp	ramp	-8	1	-8	0	0	0	3	2	5	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	ramp_collider;1
+thing	Shelf	box	-8	1	-12.5	0	0	0	3	2	4	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Island	box	-12	1.5	8	0	0	0	3	3	3	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Foot	empty	-9.5	0	8	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	nav_link;1;to=Top
+thing	Top	empty	-12	3	8	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Mud	box	0	0.01	-3	0	0	0	6	0.02	4	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1|nav_area;1;cost=8
+thing	Crate	box	12	0.75	3	0	0	0	1.5	1.5	1.5	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	box_collider;1|nav_obstacle;1
+thing	Walker	capsule	0	1	8	0	0	0	0.6	1.8	0.6	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	capsule_collider;1|nav_agent;1;target=;speed=8;tell=Trial

@@ -14,7 +14,7 @@ class PartOrbitCamera
     if t != null then
       p = [t.x, t.y, t.z]
     end
-    if button[3] then
+    if key("mouse3") then
       me.ry = me.ry - look_x * self.speed
       me.rx = clamp(me.rx - look_y * self.speed, -89, 89)
     end

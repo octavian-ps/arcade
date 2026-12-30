@@ -1,0 +1,8 @@
+arcade mixer 1
+group	Master		0	1	0	1	0		-12	0.15	0.8
+group	Music	Master	-6	1	0	1	0	Voices	-20	0.1	0.2
+group	Voices	Master	0	1	0	1	0		-12	0.15	0.8
+group	Birds	Ambience	-6	1.5	0.5	0.5	0		-12	0.15	0.8
+group	Lost	Nowhere	0	1	0	1	0		-12	0.15	0.8
+snapshot	Underwater
+set	Master	-6	0.5	0.9	1

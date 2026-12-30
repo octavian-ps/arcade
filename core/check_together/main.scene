@@ -1,0 +1,30 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	togetherbot;1
+thing	Camera	camera	0	3	12	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	camera_brain;1|gun;1;bullet_holes=true;every=0.05
+thing	Follow	empty	0	3	12	-8	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	virtual_camera;1;follow=;look_at=Middle;at_start=true
+thing	Middle	empty	0	1.2	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Floor	floor.tiles	0	0	0	0	0	0	32	1	32	1	1	1	plain	0	none	-	0	-	1	-	tile_collider;1
+thing	Wall with Door	door.shape	0	1.5	-3	0	0	0	32	3	0.25	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	mesh_collider;1
+thing	Lava	box	-4	0.75	0	0	0	0	1.5	1.5	1.5	0.7	0.7	0.7	Lava.mat	0	none	-	0	-	1	-	box_collider;1
+thing	Brick	box	-2	0.75	0	0	0	0	1.5	1.5	1.5	0.7	0.7	0.7	Brick.mat	0	none	-	0	-	1	-	box_collider;1
+thing	Water	sheet	4	0.2	1	0	0	0	3	1	3	0.7	0.7	0.7	Water.mat	0	none	-	0	-	1	-	-
+thing	Leaves	ball	2	1	0	0	0	0	1.5	1.5	1.5	0.7	0.7	0.7	Leaves.mat	0	none	-	0	-	1	-	-
+thing	Stripes	empty	-2	0.75	0.75	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	decal;1;points=forward;pattern=stripes
+thing	Stain	empty	1	0	3	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	decal;1;points=down;pattern=blood
+thing	Look	empty	0	2	12	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	post_volume;1;ready_look=cinema
+thing	Room	empty	0	2	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	reverb_zone;1
+thing	Hunter	capsule	3	0.95	-7	0	0	0	0.6	1.8	0.6	0.9	0.3	0.2	plain	0	none	-	0	-	1	-	capsule_collider;1|nav_agent;1;target=Goal;speed=6;tell=Trial
+thing	Goal	empty	-6	1	4	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Pill	capsule	3	1.2	5	0	0	0	0.8	2	0.8	0.3	0.5	0.9	plain	0	none	-	0	-	1	-	ragdoll;1;when=only scripts;vanish_after=0|capsule_collider;1
+thing	Behind	ball	-6	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	-5	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	-4	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	-3	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	-2	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	-1	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	0	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	1	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	2	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	3	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	4	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1
+thing	Behind	ball	5	0.6	-9	0	0	0	1	1	1	0.2	0.8	0.3	plain	0	none	-	0	-	1	-	lod_group;1

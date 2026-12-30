@@ -102,6 +102,10 @@ These need the component Physics Body.
 | `spin(me, x, y, z)` | turns it, in degrees per second |
 | `explode(x, y, z, 5, 12)` | throws everything within 5 metres away, with power 12 |
 | `world.gravity` | gravity of the scene |
+| `ragdoll(me)` | falls over like a real body, away from what hurt it. See [Ragdoll](ragdoll.html) |
+| `ragdoll_push(me, 0, 3, -8)` | the same with a push of your own: x, y, z |
+| `stand_up(me)` | gets up again. `is_limp(me)` tells if it lies there |
+| `leave_body(me)` | a body falls down here, and the object itself stays as it is |
 
 ```hook
   fn update(self, me, dt) then
@@ -121,8 +125,14 @@ These need the component Physics Body.
 | `look_x`, `look_y` | how far the mouse moved |
 | `mouse_x`, `mouse_y` | where the mouse is, in pixels |
 | `grab_mouse(true)` | hides the mouse and keeps it in the game |
+| `axis("move_x")`, `axis("move_y")` | walking keys or left stick, -1 to 1. Also `look_x`, `look_y`, `left_trigger`, `right_trigger` |
+| `gamepad()` | is a [gamepad](input.html) connected? |
+| `rumble(0.5, 0.2)` | shakes the gamepad: how strong, seconds |
+| `rebind("jump", "j")` | gives an action or key another key, kept for next time |
+| `binding_of("jump")` | the words for its key, for example `Space` |
+| `forget_keys()` | back to the usual keys |
 
-Names of keys: letters and numbers, `space`, `enter`, `esc`, `tab`, `shift`, `ctrl`, `alt`, `left`, `right`, `up`, `down`, `mouse1`, `mouse2`, `mouse3`. You can also give keys names of your own, see [Settings](settings.html#names-for-keys).
+Names of keys: letters and numbers, `space`, `enter`, `esc`, `tab`, `shift`, `ctrl`, `alt`, `left`, `right`, `up`, `down`, `mouse1`, `mouse2`, `mouse3`, and `pad_a` and so on for a [gamepad](input.html#sticks). You can also give keys names of your own, see [Settings](settings.html#names-for-keys).
 
 ## Find other objects
 
@@ -218,7 +228,12 @@ A ray finds the first thing in a direction. It returns `null`, or an object with
 | `can_use(me, 2)` | the same, but only for one thing at a time: the one closest to the middle of the picture. For doors, letters and everything with a key to press. |
 | `make_noise(x, y, z, 12)` | every script within 12 metres gets the signal `noise` with `[x, y, z]` |
 | `find_path(ax, az, bx, bz)` | the way around walls as a list of `[x, z]`, empty if there is none |
+| `nav_go(me, x, y, z)` | an object with a **NavMesh Agent** walks there by itself, over stairs and from floor to floor. `nav_follow(me, other)`, `nav_stop(me)` and `nav_arrived(me)` belong to it, see [Navigation](navigation.html). |
+| `find_way(ax, ay, az, bx, by, bz)` | the way on the NavMesh as a list of `[x, z, y]` |
 | `far_place(x, z, 15)` | a spot one can walk to, at least that far away |
+| `tile_at("Tilemap", 3, 5)` | the name of the tile in column 3 and row 5, or `""`. See [Tilemaps](tilemaps.html) |
+| `set_tile("Tilemap", 3, 5, "Crate")` | changes this tile. `""` takes it away |
+| `tile_of_place("Tilemap", x, y, z)` | which tile is at this place: `[column, row]`, or `null` beside the map |
 
 ```hook
   var way = []
@@ -311,9 +326,15 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 
 | Command | What it does |
 | `burst(x, y, z, 20, 5, 1, 0.6, 0.2)` | sparks: how many, how fast, and their colour |
+| `stamp_decal("bullet", x, y, z, nx, ny, nz, 0.2, 30)` | a mark on a surface: [pattern or picture](post-processing.html#decals), place, direction it faces, metres, seconds (0 stays) |
 | `show_line(x0, y0, z0, x1, y1, z1, r, g, b)` | a line for this picture |
 | `shake = 0.5` | shakes the camera |
+| `camera_shake(x, y, z, 1, 0.5)` | the same from a place, weaker from far away: how strong, seconds |
+| `use_camera("Name")` | shows a [virtual camera](cameras.html). `""` goes back to the priorities |
+| `live_camera()` | the name of the virtual camera that is seen |
 | `time_scale = 0.3` | slow motion. 1 is normal |
+| `set_material(me, "speed", 2)` | changes a property of a material from the [Shader Graph](shader-graph.html), only for this object. A colour is `[1, 0.5, 0]`, a picture `"wall.png"` |
+| `material_value(me, "speed")` | what that property is now, or `null` when the material has none with this name |
 | `camera` | the camera is an object like any other |
 | `animate(me, "walk", 1)` | plays a movement of a [Blender model](blender.html) |
 | `play_clip(me, "open")` | plays a clip from the [Animation](animation.html#from-a-script) panel |
@@ -331,6 +352,9 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 | `loop_at("hum.wav", x, y, z, 1, 12)` | the same, again and again. Gives back a voice |
 | `voice_volume(v, 0.5)` | changes a voice while it plays. Also `voice_pitch`, `voice_place`, `voice_stop` |
 | `echo(0.5, 2)` | echo of the room: how strong, how many seconds |
+| `sound_in("Voices", "hello.wav")` | plays it in a group of the [Mixer](audio-mixer.html). `voice_group(v, "Voices")` moves a voice there |
+| `mixer_volume("Music", 0.5, 2)` | a group of the Mixer: how loud, within how many seconds. `mixer_mute("Music", 1)` silences it |
+| `mixer_snapshot("Underwater", 1)` | blends to a snapshot of the Mixer, `"Normal"` goes back |
 | `tone(400, 800, 0.2, 0.5)` | a beep: from and to which pitch, how long, how loud |
 
 ## The game itself

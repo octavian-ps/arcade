@@ -1,0 +1,10 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Camera	camera	0	9	22	-10	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	-
+thing	Level	level.tiles	0	10	0	0	0	0	40	20	1	1	1	1	plain	0	none	-	0	-	1	-	tile_collider;1
+thing	Floor	floor.tiles	0	0	40	0	0	0	32	1	32	1	1	1	plain	0	none	-	0	-	1	-	tile_collider;1
+thing	Wall with Door	door.shape	0	1.5	48	0	0	0	32	3	0.25	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	mesh_collider;1
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	tilebot;1
+thing	Runner	capsule	-15	6	0	0	0	0	0.6	1.6	0.6	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	physics_body;1|capsule_collider;1|side_scroller;1
+thing	Ball	ball	-5	6	0	0	0	0	0.6	0.6	0.6	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	physics_body;1|ball_collider;1
+thing	Box	box	-10	3	42	0	0	0	0.8	0.8	0.8	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	physics_body;1|box_collider;1
+thing	Walker	capsule	-10	1	52	0	0	0	0.6	1.8	0.6	0.7	0.7	0.7	plain	0	none	-	0	-	1	-	capsule_collider;1|nav_agent;1;target=;speed=9;tell=Trial
