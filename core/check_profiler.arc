@@ -70,7 +70,12 @@ expect(len_of(prof_list) == many, "nothing is added while it does not record")
 if getenv("SHOT") != "" then
   screenshot(getenv("SHOT"))
 end
-play_for(1200)
+var last = share_get(32) + 70                # it measures up to 60 more pictures: wait for pictures, a busy computer needs longer for them
+waited = 0
+while share_get(32) < last and waited < 200 then
+  play_for(50)
+  waited = waited + 1
+end
 var told = share_get(260)
 play_for(300)
 expect(share_get(260) == told, "and the game stops measuring")

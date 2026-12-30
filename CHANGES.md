@@ -277,3 +277,8 @@
 216. With Wait for the Screen off, the game no longer runs far ahead of the graphics card. Without a screen, that made the NVIDIA driver crash
 217. `bench.sh` works again
 218. `check.sh` tests all of this, alone and together in one scene
+
+## Fixed in 1.7.1
+
+219. A game whose own script uses `stamp_decal` is no longer completely black. `check.sh` watches it now
+220. The Profiler test in `check.sh` no longer fails on a busy computer

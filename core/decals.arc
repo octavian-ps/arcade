@@ -237,7 +237,9 @@ fn match_decal_program() then
   for b in [count, kind, name] then
     call(libc, "free", [V, P], [b])
   end
-  light_sent = 1
+  if light_sent == 2 then          # 0 has to stay: then the scene itself did not get its light yet, and would remain black
+    light_sent = 1
+  end
 end
 fn take_values(list, lamps) then
   for v in list then

@@ -74,6 +74,8 @@ XDG_CONFIG_HOME="$tmp/cfg-prof" ENGINE_PROJECT="$tmp/prof" timeout 60 arc/arc -n
 cp -r templates/empty "$tmp/post1"; cp -r core/check_post "$tmp/post2"
 XDG_CONFIG_HOME="$tmp/cfg10" ENGINE_PROJECT="$tmp/post1" timeout 60 arc/arc -n core/check_post.arc > "$tmp/1 post" 2>&1 &
 ( TEST_FRAMES=60 TEST_SHOT="$tmp/post.ppm" timeout 60 ./play.sh "$tmp/post2" ) > "$tmp/3 post" 2>&1 &
+cp -r templates/empty "$tmp/ink"; mkdir -p "$tmp/ink/scripts"; printf 'class Ink\n  fn hit(self) then\n    stamp_decal("crack", 0, 0, 0, 0, 1, 0, 1, 0)\n  end\nend\n' > "$tmp/ink/scripts/ink.arc"
+( TEST_FRAMES=10 TEST_SHOT="$tmp/ink.ppm" timeout 60 ./play.sh "$tmp/ink" ) > "$tmp/ink.txt" 2>&1 &
 # gamepads, own keys and smart cameras
 cp -r core/check_input "$tmp/in1"; cp -r core/check_input "$tmp/in2"; cp -r core/check_cameras "$tmp/ca1"; cp -r core/check_cameras "$tmp/ca2"
 XDG_CONFIG_HOME="$tmp/cfg_in" ENGINE_PROJECT="$tmp/in1" timeout 90 arc/arc -n core/check_input.arc > "$tmp/1 input" 2>&1 &
@@ -120,6 +122,7 @@ grep -q "all checks passed" "$tmp/1 blocks" || { bad=1; cat "$tmp/1 blocks"; }
 grep -q "all checks passed" "$tmp/1 nav" || { bad=1; cat "$tmp/1 nav"; }
 { grep -q "^NAV done" "$tmp/3 nav" && ! grep -q "FAILED" "$tmp/3 nav"; } || { bad=1; cat "$tmp/3 nav"; }
 for n in lod profiler post input cameras level tiles shader mixer ragdoll; do grep -q "all checks passed" "$tmp/1 $n" || { bad=1; cat "$tmp/1 $n"; }; done
+[ "$(tail -c 900000 "$tmp/ink.ppm" | tr -d "\0" | wc -c)" -gt 400000 ] || { bad=1; echo "A game with stamp_decal in a script is black"; cat "$tmp/ink.txt"; }
 for n in lod post input cameras tiles shader mixer ragdoll together; do { grep -qi "^$n done" "$tmp/3 $n" && ! grep -q "FAILED" "$tmp/3 $n"; } || { bad=1; cat "$tmp/3 $n"; }; done
 grep -q "all blocks work" "$tmp/3 visual" || { bad=1; cat "$tmp/3 visual"; }
 { grep -q "^QUEST done" "$tmp/3 quest" && ! grep -q "FAILED" "$tmp/3 quest"; } || { bad=1; cat "$tmp/3 quest"; }
