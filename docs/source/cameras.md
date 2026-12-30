@@ -53,6 +53,6 @@ The component **Camera Brain** on the real camera sets how long the flight takes
 
 ## Good to know
 
-- Orbit turns only the camera. For a player that turns with the mouse as well, give both the same Mouse Speed.
+- Orbit turns only the camera. For a player that turns with the mouse as well, give both the same Mouse Speed. For a figure that runs towards the camera as well, set **Turns** of its Third Person to "where it walks": the keys then go by the view.
 - Rails are straight between two points. Use more points for a bend.
 - Only things without a Physics Body count as walls.

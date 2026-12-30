@@ -11,9 +11,9 @@ class Dock
 end
 var docks = [Dock(), Dock(), Dock(), Dock()]     # left, center, right, bottom
 var sizes = [270, 0, 320, 270]                   # width of left, -, width of right, height of bottom
-var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings", "Animation", "Animator", "Lighting", "Particles", "UI", "Visual", "Navigation", "Mixer", "Shader", "Profiler"]
-var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear", "film", "states", "light", "burst", "screen", "visual", "states", "sound", "ball", "clock"]
-var TAB_HOME = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 3, 1, 2, 1, 1, 1, 2, 3, 1, 3]      # the dock where each one opens
+var ALL_TABS = ["Hierarchy", "Scene", "Game", "Script", "Inspector", "Commands", "Project", "Console", "Add-ons", "Viewer", "Settings", "Animation", "Animator", "Lighting", "Particles", "UI", "Visual", "Navigation", "Mixer", "Shader", "Profiler", "Tables", "Talk", "Sprites"]
+var TAB_ICONS = ["list", "grid", "camera", "script", "info", "book", "folder", "console", "puzzle", "cube", "gear", "film", "states", "light", "burst", "screen", "visual", "states", "sound", "ball", "clock", "grid", "text", "picture"]
+var TAB_HOME = [0, 1, 1, 1, 2, 2, 3, 3, 3, 1, 1, 3, 1, 2, 1, 1, 1, 2, 3, 1, 3, 1, 1, 1]      # the dock where each one opens
 var ALWAYS = ["Hierarchy", "Scene", "Game", "Visual", "Inspector", "Project", "Console"]      # the others have a cross to close them
 var active_tab = "Scene"        # the panel that was clicked last gets the keyboard
 var maximized = -1

@@ -1,0 +1,7 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	sells	items		
+column	buys	yes	true	
+column	pays	number	0.5	
+row	smith	The Smith	potion, helmet 1, iron 20, wood, boots 1	true	0.5

@@ -1,0 +1,44 @@
+arcade-screen	1	mouse	
+item	1	0	text	Title	1
+anchor	middle
+y	-150
+w	1200
+h	130
+comes	from above
+words	Moss Hollow
+letters	118
+ink	0.93 1 0.8
+clear	0
+item	2	0	text	Under	1
+anchor	middle
+y	-60
+w	900
+h	40
+comes	fades in
+words	Wake the heart of the old wood
+letters	30
+ink	0.7 0.9 0.85
+clear	0
+item	3	0	button	Play	1
+anchor	middle
+y	60
+w	300
+h	62
+comes	from below
+words	Play
+color	0.16 0.42 0.36
+shade	0.25
+round	31
+action	open scene
+target	hollow
+item	4	0	button	Quit	1
+anchor	middle
+y	140
+w	300
+h	62
+comes	from below
+words	Quit
+color	0.2 0.27 0.3
+shade	0.25
+round	31
+action	quit game

@@ -21,6 +21,7 @@ class TileMap
   var state = 0
   var saved = 0
   var waits = false
+  var version = 0                # goes up with every change, for the shadows of 2D lamps
   var used = false               # a script has changed it, so the next scene reads it again
 end
 var CHUNK = 32                   # tiles along one side of a chunk
@@ -30,22 +31,13 @@ var tiles_stale = []             # maps with something to draw again
 var uv_f = glf("glMultiTexCoord2f")
 var SIG_UV = [V, I, F, F]
 
-# ---- the picture. Unlike other pictures it keeps what is see-through ----
-fn tile_sheet(file) then         # [texture, width, height], texture 0 when it cannot be read
-  if file == "" then
-    return [0, 1, 1]
-  end
-  var path = asset_file("textures", file)
-  for s in tile_sheets then
-    if s[0] == path then
-      return [s[1], s[2], s[3]]
-    end
-  end
+# The pixels of a picture as red, green, blue, alpha, to be freed: [memory or null, width, height]
+fn picture_pixels(path) then
   var w = 0
   var h = 0
   var pixels = null
   if not exists(path) then
-    print("Picture not found: " + file)
+    print("Picture not found: " + last_name(path))
   elif ends_with(path, ".png") then
     if png == null then
       png = dl_open("libpng16.so.16")
@@ -73,6 +65,23 @@ fn tile_sheet(file) then         # [texture, width, height], texture 0 when it c
     h = int_at(size_buf2)
     call(libc, "free", [V, P], [data[0]])
   end
+  return [pixels, w, h]
+end
+# ---- the picture. Unlike other pictures it keeps what is see-through ----
+fn tile_sheet(file) then         # [texture, width, height], texture 0 when it cannot be read
+  if file == "" then
+    return [0, 1, 1]
+  end
+  var path = asset_file("textures", file)
+  for s in tile_sheets then
+    if s[0] == path then
+      return [s[1], s[2], s[3]]
+    end
+  end
+  var p = picture_pixels(path)
+  var pixels = p[0]
+  var w = p[1]
+  var h = p[2]
   var tex = 0
   if pixels != null then
     tex = gen("glGenTextures")
@@ -310,6 +319,7 @@ fn fresh_tiles(m) then           # everything has to be drawn again: after loadi
   tiles_changed(l)
 end
 fn tiles_changed(l) then
+  l.version = l.version + 1
   for o in tiles_stale then
     if o.name == l.name then
       return 0
@@ -465,6 +475,9 @@ fn tile_quad(l, x, y, p) then
   end
 end
 fn draw_tiles(t, m) then         # called by draw_skins
+  if t.flat != null then         # it lies in a 2D layer, see flat.arc
+    return 0
+  end
   var l = m.own
   use_pictures([0, 3][m.pic != 0], m, m.pic)
   push()
@@ -642,11 +655,15 @@ fn add_tile_hulls(t, c, only) then       # in the running game, called by add_hu
     h.trigger = c.trigger
     h.grip = c.grip
     h.bounce = c.bounce
+    h.one_way = c.one_way and not c.trigger
     h.rig = rig
     append_list(hulls, h)
     append_list(t.hulls, h)
     if rig == null then
       append_list(loose, h)
+      if many_on then
+        hull_put(h)
+      end
       add_fixed(h)
     else
       append_list(rig.hulls, h)
@@ -769,6 +786,7 @@ fn drop_tile_hulls(t, only) then         # like drop_hulls, but only the boxes o
   wake_near(t)
   for h in t.hulls then
     h.moving = 2
+    hull_take(h)
     for cx in range(floor(h.x0 / CELL), floor(h.x1 / CELL) + 1) then
       for cz in range(floor(h.z0 / CELL), floor(h.z1 / CELL) + 1) then
         var n = index_of_cell(cx, cz)

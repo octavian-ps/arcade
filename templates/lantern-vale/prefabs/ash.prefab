@@ -1,0 +1,2 @@
+thing	ash	ball	0	0	0	0	0	0	0.17	0.17	0.17	0.45	0.75	1	plain	6	none	-	0	-	1	-	ability_shot;1;speed=9|particle_effect;1;effect=ash_trail
+thing	Ash Light	light	0	0	0	0	0	0	0.6	0.6	1	0.45	0.72	1	plain	0	none	-	1	-	1	-	light_settings;1;shadows=false

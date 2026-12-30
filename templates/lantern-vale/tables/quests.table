@@ -1,0 +1,13 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	about	words		
+column	after	row		quests
+column	reward	items		
+column	points	number	0	
+column	next	row		quests
+column	tell	object		
+row	lamps	Four Dark Lanterns	Every evening the lanterns of the village are lit. Tonight the matches will not catch, but your flint still sparks.		coin 25, tonic 2	40	flame	
+row	wicks	Melted Trouble	Wicklings creep out of the wood and lick up every light. Odo wants to see fewer of them.		coin 30, tonic 1	50		
+row	watch	The Old Watch	Tam's grandmother kept watch in the east wood, and she kept something there in a chest.		coin 20, tonic 1	50		
+row	flame	The First Flame	In the abbey under the cliff burns the First Flame, from which all lanterns of the vale were lit. The Snuffer has put it out.	lamps		100		

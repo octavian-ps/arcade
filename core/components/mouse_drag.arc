@@ -24,14 +24,11 @@ class PartMouseDrag
         return 0
       end
       self.far = clamp(self.far + wheel * 0.5, 1, 100)
-      var m = axes(camera.rx, camera.ry, camera.rz)
-      var k = HALF_TAN * camera.sx / (ui_h / 2.0)
-      var a = (mouse_x - ui_w / 2.0) * k
-      var b = (ui_h / 2.0 - mouse_y) * k
+      var r = view_ray(camera, (mouse_x - ui_w / 2.0) / (ui_h / 2.0), 1 - mouse_y / (ui_h / 2.0))
       wake_rig(me.rig)
-      me.speed_x = (camera.x + (m[0][0] * a + m[1][0] * b - m[2][0]) * self.far - me.x) * self.strength
-      me.speed_y = (camera.y + (m[0][1] * a + m[1][1] * b - m[2][1]) * self.far - me.y) * self.strength
-      me.speed_z = (camera.z + (m[0][2] * a + m[1][2] * b - m[2][2]) * self.far - me.z) * self.strength
+      me.speed_x = (r[0] + r[3] * self.far - me.x) * self.strength
+      me.speed_y = (r[1] + r[4] * self.far - me.y) * self.strength
+      me.speed_z = (r[2] + r[5] * self.far - me.z) * self.strength
     end
   end
 end

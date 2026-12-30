@@ -1,0 +1,61 @@
+arcade-screen	1	mouse	pause
+item	1	0	panel	Night	1
+stretch	both
+x	0
+y	0
+round	0
+color	0.05 0.03 0.07
+clear	0.55
+comes	fades in
+item	2	0	button	Go On	1
+anchor	middle
+y	-70
+w	330
+h	54
+words	Go On
+letters	23
+color	0.42 0.23 0.12
+shade	0.2
+round	10
+action	close
+target	
+comes	from below
+item	3	0	button	Saved Games	1
+anchor	middle
+y	-4
+w	330
+h	54
+words	Saved Games
+letters	23
+color	0.10 0.11 0.17
+shade	0.2
+round	10
+action	open page
+target	saves
+comes	from below
+item	4	0	button	Title Screen	1
+anchor	middle
+y	62
+w	330
+h	54
+words	Title Screen
+letters	23
+color	0.10 0.11 0.17
+shade	0.2
+round	10
+action	open scene
+target	main
+comes	from below
+item	5	0	button	Quit	1
+anchor	middle
+y	128
+w	330
+h	54
+words	Quit
+letters	23
+color	0.10 0.11 0.17
+shade	0.2
+round	10
+action	quit game
+target	
+comes	from below

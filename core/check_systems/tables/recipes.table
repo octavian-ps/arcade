@@ -1,0 +1,8 @@
+arcade-table	1
+column	name	words		
+column	makes	items		
+column	needs	items		
+column	place	words		
+row	Iron Sword	sword	wood 1, iron 3	
+row	Red Potion	potion 2	coin 5	
+row	Warm Boots	boots	pelt 2, wood 1	

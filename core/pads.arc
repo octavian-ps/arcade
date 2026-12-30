@@ -301,6 +301,7 @@ fn binding_on(name, on_pad) then
   return pretty_key(codes[0])
 end
 fn key_words(words) then           # "Press {jump}" -> "Press Space"
+  words = tr(words)
   if find_in(words, "{") < 0 then
     return words
   end

@@ -17,8 +17,8 @@ end
 # The variables of a script's class that the inspector can show: [name, kind, value, tip, options]
 # The comment behind a variable becomes its tip. A note in brackets at the end chooses the field:
 #   (hidden) keeps it out of the Inspector
-#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)  (group)  (snapshot)
-var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture", "color", "model", "group", "snapshot"]
+#   (0 to 1)  (one of: a, b)  (object)  (prefab)  (sound)  (scene)  (key)  (clip)  (animator)  (effect)  (screen)  (texture)  (group)  (snapshot)  (bone)  (layer)  (sprite)
+var VAR_KINDS = ["object", "prefab", "sound", "scene", "key", "clip", "animator", "effect", "screen", "texture", "color", "model", "group", "snapshot", "table", "talk", "item", "quest", "shop", "ability", "drop", "bone", "layer", "sprite"]
 fn class_vars(code) then
   var out = []
   var inside = false
@@ -88,6 +88,21 @@ fn class_vars(code) then
       if kind != "" then
         append_list(out, [w[1], kind, v, tip, options])
       end
+    end
+  end
+  return out
+end
+fn all_vars(code) then           # the names of all variables of the class, also those the Inspector does not show
+  var out = []
+  var inside = false
+  for line in split_string(code, "\n") then
+    var w = split_string(trim(line), " ")
+    if w[0] == "class" then
+      inside = true
+    elif w[0] == "fn" and inside then
+      return out
+    elif inside and w[0] == "var" and len_of(w) > 1 then
+      append_list(out, w[1])
     end
   end
   return out
@@ -298,6 +313,8 @@ fn build_project(root, project, scene) then
   var hooks = ""
   var setters = ""
   var getters = ""
+  var savers = ""
+  var loaders = ""
   var names = []
   var traced = []
   var fields = ""
@@ -365,6 +382,15 @@ fn build_project(root, project, scene) then
     end
     setters = setters + "    return 0\n  end\n"
     getters = getters + "  end\n"
+    var all = all_vars(code)       # for saved games, see saving.arc
+    savers = savers + "  if script == \"" + e.kind + "\" then\n    return ["
+    loaders = loaders + "  if script == \"" + e.kind + "\" then\n"
+    for i in range(0, len_of(all)) then
+      savers = savers + ["", ", "][i > 0] + "[\"" + all[i] + "\", brain." + all[i] + "]"
+      loaders = loaders + "    if name == \"" + all[i] + "\" then\n      brain." + all[i] + " = value\n      return 0\n    end\n"
+    end
+    savers = savers + "]\n  end\n"
+    loaders = loaders + "    return 0\n  end\n"
     var has = []
     for f in ["start", "update", "touch", "leave", "late", "signal"] then
       append_list(has, to_string(find_in(code, "fn " + f + "(") >= 0))
@@ -376,6 +402,6 @@ fn build_project(root, project, scene) then
     imports = imports + "import \"" + root + "/core/explain.arc\"\n"
     debug = "fn dbg_fields(n, b) then\n" + fields + "  return []\nend\nvar dbg_files = [" + join(traced, ", ") + "]\ndbg_on = true\n"
   end
-  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nfn get_var(script, brain, name) then\n" + getters + "  return null\nend\n" + debug + "run_game(\"" + scene + "\")\n")
+  write_text(project + "/.run.arc", "# Written by the engine. Changes here are lost.\n" + imports + "fn make_brain(name) then\n" + brains + "  return null\nend\nfn script_hooks(name) then\n" + hooks + "  return null\nend\nfn set_var(script, brain, name, value) then\n" + setters + "end\nfn get_var(script, brain, name) then\n" + getters + "  return null\nend\nfn brain_fields(script, brain) then\n" + savers + "  return []\nend\nfn put_field(script, brain, name, value) then\n" + loaders + "end\n" + debug + "run_game(\"" + scene + "\")\n")
   return ""
 end

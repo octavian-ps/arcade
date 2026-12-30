@@ -85,5 +85,6 @@ void main() {
   vec3 col = paint.rgb * uTint * mix(vec3(1.0), uLight, ink.z) * ink.y * (1.0 - sheet.z * r3.w);
   vInk = vec4(col, clamp(paint.a * many.w, 0.0, 1.0) * (1.0 - veil) * smoothstep(0.15, 0.6, far));
   float cells = max(sheet.x * sheet.y, 1.0); vMore = vec4(touch.z, r3.x, floor(sheet.w > 0.5 ? r3.y * cells : part * cells), part);
-  gl_Position = P * vec4(v, 1.0); vDeep = vec2(gl_Position.w, touch.x > 0.5 ? 0.02 : clamp(size * 0.35, 0.01, 1.5));   // what lands on things must not fade there
+  gl_Position = P * vec4(v, 1.0); bool flat_ = abs(P[0][3]) + abs(P[1][3]) + abs(P[2][3]) < 0.5;      // a camera without perspective
+  vDeep = vec2(flat_ ? (gl_Position.z * 0.5 + 0.5) * 600.0 : gl_Position.w, touch.x > 0.5 ? 0.02 : clamp(size * 0.35, 0.01, 1.5));   // what lands on things must not fade there
 }

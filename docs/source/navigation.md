@@ -19,6 +19,7 @@ The NavMesh is made from **colliders** that stand still. Doors, physics bodies a
 | **Highest Step** | what they climb without a ramp: stairs and curbs |
 | **Steepest Slope** | steeper ground is a wall |
 | **Detail** | metres per square. Smaller finds narrow ways and takes longer |
+| **Only This Area** | for large scenes: x and z of two corners, such as `10, -60, 70, 5`. Outside it nobody finds a way, and baking is quicker and finer |
 
 When something has moved since, the panel says so. Bake again then.
 
@@ -45,7 +46,7 @@ The Stalker uses the NavMesh too, when the scene has a baked one. **Click To Mov
   end
 ```
 
-`nav_stop(me)` lets it stand. `find_way(ax, ay, az, bx, by, bz)` gives the corners of a way as `[x, z, y]`, for your own movement. `nav_random(x, y, z, 15)` is a random place that can be reached from there.
+`nav_stop(me)` lets it stand. `find_way(ax, ay, az, bx, by, bz)` gives the corners of a way as `[x, z, y]`, for your own movement. `nav_random(x, y, z, 15)` is a random place that can be reached from there, about that far away or farther. `nav_around(x, y, z, 15)` is one that is never farther away.
 
 ## When it does not walk
 

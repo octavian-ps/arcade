@@ -1,4 +1,4 @@
-Twelve projects to start from. Each one is a copy: take it apart, nothing can break.
+Fourteen projects to start from. Each one is a copy: take it apart, nothing can break.
 
 ## Empty
 
@@ -105,3 +105,25 @@ A hall with sun rays and a dark room with patterned spotlights, a shining panel 
 - **Keys:** WASD, mouse, Shift to run.
 - **Look at:** open Lighting with Ctrl+8 and switch between the moods. Select a spotlight and change its Pattern.
 - **Try this:** paint a wall in another colour and press Bake Light.
+
+## Moss Hollow
+
+![Moss Hollow](moss-hollow.webp)
+
+A complete 2D platformer in a misty wood: running and jumping, a dark cave where you learn to dash, a shaft to climb, water, floating logs and an old toad who guards the heart of the hollow. All about its parts is under [2D games](2d.html).
+
+- **Keys:** A and D, Space to jump, Shift to dash, P for the menu. A gamepad works too.
+- **Look at:** open `hollow` and press 2D. Select Ground to paint the level, Mood to make it brighter, and any Lantern to see its light. Open `pip` in the panel Sprites.
+- **Try this:** give the 2D Platformer of the Player **Jumps** 2, or build a room of your own behind the toad.
+
+## Lantern Vale
+
+![Lantern Vale](lantern-vale.webp)
+
+A small adventure at dusk, about ten minutes long, in which everything works together: a village at a lake, a wood, an old watch and an abbey. Four lanterns have to be lit, the smith needs help, a boy knows of a chest, and somebody tall has put out the First Flame.
+
+- **Keys:** WASD, mouse, Shift to run, Space to jump, left button, right button and Q to fight, E to talk, light and open, I for the bag, J for the quests, Esc for the menu.
+- **Look at:** select Player: Third Person turns **where it walks**, the Animator mixes standing, walking and running, and Movement Layers on Lio swing the sword while running. Open the talk `maren`, the tables `quests` and `abilities`, and the prefab `Wickling`. The settings of the light are in the panel [Lighting](lighting.html).
+- **Try this:** give the ability `flare` more reach in the table, or write another answer for Tam.
+
+All figures, houses, sounds and pictures are made by the scripts in `tools/lantern_vale`: `build.sh` makes them anew. Only the four portraits of the talks are photographs of the finished figures.

@@ -1,0 +1,2 @@
+thing	Pellet	ball	0	0	0	0	0	0	0.2	0.2	0.2	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	physics_body;1|ball_collider;1
+thing	Tail	box	0	0.2	0	0	0	0	0.1	0.1	0.1	0.6	0.6	0.6	plain	0	none	-	1	-	1	-	-

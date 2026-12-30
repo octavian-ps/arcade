@@ -1,0 +1,30 @@
+talk	1
+node	1	talk:start	0	0
+node	2	talk:if	200	0	done	watch	1
+node	3	talk:if	420	0	ready	watch	1
+node	4	talk:if	640	0	active	watch	1
+node	5	talk:say	860	0		Shh. The fish come up when the sun goes down. They think it is falling in.	tam.webp	
+node	6	talk:choices	1080	0	Your grandmother had a chest?		Nice evening.	
+node	7	talk:say	1300	0		In the old watch, east of the path through the wood. She said: when the lanterns fail, open it. But ash moths live there now.	tam.webp	
+node	8	talk:say	1520	0		I am not afraid of them! I only have to look after the boat. Here is the key.	tam.webp	
+node	9	talk:do	200	140	give	watch key	1
+node	10	talk:quest	420	140	start	watch
+node	11	talk:say	640	140		They spit from far away. Get under them, or let your lantern flare, they hate that.	tam.webp	
+node	12	talk:say	860	140		Turn right in the wood where the path bends. You will see the old stones.	tam.webp	
+node	13	talk:say	1080	140		She had a sword? My grandmother? ... It suits you. Keep it, and make her proud.	tam.webp	
+node	14	talk:say	1300	140		When I am big I will be with the watch, too.	tam.webp	
+node	15	talk:say	1520	140		Shh.	tam.webp	
+flow	1	0	2
+flow	2	0	14
+flow	2	1	3
+flow	3	0	13
+flow	3	1	4
+flow	4	0	12
+flow	4	1	5
+flow	5	0	6
+flow	6	0	7
+flow	6	1	15
+flow	7	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	11

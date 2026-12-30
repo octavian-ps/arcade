@@ -133,6 +133,18 @@ set_find = ""
 use_quality("Low")
 expect(setting("shadow_size") == "1024" and SHADOW_SIZE == 1024, "the quality sets several at once")
 use_quality("Usual")
+expect(setting("graphics") == "classic", "the quality leaves classic alone")
+change_opt(setting_named("ao_strong"), "0.3")
+change_opt(setting_named("graphics"), "modern")
+expect(setting("shading") == "real" and setting("sun_parts") == "3" and setting("ao_strong") == 0.3, "modern takes finer light along, but not what was set by hand")
+frame()
+use_quality("Low")
+expect(setting("graphics") == "modern fast", "and has a cheaper step")
+use_quality("Usual")
+change_opt(setting_named("graphics"), "classic")
+change_opt(setting_named("ao_strong"), "0")
+expect(setting("shading") == "classic" and setting("sun_parts") == "1" and setting("max_lights") == 8, "classic takes it back")
+frame()
 for l in FINISHED_LOOKS then
   for p in l[1] then
     expect(checked(setting_named(p[0]), p[1]) == p[1], l[0] + " may set " + p[0])

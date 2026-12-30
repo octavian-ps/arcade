@@ -1,0 +1,17 @@
+arcade-frames 1
+picture toad.png
+pixels 96
+normal toad_n.png
+part 0 0 384 320 0.5 0.025
+part 384 0 384 320 0.5 0.025
+part 768 0 384 320 0.5 0.025
+part 1152 0 384 320 0.5 0.025
+part 0 320 384 320 0.5 0.025
+part 384 320 384 320 0.5 0.025
+part 768 320 384 320 0.5 0.025
+move 3 back 0,1 stand
+move 1 loop 2 crouch
+move 1 loop 3 leap
+move 1 loop 4 spit
+move 1 loop 5 hurt
+move 1 loop 6 sleep

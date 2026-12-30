@@ -55,6 +55,9 @@ fn new_tilemap(stand) then
   t.g = 1.0
   t.b = 1.0
   add_part(t, "tile_collider")
+  if flat_view then
+    add_part(t, "flat_layer")
+  end
   link_things()
   sel = t.id
   also = []

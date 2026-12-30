@@ -22,10 +22,8 @@ float dice(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.0
 float metres(vec2 q) { return 60.0 / (600.05 - (texture2D(uTiles, q).r * 2.0 - 1.0) * 599.95); }
 vec3 place(vec2 q) { float z = metres(q); return vec3((q * 2.0 - 1.0) * uOpen.xy * z, z); }
 vec3 unfold(vec2 q) { q = q * 2.0 - 1.0; vec3 d = vec3(q, 1.0 - abs(q.x) - abs(q.y)); if (d.z < 0.0) d.xy = (1.0 - abs(d.yx)) * vec2(d.x < 0.0 ? -1.0 : 1.0, d.y < 0.0 ? -1.0 : 1.0); return normalize(d); }
-vec3 tone(vec3 c) { c *= uExposure;
-  if (uCurve > 1.5) return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
-  if (uCurve > 0.5) return pow(c / (1.0 + c), vec3(1.0 / 2.2));
-  c = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
+//TONE
+vec3 tone(vec3 c) { return uCurve > 8.5 ? c : curve(c * uExposure, uCurve); }     // 9: the target can hold bright light, its curve comes later
 void main() {
   int f = int(uFrom.z + 0.5); out1 = out2 = vec4(0.0);
   if (uMode < 0.5) {

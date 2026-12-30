@@ -57,7 +57,14 @@ fn look_for_marks() then
   post_things = []
   var old = decal_things
   decal_things = []
-  for t in things then
+  var list = things
+  if many_on then
+    list = with_all([], with_part("decal"))
+    for t in with_part("post_volume") then
+      many_into(list, t)
+    end
+  end
+  for t in list then
     for p in t.parts then
       if p.kind == "post_volume" then
         append_list(post_things, [t, p])

@@ -550,7 +550,7 @@ frame()
 click(tx - to_int(text_width(f_ui, "Particles")) - 38 - 17 * TAB_PICS + 12, docks[1].y + 12, 1)
 expect(menu != null, "the plus offers the other panels")
 if menu != null then
-  expect(len_of(menu[1]) == 6, "all five of them, below their title: " + to_string(len_of(menu[1])))
+  expect(len_of(menu[1]) == 9, "all eight of them, below their title: " + to_string(len_of(menu[1])))
 end
 menu = null
 let_go()

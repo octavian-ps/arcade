@@ -82,6 +82,22 @@ fn nav_part_done() then            # 0 to 1
   return (nav_bake.step + nav_bake.row) / (len_of(nav_bake.hulls) + nav_bake.n.nz + 0.001)
 end
 # hulls: colliders with a place. key: words that change when the scene does.
+# The setting Only This Area as [x0, z0, x1, z1], or null
+fn nav_area_box() then
+  var p = split_string(join(split_string(setting("nav_box"), " "), ""), ",")
+  if len_of(p) != 4 then
+    return null
+  end
+  try
+    var a = to_float(p[0])
+    var b = to_float(p[1])
+    var c = to_float(p[2])
+    var d = to_float(p[3])
+    return [clamp(a, -2000, c), clamp(b, -2000, d), clamp(c, a, 2000), clamp(d, b, 2000)]
+  catch problem then
+    return null
+  end
+end
 fn nav_start(list, key) then
   var b = NavBake()
   b.radius = setting("nav_radius")
@@ -121,6 +137,13 @@ fn nav_start(list, key) then
       z1 = clamp(z1 + 10, 25, 2000)
       break
     end
+  end
+  var box = nav_area_box()
+  if box != null then
+    x0 = clamp(box[0], x0, x1)
+    z0 = clamp(box[1], z0, z1)
+    x1 = clamp(box[2], x0 + 1, x1 + 1)
+    z1 = clamp(box[3], z0 + 1, z1 + 1)
   end
   while (x1 - x0) / n.cell * ((z1 - z0) / n.cell) > NAV_MOST then
     n.cell = n.cell * 1.25
@@ -622,7 +645,7 @@ fn nav_key(list) then
       end
     end
   end
-  return to_string(many) + " " + num(round_to(sum, 0.01)) + " " + num(setting("nav_radius")) + " " + num(setting("nav_height")) + " " + num(setting("nav_step")) + " " + num(setting("nav_slope")) + " " + num(setting("nav_cell"))
+  return to_string(many) + " " + num(round_to(sum, 0.01)) + " " + num(setting("nav_radius")) + " " + num(setting("nav_height")) + " " + num(setting("nav_step")) + " " + num(setting("nav_slope")) + " " + num(setting("nav_cell")) + [" " + setting("nav_box"), ""][setting("nav_box") == ""]
 end
 
 # ---- finding the way ----
@@ -958,6 +981,35 @@ fn nav_random(x, y, z, far) then
       if d > most and most < far then
         most = d
         best = p
+      end
+    end
+  end
+  return best
+end
+# The same, but never farther away than that. nav_random gives any place that far or farther, so its people roam a whole level.
+fn nav_around(x, y, z, far) then
+  var here = nav_spot(x, y, z, 2.5)
+  if here < 0 then
+    return [x, z, y]
+  end
+  nav_areas(nav)
+  var best = nav_place(here)
+  var most = 0.0
+  for i in range(0, 60) then
+    var c = floor((z + between(0 - far, far) - nav.z0) / nav.cell + 0.5)
+    var a = floor((x + between(0 - far, far) - nav.x0) / nav.cell + 0.5)
+    if most < far * 0.7 and c >= 0 and c < nav.nz and a >= 0 and a < nav.nx then
+      var list = nav.cols[c * nav.nx + a]
+      if list != null then
+        var s = list[randint(len_of(list))]
+        if nav.area[s] == nav.area[here] and nav.shut[s] == 0 then
+          var p = nav_place(s)
+          var d = ((p[0] - x) ^ 2 + (p[1] - z) ^ 2) ^ 0.5
+          if d > most and d <= far then
+            most = d
+            best = p
+          end
+        end
       end
     end
   end

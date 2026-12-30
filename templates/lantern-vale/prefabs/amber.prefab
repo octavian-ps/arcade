@@ -1,0 +1,2 @@
+thing	Amber	loot_amber.mesh	0.0146	0.0254	0.0002	0	0	0	0.2697	0.289	0.2385	1	1	1	plain	0	none	-	0	-	1	-	item;1;item_name=amber;take_key=|physics_body;1;stay_upright=true|ball_collider;1
+thing	Shine	light	0	0.3	0	0	0	0	0.22	0.35	1	1	0.72	0.43	plain	0	none	-	1	-	1	-	light_settings;1;shadows=false

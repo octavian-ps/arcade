@@ -1,0 +1,16 @@
+world	40	50	0.4	0.05	0.06	0.1	0.5	0.0	25	0.3
+thing	Main Camera	camera	0	7	10	0	0	0	1	12	1	1	1	1	flat	0	none	-	0	-	1	-	-
+thing	Mood	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	mood_2d;1;color=0.6,0.78,0.85;strength=0.8
+thing	Sky	empty	0	117.4	0	0	0	0	1.2	1.2	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=sky.png;layer=Sky;order=0;pixels=40;light=none|parallax;1;move_x=0.97;move_y=0.95
+thing	Far Trees	empty	0	53.9565	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_far.png;layer=Far;order=0;pixels=46;light=mood only;glow=0.62|parallax;1;move_x=0.82;move_y=0.95
+thing	Mist	empty	0	-15.3529	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=mist.png;layer=Far;order=1;pixels=34;alpha=0.55;light=mood only;glow=0.7|parallax;1;move_x=0.74;move_y=0.9;drift_x=0.35
+thing	Trees	empty	0	40.5404	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_mid.png;layer=Far;order=2;pixels=46;light=mood only;glow=0.6|parallax;1;move_x=0.62;move_y=0.93
+thing	Low Mist	empty	0	-7.4	0	0	0	0	0.9	0.9	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=mist.png;layer=Near;order=0;pixels=30;alpha=0.4;light=mood only;glow=0.7|parallax;1;move_x=0.5;move_y=0.85;drift_x=-0.5
+thing	Near Trees	empty	0	30.4783	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_near.png;layer=Near;order=1;pixels=46;light=mood only;glow=0.45|parallax;1;move_x=0.36;move_y=0.9
+thing	Ferns	empty	0	1.6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=ferns.png;layer=Over;order=0;pixels=60;light=mood only|parallax;1;move_x=-0.35;move_y=0
+thing	Song	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	music;1;sound_name=hollow.wav;loud=0.5
+thing	Stage	empty	0	7	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	title;1
+thing	Pip	empty	-6.6	2.4	0	0	0	0	1.9	1.9	1	1	1	1	plain	0	none	-	11	-	1	-	sprite;1;picture=pip.frames;layer=Main;order=20|sprite_animation;1;play=run
+thing	Fireflies	empty	0	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	11	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Lamp	empty	-5.4	5.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	11	-	1	-	lamp_2d;1;color=1,0.8,0.5;reach=7;strength=1.2;haze=0.2;flicker=0.2;shadows=false
+thing	Screen	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	ui_screen;1;screen=title

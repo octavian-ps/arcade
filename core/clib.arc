@@ -27,6 +27,23 @@ fn call(lib, name, sig, args) then
   return c_run(f, sig, args)
 end
 
+# Called now and then by everything that reads or builds something large. While an area of a world is loaded during the game
+# (stream.arc) the game goes on in between. pause_at: when that is due, 0 = never.
+var pause_at = 0.0
+fn breathe() then
+  if pause_at > 0 then
+    if perf_counter() > pause_at then
+      area_pause()
+    end
+  end
+end
+
+fn breathe_now() then            # the same, even when there is time left
+  if pause_at > 0 then
+    area_pause()
+  end
+end
+
 # ---- memory ----
 var calloc_f = __dl_sym(libc, "calloc")
 var mempcpy_f = __dl_sym(libc, "mempcpy")

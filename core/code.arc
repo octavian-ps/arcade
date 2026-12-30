@@ -52,6 +52,7 @@ var HELP = [
   ["if can_use(me, 2) then", "looked at more than anything else"],
   ["animate(me, \"walk\", 1)", "movement of a Blender model, speed"],
   ["play_clip(me, \"open\")", "plays a clip from the Animation panel"],
+  ["animate_part_once(me, \"shoot\", \"spine\", 1)", "a movement from one bone on, over the rest"],
   ["play_back(me)", "the clip runs backwards"],
   ["if clip_done(me) then", "a clip that plays once has ended"],
   ["set_anim(me, \"jump\", 1)", "changes a param of the Animator"],
@@ -67,6 +68,8 @@ var HELP = [
   ["fade_to_scene(\"level2\", 1)", "dark, next scene, light again"],
   ["screen_effects().grain = 0.1", "corners, fringe, tear, contrast"],
   ["show_picture(\"map.png\", 50, 50, 40, 40)", "from Textures: x, y, w, h"],
+  ["play_sprite(me, \"run\")", "a movement of a sprite, also sprite_done(me)"],
+  ["show_sprite(\"hearts.frames\", \"full\", 5, 6, 7)", "a part of a cut picture: x, y, height"],
   ["sound_at(\"ding.wav\", x, y, z, 1, 20)", "3D sound: loud, reach"],
   ["loop_at(\"hum.wav\", x, y, z, 1, 12)", "the same, again and again"],
   ["echo(0.5, 2)", "echo of the room: strength, secs"],
@@ -81,6 +84,7 @@ var HELP = [
   ["me.sy = 2.0", "scale: sx, sy, sz"],
   ["me.r = 1.0", "color: r, g, b, and glow"],
   ["me.visible = 0", "hide it"],
+  ["me.casts = 0", "it throws no shadow"],
   ["me.active = 0", "switch it and its children off"],
   ["if key(\"w\") then", "key is held"],
   ["if key_hit(\"space\") then", "key was just pressed"],
@@ -103,6 +107,7 @@ var HELP = [
   ["other.name == \"Player\"", "who is touching?"],
   ["other.brain.lives", "values of its first own script"],
   ["spawn(\"Prefab\", x, y, z)", "create a prefab"],
+  ["ready_prefab(\"Prefab\")", "reads its models before the first spawn"],
   ["copy_of(t, x, y, z)", "copy an object"],
   ["remove(me)", "destroy it and its children"],
   ["for k in me.kids then", "all children"],
@@ -120,10 +125,21 @@ var HELP = [
   ["push_away(other, me, 8)", "throws it back"],
   ["random_of(list)", "also shuffled, sorted, sum_of"],
   ["load_scene(\"main\")", "open or restart a scene"],
+  ["load_area(\"Cave\")", "loads a World Area and keeps it"],
+  ["leave_area(\"Cave\")", "takes it away, auto_area: by distance"],
+  ["if area_here(\"Cave\") then", "is it loaded completely?"],
+  ["other.stays = 1", "does not go when its World Area goes"],
   ["quit_game()", "end the game"],
+  ["save_game(\"game 1\")", "the whole game, also load_game"],
+  ["table_value(\"items\", \"sword\", \"price\")", "from the Tables panel"],
+  ["start_talk(\"miller\", me)", "a file of the Talk panel"],
+  ["start_quest(\"wolves\")", "also quest_state, finish_quest"],
+  ["hurt(other, 20, \"fire\", me)", "with armor and resistances"],
+  ["affect(other, \"burning\")", "an effect over time"],
+  ["use_ability(me, \"slash\", null)", "from the table abilities"],
   ["print(\"Hello\")", "write to the Console"]
 ]
-var API = ["set_material", "material_value", "key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "stamp_decal", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "nav_go", "nav_follow", "nav_stop", "nav_arrived", "find_way", "nav_high", "nav_random", "can_see", "make_noise", "looking_at", "can_use", "animate", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "sound_at", "loop_at", "echo", "mixer_volume", "mixer_mute", "mixer_snapshot", "sound_in", "voice_group", "ragdoll", "ragdoll_push", "is_limp", "stand_up", "leave_body", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "tile_at", "set_tile", "tile_of_place", "to_string", "to_int", "len_of", "append_list", "range", "share", "shared", "nearest", "walk_towards", "hunt_towards", "face_object", "angle_to", "spawn_ahead", "push_away", "sees", "usable", "random_whole", "random_of", "shuffled", "sorted", "sum_of", "smaller", "larger", "remainder", "mixed", "wave", "rounded", "entry_in", "put_entry", "take_out", "place_of", "words_of", "list_words", "axis", "gamepad", "rumble", "rebind", "binding_of", "forget_keys", "use_camera", "live_camera", "camera_shake", "me", "self", "other", "dt"]
+var API = ["set_material", "material_value", "key", "key_hit", "mouse_hit", "move", "walk", "jump", "turn_to", "find", "find_all", "distance", "same", "copy_of", "spawn", "ready_prefab", "load_area", "leave_area", "auto_area", "area_here", "stamp_decal", "remove", "show", "show_color", "tone", "sound", "random", "load_scene", "quit_game", "print", "find_path", "far_place", "nav_go", "nav_follow", "nav_stop", "nav_arrived", "find_way", "nav_high", "nav_random", "nav_around", "can_see", "make_noise", "looking_at", "can_use", "animate", "animate_mix", "animate_soft", "animate_part", "animate_part_once", "animate_part_stop", "bone_place", "play_clip", "play_back", "stop_clip", "clip_done", "set_anim", "anim_state", "glide", "give", "take", "has", "save_game", "load_game", "load_last", "new_game", "is_saved", "delete_save", "table_value", "table_or", "table_has", "table_rows", "table_where", "pick_up_item", "use_item", "wear", "take_off", "is_worn", "drop_items", "craft", "can_make", "do_effects", "is_true", "tell_news", "open_page", "close_page", "page_open", "open_shop", "start_quest", "finish_quest", "fail_quest", "quest_state", "quest_event", "start_talk", "end_talk", "is_talking", "hurt", "affect", "cure", "has_effect", "use_ability", "ability_wait", "stat_of", "give_points", "make_friends", "hostile", "mind_attack", "mind_calm", "mind_go", "mind_state", "set_language", "tr", "after", "towards", "turn_towards", "say", "fade", "fade_to_scene", "screen_effects", "show_picture", "show_sprite", "play_sprite", "sprite_done", "add_sprite", "face_to", "sound_at", "loop_at", "echo", "mixer_volume", "mixer_mute", "mixer_snapshot", "sound_in", "voice_group", "ragdoll", "ragdoll_push", "is_limp", "stand_up", "leave_body", "save_text", "load_text", "grab_mouse", "clamp", "abs", "sin", "cos", "sqrt", "camera", "look_x", "look_y", "game_time", "play_effect", "stop_effect", "show_screen", "hide_screen", "screen_open", "ui_set", "ui_get", "ui_pressed", "ground_height", "tile_at", "set_tile", "tile_of_place", "to_string", "to_int", "len_of", "append_list", "range", "share", "shared", "nearest", "walk_towards", "hunt_towards", "face_object", "angle_to", "spawn_ahead", "push_away", "sees", "usable", "random_whole", "random_of", "shuffled", "sorted", "sum_of", "smaller", "larger", "remainder", "mixed", "wave", "rounded", "entry_in", "put_entry", "take_out", "place_of", "words_of", "list_words", "axis", "gamepad", "rumble", "rebind", "binding_of", "forget_keys", "use_camera", "live_camera", "camera_shake", "me", "self", "other", "dt"]
 
 var code_file = ""             # path of the open script
 var lines = [""]

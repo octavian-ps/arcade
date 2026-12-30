@@ -5,12 +5,20 @@
 class PartAnimator
   var states = ""                   # Made in the Animator panel. (animator)
   var speed = 1.0                   # How fast everything plays.
+  var carries = false               # A movement of a model with bones moves the object, as far as it walks in Blender.
   var puppet = null
 
   fn start(self, me) then
     self.puppet = new_puppet(me, self.states)
     if self.puppet == null and self.states != "" then
       print("Animator not found: " + self.states + " (on " + me.name + ")")
+    end
+  end
+  fn late(self, me, dt) then
+    if self.puppet != null then
+      if self.puppet.model != null then
+        animate_along(self.puppet.model, self.carries, me)
+      end
     end
   end
   fn signal(self, me, name, value) then

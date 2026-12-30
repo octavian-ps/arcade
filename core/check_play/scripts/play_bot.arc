@@ -131,6 +131,10 @@ class PlayBot
       var b = self.ball
       self.want(self, b.y > ground_height(b.x, b.z) + 0.3 and b.y < ground_height(b.x, b.z) + 0.8, "the ball lies on the ground: " + num(b.y - ground_height(b.x, b.z)))
       self.want(self, distance(b, me) > 0 and abs(b.x - 30) + abs(b.z - 12) > 0.5, "and rolled down: " + num(b.x) + " " + num(b.z))
+      self.want(self, small_own[0] > 0 and small_own[4] == 500, "Most Lines: the scene had its own target with 500 lines")
+      self.want(self, SCREEN_FB == 0 and HOME_FB == 0 and not SCREEN_MANY, "and the interface goes to the window")
+      var e = call(gl, "glGetError", [I], [])
+      self.want(self, e == 0, "OpenGL is content " + to_string(e))
       if self.bad == 0 then
         print("everything plays")
       end

@@ -16,7 +16,7 @@ var uie_k = 1.0
 var uie_wide = 1280.0
 var screen_start = "Empty"
 var uie_copy = null              # what Ctrl+C took: lines of a file
-var READY_SCREENS = ["Main Menu", "Pause Menu", "Health and Score", "Inventory", "Dialog", "Settings", "Game Over"]
+var READY_SCREENS = ["Main Menu", "Pause Menu", "Health and Score", "Inventory", "Dialog", "Settings", "Game Over", "Title with Saves"]
 
 fn keep_ui() then
   if uie != null then
@@ -153,6 +153,16 @@ fn ready_screen(s, kind) then
     ui_item(s, "text", "Title", 0, ["anchor", "middle", "y", -110.0, "w", 900.0, "h", 100.0, "words", "Game Over", "letters", 80.0, "comes", "from above"])
     ui_item(s, "button", "Again", 0, ["anchor", "middle", "y", 30.0, "w", 300.0, "h", 62.0, "words", "Try Again", "action", "start again", "shade", 0.25, "comes", "from below"])
     ui_item(s, "button", "Quit", 0, ["anchor", "middle", "y", 110.0, "w", 300.0, "h", 62.0, "words", "Quit", "color", [0.44, 0.20, 0.22], "action", "quit game", "shade", 0.25, "comes", "from below"])
+  elif kind == "Title with Saves" then
+    s.mouse = true
+    s.pause = true
+    ui_item(s, "panel", "Side", 0, ["stretch", "height", "x", 0.0, "y", 0.0, "w", 420.0, "round", 0.0, "color", [0.04, 0.05, 0.08], "clear", 0.82, "comes", "from the left"])
+    ui_item(s, "text", "Title", 0, ["x", 50.0, "y", 90.0, "w", 340.0, "h", 70.0, "words", "My Game", "letters", 54.0, "align", "left", "comes", "from the left"])
+    var y = 230.0
+    for b in [["Continue", "load game", "", "saved_games"], ["New Game", "new game", "main", ""], ["Saved Games", "open page", "saves", ""], ["Language: {language}", "next language", "", ""], ["Quit", "quit game", "", ""]] then
+      ui_item(s, "button", split_string(b[0], ":")[0], 0, ["x", 50.0, "y", y, "w", 320.0, "h", 56.0, "words", b[0], "letters", 24.0, "color", [[0.13, 0.15, 0.20], [0.16, 0.42, 0.30]][b[1] == "load game"], "action", b[1], "target", b[2], "when", b[3], "comes", "from the left"])
+      y = y + 70
+    end
   end
 end
 
@@ -681,7 +691,7 @@ fn ui_applies(t, name) then
   elif name == "h" then
     return v[U_STRETCH] != "height" and v[U_STRETCH] != "both"
   elif name == "target" then
-    return contains(["open scene", "show screen", "hide screen", "go to screen", "send signal"], act)
+    return contains(["open scene", "new game", "show screen", "hide screen", "go to screen", "send signal"], act)
   elif name == "signal" then
     return act == "send signal"
   elif name == "border_color" then
@@ -749,7 +759,7 @@ fn ui_value_row(t, i, p) then
     ui_anchor_row(t, p)
     return 0
   elif p[0] == "target" then
-    kind = [["screen", "scene"][t.v[U_ACTION] == "open scene"], "object"][t.v[U_ACTION] == "send signal"]
+    kind = [["screen", "scene"][t.v[U_ACTION] == "open scene" or t.v[U_ACTION] == "new game"], "object"][t.v[U_ACTION] == "send signal"]
   end
   var now = t.v[i]
   if kind == "color" then

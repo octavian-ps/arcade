@@ -18,6 +18,7 @@ var vcam_wrote = null
 var vcam_secs = 1.0                # set by the Camera Brain
 var vcam_curve = "soft"
 var vcam_wide = 16 / 9.0
+var vcam_flat = 0.0              # a real camera without perspective: metres from its middle to the upper edge
 var vcam_far = 1.0
 var vcam_game = false              # false in the editor: no walls, no mouse
 var quakes = []                    # [x, y, z, strength, seconds left, seconds]
@@ -91,6 +92,7 @@ fn move_cameras(dt) then
   end
   vcam_frame = vcam_frame + 1
   vcam_wide = ui_w / (ui_h + 0.0)
+  vcam_flat = is_flat(camera) * camera.sy / 2.0
   # what the real camera's own components have done to it
   var now = pose_of(camera)
   if vcam_own == null then
@@ -272,7 +274,7 @@ fn aim_camera(s, me, t, look, rail, dt, jump, live) then
     var a = d[0] * m[0][0] + d[1] * m[0][1] + d[2] * m[0][2] + o[0]
     var b = d[0] * m[1][0] + d[1] * m[1][1] + d[2] * m[1][2] + o[1]
     var c = d[0] * m[2][0] + d[1] * m[2][1] + d[2] * m[2][2] + o[2] * vcam_far
-    var high = HALF_TAN * zoom_for(s.view) * o[2] * vcam_far
+    var high = [HALF_TAN * o[2] * vcam_far, vcam_flat][vcam_flat > 0] * zoom_for(s.view)
     if not jump then
       a = frame_way(a, high * vcam_wide, s.dead_zone, k)
       b = frame_way(b, high, s.dead_zone, k)
@@ -317,7 +319,7 @@ fn aim_camera(s, me, t, look, rail, dt, jump, live) then
       end
     end
   end
-  if look != null and not (turned and s.look_at == "") then
+  if look != null and vcam_flat == 0 and not (turned and s.look_at == "") then
     var m = axes(0, look.ry, 0)
     var p = s.look_offset
     var dx = look.x + m[0][0] * p[0] + m[2][0] * p[2] - me.x
@@ -416,6 +418,16 @@ fn camera_seen_by(t) then
   var eye = Thing()
   eye.name = t.name
   eye.shape = "camera"
+  vcam_flat = 0.0
+  for o in things then
+    if o.shape == "camera" and o.on then
+      eye.look = o.look
+      eye.sy = o.sy
+      eye.sz = o.sz
+      vcam_flat = is_flat(o) * o.sy / 2.0
+      break
+    end
+  end
   eye.x = t.x
   eye.y = t.y
   eye.z = t.z

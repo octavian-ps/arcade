@@ -1,0 +1,13 @@
+arcade-table	1
+column	name	words		
+column	quest	row		quests
+column	stage	number	1	
+column	kind	choice	collect	collect,defeat,talk,reach,signal
+column	what	words		
+column	count	number	1	
+column	words	words		
+column	where	object		
+row	wolves 1	wolves	1	defeat	Wolf	3	Drive the wolves away	Wolf
+row	wolves 2	wolves	1	collect	sword	1	Get a sword	Smith
+row	wolves 3	wolves	2	talk	Miller	1	Tell the miller	Miller
+row	mill 1	mill	1	reach	mill	1	Go to the mill	Mill

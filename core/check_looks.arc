@@ -119,7 +119,7 @@ end
 # settings that need another one to be seen
 var TOGETHER = [["corner_color", "corners", "1"], ["corner_size", "corners", "0.6"], ["grain_size", "grain", "0.5"], ["miniature_at", "miniature", "1"], ["line_ink", "drawn_lines", "1"], ["halftone_size", "halftone", "1"], ["scan_count", "scanlines", "1"], ["scan_roll", "scanlines", "1"], ["ink_dark", "two_inks", "1"], ["ink_light", "two_inks", "1"], ["underwater_speed", "underwater", "1"], ["fog_height", "fog_ground", "1"], ["fog_color", "fog_own", "true"], ["edge_color", "edge_light", "2"], ["cloud_size", "clouds", "1"], ["cloud_speed", "clouds", "1"], ["cross_kind", "cross_color", "1,0,0"], ["cross_size", "cross_kind", "circle"], ["cross_color", "cross_kind", "dot"], ["facts_at", "clock_on", "true"], ["title_secs", "title_words", "Hello"], ["pixel_look", "render_scale", "0.3"], ["dust_on", "beam_times", "2"], ["tiny_out", "bloom_on", "false"], ["air_sun", "air_light", "1"], ["air_lamps", "air_light", "1"], ["air_color", "air_light", "1"], ["air_forward", "air_light", "1"], ["air_far", "air_light", "0.2"], ["air_steps", "air_light", "1"], ["air_height", "air_light", "1"], ["air_uneven", "air_light", "1"], ["air_flow", "air_uneven", "1"], ["air_scale", "air_uneven", "1"], ["ao_reach", "ao_strong", "1"], ["ao_direct", "ao_strong", "1"]]
 # seen by other checks further down, or only while something moves
-var NOT_HERE = ["shadow_every", "bits_max", "decals_max", "anisotropic", "smooth_pics", "effects_on", "msaa", "fade_in", "fade_color", "say_size", "say_high", "say_box", "hud_font", "shadow_size", "view_far", "title_secs", "lamp_renew", "land_grass", "land_grass_far", "land_wind", "occlusion", "lod_auto"]
+var NOT_HERE = ["shadow_every", "bits_max", "decals_max", "anisotropic", "smooth_pics", "effects_on", "msaa", "fade_in", "fade_color", "say_size", "say_high", "say_box", "hud_font", "shadow_size", "view_far", "title_secs", "lamp_renew", "land_grass", "land_grass_far", "land_wind", "tree_far", "occlusion", "lod_auto", "depth_first", "shadow_turns", "eyes_adapt", "eyes_dark", "eyes_bright"]
 var turned = 0
 game_time = 7.3
 back_to_usual()
@@ -165,12 +165,28 @@ fn changes(key, value) then     # for the ones that need something special in th
   look(after_it)
   expect(differs(), "the picture changes with " + key)
 end
+# these two only make it faster
+with("depth_first", "true")
+look(after_it)
+back_to_usual()
+apply_project()
+look(before)
+expect(not differs(), "the picture stays the same with depth_first")
+setting_named("sun_parts").now = "3"
+apply_project()
+look(before)
+setting_named("shadow_turns").now = "true"
+apply_project()
+look(after_it)
+expect(not differs(), "the picture stays the same with shadow_turns")
+back_to_usual()
+apply_project()
 # grass and trees need a terrain
 system("mkdir -p \"$ENGINE_PROJECT/models\"")
 write_text(PROJECT + "/models/hills.land", read_text(ROOT + "/core/check_play/models/hills.land"))
 var hills = put("Hills", "hills.land", 0, 1, 0, 60, 6, 60, [1, 1, 1], "plain")
 link_things()
-for l in [["land_grass", "false"], ["land_grass_far", "10"], ["land_wind", "4"]] then
+for l in [["land_grass", "false"], ["land_grass_far", "10"], ["land_wind", "4"], ["tree_far", "4"]] then
   back_to_usual()
   apply_project()
   changes(l[0], l[1])

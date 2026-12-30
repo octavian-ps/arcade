@@ -1,0 +1,13 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	picture	picture		
+column	seconds	number	4	
+column	hurts	number	0	
+column	kind	words		
+column	changes	words		
+column	color	color	1,1,1	
+column	particles	effect		
+row	burning	Burning		3	4	light		1,0.6,0.2	
+row	stunned	Stunned		1.2	0		speed *0	1,0.9,0.5	
+row	slowed	Chilled		2.5	0		speed *0.6	0.5,0.75,1	

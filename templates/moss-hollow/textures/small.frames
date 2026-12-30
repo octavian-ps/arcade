@@ -1,0 +1,14 @@
+arcade-frames 1
+picture small.png
+pixels 96
+part 0 0 64 64 0.5 0.5 seed
+part 64 0 64 64 0.5 0.5 
+part 128 0 64 64 0.5 0.5 
+part 192 0 64 64 0.5 0.5 
+part 256 0 64 64 0.5 0.5 
+part 320 0 64 64 0.5 0.5 
+part 384 0 64 64 0.5 0.5 heart
+part 448 0 64 64 0.5 0.5 no heart
+part 512 0 64 64 0.5 0.5 shot
+part 576 0 64 64 0.5 0.5 spark
+move 10 loop 0,1,2,3,4,5 turn

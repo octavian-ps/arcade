@@ -1,0 +1,11 @@
+arcade-frames 1
+picture snail.png
+pixels 96
+normal snail_n.png
+part 0 0 144 112 0.48 0
+part 144 0 144 112 0.48 0
+part 288 0 144 112 0.48 0
+part 432 0 144 112 0.48 0
+part 576 0 144 112 0.48 0
+move 6 loop 0,1,2,3 stand
+move 1 once 4 flat

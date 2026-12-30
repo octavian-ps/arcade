@@ -33,6 +33,12 @@ var many = len_of(nav.high)
 expect(many > 5000, "there is ground: " + to_string(many))
 frame()
 expect(len_of(find_way(0, 0, 8, 9, 3, -8)) > 2, "a way up the stairs")
+var wide = 0.0
+for i in range(0, 200) then
+  var spot = nav_around(0, 0, 8, 3)
+  wide = clamp((spot[0] ^ 2 + (spot[1] - 8) ^ 2) ^ 0.5, wide, 1000)
+end
+expect(wide > 1.5 and wide <= 3, "a random place is no farther away than asked: " + to_string(wide))
 nav_checked = 0.0
 frame()
 expect(not nav_old, "it knows that nothing has changed")

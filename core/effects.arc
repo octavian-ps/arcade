@@ -439,7 +439,7 @@ var FX_BOXES = 12                # shortcut: only the nearest solid things count
 fn fx_solids(r) then
   var near = []
   r.land = null
-  for t in things then
+  for t in with_parts() then
     if t.on and t != r.of then
       for p in t.parts then
         if p.on and ends_with(p.kind, "_collider") then
@@ -558,7 +558,7 @@ fn draw_fx(cam, vx, vy, vw, vh) then
   copy_screen(fx_deep, 33190, vx, vy, vw, vh)
   tex_filter(9728, 9728)
   call(gl, "glTexParameteri", [V, I, I, I], [3553, 34892, 0])
-  set3(fx_u[16], vx, vy, 0)
+  set3(fx_u[16], vx, vy, hdr_now != null)
   set3(fx_u[8], cam.x, cam.y, cam.z)
   set3(fx_u[11], world.fog * FOG_TIMES, FOG_FROM, setting("fog_most"))
   var day = clamp(world.sun * SUN_TIMES * 0.55, 0, 1.2)
@@ -571,6 +571,9 @@ fn draw_fx(cam, vx, vy, vw, vh) then
   # the farthest first
   var order = []
   for r in fx_runs then
+    if flat_leaves(r) then
+      continue
+    end
     var far = (r.x - cam.x) ^ 2 + (r.y - cam.y) ^ 2 + (r.z - cam.z) ^ 2
     var i = len_of(order)
     append_list(order, [far, r])

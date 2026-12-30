@@ -1,0 +1,11 @@
+arcade-frames 1
+picture four.png
+pixels 32
+part 0 0 32 32 0.5 0
+part 32 0 32 32 0.5 0
+part 64 0 32 32 0.5 0
+part 96 0 32 32 0.5 0 last
+move 10 loop 0,1,2 run
+event 1 step
+move 20 once 2,3 hit
+move 10 back 0,1,2 swing

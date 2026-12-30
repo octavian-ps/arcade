@@ -313,6 +313,7 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 | `show_color(1, 0.5, 0)` | colour of what follows |
 | `say("Who is there?", 3)` | a line at the bottom for 3 seconds. Call it once |
 | `show_picture("map.png", 50, 50, 40, 30)` | a picture of the project: middle x and y, width and height |
+| `show_sprite("hearts.frames", "full", 5, 6, 7)` | a part of a cut picture, see [2D games](2d.html): x, y and height |
 | `show_shade(0, 0, 0, 0.5)` | darkens everything behind what is shown after it |
 | `on_view(x, y, z)` | where a point of the world is on the screen, or `null` |
 
@@ -337,6 +338,8 @@ Places are in percent of the window: 0 is left or top, 100 is right or bottom. C
 | `material_value(me, "speed")` | what that property is now, or `null` when the material has none with this name |
 | `camera` | the camera is an object like any other |
 | `animate(me, "walk", 1)` | plays a movement of a [Blender model](blender.html) |
+| `animate_part(me, "aim", "spine", 1)` | plays it only from one bone on. See [Figures with bones](figures.html) |
+| `bone_place(me, "hand.R")` | where a bone is: x, y, z |
 | `play_clip(me, "open")` | plays a clip from the [Animation](animation.html#from-a-script) panel |
 | `glide(me, "y", 3, 0.5, "bounce")` | one value softly to a goal |
 | `fade(0, 0, 0, 1, 2)` | covers the screen: colour, how much, seconds |

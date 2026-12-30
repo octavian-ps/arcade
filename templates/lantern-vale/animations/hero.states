@@ -1,0 +1,23 @@
+first	go
+any	40	240
+param	speed	speed	0
+param	rising	rising	0
+param	ground	ground	1
+param	die	signal	0
+param	stands_up	signal	0
+param	talking	switch	0
+state	go		1	40	40
+mix	speed		stand:0:0	walk:1.55:0	run:5:0	dash:7.4:0
+state	up	jump	1	260	0
+state	down	fall	1	260	80
+state	dead	die	1	480	40
+state	talk	talk	1	40	160
+way	go	up	0.08	0	ground off 0	rising > 1.5
+way	go	down	0.2	0	ground off 0	rising < -2.5
+way	up	down	0.25	0	rising < 0.5
+way	up	go	0.12	0	ground on 0	rising < 1
+way	down	go	0.12	0	ground on 0
+way	go	talk	0.3	0	talking on 0
+way	talk	go	0.3	0	talking off 0
+way	*	dead	0.15	0	die on 0
+way	dead	go	0.3	0	stands_up on 0

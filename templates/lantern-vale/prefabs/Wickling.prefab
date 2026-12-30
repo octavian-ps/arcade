@@ -1,0 +1,2 @@
+thing	Wickling	empty	0	0.5	0	0	0	0	0.62	1	0.62	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=34;falls_for=2.2;show=bar above|mind;1;does=wander;speed=1.2;fast=3.6;sees=13;flinches=true;calls=9;home_range=26|stats;1;gives=14|abilities;1;list=claws;show_bar=false|loot;1;drops=wickling|foe_sounds;1;hurt=hiss.wav;dies=melt.wav
+thing	Wickling Body	wickling.mesh	-0.0019	0.5271	0.01	0	0	0	1.0562	1.0722	1.0572	1	1	1	plain	0	none	-	1	-	1	-	-

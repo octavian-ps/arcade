@@ -1,0 +1,19 @@
+arcade-table	1
+column	name	words		
+column	quest	row		quests
+column	stage	number	1	
+column	kind	choice	collect	collect,defeat,talk,reach,signal
+column	what	words		
+column	count	number	1	
+column	words	words		
+column	where	object		
+row	lamps 1	lamps	1	signal	lamp	4	Light the lanterns of the village	Village Lantern
+row	lamps 2	lamps	2	talk	Maren	1	Tell Maren	Maren
+row	wicks 1	wicks	1	defeat	Wickling	4	Put an end to the wicklings	Wickling
+row	wicks 2	wicks	2	talk	Odo	1	Tell Odo	Odo
+row	watch 1	watch	1	collect	dawn	1	Open the chest in the old watch	Watch Chest
+row	watch 2	watch	2	talk	Tam	1	Show Tam what you found	Tam
+row	flame 1	flame	1	reach	abbey	1	Go to the abbey under the cliff	Abbey Gate
+row	flame 2	flame	2	defeat	The Snuffer	1	Defeat the Snuffer	The Snuffer
+row	flame 3	flame	3	signal	first flame	1	Light the First Flame	Altar
+row	flame 4	flame	4	talk	Maren	1	Bring the light home to Maren	Maren

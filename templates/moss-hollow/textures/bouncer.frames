@@ -1,0 +1,9 @@
+arcade-frames 1
+picture bouncer.png
+pixels 96
+normal bouncer_n.png
+part 0 0 288 192 0.5 0
+part 288 0 288 192 0.5 0
+part 576 0 288 192 0.5 0
+move 1 loop 0 stand
+move 14 once 1,1,2,2,0 bounce

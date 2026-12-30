@@ -493,6 +493,13 @@ fn resize_land(l, n) then        # the same hills with more or fewer squares
   l.plants_stale = true
   keep_land(l)
 end
+fn true_height(l) then           # for a terrain from before 1.8, see Land.exact
+  first_state(l)
+  l.exact = true
+  l.stale = [0, l.n]
+  l.plants_stale = true
+  keep_land(l)
+end
 fn new_terrain() then
   var name = "terrain"
   var k = 1
@@ -622,7 +629,7 @@ fn terrain_cards(t) then
   if card("Terrain Settings", "gear", null, null, "") then
     var p = row("Squares", "How fine the ground is. More squares show smaller shapes and cost more.")
     var now = to_string(l.n)
-    var new = ui_choice("land squares", now, now + " x " + now, [["64", "64 x 64"], ["128", "128 x 128"], ["256", "256 x 256"]], p[0], p[1], p[2], 18)
+    var new = ui_choice("land squares", now, now + " x " + now, [["64", "64 x 64"], ["128", "128 x 128"], ["256", "256 x 256"], ["512", "512 x 512"], ["1024", "1024 x 1024"]], p[0], p[1], p[2], 18)
     if new != now then
       resize_land(l, to_int(new))
     end
@@ -638,6 +645,13 @@ fn terrain_cards(t) then
       l.wind = wind + 0.0
       l.leaves = c
       l.waits = true
+    end
+    if not l.exact then
+      if ui_button("Draw at True Height", ins_x + 18, ins_y + 3, ins_w - 30, 22) then
+        true_height(l)
+      end
+      ins_y = ins_y + 28
+      ins_y = ins_y + 4 + paragraph("This terrain is from an older Arcade, which drew the ground a little lower than things stand on it.", ins_x + 18, ins_y, ins_w - 30, C_DIM)
     end
     ins_y = ins_y + 4 + paragraph(to_string(len_of(l.plants)) + " trees, bushes and stones. The size of the ground is its Scale above.", ins_x + 18, ins_y, ins_w - 30, C_DIM)
   end

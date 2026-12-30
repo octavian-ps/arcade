@@ -282,3 +282,43 @@
 
 219. A game whose own script uses `stamp_decal` is no longer completely black. `check.sh` watches it now
 220. The Profiler test in `check.sh` no longer fails on a busy computer
+
+## For big games: figures and pictures
+
+221. Models have real bones. A movement stores bones instead of whole figures, so files are far smaller, and importing a detailed figure takes 2 seconds instead of 16
+222. A model keeps its own texture layout and may have several materials, with pictures up to 4096, holes for hair and leaves, and two-sided cloth
+223. Components for figures: Attach to Bone, Look with Head, Feet on Ground, Reach and Movement Layer. The Animator mixes walking, running and strafing, movements can send signals and carry the figure along
+224. The setting Graphics: Modern, for new projects. Light is no longer cut off at white, water and wet floors reflect what is around them, soft bloom, eyes that adapt, contact shadows, depth in bricks, skin, cloth and car paint, and a sky with sunset and clouds. Old projects stay as they were until you switch
+225. A template, Lantern Vale: a small 3D adventure with a village at dusk, own figures, talks, quests, a shop, fights and a boss
+
+## For big games: worlds
+
+226. Things that look alike are drawn together: 20000 still objects take 6 ms instead of 28, 5000 moving ones 4 instead of 10
+227. Terrains up to 1024 squares, with less detail far away, and trees by the hundred thousand
+228. World Area: parts of a world that load and unload while one walks, and remember what was changed
+229. Making and removing hundreds of objects no longer stops the game for a moment
+230. Every object has the switch Casts Shadow
+231. New terrains are drawn at their true height. Older ones were drawn a little too low and stay that way until you press Draw at True Height
+
+## For big games: 2D
+
+232. A flat camera, a 2D button in the Scene view, sprites with layers, and a picture dropped into the scene becomes one
+233. A panel Sprites cuts sheets and makes movements out of them
+234. 2D Platformer with jumps in the air and off walls, dash and moving platforms, a top-down player, a 2D Camera, one-way platforms and the outline of a picture as a collider
+235. 2D light with soft shadows, dark areas, water, trails and backgrounds with depth
+236. A template, Moss Hollow: a complete 2D game with a boss
+
+## For big games: systems
+
+237. Saved games with name, time and picture, Save Points, autosave and a ready page to choose one. A damaged file never costs the one before
+238. A panel Tables, a small spreadsheet for items, weapons, enemies and everything else
+239. Bag with stacks, weight and equipment, chests, shops, crafting and loot, with mouse and keys
+240. A panel Talk for conversations with choices, conditions, pictures and voices
+241. Quests with stages, rewards, a journal and marks on the screen
+242. Mind: enemies and people that see, hear, remember, search, take cover, flee and call their friends. Levels, armor, burning and freezing, and abilities with a waiting time
+243. A game in several languages, changed while playing
+
+## Speed on fine screens
+
+244. Three settings for heavy scenes on screens with many pixels: Most Lines draws the scene coarser and enlarges it while words stay sharp, Distance First draws nothing twice that is hidden, and Far Shadows in Turn renews distant shadows less often
+245. A NavMesh can be limited to one area of a large scene

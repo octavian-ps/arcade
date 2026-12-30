@@ -1,0 +1,20 @@
+world	40	50	1	0.55	0.7	0.9	0.6	0.008	20	0.3
+thing	Ground	box	0	-0.5	0	0	0	0	80	1	80	0.42	0.55	0.33	grass	0	none	-	0	-	1	-	box_collider;1
+thing	Main Camera	camera	0	34	30	-50	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Player	capsule	0	1	30	0	0	0	0.8	1.8	0.8	0.3	0.5	0.85	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=1000;at_zero=nothing|stats;1;resists=fire +50
+thing	Rules	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	systems_bot;1|autosave;1
+thing	Way	empty	-30	0	-30	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Way 1	empty	-30	0	-30	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	5	-	1	-	-
+thing	Way 2	empty	-24	0	-30	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	5	-	1	-	-
+thing	Wall	box	0	1.5	10	0	0	0	14	3	0.6	0.6	0.6	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	-14	1.5	6	0	0	0	0.6	3	8	0.6	0.6	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	-8	1.5	2	0	0	0	3	3	3	0.6	0.6	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	12	1.5	-8	0	0	0	3	3	3	0.6	0.6	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	box	20	1.5	-14	0	0	0	4	3	0.6	0.6	0.6	0.62	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Guard	capsule	-30	1	-27	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1|mind;1;home_range=0;does=patrol;way=Way;sees=0;hears=0
+thing	Listener	capsule	30	1	30	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1|mind;1;home_range=0;sees=0
+thing	Archer	capsule	0	1	-4	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	0	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1;team=archers|mind;1;home_range=0;keeps_off=9;sees=40;takes_cover=true;view_angle=360;calls=0|abilities;1;list=fireball
+thing	Coward	capsule	30	1	-30	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1;team=cowards|mind;1;home_range=0;flees_below=50;view_angle=360;calls=0
+thing	Villager	capsule	-30	1	30	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1;team=neutral|mind;1;home_range=0;does=wander
+thing	Friend	capsule	-26	1	0	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=100;at_zero=remove|stats;1;team=players;gives=0|mind;1;home_range=0;view_angle=360;calls=0;damage=30
+thing	Bandit	capsule	-26	1	-6	0	0	0	0.7	1.8	0.7	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=60;at_zero=remove|stats;1;team=bandits;gives=40;armor=100|mind;1;home_range=0;view_angle=360;calls=0

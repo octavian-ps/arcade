@@ -1,0 +1,2 @@
+thing	Copper	loot_pouch.mesh	0.0005	-0.0161	0.1236	0	0	0	0.3322	0.3078	0.5482	1	1	1	plain	0	none	-	0	-	1	-	item;1;item_name=coin;take_key=|physics_body;1;stay_upright=true|ball_collider;1
+thing	Shine	light	0	0.3	0	0	0	0	0.22	0.35	1	1	0.72	0.43	plain	0	none	-	1	-	1	-	light_settings;1;shadows=false

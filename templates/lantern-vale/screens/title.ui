@@ -1,0 +1,103 @@
+arcade-screen	1	mouse
+item	1	0	image	Side	1
+stretch	height
+x	0
+y	0
+w	900
+round	0
+picture	shade.webp
+color	0.05 0.04 0.09
+comes	fades in
+item	2	0	text	Title	1
+x	70
+y	80
+w	700
+h	84
+words	Lantern Vale
+letters	70
+align	left
+ink	1 0.86 0.62
+comes	from the left
+clear	0
+item	3	0	text	Under	1
+x	74
+y	160
+w	600
+h	34
+words	Somebody is putting out the lights.
+letters	22
+align	left
+ink	0.86 0.78 0.80
+comes	from the left
+clear	0
+item	4	0	button	Continue	1
+x	70
+y	250
+w	330
+h	54
+words	Continue
+letters	23
+color	0.55 0.30 0.13
+clear	0.88
+shade	0.2
+round	10
+action	load game
+target	
+when	saved_games
+comes	from the left
+item	5	0	button	New Game	1
+x	70
+y	316
+w	330
+h	54
+words	New Game
+letters	23
+color	0.42 0.23 0.12
+clear	0.88
+shade	0.2
+round	10
+action	new game
+target	vale
+when	
+comes	from the left
+item	6	0	button	Saved Games	1
+x	70
+y	382
+w	330
+h	54
+words	Saved Games
+letters	23
+color	0.10 0.11 0.17
+clear	0.88
+shade	0.2
+round	10
+action	open page
+target	saves
+when	
+comes	from the left
+item	7	0	button	Quit	1
+x	70
+y	448
+w	330
+h	54
+words	Quit
+letters	23
+color	0.10 0.11 0.17
+clear	0.88
+shade	0.2
+round	10
+action	quit game
+target	
+when	
+comes	from the left
+item	8	0	text	Keys	1
+anchor	bottom left
+x	74
+y	30
+w	1000
+h	30
+words	WASD walk   Shift run   Space jump   Mouse left, right, Q fight   E talk   I bag   J quests
+letters	17
+align	left
+ink	0.80 0.74 0.78
+clear	0

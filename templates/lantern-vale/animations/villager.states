@@ -1,0 +1,7 @@
+first	stand
+any	40	240
+param	talking	switch	0
+state	stand	stand	1	40	40
+state	talk	talk	1	240	40
+way	stand	talk	0.3	0	talking on 0
+way	talk	stand	0.4	0	talking off 0

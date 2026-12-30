@@ -2,9 +2,10 @@
 # Everything is measured on a screen 720 units high. It grows with the window, and what hangs on an edge stays there.
 # Whoever imports this has it already, see scene.arc.
 
-var UI_KINDS = [["panel", "Panel", "box"], ["text", "Text", "text"], ["button", "Button", "play"], ["image", "Picture", "grid"], ["bar", "Bar", "level"], ["slider", "Slider", "switch"], ["tick", "Tick Box", "check"], ["field", "Field", "script"], ["slots", "Slots", "folder"]]
+var UI_KINDS = [["panel", "Panel", "box"], ["text", "Text", "text"], ["button", "Button", "play"], ["image", "Picture", "grid"], ["bar", "Bar", "level"], ["slider", "Slider", "switch"], ["tick", "Tick Box", "check"], ["field", "Field", "script"], ["slots", "Slots", "folder"], ["page", "Game Page", "book"]]
 var UI_ANCHORS = ["top left", "top", "top right", "left", "middle", "right", "bottom left", "bottom", "bottom right"]
-var UI_ACTIONS = ["nothing", "open scene", "start again", "quit game", "show screen", "hide screen", "go to screen", "close", "send signal"]
+var UI_ACTIONS = ["nothing", "open scene", "start again", "quit game", "show screen", "hide screen", "go to screen", "close", "send signal", "save game", "load game", "open page", "next language", "new game"]
+var UI_PAGES = ["inventory", "chest", "shop", "crafting", "journal", "saves", "conversation"]
 var UI_COMES = ["at once", "fades in", "from below", "from above", "from the left", "from the right"]
 # name, card, words, kind, usual value, choices or limits, help, which kinds have it (null: all)
 var UI_PROPS = [
@@ -18,24 +19,25 @@ var UI_PROPS = [
   ["when", "Place", "Only When", "text", "", null, "A value: seen only while it is not 0. With ! in front: only while it is 0.", null],
   ["words", "Words", "Words", "text", "", null, "{coins} shows a value, \\n begins a new line.", ["text", "button", "bar", "tick", "field"]],
   ["letters", "Words", "Letter Size", "number", 26.0, null, "", ["text", "button", "bar", "tick", "field", "slots"]],
-  ["ink", "Words", "Letter Color", "color", [1.0, 1.0, 1.0], null, "", ["text", "button", "bar", "tick", "field", "slots"]],
+  ["ink", "Words", "Letter Color", "color", [1.0, 1.0, 1.0], null, "", ["text", "button", "bar", "tick", "field", "slots", "page"]],
   ["align", "Words", "Stand", "choice", "middle", ["left", "middle", "right"], "", ["text", "button", "bar"]],
   ["shadow", "Words", "Shadow", "slider", 0.4, [0, 1], "Dark behind the letters, so they can be read on everything.", ["text", "button", "bar", "tick"]],
   ["value", "Value", "Shows Value", "text", "", null, "What it shows or changes: a name from ui_set(name, value), an item of the inventory, Object.component.value such as Player.health.points, or setting.volume_all", ["bar", "slider", "tick", "field"]],
   ["most", "Value", "Full At", "number", 100.0, null, "The value that fills it.", ["bar", "slider"]],
-  ["fill", "Value", "Fill Color", "color", [0.85, 0.22, 0.20], null, "", ["bar", "slider", "tick"]],
+  ["fill", "Value", "Fill Color", "color", [0.85, 0.22, 0.20], null, "", ["bar", "slider", "tick", "page"]],
   ["way", "Value", "Fills To", "choice", "right", ["right", "up"], "", ["bar"]],
   ["columns", "Slots", "Columns", "number", 5.0, null, "", ["slots"]],
   ["rows", "Slots", "Rows", "number", 2.0, null, "", ["slots"]],
   ["gap", "Slots", "Gap", "number", 8.0, null, "", ["slots"]],
+  ["page", "Page", "Page", "choice", "inventory", UI_PAGES, "One of the ready pages: bag, chest, shop, quests and so on. A screen with the name page-inventory takes the place of the ready one.", ["page"]],
   ["color", "Look", "Color", "color", [0.10, 0.11, 0.14], null, "", null],
   ["clear", "Look", "Opacity", "slider", 1.0, [0, 1], "0 is not seen at all.", null],
-  ["shade", "Look", "Shading", "slider", 0.0, [0, 1], "Darker towards the bottom.", ["panel", "button", "bar", "slots"]],
-  ["round", "Look", "Round Corners", "slider", 0.0, [0, 60], "", ["panel", "button", "bar", "field", "slots", "image", "tick"]],
-  ["border", "Look", "Border", "slider", 0.0, [0, 12], "", ["panel", "button", "bar", "field", "slots", "image", "tick"]],
-  ["border_color", "Look", "Border Color", "color", [1.0, 1.0, 1.0], null, "", ["panel", "button", "bar", "field", "slots", "image", "tick"]],
+  ["shade", "Look", "Shading", "slider", 0.0, [0, 1], "Darker towards the bottom.", ["panel", "button", "bar", "slots", "page"]],
+  ["round", "Look", "Round Corners", "slider", 0.0, [0, 60], "", ["panel", "button", "bar", "field", "slots", "image", "tick", "page"]],
+  ["border", "Look", "Border", "slider", 0.0, [0, 12], "", ["panel", "button", "bar", "field", "slots", "image", "tick", "page"]],
+  ["border_color", "Look", "Border Color", "color", [1.0, 1.0, 1.0], null, "", ["panel", "button", "bar", "field", "slots", "image", "tick", "page"]],
   ["picture", "Look", "Picture", "texture", "", null, "A file from the folder Textures. Color tints it.", ["panel", "button", "image"]],
-  ["hover", "Click", "Hover Color", "color", [0.24, 0.46, 0.75], null, "While the mouse is over it.", ["button", "slots"]],
+  ["hover", "Click", "Hover Color", "color", [0.24, 0.46, 0.75], null, "While the mouse is over it.", ["button", "slots", "page"]],
   ["action", "Click", "Does", "choice", "nothing", UI_ACTIONS, "What a click does. Scripts can ask ui_pressed(\"its name\").", ["button", "slots"]],
   ["target", "Click", "Which", "text", "", null, "The scene, the screen, or the object that gets the signal.", ["button", "slots"]],
   ["signal", "Click", "Signal", "text", "on", null, "Every component of the object hears it, for example on, off, toggle.", ["button", "slots"]],
@@ -94,6 +96,7 @@ var U_WAY = up_at("way")
 var U_COLS = up_at("columns")
 var U_ROWS = up_at("rows")
 var U_GAP = up_at("gap")
+var U_PAGE = up_at("page")
 var U_COLOR = up_at("color")
 var U_CLEAR = up_at("clear")
 var U_SHADE = up_at("shade")
@@ -118,7 +121,7 @@ fn ui_item(s, kind, name, parent, sets) then     # sets: [name, value, name, val
     append_list(t.v, fx_copy(p[4]))
   end
   # what a new one of this kind looks like
-  for k in [["text", "clear", 0.0, "w", 300.0, "h", 40.0], ["button", "color", [0.16, 0.30, 0.50], "round", 8.0, "w", 240.0, "h", 56.0], ["image", "color", [1.0, 1.0, 1.0], "w", 96.0, "h", 96.0], ["bar", "w", 260.0, "h", 24.0, "round", 6.0, "border", 2.0, "border_color", [0.0, 0.0, 0.0], "letters", 16.0], ["slider", "w", 260.0, "h", 28.0, "fill", [0.24, 0.46, 0.75], "color", [0.25, 0.27, 0.32]], ["tick", "w", 220.0, "h", 32.0, "round", 6.0, "fill", [0.24, 0.46, 0.75], "color", [0.18, 0.20, 0.25], "letters", 22.0], ["field", "w", 280.0, "h", 44.0, "round", 6.0, "border", 2.0, "border_color", [0.35, 0.38, 0.45], "letters", 22.0], ["slots", "w", 392.0, "h", 152.0, "round", 6.0, "color", [0.16, 0.17, 0.21], "letters", 15.0], ["panel", "w", 360.0, "h", 240.0, "round", 12.0, "clear", 0.85]] then
+  for k in [["text", "clear", 0.0, "w", 300.0, "h", 40.0], ["button", "color", [0.16, 0.30, 0.50], "round", 8.0, "w", 240.0, "h", 56.0], ["image", "color", [1.0, 1.0, 1.0], "w", 96.0, "h", 96.0], ["bar", "w", 260.0, "h", 24.0, "round", 6.0, "border", 2.0, "border_color", [0.0, 0.0, 0.0], "letters", 16.0], ["slider", "w", 260.0, "h", 28.0, "fill", [0.24, 0.46, 0.75], "color", [0.25, 0.27, 0.32]], ["tick", "w", 220.0, "h", 32.0, "round", 6.0, "fill", [0.24, 0.46, 0.75], "color", [0.18, 0.20, 0.25], "letters", 22.0], ["field", "w", 280.0, "h", 44.0, "round", 6.0, "border", 2.0, "border_color", [0.35, 0.38, 0.45], "letters", 22.0], ["slots", "w", 392.0, "h", 152.0, "round", 6.0, "color", [0.16, 0.17, 0.21], "letters", 15.0], ["panel", "w", 360.0, "h", 240.0, "round", 12.0, "clear", 0.85], ["page", "w", 860.0, "h", 520.0, "round", 14.0, "border", 1.5, "border_color", [0.45, 0.52, 0.66], "color", [0.075, 0.085, 0.115], "fill", [0.93, 0.70, 0.28]]] then
     if k[0] == kind then
       put_pairs(t, k, 1)
     end
@@ -281,6 +284,10 @@ fn ui_get(name) then             # null when nobody knows it
     return time_words(scene_clock)
   elif name == "scene" then
     return scene_name
+  elif name == "language" then
+    return language
+  elif name == "saved_games" then
+    return len_of(saves_list())
   elif name == "fps" then
     return to_int(fps_shown)
   end
@@ -312,6 +319,7 @@ fn ui_say(v) then
   return to_string(v)
 end
 fn ui_filled(words) then         # "Coins: {coins}" -> "Coins: 3"
+  words = tr(words)
   if find_in(words, "{") < 0 and find_in(words, "\\n") < 0 then
     return words
   end
@@ -452,10 +460,7 @@ fn round_edge(x, y, w, h, r, thick, c, a) then
   end_shape()
 end
 fn ui_picture(name) then
-  if name == "" then
-    return 0
-  end
-  return picture_named(asset_file("textures", name))
+  return clear_picture(name)
 end
 fn ui_image(tex, x, y, w, h, c, a) then
   gl_i("glEnable", 3553)
@@ -535,7 +540,7 @@ var ui_hot_slot = -1
 var ui_down = 0
 var ui_typing = 0                # the field that gets the keyboard
 var ui_choice_slot = ""          # the item chosen in an inventory
-fn ui_draw(s, wide, high, ox, oy, k) then
+fn make_ui_font() then
   if ui_font == null then
     ui_font = make_font(font_path("Noto Sans:bold"), 40)
     gl_ii("glBindTexture", 3553, ui_font.tex)     # small letters stay clear
@@ -543,6 +548,9 @@ fn ui_draw(s, wide, high, ox, oy, k) then
     tex_filter(9987, 9729)
     call(gl, "glTexParameteri", [V, I, I, I], [3553, 33085, 1])      # even smaller ones would mix with their neighbours
   end
+end
+fn ui_draw(s, wide, high, ox, oy, k) then
+  make_ui_font()
   ui_layout(s, wide, high)
   push()
   translate(ox, oy, 0)
@@ -574,6 +582,15 @@ fn ui_draw_item(t, k) then
   end
   if kind == "slots" then
     ui_draw_slots(t, k, a)
+    return 0
+  elif kind == "page" then
+    if ui_live then
+      page_run(t, k, true)
+    else                         # the editor has no game to ask
+      round_box(x, y, w, h, r, c, a, v[U_SHADE])
+      round_edge(x, y, w, h, r, v[U_BORDER] * k + 0.01, v[U_EDGE], a)
+      ui_write(t, "Page:  " + v[U_PAGE], t.x, t.y, t.w, t.h, k, "middle")
+    end
     return 0
   elif kind == "slider" then
     var part = clamp(ui_number_of(v[U_VALUE], v[U_MOST] * 0.6) / clamp(v[U_MOST], 0.0001, 1000000), 0, 1)
@@ -707,7 +724,12 @@ fn ui_goods_picture(name) then   # a texture with the name of the item
   return 0
 end
 fn ui_draw_goods(b, x, y, w, h, v, a, k) then
-  var tex = ui_goods_picture(b[0])
+  var tex = 0
+  if ui_live then
+    tex = item_picture(b[0])
+  else
+    tex = ui_goods_picture(b[0])
+  end
   var size = v[U_LETTERS] * k
   var side = clamp(w, 0, h) * 0.72
   if tex != 0 then
@@ -785,13 +807,13 @@ fn ui_wants_esc() then
       return true
     end
   end
-  return false
+  return page_wants_esc()
 end
 fn ui_can_click(t) then
   if t.kind == "button" or t.kind == "slider" or t.kind == "tick" or t.kind == "field" then
     return 1
   end
-  return t.kind == "slots"
+  return t.kind == "slots" or t.kind == "page"
 end
 # Once per picture, before anything else hears of the mouse. Gives true while the game has to rest.
 var ui_rested = false            # clicks made while the game rests are told when it goes on
@@ -804,6 +826,7 @@ fn ui_step(dt) then
 end
 fn ui_look(dt) then
   if ui_typing == 0 then
+    pages_look()
     for k in ui_keys then
       if any_key(k[0], true) or (k[0] == "esc" and was_hit(fresh, "pad_start")) then
         if screen_open(k[1]) then
@@ -868,7 +891,24 @@ fn ui_look(dt) then
     end
     n = n - 1
   end
-  ui_walk(mx, my)                # arrow keys and Enter do the same
+  var page = null                # a ready page looks after the mouse and the keys itself
+  for s in ui_open then
+    if s.mouse == true then
+      page = null
+      for t in s.items then
+        if t.kind == "page" and t.seen then
+          page = t
+        end
+      end
+    end
+  end
+  if page == null then
+    ui_walk(mx, my)              # arrow keys and Enter do the same
+  elif at == null then           # its answers may stand outside of it
+    page_ask(page, mx, my, k, dt)
+  elif at.id == page.id then
+    page_ask(page, mx, my, k, dt)
+  end
   ui_hot_slot = -1
   if at != null and not ui_by_keys then
     ui_hot = at.id
@@ -1061,6 +1101,8 @@ fn ui_click(t, s) then
   var what = t.v[U_ACTION]
   if what == "open scene" and target != "" then
     next_scene = target
+  elif what == "new game" and target != "" then
+    new_game(target)
   elif what == "start again" then
     next_scene = scene_name
   elif what == "quit game" then
@@ -1076,6 +1118,18 @@ fn ui_click(t, s) then
     hide_screen(s.name)
   elif what == "send signal" then
     send_to(target, t.v[U_SIGNAL], value)
+  elif what == "save game" then
+    save_game([target, "game"][target == ""])
+  elif what == "load game" then
+    if target == "" then
+      load_last()
+    else
+      load_game(target)
+    end
+  elif what == "open page" then
+    open_page(target)
+  elif what == "next language" then
+    next_language()
   end
 end
 fn index_of_goods(name) then

@@ -152,20 +152,49 @@ fn read_window_size() then
 end
 
 # ---- shaders ----
+fn shader_parts(text) then       # what several shaders share comes in where they say so
+  if find_in(text, "//LAND") > 0 then          # the corners of a terrain
+    text = join(split_string(text, "//LAND"), read_text(ROOT + "/shaders/land.glsl"))
+  end
+  if find_in(text, "//TONE") > 0 then          # from light to colours
+    text = join(split_string(text, "//TONE"), read_text(ROOT + "/shaders/tone.glsl"))
+  end
+  if MODERN != "classic" and find_in(text, "\n//MODERN\n") > 0 then
+    text = join(split_string(text, "\n//MODERN\n"), "\n" + ["", "#define FAST\n"][MODERN == "modern fast"] + read_text(ROOT + "/shaders/modern.glsl") + "\n")
+  end
+  return text
+end
 var SHADER_EXTRA = ""            # stands in for //EXTRA in a shader: one file can make two programs, see decals.arc
 fn compile_shader(kind, path) then
   var f = open_file(path, "r")
   var text = read_file(f)
   close_file(f)
-  if find_in(text, "//LAND") > 0 then          # the part both programs with corners of a terrain share
-    text = join(split_string(text, "//LAND"), read_text(ROOT + "/shaders/land.glsl"))
-  end
+  text = shader_parts(text)
   if SHADER_EXTRA != "" then
     text = join(split_string(text, "//EXTRA"), SHADER_EXTRA)
   end
   return compile_text(kind, text, path)
 end
+# Shaders work out distances from the depth picture with the numbers for a view from 0.05 to 600 metres. When a project
+# wants to see further, they get other numbers. Decided once, before the first shader.
+var DEEP_NEAR = 0.05
+var DEEP_FAR = 0.0
+fn deep_text(text) then
+  if DEEP_FAR == 0 then
+    DEEP_FAR = clamp(setting("view_far") + 0.0, 600.0, 20000.0)
+    DEEP_NEAR = clamp(DEEP_FAR / 12000, 0.05, 0.15)
+  end
+  if DEEP_FAR > 600 then
+    var n = DEEP_NEAR
+    var f = DEEP_FAR
+    for w in [["60.0 / (600.05", to_string(2 * n * f) + " / (" + to_string(f + n)], ["30.0 / (600.0 ", to_string(n * f) + " / (" + to_string(f) + " "], ["599.95", to_string(f - n)]] then
+      text = join(split_string(text, w[0]), w[1])
+    end
+  end
+  return text
+end
 fn compile_text(kind, text, path) then
+  text = deep_text(text)
   var sh = call(gl, "glCreateShader", [I, I], [kind])
   # glShaderSource wants a pointer to a pointer. posix_memalign writes one for us.
   var slot = alloc(8)
@@ -226,8 +255,17 @@ fn tex_image(tex, inner, w, h, format, kind, data) then
 end
 # Copies a piece of the finished picture (or its depth, inner 33190) into the texture that is bound, tex is its number.
 # The memory is kept as long as the size stays.
+var MODERN = "classic"           # what the shaders of the scene are made for: classic, modern or modern fast, see hdr.arc
+var SCREEN_FB = 0                # where the picture is drawn: 0 the window, else a target of hdr.arc
+var SCREEN_MANY = false          # it has several samples per pixel
+var HOME_FB = 0                  # the same two for a scene without modern graphics: the window, or the smaller picture of draw_small()
+var HOME_MANY = false
 var copied = []                  # [texture, inner, w, h]
 fn copy_screen(tex, inner, x, y, w, h) then
+  if SCREEN_MANY then
+    hdr_copy(tex, inner, w, h)
+    return true
+  end
   for c in copied then
     if c[0] == tex then
       if c[1] == inner and c[2] == w and c[3] == h then

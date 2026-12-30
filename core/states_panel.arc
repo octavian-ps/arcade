@@ -188,6 +188,12 @@ fn play_options() then
   end
   var t = thing_by_id(plan_of)
   if t != null then
+    if has_sprite(t) then
+      append_list(out, ["", "Movements of the Sprite"])
+      for m in flat_pic(flat_text(part_of(t, "sprite"), "picture", "")).moves then
+        append_list(out, [m.name, m.name])
+      end
+    end
     for b in branch(t) then
       if ends_with(b.shape, ".mesh") then
         append_list(out, ["", "Movements of " + b.name])
@@ -411,6 +417,9 @@ fn plan_graph() then
     else
       words = plan.states[i][0]
       small = plan.states[i][1]
+      if mix_of(plan.states[i]) != null then
+        small = "mix of " + to_string(len_of(mix_of(plan.states[i])[2]))
+      end
       if small == "" then
         small = "nothing yet"
       end
@@ -564,12 +573,20 @@ fn plan_details(x, y, w) then
     if shown == "" then
       shown = "Nothing"
     end
-    s[1] = ui_choice("state clip", s[1], shown, play_options(), q[0], q[1], q[2], 18)
+    if mix_of(s) != null then
+      label("a mix", q[0], q[1] + 14, C_DIM)
+    else
+      s[1] = ui_choice("state clip", s[1], shown, play_options(), q[0], q[1], q[2], 18)
+    end
     if s[1] == "(none)" then
       s[1] = ""
     end
     q = plan_row("Speed", x, y + 70, w)
     s[2] = ui_number("state speed", s[2], 0.05, q[0], q[1], q[2], 19)
+    if mix_of(s) != null then
+      blend_details(s, x, y + 98, w)
+      return 0
+    end
     if ui_button("Make Transition", x, y + 98, w, 21) then
       plan_link = s[0]
     end
@@ -577,10 +594,100 @@ fn plan_details(x, y, w) then
       if ui_button("Edit " + s[1], x, y + 123, w, 21) then
         show_clip(s[1])
       end
+    elif ui_button("Mix Several Movements", x, y + 123, w, 21) then
+      new_mix(s)
     end
   else
     way_details(plan.ways[plan_sel[1]], x, y, w)
   end
+end
+# A state that mixes movements of a model with bones by one or two params, see mix_of in motion.arc.
+fn mix_params() then
+  var out = []
+  for p in plan.params then
+    if contains(["number", "speed", "ahead", "aside", "rising"], p[1]) then
+      append_list(out, [p[0], p[0]])
+    end
+  end
+  return out
+end
+fn new_mix(s) then
+  if len_of(mix_params()) == 0 then
+    append_list(plan.params, ["speed", "speed", 0.0])
+  end
+  var list = []
+  if s[1] != "" then
+    append_list(list, [s[1], 0.0, 0.0])
+  end
+  set_mix(s, [mix_params()[0][0], "", list])
+end
+fn blend_details(s, x, y, w) then
+  var mix = mix_of(s)
+  var q = plan_row("Mixed by", x, y, w)
+  mix[0] = ui_choice("mix x", mix[0], mix[0], mix_params(), q[0], q[1], q[2], 18)
+  q = plan_row("And by", x, y + 23, w)
+  var second = with_first([["(none)", "Nothing"]], mix_params())
+  mix[1] = ui_choice("mix y", mix[1], [mix[1], "Nothing"][mix[1] == ""], second, q[0], q[1], q[2], 18)
+  if mix[1] == "(none)" then
+    mix[1] = ""
+  end
+  y = y + 52
+  var wide = 46
+  var two = mix[1] != ""
+  var name = w - 24 - wide * (1 + two)
+  var gone = -1
+  for i in range(0, len_of(mix[2])) then
+    var m = mix[2][i]
+    var id = "mix " + to_string(i)
+    m[0] = ui_choice(id, m[0], m[0], move_options(), x, y, name - 3, 18)
+    m[1] = ui_number(id + " x", m[1], 0.1, x + name, y, wide - 3, 19)
+    if two then
+      m[2] = ui_number(id + " y", m[2], 0.1, x + name + wide, y, wide - 3, 19)
+    end
+    if icon_button("close", x + w - 19, y, 19, 19, false, "Remove") then
+      gone = i
+    end
+    y = y + 23
+  end
+  if gone >= 0 then
+    var left = []
+    for i in range(0, len_of(mix[2])) then
+      if i != gone then
+        append_list(left, mix[2][i])
+      end
+    end
+    mix[2] = left
+  end
+  var some = move_options()
+  if len_of(some) == 0 then
+    y = y + paragraph("Needs a model with bones on the object.", x, y, w, C_DIM) + 4
+  elif ui_button("Add Movement", x, y + 2, w, 21) then
+    append_list(mix[2], [some[0][0], len_of(mix[2]) * 2.0, 0.0])
+  end
+  if ui_button("Play Only One", x, y + 27, w, 21) then
+    set_mix(s, null)
+  end
+  if ui_button("Make Transition", x, y + 52, w, 21) then
+    plan_link = s[0]
+  end
+  paragraph("The number says at which value a movement shows alone. In between it is mixed with its neighbours.", x, y + 80, w, C_DIM)
+end
+fn move_options() then           # the movements of the models with bones on the object
+  var out = []
+  var t = thing_by_id(plan_of)
+  if t != null then
+    for b in branch(t) then
+      if ends_with(b.shape, ".mesh") then
+        var m = model_of(b.shape)
+        if m.kit != null then
+          for one in m.moves then
+            append_list(out, [one[0], one[0]])
+          end
+        end
+      end
+    end
+  end
+  return out
 end
 fn way_details(v, x, y, w) then
   bold(fit([v[0], "Any State"][v[0] == "*"] + " to " + v[1], w), x, y + 14, C_WHITE)
@@ -602,7 +709,7 @@ fn way_details(v, x, y, w) then
     var p = param_named(plan, c[0])
     c[0] = ui_choice(id, c[0], c[0], names, x, y, each - 3, 18)
     if p != null then
-      if p[1] == "number" or p[1] == "speed" or p[1] == "rising" then
+      if p[1] == "number" or p[1] == "speed" or p[1] == "rising" or p[1] == "ahead" or p[1] == "aside" then
         if c[1] != "<" then
           c[1] = ">"
         end

@@ -419,6 +419,10 @@ fn draw_skins(t, m) then
     draw_tiles(t, m)             # in tiles.arc
     return 0
   end
+  if m.kit != null then
+    kit_dressed(t, m)            # in bones.arc
+    return 0
+  end
   push()
   place_thing(t)
   scale(t.sx, t.sy, t.sz)

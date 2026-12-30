@@ -1,0 +1,172 @@
+world	35	38	0.6	0.06	0.085	0.17	0.62	0.016	22	0.4
+thing	Earth	box	0	-0.62	-10	0	0	0	160	1	160	0.05	0.06	0.07	stone	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	18	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	14	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	10	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	6	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	2	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-2	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-6	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-10	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-14	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	18	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	14	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	10	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	6	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	2	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-2	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-6	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-10	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-14	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	18	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	14	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	10	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	6	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	2	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-2	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-6	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-10	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-14	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-12	0	-18	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-12	0	-22	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-12	0	-26	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-12	0	-30	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-12	0	-34	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-8	0	-18	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-8	0	-22	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-8	0	-26	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-8	0	-30	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-8	0	-34	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-18	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-22	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-26	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-30	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	-4	0	-34	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-18	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-22	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-26	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-30	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	0	0	-34	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-18	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-22	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-26	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-30	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	4	0	-34	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	8	0	-18	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	8	0	-22	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	8	0	-26	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	8	0	-30	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	8	0	-34	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	12	0	-18	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	12	0	-22	0	180	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	12	0	-26	0	90	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	12	0	-30	0	0	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Floor	slabs.mesh	12	0	-34	0	270	0	4	0.001	4	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ground	empty	0	-0.5	-10	0	0	0	60	1	80	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Wall	bay.mesh	-6.315	3.0707	18.0131	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	17.9869	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	14.0131	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	13.9869	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	10.0131	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	9.9869	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	6.0131	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	broken.mesh	6.2586	1.5135	6.0019	0	90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	2.0131	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	1.9869	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	-1.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	-2.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	broken.mesh	-6.2586	1.5135	-6.0019	0	-90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	-6.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	-9.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	-10.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-6.315	3.0707	-13.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	6.315	3.0707	-14.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Wall	bay.mesh	-14.315	3.0707	-17.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	14.315	3.0707	-18.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	broken.mesh	-14.2586	1.5135	-22.0019	0	-90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	14.315	3.0707	-22.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-14.315	3.0707	-25.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	broken.mesh	14.2586	1.5135	-25.9981	0	90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-14.315	3.0707	-29.9869	0	-90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	14.315	3.0707	-30.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	broken.mesh	-14.2586	1.5135	-34.0019	0	-90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	14.315	3.0707	-34.0131	0	90	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-11.9869	3.0707	-36.285	0	0	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-7.9869	3.0707	-36.285	0	0	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-3.9853	3.4392	-36.2832	0	0	0	4.5467	6.8758	1.1169	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	0.0147	3.4392	-36.2832	0	0	0	4.5467	6.8758	1.1169	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	4.0147	3.4392	-36.2832	0	0	0	4.5467	6.8758	1.1169	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	8.0131	3.0707	-36.285	0	0	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	12.0131	3.0707	-36.285	0	0	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	broken.mesh	-8.3981	1.5135	-15.7586	0	180	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	-12.4131	3.0707	-15.815	0	180	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Column	column.mesh	-4.4001	2.5269	11.9936	0	-45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	stump.mesh	-4.4181	1.2668	3.9926	0	-45	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	column.mesh	-4.4001	2.5269	-4.0064	0	-45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	column.mesh	-4.4001	2.5269	-12.0064	0	-45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	stump.mesh	-9.518	1.2668	-19.9924	0	0	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0033,0.0142,0.0032;size=0.6916,1.012,0.6836|box_collider;1;center=0.0033,-0.4373,0.0032;size=0.9464,0.109,0.9354
+thing	Column	column.mesh	-9.5046	2.5269	-31.0044	0	0	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0033,0.0142,0.0032;size=0.6916,1.012,0.6836|box_collider;1;center=0.0033,-0.4373,0.0032;size=0.9464,0.109,0.9354
+thing	Wall	broken.mesh	8.4019	1.5135	-15.7586	0	180	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Wall	bay.mesh	12.3869	3.0707	-15.815	0	180	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Column	column.mesh	4.3936	2.5269	12.0001	0	45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	column.mesh	4.3936	2.5269	4.0001	0	45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	column.mesh	4.3936	2.5269	-3.9999	0	45	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	stump.mesh	4.3926	1.2668	-11.9819	0	45	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Column	column.mesh	9.4954	2.5269	-20.0044	0	0	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0033,0.0142,0.0032;size=0.6916,1.012,0.6836|box_collider;1;center=0.0033,-0.4373,0.0032;size=0.9464,0.109,0.9354
+thing	Column	column.mesh	9.4954	2.5269	-31.0044	0	0	0	1.3737	5.1383	1.3898	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0033,0.0142,0.0032;size=0.6916,1.012,0.6836|box_collider;1;center=0.0033,-0.4373,0.0032;size=0.9464,0.109,0.9354
+thing	Entrance	gate.mesh	0.0148	3.8893	20.7895	0	0	0	8.338	8.2084	2.2891	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.3418,-0.1473,-0.0828;size=0.2896,0.6652,0.5963|box_collider;1;center=0.3382,-0.1473,-0.0828;size=0.2896,0.6652,0.5963
+thing	Darkness	box	0	2.6	21.9	0	0	0	4.2	5.6	0.3	0.012	0.014	0.03	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Way Out	empty	0	1	19.4	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	way_in;1;to=vale;quest=;place_x=0
+thing	Altar	altar.mesh	0.0083	0.8738	-30.9924	0	0	0	3.5484	1.796	3.6945	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0023,-0.4197,-0.0021;size=0.9018,0.1336,0.8661|box_collider;1;center=-0.0023,-0.2861,-0.0021;size=0.7045,0.1336,0.6767|box_collider;1;center=-0.0023,0.0146,-0.0021;size=0.4509,0.9466,0.4331|first_flame;1
+thing	Great Flame	empty	0	1.75	-31	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=great_flame;by_itself=false
+thing	Flame Light	light	0	3	-30.6	0	0	0	0	4	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;size=0.3;air=0.4
+thing	Shrine	shrine.mesh	3.3973	0.8828	15.5075	0	-120	0	1.2393	1.8726	1.0206	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1|save_point;1;slot=abbey;use_key=e;words=E  Rest;heals=true;reach=2.2
+thing	Shrine Light	light	3	1.1	15.3	0	0	0	0.55	0.9	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false
+thing	Candles	candles.mesh	-4.9009	0.3416	7.9998	0	-245	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	-4.753	0.9	8	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	4.9004	0.3416	0.0008	0	245	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	4.753	0.9	0	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	-4.9009	0.3416	-8.0002	0	-245	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	-4.753	0.9	-8	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	5.0005	0.3416	-16.7993	0	250	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	4.85	0.9	-16.8	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	-12.4008	0.3416	-18.0004	0	-620	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	-12.028	0.9	-18	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	12.4006	0.3416	-25.9994	0	620	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	12.028	0.9	-26	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	-12.6007	0.3416	-33.0005	0	-630	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	-12.222	0.9	-33	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	2.5991	0.3416	-29.1999	0	130	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	2.522	0.9	-29.2	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Candles	candles.mesh	-2.5998	0.3416	-29.1991	0	-130	0	0.992	0.6831	0.9915	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	-2.522	0.9	-29.2	0	0	0	0.75	1.25	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false;air=1.5|flicker;1;strength=0.15
+thing	Rubble	rock1.mesh	-2.7742	0.0652	-5.0047	0	0	0	1.103	1.0061	1.0041	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Rubble	rock1.mesh	11.0089	0.0652	-21.0247	0	60	0	1.103	1.0061	1.0041	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Rubble	rock2.mesh	-11.5885	0.4307	-27.0631	0	20	0	1.864	1.7602	1.7567	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rubble	rock1.mesh	3.9831	0.0652	-9.52	0	120	0	1.103	1.0061	1.0041	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Dust	empty	0	2.6	-8	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=abbey_dust
+thing	Wind	empty	0	4	-10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=hollow_wind.wav;loud=0.6;reach=80;walls_dampen=false
+thing	Player	empty	0	0.86	16.2	0	0	0	0.62	1.72	0.62	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|third_person;1;speed=4.6;run_speed=7;jump_power=8;turns=where it walks|health;1;points=100;at_zero=load last save;falls_for=2.6;safe_seconds=0.35|stats;1;growth=health +12, strength +2;next_level=70|abilities;1;list=slash, smash, flare;keys=left mouse, right mouse, q|bag;1;slots=20;begins_with=coin 30, tonic 1;wears=sword|saved;1;what=the whole scene;goes_along=true|animator;1;states=hero|lamplighter;1|fall_limit;1;below=-14
+thing	Lio	hero.mesh	-0	0.854	16.21	0	0	0	1.2854	1.7124	1.8642	1	1	1	plain	0	none	-	148	-	1	-	feet_on_ground;1|look_with_head;1;target=Looked At;works=false|movement_layer;1;movement=slash;from_bone=spine;when=once;once_signal=slash;speed=1.25|movement_layer;1;movement=smash;from_bone=spine;when=once;once_signal=smash;speed=1.25|movement_layer;1;movement=light;from_bone=spine;when=once;once_signal=light;speed=1.2|movement_layer;1;movement=hit;from_bone=spine;when=once;once_signal=hurt;speed=1
+thing	Blade	sword.mesh	-0	1.3275	16.2001	0	0	0	0.2705	0.915	0.0497	1	1	1	plain	0	none	-	149	-	1	-	attach_to_bone;1;bone=hand.R;place=on the bone;shift=0,0.075,0.015;turn=-90,0,0
+thing	Dawnblade	dawn.mesh	-0	1.3287	16.2	0	0	0	0.2705	0.9174	0.052	1	1	1	plain	0	none	-	149	-	1	-	attach_to_bone;1;bone=hand.R;place=on the bone;shift=0,0.075,0.015;turn=-90,0,0
+thing	Hip Lantern Light	light	0	1	16.2	0	0	0	0.2	1	1	1	0.84	0.62	plain	0	none	-	148	-	1	-	light_settings;1;shadows=false
+thing	Looked At	empty	0	1.4	11.2	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	-
+thing	Camera	camera	0	2.4	21.2	-10	0	0	0.82	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	camera_brain;1
+thing	View	empty	0	2.4	20.8	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	virtual_camera;1;body=orbit;offset=0.45,0.95,4.1;look_offset=0.2,0.62,0;damping=0.12;mouse_speed=0.11
+thing	Pages	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	game_pages;1|autosave;1;minutes=4
+thing	Abbey	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	abbey_story;1
+thing	Music	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	music;1;sound_name=abbey.wav;loud=0.5
+thing	Boss Music	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	music;1;sound_name=snuffer.wav;loud=0.65;fade_seconds=1.2;playing=false
+thing	Wickling	empty	-1.5	0.55	3	0	180	0	0.62	1	0.62	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=34;falls_for=2.2;show=bar above|mind;1;does=stand;speed=1.2;fast=3.6;sees=11;flinches=true;calls=9;home_range=26|stats;1;gives=14|abilities;1;list=claws;show_bar=false|loot;1;drops=wickling|foe_sounds;1;hurt=hiss.wav;dies=melt.wav
+thing	Wickling Body	wickling.mesh	-1.4981	0.5771	2.99	0	180	0	1.0562	1.0722	1.0572	1	1	1	plain	0	none	-	160	-	1	-	-
+thing	Wickling	empty	1.8	0.55	1	0	180	0	0.62	1	0.62	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=34;falls_for=2.2;show=bar above|mind;1;does=stand;speed=1.2;fast=3.6;sees=11;flinches=true;calls=9;home_range=26|stats;1;gives=14|abilities;1;list=claws;show_bar=false|loot;1;drops=wickling|foe_sounds;1;hurt=hiss.wav;dies=melt.wav
+thing	Wickling Body	wickling.mesh	1.8019	0.5771	0.99	0	180	0	1.0562	1.0722	1.0572	1	1	1	plain	0	none	-	162	-	1	-	-
+thing	Wickling	empty	0.5	0.55	-7	0	180	0	0.62	1	0.62	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=34;falls_for=2.2;show=bar above|mind;1;does=stand;speed=1.2;fast=3.6;sees=11;flinches=true;calls=9;home_range=26|stats;1;gives=14|abilities;1;list=claws;show_bar=false|loot;1;drops=wickling|foe_sounds;1;hurt=hiss.wav;dies=melt.wav
+thing	Wickling Body	wickling.mesh	0.5019	0.5771	-7.01	0	180	0	1.0562	1.0722	1.0572	1	1	1	plain	0	none	-	164	-	1	-	-
+thing	Ash Moth	empty	2	1.1	-10.5	0	180	0	0.9	2.1	0.9	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=26;falls_for=1.6;show=bar above|mind;1;does=stand;speed=1.4;fast=3.4;sees=12;flinches=true;keeps_off=6;calls=8;home_range=24|stats;1;gives=16|abilities;1;list=ash;show_bar=false|loot;1;drops=moth|foe_sounds;1;hurt=flutter.wav;dies=melt.wav
+thing	Ash Moth Body	moth.mesh	2	1.4418	-10.477	0	180	0	1.9187	0.5816	1.5143	1	1	1	plain	0	none	-	166	-	1	-	-
+thing	Ash Moth	empty	-2	1.1	-12	0	180	0	0.9	2.1	0.9	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=26;falls_for=1.6;show=bar above|mind;1;does=stand;speed=1.4;fast=3.4;sees=12;flinches=true;keeps_off=6;calls=8;home_range=24|stats;1;gives=16|abilities;1;list=ash;show_bar=false|loot;1;drops=moth|foe_sounds;1;hurt=flutter.wav;dies=melt.wav
+thing	Ash Moth Body	moth.mesh	-2	1.4418	-11.977	0	180	0	1.9187	0.5816	1.5143	1	1	1	plain	0	none	-	168	-	1	-	-
+thing	The Snuffer	empty	0	1.75	-25.5	0	180	0	1.5	3.4	1.5	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1;points=560;falls_for=6|mind;1;does=stand;speed=1.5;fast=2.9;sees=13;view_angle=360;calls=0;home_range=0;signs=false;tell=Abbey;send_signal=boss|stats;1;gives=150;armor=10|abilities;1;list=slam, sweep;show_bar=false|snuffer;1
+thing	The Snuffer Body	snuffer.mesh	-0.1978	1.7805	-25.586	0	180	0	5.4716	3.4815	6.9547	1	1	1	plain	0	none	-	170	-	1	-	-

@@ -1,0 +1,22 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	picture	picture		
+column	way	choice	near	near,shot,around,self
+column	damage	number	10	
+column	kind	words		
+column	reach	number	2	
+column	wait	number	1	
+column	effect	row		effects
+column	prefab	prefab		
+column	particles	effect		
+column	sound	sound		
+column	move	words		
+column	warning	number	0	
+row	slash	Slash	sword.webp	near	12		2.3	0.5				swing.wav	slash	0
+row	smash	Heavy Blow	dawn.webp	near	30		2.6	3.0	stunned			heavy.wav	smash	0
+row	flare	Lantern Flare	flare.webp	around	20	light	5.5	9.0	burning		flare	lamp.wav	light	0
+row	claws	Claws		near	8		1.5	1.5				hiss.wav	attack	0.38
+row	ash	Ash		shot	9	cold	16	2.4		ash		spit.wav	attack	0.35
+row	sweep	Sweep		near	15		3.9	2.4				heavy.wav	attack	0.7
+row	slam	Slam		around	24		4.4	6.0	slowed		slam	slam.wav	slam	0.92

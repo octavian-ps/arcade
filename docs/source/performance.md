@@ -52,6 +52,9 @@ On the page **Graphics** of the project settings, the strongest first:
 
 - **Quality**: Lowest to Best with one choice.
 - **Renew Shadows Every**: 2 or 3 pictures. Hardly visible, unless something races past.
+- **Most Lines**: on a screen with more lines of pixels than this, the game is drawn smaller and enlarged with clear edges. Text and pictures of the interface stay sharp. 1200 makes a game on a screen with 1600 lines almost twice as fast. On smaller screens nothing changes.
+- **Distance First**: the picture is first drawn without colours, then every pixel gets its colour only once. It helps where many things stand in front of each other, and with heavy materials. In a small, open scene it can be a little slower, so compare.
+- **Far Shadows in Turn**: with 2 or 3 **Sun Cascades** the nearest shadow picture is drawn every time, the others take turns.
 - **Skip Tiny Things**: 4 leaves out what is only a few pixels large.
 - **Skip Hidden Things** in buildings, and **Simpler From Afar** for heavy models. See [Draw less](lod.html).
 - **View Distance**, **Lights at Once**, **Sharpness**.

@@ -73,6 +73,9 @@ fn with_keys(list) then
   return out
 end
 var ADD_MENU = [["add empty", "Create Empty"], ["-", ""], ["", "3D Object"], ["add box", "Cube"], ["add ball", "Sphere"], ["add capsule", "Capsule"], ["add cylinder", "Cylinder"], ["add cone", "Cone"], ["add ramp", "Ramp"], ["add pyramid", "Pyramid"], ["add ring", "Ring"], ["add sheet", "Fine Plane"], ["kit terrain", "Terrain"], ["kit shapes", "Build a Level..."], ["-", ""], ["", "Effects and UI"], ["effect fire", "Particle Effect"], ["window Particles", "Effects..."], ["window UI", "UI Screens..."], ["kit decal", "Decal"], ["-", ""], ["", "Light and Camera"], ["add light", "Point Light"], ["add spot", "Spot Light"], ["kit area", "Area Light"], ["kit mirror", "Reflection Probe"], ["kit volume", "Light Volume"], ["kit post", "Post Processing Volume"], ["add camera", "Camera"], ["kit vcam", "Virtual Camera"], ["kit orbitcam", "Orbit Camera"], ["kit railcam", "Rail Camera"], ["kit camzone", "Camera Zone"], ["-", ""], ["", "Ready to Play"], ["kit third", "Third Person Player"], ["kit first", "First Person Player"], ["kit crate", "Crate"], ["kit zone", "Trigger Zone"], ["kit ragdoll", "Ragdoll Figure"], ["kit fire", "Fire"], ["nav agent", "NavMesh Agent"], ["nav link", "NavMesh Link"]]
+for o in FLAT_MENU then         # in flat_view.arc
+  append_list(ADD_MENU, o)
+end
 var tree_seen = 0               # what was chosen when the list was drawn last
 fn hierarchy_panel(x, y, w, h) then
   if icon_button("plus", x + 4, y + 4, 22, 20, false, "Create") then
@@ -478,11 +481,27 @@ fn thing_cards(t) then
     end
   elif t.shape == "camera" then
     if card("Camera", "camera", null, null, "") then
-      var p = row("Field of View", "In degrees, from top to bottom.")
-      var angle = atan2(HALF_TAN * t.sx, 1.0) * 360 / PI
-      var new = clamp(ui_slider("view", round_to(angle, 0.1), 20, 120, p[0], p[1], p[2], 19), 20, 120)
-      if abs(new - angle) > 0.06 then
-        t.sx = sin(new * PI / 360) / cos(new * PI / 360) / HALF_TAN
+      var p = row("Projection", "Flat has no perspective: for 2D games, or a look like a model.")
+      var kind = ui_choice("projection", ["perspective", "flat"][is_flat(t)], ["Perspective", "Flat (2D)"][is_flat(t)], [["perspective", "Perspective"], ["flat", "Flat (2D)"]], p[0], p[1], p[2], 18)
+      if (kind == "flat") != is_flat(t) then
+        t.look = ["plain", "flat"][kind == "flat"]
+        t.sx = 1.0
+        t.sy = [1.0, 12.0][kind == "flat"]
+        t.sz = 1.0
+      end
+      if is_flat(t) then
+        p = row("Size", "Metres from the top to the bottom of the picture.")
+        t.sy = clamp(ui_number("flat size", t.sy, 0.5, p[0], p[1], p[2], 19), 0.1, 10000)
+        p = row("Big Pixels", "For pixel art: the picture has so many rows, like 180, and every pixel becomes a clean square. 0 is off.")
+        var rows = to_int(clamp(ui_number("flat rows", [0, t.sz][t.sz > 1.5], 1, p[0], p[1], p[2], 19), 0, 4096))
+        t.sz = [1.0, clamp(rows, 16, 4096) + 0.0][rows > 1]
+      else
+        p = row("Field of View", "In degrees, from top to bottom.")
+        var angle = atan2(HALF_TAN * t.sx, 1.0) * 360 / PI
+        var new = clamp(ui_slider("view", round_to(angle, 0.1), 20, 120, p[0], p[1], p[2], 19), 20, 120)
+        if abs(new - angle) > 0.06 then
+          t.sx = sin(new * PI / 360) / cos(new * PI / 360) / HALF_TAN
+        end
       end
       ins_y = ins_y + 2 + paragraph("The game shows the first active camera.", ins_x + 18, ins_y, ins_w - 30, C_DIM)
     end
@@ -527,6 +546,8 @@ fn thing_cards(t) then
       take_color(t, ui_color("color", [t.r, t.g, t.b], p[0], p[1], p[2], 19))
       p = row("Emission", "Shines by itself, also in the dark.")
       t.glow = ui_slider("glow", t.glow, 0, 1, p[0], p[1], p[2], 19)
+      p = row("Casts Shadow", "Off for small things nobody would miss the shadow of, that is faster, or for something that must not darken others.")
+      t.casts = 0 + (ui_check(t.casts, p[0], p[1] + 2) == true)
     end
   end
   for i in range(0, len_of(t.parts)) then
@@ -580,7 +601,7 @@ fn part_card(t, p, i) then
   if not card(e.title, e.icon, part_menu(t, p, i), p, e.about) then
     return 0
   end
-  if contains(COLLIDER_KINDS, p.kind) and p.kind != "mesh_collider" and p.kind != "ground_collider" and p.kind != "terrain_collider" and p.kind != "tile_collider" then
+  if contains(COLLIDER_KINDS, p.kind) and p.kind != "mesh_collider" and p.kind != "ground_collider" and p.kind != "terrain_collider" and p.kind != "tile_collider" and p.kind != "collider_2d" then
     var q = row("Edit Shape", "Shows handles in the Scene to pull the collider into shape.")
     if icon_button("scale", q[0], q[1], 28, 20, edit_shape == i, "Pull the green squares in the Scene") then
       if edit_shape == i then
@@ -730,7 +751,7 @@ fn value_row(id, words, kind, now, usual, says, options) then
       end
       new = ui_choice(id, now, capital(now), list, q[0], q[1], q[2], 18)
     elif contains(VAR_KINDS, kind) then
-      new = ui_pick(id, now, kind, ["thing", kind, "picture"][contains(["prefab", "sound", "clip", "animator", "effect", "screen", "model"], kind) + (kind == "texture") * 2], q[0], q[1], q[2], 19)
+      new = ui_pick(id, now, kind, ["thing", kind, "picture"][contains(["prefab", "sound", "clip", "animator", "effect", "screen", "model"], kind) + (kind == "texture" or kind == "sprite") * 2], q[0], q[1], q[2], 19)
     else
       new = ui_text(id, now, q[0], q[1], q[2], 19)
     end
@@ -781,6 +802,20 @@ fn words_for(kind) then
     for f in screens_list then
       append_list(out, [cut(f, 0, len_of(f) - 3), cut(f, 0, len_of(f) - 3)])
     end
+  elif kind == "layer" then
+    out = []
+    read_flat_layers()
+    for n in flat_layers then
+      append_list(out, [n, n])
+    end
+  elif kind == "sprite" then
+    for f in asset_names("frames", "") then
+      append_list(out, [f, f])
+    end
+    append_list(out, ["-", ""])
+    for f in texture_files then
+      append_list(out, [f, f])
+    end
   elif kind == "texture" then
     for f in texture_files then
       append_list(out, [f, f])
@@ -799,6 +834,8 @@ fn words_for(kind) then
     for m in mix_moods then
       append_list(out, [m.name, m.name])
     end
+  elif kind == "bone" then
+    out = bone_words()
   elif kind == "sound" then
     for f in sounds_list then
       append_list(out, [f, f])
@@ -807,6 +844,8 @@ fn words_for(kind) then
     for f in SOUND_WORDS then
       append_list(out, [f, f])
     end
+  elif row_words(kind) != null then              # rows of tables, talks: in table_panel.arc
+    out = with_first(out, row_words(kind))
   else
     for a in split_string(setting("actions"), ";") then           # names the project gave to keys
       if find_in(a, "=") > 0 then
@@ -883,7 +922,7 @@ fn open_adder(group, x, y) then
 end
 fn groups() then
   var out = []
-  for g in ["Physics", "Colliders", "Joints", "Movement", "Animation", "Player", "Camera", "Enemies", "Navigation", "Game", "Look", "Sound", "Screen", "Scripts"] then
+  for g in ["Physics", "Colliders", "Joints", "2D", "Movement", "Animation", "Player", "Camera", "Enemies", "Navigation", "Game", "Look", "Sound", "Screen", "Scripts"] then
     append_list(out, g)
   end
   for e in catalog then
@@ -894,7 +933,7 @@ fn groups() then
   return out
 end
 fn group_icon(g) then
-  for p in [["Physics", "body"], ["Colliders", "box"], ["Joints", "joint"], ["Movement", "move"], ["Animation", "film"], ["Player", "person"], ["Camera", "camera"], ["Enemies", "eye"], ["Navigation", "states"], ["Game", "star"], ["Look", "burst"], ["Sound", "sound"], ["Screen", "text"], ["Scripts", "script"]] then
+  for p in [["2D", "picture"], ["Physics", "body"], ["Colliders", "box"], ["Joints", "joint"], ["Movement", "move"], ["Animation", "film"], ["Player", "person"], ["Camera", "camera"], ["Enemies", "eye"], ["Navigation", "states"], ["Game", "star"], ["Look", "burst"], ["Sound", "sound"], ["Screen", "text"], ["Scripts", "script"]] then
     if p[0] == g then
       return p[1]
     end
@@ -1072,7 +1111,7 @@ var sounds_list = []
 var clips = []                  # .anim files
 var screens_list = []           # .ui files
 var animators = []              # and .states files
-var ENDINGS = [[".scene", "scene"], [".prefab", "prefab"], [".visual", "visual"], [".arc", "script"], [".mesh", "model"], [".obj", "model"], [".land", "model"], [".shape", "model"], [".tiles", "model"], [".webp", "picture"], [".png", "picture"], [".wav", "sound"], [".anim", "clip"], [".states", "animator"], [".fx", "effect"], [".ui", "screen"], [".light", "light"], [".nav", "nav"], [".mat", "material"]]
+var ENDINGS = [[".scene", "scene"], [".prefab", "prefab"], [".visual", "visual"], [".arc", "script"], [".mesh", "model"], [".obj", "model"], [".land", "model"], [".shape", "model"], [".tiles", "model"], [".webp", "picture"], [".png", "picture"], [".wav", "sound"], [".anim", "clip"], [".states", "animator"], [".fx", "effect"], [".ui", "screen"], [".light", "light"], [".nav", "nav"], [".mat", "material"], [".table", "table"], [".talk", "talk"], [".frames", "frames"]]
 fn asset_of(path) then          # "enemies/Bat.prefab" -> ["prefab", "Bat", "Bat", "enemies"], or null for what stays hidden
   var file = last_name(path)
   var place = cut(path, 0, clamp(len_of(path) - len_of(file) - 1, 0, 9999))
@@ -1080,6 +1119,9 @@ fn asset_of(path) then          # "enemies/Bat.prefab" -> ["prefab", "Bat", "Bat
     if ends_with(file, e[0]) then
       var word = cut(file, 0, len_of(file) - len_of(e[0]))
       if e[0] == ".webp" then       # the pictures of a model are part of it
+        if contains(kit_pictures, path) then
+          return null
+        end
         var base = word
         if ends_with(word, "_n") or ends_with(word, "_k") then
           base = cut(word, 0, len_of(word) - 2)
@@ -1090,7 +1132,7 @@ fn asset_of(path) then          # "enemies/Bat.prefab" -> ["prefab", "Bat", "Bat
           end
         end
       end
-      if contains(["model", "picture", "sound", "material"], e[1]) then
+      if contains(["model", "picture", "sound", "material", "frames"], e[1]) then
         return [e[1], file, word, place]
       end
       return [e[1], word, word, place]
@@ -1101,8 +1143,17 @@ fn asset_of(path) then          # "enemies/Bat.prefab" -> ["prefab", "Bat", "Bat
   end
   return ["other", file, file, place]
 end
+var kit_pictures = []             # those of the models with several materials
 fn read_assets() then
   all_assets = []
+  kit_pictures = []
+  for f in project_files then
+    if ends_with(f, ".mesh") then
+      for p in kit_files(PROJECT + "/" + f) then
+        append_list(kit_pictures, cut(f, 0, len_of(f) - len_of(last_name(f))) + p)
+      end
+    end
+  end
   for f in project_files then
     var a = asset_of(f)
     if a != null then
@@ -1112,7 +1163,7 @@ fn read_assets() then
   if addon_files then
     var own = copy_list(all_assets)
     for name in addon_folders(PROJECT) then
-      for place in ["models", "prefabs", "sounds", "animations", "effects", "screens", "materials"] then
+      for place in ["models", "prefabs", "sounds", "animations", "effects", "screens", "materials", "tables", "talks"] then
         for f in list_files(PROJECT + "/addons/" + name + "/" + place, "") then
           var a = asset_of(f)
           var mine = a == null
@@ -1151,8 +1202,12 @@ fn file_icon(kind) then
     return "film"
   elif kind == "nav" then
     return "states"
+  elif kind == "frames" then
+    return "picture"
   elif kind == "material" then
     return "ball"
+  elif kind == "table" or kind == "talk" then
+    return ["grid", "text"][kind == "talk"]
   elif kind == "animator" then
     return "states"
   elif kind == "effect" then
@@ -1165,13 +1220,13 @@ fn file_icon(kind) then
   return "cube"
 end
 fn file_color(kind) then
-  if kind == "visual" then
+  if kind == "visual" or kind == "table" then
     return shade("8FD18A")
   elif kind == "script" then
     return shade("7FB8B0")
   elif kind == "sound" then
     return shade("E0A458")
-  elif contains(["clip", "animator", "screen"], kind) then
+  elif contains(["clip", "animator", "screen", "talk"], kind) then
     return shade("8FB7EC")
   elif kind == "effect" or kind == "light" or kind == "nav" then
     return shade("F0B45A")
@@ -1264,7 +1319,7 @@ fn carried_file() then          # is a file or a folder of the project in the ha
   if not carry[3] then
     return false
   end
-  return contains(["folder", "scene", "prefab", "visual", "script", "model", "picture", "sound", "clip", "animator", "effect", "screen", "light", "nav", "material", "other"], carry[0])
+  return contains(["folder", "scene", "prefab", "visual", "script", "model", "picture", "sound", "clip", "animator", "effect", "screen", "light", "nav", "material", "table", "talk", "frames", "other"], carry[0])
 end
 fn takes_files(place, x, y, w, h) then      # this place is a folder one can drop files on
   if not carried_file() or place == "@addons" or not in_box([x, y, w, h]) then
@@ -1477,6 +1532,9 @@ fn project_panel(x, y, w, h) then
         plate(THUMB_BACK, px, ay + 5, thumb, thumb - 6)
         if a[0] == "prefab" or a[0] == "model" or a[0] == "material" then
           append_list(pictures, [a, px, ay + 5])
+        elif a[0] == "frames" then
+          var cut2 = flat_pic(a[1])
+          cell_2d(cut2, cut2.cells[0], px + 4, ay + 9, thumb - 8, thumb - 14, [1, 1, 1])
         elif a[0] == "picture" then
           image_2d(picture_named(asset_path(a)), px, ay + 5, thumb, thumb - 6, [1, 1, 1])
         else
@@ -1557,6 +1615,8 @@ fn project_panel(x, y, w, h) then
           hint(a[1], "The baked light of the scene " + a[1])
         elif a[0] == "material" then
           hint(a[1], "Double-click to change its blocks, drag onto an object to use")
+        elif a[0] == "table" or a[0] == "talk" then
+          hint(a[1], "Double-click to edit")
         elif a[0] == "nav" then
           hint(a[1], "The NavMesh of the scene " + a[1])
         end
@@ -1626,6 +1686,8 @@ fn create_menu() then
   append_list(out, ["new material", "Material..."])
   append_list(out, ["new effect", "Particle Effect..."])
   append_list(out, ["new screen", "UI Screen..."])
+  append_list(out, ["new table", "Table..."])
+  append_list(out, ["new talk", "Talk..."])
   append_list(out, ["new script", "Arc Script..."])
   append_list(out, ["own blocks", "Own Blocks in Arc"])
   append_list(out, ["-", ""])
@@ -1658,8 +1720,14 @@ fn file_menu(a) then
     out = [["open asset", "Open"], ["first scene", "Start the Game Here"]]
   elif kind == "effect" or kind == "screen" then
     out = [["open asset", "Edit"], ["place asset", "Place in Scene"], ["use asset", "Use on Selection"]]
-  elif kind == "clip" or kind == "animator" then
+  elif kind == "table" then
+    out = [["open asset", "Edit"]]
+  elif kind == "clip" or kind == "animator" or kind == "talk" then
     out = [["open asset", "Edit"], ["use asset", "Use on Selection"]]
+  elif kind == "frames" then
+    out = [["open asset", "Open in Sprites"], ["place asset", "Place in Scene"]]
+  elif kind == "picture" then
+    out = [["open asset", "Open in Viewer"], ["use asset", "Put on Selection"], ["place asset", "Place as Sprite"], ["cut asset", "Cut into Parts..."]]
   elif kind == "sound" then
     out = [["open asset", "Listen"], ["place asset", "Place in Scene"]]
   else

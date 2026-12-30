@@ -1,0 +1,18 @@
+arcade-frames 1
+picture props.png
+pixels 96
+normal props_n.png
+part 0 0 192 192 0.5 0 grass
+part 192 0 192 192 0.5 0 grass blue
+part 384 0 192 192 0.5 0 fern
+part 576 0 192 192 0.5 0 mushrooms
+part 768 0 192 192 0.5 0 glow mushrooms
+part 0 192 192 192 0.5 0 lantern
+part 192 192 192 192 0.5 0 lantern lit
+part 384 192 192 192 0.5 0 thorns
+part 576 192 192 192 0.5 1 vines
+part 768 192 192 192 0.5 0 sign
+part 0 384 192 192 0.5 0 crystals
+part 192 384 192 192 0.5 0 stump
+part 384 384 192 192 0.5 0 flowers
+part 576 384 192 192 0.5 0.5 leaf

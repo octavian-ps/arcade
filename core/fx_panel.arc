@@ -1,5 +1,5 @@
 # The Particles panel: the layers of an effect, a live picture of it, and everything that can be changed.
-import "./tile_panel.arc"
+import "./flat_panel.arc"
 
 var effects_list = []            # .fx files of the project and its add-ons
 var fxe = null                   # the open effect

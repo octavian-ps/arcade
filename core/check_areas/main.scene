@@ -1,0 +1,7 @@
+world	60	45	1	0.6	0.74	0.9	0.6	0.004	20	0.3
+thing	Player	capsule	0	1	0	0	0	0	1	1	1	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	physics_body;1;gravity=0;stay_upright=true|capsule_collider;1|area_bot;1
+thing	Camera	camera	0	8	16	0	0	0	1	1	1	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	-
+thing	Floor	box	0	-0.5	0	0	0	0	900	1	60	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Yard	empty	10	0	0	0	0	0	1	1	1	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	world_area;1;scene=yard;width=40;depth=40;distance=30
+thing	Far	empty	300	0	0	0	0	0	1	1	1	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	world_area;1;scene=far;width=40;depth=40;distance=30
+thing	Broken	empty	-300	0	0	0	0	0	1	1	1	0.6	0.6	0.6	plain	0	none	-	0	-	1	-	world_area;1;scene=nothing;width=40;depth=40;distance=30

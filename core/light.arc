@@ -165,13 +165,16 @@ fn draw_square(l, side) then
   call(gl, "glScissor", [V, I, I, I, I], [(n - row * LAMP_GRID) * px, row * px, px, px])
   gl_i("glClear", 256)
   for t in seen_from_here(l.t.x, l.t.y, l.t.z, m, l.open, l.open, clamp(l.far, 1, 45)) then
-    if t.look_n != 12 and not t.sheer and (t.glow < 0.3 or l.t.shape == "spot") then      # the bulb around a lamp does not darken it
+    if t.look_n != 12 and not t.sheer and t.casts and (t.glow < 0.3 or l.t.shape == "spot") then      # the bulb around a lamp does not darken it
       if t.mat != null then
         use_graph(t)
       end
       draw_shape(t, t.model, u_blend2)
       drawn = drawn + 1
     end
+  end
+  if crowd_now then
+    crowd_draw(2, [0.3, 1000000000.0][l.t.shape == "spot"], 0, null)
   end
 end
 fn draw_lamp_shadows(lamps, all) then
@@ -369,18 +372,21 @@ fn draw_sheets(s, cam, m, wide, high, vx, vy) then
     use_program(sheet_prog)
     set1(at_s("uMode"), 4)
     set1(at_s("uExposure"), setting("exposure"))
-    set1(at_s("uCurve"), index_in(["film", "soft", "plain"], setting("tone_curve")))
+    set1(at_s("uCurve"), index_in(setting_named("tone_curve").options, setting("tone_curve")))
+    if hdr_now != null then
+      set1(at_s("uCurve"), 9)
+    end
     set3(at_s("uSize"), half_of(s.w), half_of(s.h), 0)
     bind_texture(0, s.small[2])
-    gl_ii("glBindFramebuffer", 36160, 0)
+    gl_ii("glBindFramebuffer", 36160, SCREEN_FB)
     call(gl, "glViewport", [V, I, I, I, I], [vx, vy, s.w, s.h])
     gl_i("glEnable", 3042)
-    gl_ii("glBlendFunc", 1, 769)           # added, but never beyond white
+    gl_ii("glBlendFunc", 1, [769, 1][hdr_now != null])           # added, but on the screen never beyond white
     screen_quad()
     gl_ii("glBlendFunc", 770, 771)
     gl_i("glDisable", 3042)
   end
-  gl_ii("glBindFramebuffer", 36160, 0)
+  gl_ii("glBindFramebuffer", 36160, SCREEN_FB)
   call(gl, "glViewport", [V, I, I, I, I], [vx, vy, s.w, s.h])
   gl_i("glActiveTexture", 33984)
   gl_i("glEnable", 3089)

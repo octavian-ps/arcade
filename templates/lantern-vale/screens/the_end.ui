@@ -1,0 +1,54 @@
+arcade-screen	1	mouse	pause
+item	1	0	panel	Night	1
+stretch	both
+x	0
+y	0
+round	0
+color	0.05 0.03 0.07
+clear	0.62
+comes	fades in
+item	2	0	text	Title	1
+anchor	middle
+y	-130
+w	1000
+h	90
+words	The Vale Is Bright Again
+letters	66
+ink	1 0.86 0.62
+comes	from above
+clear	0
+item	3	0	text	Words	1
+anchor	middle
+y	-50
+w	900
+h	40
+words	Thank you for playing. You reached level {Player.stats.level}.
+letters	24
+ink	0.92 0.86 0.86
+comes	fades in
+clear	0
+item	4	0	button	Stay	1
+anchor	middle
+y	40
+w	330
+h	56
+words	Stay for a While
+letters	24
+color	0.42 0.23 0.12
+shade	0.2
+round	10
+action	close
+comes	from below
+item	5	0	button	Title Screen	1
+anchor	middle
+y	108
+w	330
+h	56
+words	Title Screen
+letters	24
+color	0.10 0.11 0.17
+shade	0.2
+round	10
+action	open scene
+target	main
+comes	from below

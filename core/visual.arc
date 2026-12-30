@@ -56,9 +56,11 @@ fn vis_input(words) then         # "pick a,b:Label=usual" -> [kind, label, usual
   return [kind, cut(rest, 0, eq), trim(cut(rest, eq + 1, len_of(rest))), options]
 end
 fn load_blocks(path) then
-  if len_of(block_list) > 0 then
-    return 0
+  if len_of(block_list) == 0 then
+    read_blocks(path, block_list, block_groups)
   end
+end
+fn read_blocks(path, block_list, block_groups) then
   var group = null
   for line in split_string(read_text(path), "\n") then
     if cut(line, 0, 3) == "== " then
@@ -403,6 +405,18 @@ fn vis_input_kind(var_kind) then
   end
   return "any"
 end
+var talk_blocks = []             # for the Talk panel
+fn talk_block(type) then
+  if len_of(talk_blocks) == 0 then
+    read_blocks(ROOT + "/core/talk_blocks.txt", talk_blocks, [])
+  end
+  for b in talk_blocks then
+    if b.id == type then
+      return b
+    end
+  end
+  return null
+end
 # The Block of a node. Some look different depending on what is written in them.
 fn shape_of(v, n) then
   if n.block != null then
@@ -412,6 +426,8 @@ fn shape_of(v, n) then
   var head = split_string(n.type, ":")
   if b == null and head[0] == "mat" then       # the page of the Shader panel
     b = graph_block(cut(n.type, 4, len_of(n.type)))
+  elif b == null and head[0] == "talk" then    # the page of the Talk panel
+    b = talk_block(n.type)
   elif b == null and head[0] == "own" then
     for o in own_blocks then
       if o.id == n.type then

@@ -1,0 +1,14 @@
+# The blocks of the Talk panel. One line each, written like blocks.txt:  id | Title | event or do | inputs | | ways out | | help
+# What they do in a game is in talk.arc.
+== Talking | 2F6FB5 | What somebody says, and what the player can answer.
+talk:start | The Talk Begins | event | | | | | Everything begins here. An If right behind it can make every meeting another one.
+talk:say | Says | do | words:Who=; words:Words=Hello!; texture:Picture=; sound:Voice= | | | | Who: empty is the one the player talks to, You is the player. {coin} in the words shows a value. \n begins a new line.
+talk:choices | Choices | do | words:1=Yes; words:Only If 1=; words:2=No; words:Only If 2=; words:3=; words:Only If 3=; words:4=; words:Only If 4= | | 1,2,3,4 | | The player picks an answer. Only If shows it only when something is true: has coin 5, done wolves, not active wolves, value brave 3, level 5, wears sword.
+talk:random | One by Chance | do | | | A,B,C | | One of the ways that lead somewhere, each time another one.
+talk:end | End | do | | | - | | The talk is over. A way out that leads nowhere does the same.
+== Questions | 6B6B75 | Two ways to go on.
+talk:if | If | do | pick has,value,done,active,new,ready,wears,level,said,chance:Question=has; words:What=coin; number:Number=1 | | Yes,No | | has: so many of an item. value: a shared value is at least Number. done, active, new, ready: about a quest. ready: only the last talk is missing. said: this talk was led to its end before.
+== What Happens | 4E7F3A | Items, quests and signals.
+talk:quest | Quest | do | pick start,finish,fail:Does=start; quest:Quest= | | | | A row of the table quests.
+talk:do | Effect | do | pick give,take,heal,hurt,effect,points,goal,set,add,shop,page,sound,say,scene,save,friends,enemies:Does=give; words:What=coin; number:Number=1 | | | | give and take: items. effect: a row of the table effects. points: experience. set and add: shared values. shop and page open when the talk is over. friends, enemies: a team.
+talk:signal | Send a Signal | do | object:Object=; words:Signal=on; number:Value=1 | | | | Empty sends it to the one the player talks to. Doors, lamps and Visual Scripts hear it.

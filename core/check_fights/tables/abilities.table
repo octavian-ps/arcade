@@ -1,0 +1,9 @@
+arcade-table	1
+column	name	words		
+column	way	choice	near	near,shot,around,self
+column	damage	number	10	
+column	reach	number	2	
+column	wait	number	1	
+column	move	words		
+column	warning	number	0	
+row	smash	near	5	2.5	0.5	duck	0.8

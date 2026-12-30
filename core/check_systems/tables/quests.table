@@ -1,0 +1,11 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	about	words		
+column	after	row		quests
+column	reward	items		
+column	points	number	0	
+column	next	row		quests
+column	tell	object		
+row	wolves	Wolves at the Mill	The miller cannot sleep any more. Somebody has to drive the wolves away from the old mill behind the wall.		coin 50, potion 2	40	mill	
+row	mill	The Old Mill	Now that the way is free: see what is left of the mill.	wolves	coin 10	10		

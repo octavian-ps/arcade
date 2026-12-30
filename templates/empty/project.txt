@@ -1,0 +1,8 @@
+graphics	modern
+shading	real
+shadow_kind	real
+sun_parts	3
+ao_strong	0.7
+lamp_pictures	9
+max_lights	16
+anisotropic	16

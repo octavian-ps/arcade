@@ -1,0 +1,20 @@
+world	40	50	0.4	0.05	0.06	0.1	0.5	0.0	25	0.3
+thing	Bot	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	flatbot;1
+thing	Main Camera	camera	0	3	10	0	0	0	1	10	1	1	1	1	flat	0	none	-	0	-	1	-	camera_2d;1;limits=Level;softness_x=0.05;softness_y=0.05
+thing	Level	empty	50	10	0	0	0	0	124	30	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Player	empty	0	1	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=four.frames|sprite_animation;1;play=run|physics_body;1|collider_2d;1;shape=capsule;width=0.6;height=0.95|platformer_2d;1;dash=16|flatear;1
+thing	Ground	empty	50	-0.5	0	0	0	0	120	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8;color=0.3,0.3,0.3|collider_2d;1|light_blocker;1
+thing	Slope	empty	12	1.5	0	0	0	0	3	3	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8;alpha=0.5|collider_2d;1;shape=slope up
+thing	Plateau	empty	15	1.5	0	0	0	0	3	3	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|collider_2d;1
+thing	Slope Down	empty	18.5	1.5	0	0	0	0	4	3	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8;alpha=0.5|collider_2d;1;shape=slope down
+thing	Way	empty	25	1.9	0	0	0	0	3	0.2	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|collider_2d;1;one_way=true
+thing	Wall	empty	31	4	0	0	0	0	1	8	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|collider_2d;1
+thing	Lift	empty	40	0.25	0	0	0	0	2	0.5	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|collider_2d;1
+thing	Zone	empty	45	1	0	0	0	0	1	2	1	1	1	1	plain	0	none	-	0	-	1	-	collider_2d;1;trigger=true|flatbell;1
+thing	Corner	empty	52	2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=corner.png;pixels=32|physics_body;1|collider_2d;1;shape=outline
+thing	Crate	empty	55	1	0	0	0	10	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|physics_body;1|collider_2d;1
+thing	Ball	empty	56.5	4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|physics_body;1|collider_2d;1;shape=circle
+thing	Back	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8;color=0,0,1;layer=Far|parallax;1;move_x=0.5;move_y=0;endless_x=false
+thing	Guard	empty	60	5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=four.frames|sprite_animation;1|animator;1;states=guard
+thing	Rover	empty	200	40	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=four.frames|physics_body;1;gravity=0|collider_2d;1;shape=capsule;width=0.6;height=0.6|top_down_2d;1
+thing	Rover Wall	empty	202	41	0	0	0	0	1	9	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=white.png;pixels=8|collider_2d;1

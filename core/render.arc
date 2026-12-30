@@ -5,11 +5,20 @@ import "./lod.arc"
 import "./occlusion.arc"
 import "./material.arc"
 import "./land.arc"
+import "./far_land.arc"
 import "./shapes.arc"
 import "./tiles.arc"
 import "./effects.arc"
+import "./tables.arc"
 import "./screens.arc"
 import "./decals.arc"
+import "./crowd.arc"
+import "./many.arc"
+import "./hdr.arc"
+import "./bones.arc"
+import "./flat.arc"
+import "./flat_light.arc"
+import "./flat_shape.arc"
 
 # ---- pictures for models and surfaces: .webp and .png ----
 var pictures = []                # [path, texture]
@@ -27,6 +36,58 @@ fn picture_named(path) then      # 0 when it cannot be read
   end
   append_list(pictures, [path, tex])
   return tex
+end
+var clear_pictures = []          # [file, texture]
+fn clear_picture(name) then      # a picture that keeps its see-through parts, 0 when there is none
+  if name == "" or name == "(none)" then
+    return 0
+  end
+  for p in clear_pictures then
+    if p[0] == name then
+      return p[1]
+    end
+  end
+  var path = asset_file("textures", name)
+  var tex = 0
+  if exists(path) then
+    var was = PIC_LAYERS
+    PIC_LAYERS = 4
+    tex = load_texture(path)
+    PIC_LAYERS = was
+    if tex != 0 then               # its left edge must not shine through at the right one
+      gl_ii("glBindTexture", 3553, tex)
+      call(gl, "glTexParameteri", [V, I, I, I], [3553, 10242, 33071])
+      call(gl, "glTexParameteri", [V, I, I, I], [3553, 10243, 33071])
+    end
+  end
+  append_list(clear_pictures, [name, tex])
+  return tex
+end
+# The same as WebPDecodeRGB, in pieces of the file with pauses in between. null when that does not work.
+fn webp_slowly(file) then
+  if call(webp, "WebPGetInfo", [I, P, I, P, P], [file[0], file[1], size_buf, size_buf2]) == 0 then
+    return null
+  end
+  var w = int_at(size_buf)
+  var h = int_at(size_buf2)
+  var layers = PIC_LAYERS
+  var pixels = alloc(w * h * layers)
+  var work = call(webp, "WebPINewRGB", [P, I, P, I, I], [layers == 4, pixels, w * h * layers, w * layers])
+  var at = 0
+  var state = 5                  # wants more
+  while state == 5 and at < file[1] and work != null then
+    at = clamp(at + 16384, 0, file[1])
+    state = call(webp, "WebPIUpdate", [I, P, P, I], [work, file[0], at])
+    breathe()
+  end
+  if work != null then
+    call(webp, "WebPIDelete", [V, P], [work])
+  end
+  if state != 0 then
+    call(libc, "free", [V, P], [pixels])
+    return null
+  end
+  return [pixels, w, h]
 end
 var PIC_LAYERS = 3               # 4 keeps the see-through parts, for decals
 fn load_texture(path) then
@@ -56,9 +117,19 @@ fn load_texture(path) then
       webp = dl_open("libwebp.so.7")
     end
     var file = load_bytes(path)
-    pixels = call(webp, ["WebPDecodeRGB", "WebPDecodeRGBA"][PIC_LAYERS == 4], [P, P, I, P, P], [file[0], file[1], size_buf, size_buf2])
-    w = int_at(size_buf)
-    h = int_at(size_buf2)
+    if pause_at > 0 then
+      var slow = webp_slowly(file)
+      if slow != null then
+        pixels = slow[0]
+        w = slow[1]
+        h = slow[2]
+      end
+    end
+    if pixels == null then
+      pixels = call(webp, ["WebPDecodeRGB", "WebPDecodeRGBA"][PIC_LAYERS == 4], [P, P, I, P, P], [file[0], file[1], size_buf, size_buf2])
+      w = int_at(size_buf)
+      h = int_at(size_buf2)
+    end
     call(libc, "free", [V, P], [file[0]])
   end
   if pixels == null then
@@ -68,10 +139,22 @@ fn load_texture(path) then
   var tex = gen("glGenTextures")
   gl_ii("glBindTexture", 3553, tex)
   gl_ii("glPixelStorei", 3317, 1)
-  call(gl, "glTexImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, [32849, 32856][PIC_LAYERS == 4], w, h, 0, 6404 + PIC_LAYERS, 5121, pixels])
+  if pause_at > 0 then           # row by row, see breathe()
+    tex_image(tex, [32849, 32856][PIC_LAYERS == 4], w, h, 6404 + PIC_LAYERS, 5121, null)
+    for i in range(0, to_int((h + 127) / 128)) then
+      breathe()
+      gl_ii("glBindTexture", 3553, tex)
+      gl_ii("glPixelStorei", 3317, 1)
+      call(gl, "glTexSubImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, 0, i * 128, w, clamp(h - i * 128, 0, 128), 6404 + PIC_LAYERS, 5121, offset(pixels, i * 128 * w * PIC_LAYERS)])
+    end
+    breathe()
+    gl_ii("glBindTexture", 3553, tex)
+  else
+    call(gl, "glTexImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, [32849, 32856][PIC_LAYERS == 4], w, h, 0, 6404 + PIC_LAYERS, 5121, pixels])
+  end
   call(gl, "glGenerateMipmap", [V, I], [3553])
   call(libc, "free", [V, P], [pixels])
-  append_list(pic_facts, [tex, w, h, path, 0.5, 0.1, 0.0])
+  append_list(pic_facts, [tex, w, h, path, 0.5, 0.1, 0.0, 0.0])
   picture_params(pic_facts[len_of(pic_facts) - 1])
   return tex
 end
@@ -92,6 +175,7 @@ fn picture_params(f) then
   f[4] = 1 / clamp(mark_number(file, "metres", 2.0), 0.01, 1000)
   f[5] = mark_number(file, "shine", 0.1)
   f[6] = mark_number(file, "metal", 0.0)
+  f[7] = mark_number(file, "relief", 0.0) / 100
   var smooth = SMOOTH_PICS
   var filter = mark_of(file, "filter", "project")
   if filter != "project" then
@@ -140,7 +224,10 @@ class Model
   var lods = null                # its coarser models, see lod.arc
   var own = null                 # only for shapes and tilemaps, see shapes.arc and tiles.arc
   var skins = null               # materials of single faces
+  var kit = null                 # its materials and bones, see bones.arc
   var mode = 1                   # how its picture is laid on, see uPics in scene.frag
+  var buffered = null            # [vertex array, corners], and what is drawn with it, see crowd.arc
+  var crowds = null
 end
 var models_ready = []            # every shape and model that was needed so far
 fn new_shape(name) then
@@ -236,7 +323,15 @@ fn load_mesh(name) then
   var file = load_bytes(path)
   var data = file[0]
   var head = split_string(string_at(call(libc, "strdup", [P, P], [data])), "|")
-  var fault = mesh_fault(head, data, file[1])
+  var fault = ""
+  if head[0] == "arcade-mesh 2" then
+    fault = kit_load(name, path, data, file[1])
+    if typeof(fault) != "string" then
+      return fault
+    end
+  else
+    fault = mesh_fault(head, data, file[1])
+  end
   if fault != "" then                # shows as nothing, with a note: a broken file must not stop the editor or the game
     print(name + " cannot be shown: " + fault + " Export it again.")
     call(libc, "free", [V, P], [data])
@@ -345,6 +440,9 @@ fn mesh_triangles(name) then
   if model_of(name).size == null then      # missing or damaged, load_mesh has said so
     return []
   end
+  if model_of(name).kit != null then
+    return kit_triangles(model_of(name))
+  end
   var path = asset_file("models", name)
   var data = load_bytes(path)[0]
   var head = split_string(string_at(call(libc, "strdup", [P, P], [data])), "|")
@@ -381,8 +479,9 @@ end
 # ---- meshes: every shape fits into a cube with sides of 1 ----
 
 
+var round_sides = 32
 fn round_mesh(profile, smooth) then     # turns an outline [[radius, height, normal out, normal up], ...] around the y axis
-  var sides = 32
+  var sides = round_sides
   begin_shape(QUADS)
   for i in range(0, len_of(profile) - 1) then
     for j in range(0, sides) then
@@ -556,15 +655,29 @@ fn load_model(name) then
         append_list(faces, p)
       end
     end
+    breathe()
   end
   var big = 0.000001
   for k in [0, 1, 2] then
     big = clamp(hi[k] - lo[k], big, 1000000.0)
   end
   var solid = []
-  var m = new_shape(name)
+  var parts = []                 # lists with a part of the triangles each, when the game goes on meanwhile
+  var m = null
+  if pause_at > 0 then
+    append_list(parts, new_list())
+  else
+    m = new_shape(name)
+  end
   begin_shape(4)
   for f in faces then
+    if m == null and len_of(solid) >= len_of(parts) * 150 then
+      end_shape()
+      end_list()
+      breathe()
+      append_list(parts, new_list())
+      begin_shape(4)
+    end
     var corners = []
     for w in range(1, len_of(f)) then
       var part = split_string(f[w], "/")
@@ -603,6 +716,13 @@ fn load_model(name) then
     end
   end
   end_shape()
+  if m == null then
+    end_list()
+    m = new_shape(name)
+    for p in parts then
+      draw_list(p)
+    end
+  end
   end_list()
   m.tris = len_of(solid)
   append_list(triangle_sets, [name, solid])
@@ -665,8 +785,11 @@ var FOG_FROM = 0.0
 var FOG_FULL = 1
 var TINY_OUT = 0.0
 var SHADOW_EVERY = 1
+var SHADOW_TURNS = false
+var DEPTH_FIRST = false
 var sun_kept = null              # where the shadow picture was made from, for Renew Shadows Every
 var sun_age = 0
+var sun_turn = 1                 # which of the far shadow pictures waited last, for Far Shadows in Turn
 var LOOK_ALL = 0                 # the Scene view may show the filters too
 var u_soft = 0
 var u_traits = 0
@@ -679,6 +802,7 @@ fn apply_graphics() then
   LAND_GRASS_ON = setting("land_grass")
   LAND_GRASS_FAR = setting("land_grass_far")
   LAND_WIND = setting("land_wind")
+  LAND_BOARDS = setting("tree_far")
   REACH = clamp(setting("shadow_reach"), 2.0, 500.0)
   BLOOM_ON = setting("bloom_on")
   BLOOM_TIMES = setting("bloom_times")
@@ -693,6 +817,8 @@ fn apply_graphics() then
   FOG_FROM = setting("fog_from")
   FOG_FULL = setting("fog_most") > 0.99
   TINY_OUT = setting("tiny_out") / 1000
+  DEPTH_FIRST = setting("depth_first")
+  SHADOW_TURNS = setting("shadow_turns")
   LOD_AUTO = setting("lod_auto")
   OCCLUSION = setting("occlusion")
   DECAL_MOST = clamp(setting("decals_max"), 0, 5000)
@@ -707,6 +833,8 @@ fn apply_graphics() then
   LAMP_RENEW = to_int(setting("lamp_renew"))
   GI_STRONG = setting("gi_strong")
   GI_SPEED = setting("gi_speed")
+  sky_key = ""
+  modern_apply()
   if setting("gi_mode") != GI_MODE then
     GI_MODE = setting("gi_mode")
     if light_scene != "" then
@@ -766,6 +894,7 @@ fn make_shadow_map(w, h) then    # [framebuffer, texture]
 end
 fn setup_scene_drawing() then
   gl_i("glEnable", 32925)
+  MODERN = modern_wanted()
   scene_prog = make_program(ROOT + "/shaders/scene.vert", ROOT + "/shaders/scene.frag")
   shadow_prog = make_program(ROOT + "/shaders/shadow.vert", ROOT + "/shaders/shadow.frag")
   scene_places()
@@ -809,7 +938,14 @@ fn scene_places() then           # where the two programs keep their values; aga
     gl_ii("glUniform1i", uniform(scene_prog, name), unit)
     unit = unit + 1
   end
+  bone_places()
   light_places()
+  crowd_uniforms = []
+  use_program(shadow_prog)
+  crowd_u()
+  use_program(scene_prog)
+  crowd_u()
+  hdr_places()
 end
 
 fn place_thing(t) then
@@ -839,6 +975,9 @@ end
 fn dress(t) then
   t.shape_was = t.shape
   t.look_was = t.look
+  if t.slot >= 0 then
+    append_list(crowd_redo, t)
+  end
   t.lod = 0
   t.model = null
   unbake(t)
@@ -878,6 +1017,7 @@ fn use_pictures(mode, m, pic) then
     elif mode == 2 then
       var f = facts_of(pic)
       set3(u_traits, f[4], f[5], f[6])
+      set1(hdr_u[3], f[7])
     end
   end
 end
@@ -981,7 +1121,9 @@ fn draw_fresh(t, m, blend) then
     c_run(rotate_f, SIG_FFFF, [t.rz, 0, 0, 1])
   end
   c_run(scale_f, SIG_FFF, [t.sx, t.sy, t.sz])
-  if t.pose == null or m.poses == 1 then
+  if m.kit != null then
+    kit_corners(t, m, m.list)
+  elif t.pose == null or m.poses == 1 then
     c_run(calllist_f, SIG_I, [m.list])
   else
     var p = t.pose
@@ -1019,7 +1161,7 @@ fn seen_from_here(x, y, z, m, wide, high, far) then
   var bz = m[2][2]
   var kw = (1 + wide * wide) ^ 0.5
   var kh = (1 + high * high) ^ 0.5
-  for t in things then
+  for t in [things, crowd_rest][crowd_now] then
     if t.visible and t.on then
       if t.shape != t.shape_was or t.look != t.look_was then
         dress(t)
@@ -1069,12 +1211,12 @@ fn lit_by_sun(c, m, reach, tall) then
   var a = ax * c[0] + ay * c[1] + az * c[2]
   var b = bx * c[0] + by * c[1] + bz * c[2]
   var d = cx * c[0] + cy * c[1] + cz * c[2]
-  for t in things then
+  for t in [things, crowd_rest][crowd_now] then
     if t.visible and t.on then
       if t.shape != t.shape_was or t.look != t.look_was then
         dress(t)
       end
-      if t.model != null and t.look_n != 12 and not t.sheer then
+      if t.model != null and t.look_n != 12 and not t.sheer and t.casts then
         var x = t.sx
         var y = t.sy
         var z = t.sz
@@ -1101,7 +1243,7 @@ var wireframe = false
 # The nearest lamps whose light can be seen. Those that are only baked are already in the probes.
 fn choose_lights(x, y, z, m, wide, high, cam) then
   var all = []
-  for t in things then
+  for t in [things, crowd_lamps][crowd_now] then
     if (t.shape == "light" or t.shape == "spot") and t.visible and t.on and t.sx > 0 then
       var far = clamp(t.sy * LAMP_REACH, 0.05, 100) * 4.6
       if t.shape == "spot" then
@@ -1111,7 +1253,7 @@ fn choose_lights(x, y, z, m, wide, high, cam) then
       var b = t.y - cam.y
       var c = t.z - cam.z
       var deep = 0 - a * m[2][0] - b * m[2][1] - c * m[2][2]
-      if deep > 0 - far and (world.fog * FOG_TIMES == 0 or not FOG_FULL or deep - far - FOG_FROM < 2.8 / (world.fog * FOG_TIMES + 0.000001)) then
+      if deep > 0 - far and (world.fog * FOG_TIMES == 0 or not FOG_FULL or deep - far - FOG_FROM - flat_back < 2.8 / (world.fog * FOG_TIMES + 0.000001)) then
         if abs(a * m[0][0] + b * m[0][1] + c * m[0][2]) < deep * wide + far * (1 + wide * wide) ^ 0.5 then
           var l = lamp_of(t)
           l.far = far
@@ -1151,6 +1293,9 @@ fn draw_sun_shadow(fb, x, size, sun, c, reach, tall) then
     draw_shape(t, t.model, u_blend2)
     drawn = drawn + 1
   end
+  if crowd_now then
+    crowd_draw(2, 1000000000.0, 0, null)
+  end
   gl_i("glDisable", 34383)
   gl_i("glDisable", 3089)
 end
@@ -1174,6 +1319,7 @@ end
 fn draw_scene(cam, vx, vy, vw, vh) then
   graph_ready()
   draw_turn = draw_turn + 1
+  bones_ready()
   if len_of(tiles_stale) > 0 then
     draw_stale_tiles()
   end
@@ -1183,8 +1329,22 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   if cam.shape == "camera" then
     open = HALF_TAN * cam.sx
   end
+  var asked = cam
+  var eye = cam                  # chooses what is seen. Without perspective it stands far away, see flat.arc
+  var flat = null
+  flat_now = is_flat(cam)
+  flat_back = 0.0
+  if flat_now then
+    flat = flat_eyes(cam)
+    cam = flat[0]
+    eye = flat[1]
+    open = flat[2]
+    flat_back = FLAT_FAR
+  end
   var wide = open * vw / (vh + 0.0)
-  lod_choose(cam, open)
+  land_eye = [cam.x, cam.y, cam.z]
+  lod_choose(eye, open)
+  crowd_update(eye, open)
   # The sun has up to three shadow pictures, the nearest one the sharpest. They move in whole pixels, or the edges would shimmer.
   var reaches = [REACH, REACH, REACH]
   if CASCADES == 2 then
@@ -1212,7 +1372,7 @@ fn draw_scene(cam, vx, vy, vw, vh) then
     near = 4.0
   end
   var fog = world.fog * FOG_TIMES
-  var lights = choose_lights(cam.x - m[2][0] * near, cam.y - m[2][1] * near, cam.z - m[2][2] * near, m, wide, open, cam)
+  var lights = choose_lights(cam.x - m[2][0] * near, cam.y - m[2][1] * near, cam.z - m[2][2] * near, m, wide, open, eye)
   # shadows of the sun
   use_program(shadow_prog)
   graph_shadows(cam)
@@ -1223,9 +1383,19 @@ fn draw_scene(cam, vx, vy, vw, vh) then
     sun = sun_kept[1]
   elif world.sun > 0 and SUN_SHADOWS then
     sun_age = 0
-    sun_kept = [c, sun]
+    var wait = -1                # which of the far ones stays as it is
+    if SHADOW_TURNS and CASCADES > 1 and sun_kept != null then
+      if dot(sun_kept[1][2], sun[2]) > 0.9999999 and sun_kept[2] == REACH then
+        sun_turn = 3 - sun_turn
+        wait = sun_turn
+        c[wait] = sun_kept[0][wait]
+      end
+    end
+    sun_kept = [c, sun, REACH]
     for i in range(0, CASCADES) then
-      draw_sun_shadow(shadow_fb, i * SHADOW_SIZE, SHADOW_SIZE, sun, c[i], reaches[i], CASCADES > 1)
+      if i != wait then
+        draw_sun_shadow(shadow_fb, i * SHADOW_SIZE, SHADOW_SIZE, sun, c[i], reaches[i], CASCADES > 1)
+      end
     end
   end
   # shadows of lamps
@@ -1263,7 +1433,7 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   end
   send_probes(gi, gi_show and GI_MODE != "off")
   var sheet = null
-  if (AO_STRONG > 0 or AIR_LIGHT > 0) and not wireframe then
+  if (AO_STRONG > 0 or AIR_LIGHT > 0) and not wireframe and not flat_now then
     sheet = sheet_for(vw, vh, cam.shape == "camera")
     if sheet.cam != null and AO_STRONG > 0 then
       var o = sheet.cam
@@ -1276,14 +1446,27 @@ fn draw_scene(cam, vx, vy, vw, vh) then
       set_v(at_u("uOldBack"), o[1][2])
     end
   end
-  gl_ii("glBindFramebuffer", 36160, 0)
+  var at = [vx, vy]
+  var hdr = null                 # with Graphics: Modern the picture first goes into a target of its own
+  if MODERN != "classic" then
+    hdr = hdr_begin(cam, m, wide, open, sun, vw, vh)
+  end
+  if hdr != null then
+    vx = 0
+    vy = 0
+  end
+  gl_ii("glBindFramebuffer", 36160, SCREEN_FB)
   call(gl, "glViewport", [V, I, I, I, I], [vx, vy, vw, vh])
   gl_i("glEnable", 3089)
   call(gl, "glScissor", [V, I, I, I, I], [vx, vy, vw, vh])
   gl_i("glClear", 256)
   matrix_mode(5889)
-  var t0 = open * 0.05
-  call(gl, "glFrustum", [V, D, D, D, D, D, D], [0 - wide * 0.05, wide * 0.05, 0 - t0, t0, 0.05, 600])
+  var t0 = open * DEEP_NEAR
+  if flat_now then
+    flat_projection(open * FLAT_FAR, wide * FLAT_FAR, flat[3])
+  else
+    call(gl, "glFrustum", [V, D, D, D, D, D, D], [0 - wide * DEEP_NEAR, wide * DEEP_NEAR, 0 - t0, t0, DEEP_NEAR, DEEP_FAR])
+  end
   rotate(-cam.rz, 0, 0, 1)
   rotate(-cam.rx, 1, 0, 0)
   rotate(-cam.ry, 0, 1, 0)
@@ -1299,13 +1482,19 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   translate(cam.x, cam.y, cam.z)
   scale(200, 200, 200)
   material(0, 99)
-  draw_list(mesh_for("ball"))
+  if flat_now and MODERN != "classic" then       # behind a flat scene lies the plain sky, no haze and no bright sun
+    set1(hdr_u[0], -1)
+    draw_list(mesh_for("ball"))
+    set1(hdr_u[0], 0)
+  else
+    draw_list(mesh_for("ball"))
+  end
   pop()
   gl_i("glDepthMask", 1)
   if wireframe then
     gl_ii("glPolygonMode", 1032, 6913)
   end
-  var far = 600.0
+  var far = DEEP_FAR
   if fog > 0.004 and FOG_FULL then      # nothing can be told apart from the fog further away
     far = 2.6 / fog + FOG_FROM
   end
@@ -1315,11 +1504,13 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   var solid = []
   var glassy = []
   seen_least = TINY_OUT * open
-  var seen = seen_from_here(cam.x, cam.y, cam.z, m, wide, open, far)
+  var seen = seen_from_here(eye.x, eye.y, eye.z, m, wide, open, far + flat_back)
   seen_least = 0.0
   if graph_dirty and GRAPH_WAIT then       # a new material came into view: once more, now with it
     gl_ii("glPolygonMode", 1032, 6914)
-    return draw_scene(cam, vx, vy, vw, vh)
+    SCREEN_FB = HOME_FB
+    SCREEN_MANY = HOME_MANY
+    return draw_scene(asked, at[0], at[1], vw, vh)
   end
   for t in seen then
     if t.look_n == 12 or t.look_n == 10 or t.sheer then
@@ -1329,7 +1520,11 @@ fn draw_scene(cam, vx, vy, vw, vh) then
     end
   end
   look_for_marks()
-  if len_of(decal_things) + len_of(stamps) > 0 and not wireframe then
+  var marks = len_of(decal_things) + len_of(stamps) > 0 and not wireframe and not flat_now
+  if crowd_now then
+    crowd_solid([2, 0][marks], TINY_OUT * open, [null, cam][OCCLUSION != 0 and not wireframe and not flat_now])
+  end
+  if marks then
     var still = []
     var loose = []
     for t in solid then
@@ -1339,14 +1534,26 @@ fn draw_scene(cam, vx, vy, vw, vh) then
         append_list(still, t)
       end
     end
-    draw_most(still, cam)
+    if hdr != null or (DEPTH_FIRST and not wireframe) then
+      hdr_solid(still, cam)
+    else
+      draw_most(still, cam)
+    end
     draw_decals(m, wide, open, vx, vy, vw, vh, len_of(lights), false)
+    if crowd_now then
+      crowd_solid(1, TINY_OUT * open, null)
+    end
     draw_seen(loose)
     draw_decals(m, wide, open, vx, vy, vw, vh, len_of(lights), true)
+  elif hdr != null or (DEPTH_FIRST and not wireframe) then
+    hdr_solid(solid, cam)
   else
     draw_most(solid, cam)
   end
   if len_of(glassy) > 0 then
+    if hdr != null then
+      hdr_behind(hdr)
+    end
     draw_glass(glassy, cam)
   end
   gl_ii("glPolygonMode", 1032, 6914)
@@ -1354,11 +1561,17 @@ fn draw_scene(cam, vx, vy, vw, vh) then
     set1(u_pics, 0)
   end
   gl_i("glActiveTexture", 33984)
+  if hdr == null then
+    draw_flat(cam, m, [open, open * FLAT_FAR][flat_now], [wide, wide * FLAT_FAR][flat_now], vx, vy, vw, vh)
+  end
   if draw_extra != null then
     draw_extra()
   end
   if not wireframe then
     draw_fx(cam, vx, vy, vw, vh)
+  end
+  if hdr != null then
+    hdr_join(hdr)
   end
   if sheet != null then
     draw_sheets(sheet, cam, m, wide, open, vx, vy)
@@ -1371,7 +1584,12 @@ fn draw_scene(cam, vx, vy, vw, vh) then
   if mix != null then
     was = post_on(mix, cam)
   end
-  if world.bloom * BLOOM_TIMES > 0 and BLOOM_ON and not wireframe then
+  if hdr != null then            # with a bloom of its own
+    vx = at[0]
+    vy = at[1]
+    hdr_finish(hdr, vx, vy)
+    draw_flat(cam, m, open, wide, vx, vy, vw, vh)          # after the curve of the light: pictures keep their colours
+  elif world.bloom * BLOOM_TIMES > 0 and BLOOM_ON and not wireframe then
     bloom(vx, vy, vw, vh)
   end
   if mix != null then
@@ -1538,7 +1756,7 @@ fn bloom(vx, vy, vw, vh) then
     set1(bloom_u[1], pass[4])
     screen_quad()
   end
-  gl_ii("glBindFramebuffer", 36160, 0)
+  gl_ii("glBindFramebuffer", 36160, SCREEN_FB)
   call(gl, "glViewport", [V, I, I, I, I], [vx, vy, vw, vh])
   gl_i("glEnable", 3089)
   gl_i("glEnable", 3042)

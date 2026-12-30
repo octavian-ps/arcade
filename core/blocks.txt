@@ -7,7 +7,7 @@ late | After Everything Moved | event | | number:Seconds=dt | | late ;; >1 | Eve
 key_down | When a Key Is Pressed | event | key:Key=space | | | update ;; if key_hit($1) then ;; >1 ;; end | Runs once for every press.
 key_held | While a Key Is Held | event | key:Key=w | number:Seconds=dt | | update ;; if key($1) then ;; >1 ;; end | Runs every frame as long as the key is down.
 key_up | When a Key Is Let Go | event | key:Key=space | | | update ;; if ~1 and not (key($1)) then ;; >1 ;; end ;; ~1 = key($1) | Runs once when the key comes up again.
-mouse_down | When the Mouse Is Clicked | event | pick mouse1,mouse2,mouse3:Button=mouse1 | | | update ;; if key_hit($1) then ;; >1 ;; end | mouse1 is the left button, mouse2 the right one, mouse3 the wheel.
+mouse_down | When the Mouse Is Clicked | event | pick mouse1,mouse2,mouse3:Button=mouse1 | | | update ;; if key_hit($1) then ;; >1 ;; end | mouse1 is the left button, mouse2 the wheel, mouse3 the right one.
 every | Every Few Seconds | event | number:Seconds=1 | | | update ;; ~1 = ~1 + dt ;; if ~1 >= $1 then ;; ~1 = 0 ;; >1 ;; end | Runs again and again with a pause in between.
 touch | When Something Touches It | event | | object:Other=self.other | | touch ;; >1 | Needs a collider. A trigger tells it too, when something enters.
 touch_name | When This Object Touches It | event | objectname:Name=Player | object:Other=self.other | | touch ;; if other.name == $1 then ;; >1 ;; end | Only for an object with this name.
@@ -130,6 +130,7 @@ show_object | Show or Hide | do | object:Object=me; bool:Visible=false | | | var
 switch_object | Switch On or Off | do | object:Object=me; bool:On=false | | | var o# = $1 ;; o#.active = $2 | Off means it does nothing and cannot be touched, with all its children.
 spawn | Create From Prefab | do | prefab:Prefab=; number:X=me.x; number:Y=me.y; number:Z=me.z | object:New Object | | %1 = spawn($1, $2, $3, $4) | Puts a prefab into the game.
 spawn_ahead | Shoot a Prefab | do | prefab:Prefab=; object:From=me; number:Distance=1; number:Speed=20 | object:New Object | | %1 = spawn_ahead($1, $2, $3, $4) | Creates it in front of an object and lets it fly on. Its Physics Body gets the speed.
+ready_prefab | Prepare Prefab | do | prefab:Prefab= | | | ready_prefab($1) | Reads its models and pictures now, so that the first one does not make the game stop for a moment.
 copy | Copy Object | do | object:Object=me; number:X=0; number:Y=1; number:Z=0 | object:New Object | | %1 = copy_of($1, $2, $3, $4) | With its children and components.
 remove | Remove Object | do | object:Object=me | | | var o# = $1 ;; if o# != null then ;; remove(o#) ;; end | Gone, with its children. Nothing happens if there is none.
 distance | Distance | value | object:A=me; object:B=Player | number:Metres | | distance($1, $2) | From middle to middle.
@@ -210,6 +211,9 @@ clip_play | Play Clip | do | object:Object=me; clip:Clip= | | | play_clip($1, $2
 clip_back | Play Clip Backwards | do | object:Object=me | | | play_back($1) | From where it stands back to the beginning, for example to close a door.
 clip_stop | Stop Clip | do | object:Object=me | | | stop_clip($1) | It stays as it is now.
 animate | Play Model Movement | do | object:Object=me; words:Movement=walk; number:Speed=1 | | | animate($1, $2, $3) | A movement that came along with a Blender model.
+animate_part | Play Movement on a Part | do | object:Object=me; words:Movement=shoot; words:From Bone=spine; number:Speed=1 | | | animate_part($1, $2, $3, $4) | For a model with bones: the arms shoot while the legs run. It goes on until it is stopped.
+animate_once | Play Movement on a Part Once | do | object:Object=me; words:Movement=shoot; words:From Bone=spine; number:Speed=1 | | | animate_part_once($1, $2, $3, $4) | From its beginning to its end, then the part goes along with the rest again.
+animate_stop | Stop Movement on a Part | do | object:Object=me; words:From Bone=spine | | | animate_part_stop($1, $2) | The part goes along with the rest again.
 anim_param | Set Animator Param | do | object:Object=me; words:Param=speed; any:To=1 | | | set_anim($1, $2, $3) | Lets the Animator change its state.
 anim_state | Animator State | value | object:Object=me | words:State | | anim_state($1) | The name of the state it is in.
 == Sound | 4F8A6B | What the player hears.
@@ -225,8 +229,67 @@ save_number | Save Number | do | words:Name=best; number:Number=0 | | | save_num
 load_number | Load Number | value | words:Name=best; number:Usual=0 | number:Number | | load_number($1, $2) | Usual, if nothing was saved yet.
 save_words | Save Words | do | words:Name=name; words:Words=Kim | | | save_text($1, $2) | Still there when the game is started again.
 load_words | Load Words | value | words:Name=name; words:Usual=Nobody | words:Words | | load_text($1, $2) | Usual, if nothing was saved yet.
+save_game | Save the Game | do | words:Slot=game 1 | | | save_game($1) | The whole game: the scene, all objects, bag, quests and shared values. The same slot again writes over it.
+load_game | Load the Game | do | words:Slot=game 1 | | - | load_game($1) | Everything as it was when this slot was saved.
+load_last | Load the Newest Game | do | | | - | load_last() | The one that was saved last, whatever its slot.
+new_game | Start a New Game | do | scene:Scene=main | | - | new_game($1) | Opens the scene and forgets the bag, the quests, shared values and visited scenes. Saved games stay.
+is_saved | Is There a Saved Game? | value | words:Slot=game 1 | bool:Answer | | is_saved($1) | For the button Continue in a menu.
+delete_save | Delete a Saved Game | do | words:Slot=game 1 | | | delete_save($1) | It cannot be brought back.
+open_page | Open a Page | do | page:Page=inventory | | | open_page($1) | A ready screen: inventory, crafting, journal, saves.
+close_page | Close a Page | do | page:Page=inventory | | | close_page($1) | Closes the ready screen again.
+page_open | Is a Page Open? | value | page:Page=inventory | bool:Answer | | page_open($1) | True while the player sees it.
+== Items | 5E8C4A | What the table items knows: stacks, prices, things to wear.
+pick_up | Pick Up | do | item:Item=coin; number:How Many=1 | number:Taken | | %1 = pick_up_item($1, $2) | Like Put Into the Bag, but only as many as fit, with a word at the edge of the screen.
+use_item | Use an Item | do | item:Item=potion | | | use_item($1) | Does what stands in the column use, or puts it on.
+wear | Put On | do | item:Item=sword | | | wear($1) | From the bag onto the body. What was there comes back into the bag.
+take_off | Take Off | do | words:Place=hand | | | take_off($1) | A place is what stands in the column slot: hand, head, feet.
+is_worn | Does the Player Wear It? | value | item:Item=sword | bool:Answer | | is_worn($1) | True when it is put on.
+drop_items | Drop Items | do | object:At=me; words:Items=coin 2-6, potion 1 20% | | | var o# = $1 ;; if o# != null then ;; drop_items($2, o#.x, o#.y, o#.z) ;; end | They lie on the ground and can be picked up. A row of the table drops works too.
+craft | Craft | do | recipe:Recipe=Iron Sword | | Made,Something Is Missing,After | if craft($1) then ;; >1 ;; else ;; >2 ;; end ;; ?>3 | Takes what is needed out of the bag. After comes in every case.
+can_make | Can It Be Crafted? | value | recipe:Recipe=Iron Sword | bool:Answer | | can_make($1) | True when everything for this recipe is in the bag.
+open_shop | Open a Shop | do | shop:Shop=smith | | | open_shop($1) | The screen for trading, with a row of the table shops.
+do_effects | Effects in Words | do | words:Effects=heal 50, give coin 5; object:For=me | | | do_effects($1, $2) | Like the column use of the table items: heal, hurt, effect, points, give, take, quest, goal, set, add, signal, sound, say, page, shop, save.
+is_true | Is It True? | value | words:Question=has coin 5 | bool:Answer | | is_true($1) | Questions in words: has coin 5, done wolves, not active wolves, value brave 3, level 5, wears sword, chance 30.
+news | Short News | do | words:Words=Something has changed. | | | tell_news($1, 0) | A line at the edge of the screen that goes away by itself.
+== Quests and Talks | 2F6FB5 | From the tables quests and goals, and from the Talk panel.
+quest_changes | When a Quest Changes | event | quest:Quest=wolves | | Begins,Done,Failed | update ;; var q# = quest_state($1) ;; if q# != ~1 then ;; if ~1 != 0 then ;; if q# == "active" then ;; >1 ;; elif q# == "done" then ;; >2 ;; elif q# == "failed" then ;; >3 ;; end ;; end ;; ~1 = q# ;; end | Runs once each time.
+quest_start | Start a Quest | do | quest:Quest=wolves | | | start_quest($1) | Nothing happens when it goes on already, or when another one has to be done before.
+quest_finish | Finish a Quest | do | quest:Quest=wolves | | | finish_quest($1) | With its reward, whatever is still open.
+quest_fail | Fail a Quest | do | quest:Quest=wolves | | | fail_quest($1) | It moves to the end of the journal.
+quest_state | State of a Quest | value | quest:Quest=wolves | words:State | | quest_state($1) | active, done or failed. Empty when it was never started.
+quest_event | Count for a Quest | do | pick signal,collect,defeat,talk,reach:Kind=signal; words:What=lamp; number:How Many=1 | | | quest_event($1, $2, $3) | For goals of your own: all open goals with this kind and this name go on.
+talk_start | Start a Talk | do | talk:Talk=; object:With=me | | | start_talk($1, $2) | A file of the Talk panel. The object gets the signal talked at the end.
+talk_end | End the Talk | do | | | | end_talk() | Closes the conversation at once.
+is_talking | Is Somebody Talking? | value | | bool:Answer | | is_talking() | True while a conversation is on the screen.
+== Fighting | A8453B | Stats, effects over time, abilities and enemies that think.
+hurt_by | Hurt with a Kind | do | object:Object=other; number:Points=20; words:Kind=fire; object:By=me | | | hurt($1, $2, $3, $4) | Armor and resistances of the component Stats count. By gets the experience and the anger.
+affect | Put an Effect On | do | object:Object=other; status:Effect=burning | | | affect($1, $2) | A row of the table effects: burning, poisoned, slowed, stunned, fast, healing, shielded.
+cure | Take an Effect Away | do | object:Object=me; status:Effect= | | | cure($1, $2) | Empty takes away all of them.
+has_effect | Has an Effect? | value | object:Object=me; status:Effect=burning | bool:Answer | | has_effect($1, $2) | True as long as it lasts.
+use_ability | Use an Ability | do | object:Object=me; ability:Ability=slash; object:At=nothing | | | use_ability($1, $2, $3) | A row of the table abilities. Nothing happens while it is not ready yet. Without At it goes forwards.
+ability_wait | Seconds Until Ready | value | object:Object=me; ability:Ability=slash | number:Seconds | | ability_wait($1, $2) | 0 when the ability can be used.
+stat_of | Stat | value | object:Object=me; words:Stat=strength | number:Number | | stat_of($1, $2) | With everything that is worn and all effects: strength, armor, speed, health, or a name of your own.
+give_points | Give Experience | do | object:Object=Player; number:Points=20 | | | give_points($1, $2) | Enough of it is a new level.
+make_friends | Friends or Enemies | do | words:One=Player; words:Other=wolves; bool:Friends=true | | | make_friends($1, $2, $3) | For whole teams. The name of somebody means the team they are in.
+hostile | Are They Enemies? | value | object:One=me; object:Other=other | bool:Answer | | hostile($1, $2) | Would the first fight the second?
+mind_attack | Go After Somebody | do | object:Who=me; object:Foe=Player | | | mind_attack($1, $2) | For objects with the component Mind, whatever their teams.
+mind_calm | Calm Down | do | object:Who=me | | | mind_calm($1) | It forgets everything and goes home.
+mind_go | Go There | do | object:Who=me; number:X=0; number:Y=0; number:Z=0 | | | mind_go($1, $2, $3, $4) | Then it goes on with what it always does.
+mind_state | What Is It Doing? | value | object:Who=me | words:State | | mind_state($1) | stand, patrol, wander, check, chase, fight, cover, flee, search or return.
+== Tables and Languages | 3F7FA6 | Values from the Tables panel.
+table_value | Value from a Table | value | table:Table=items; words:Row=sword; words:Column=price; any:Usual=0 | any:Value | | table_or($1, $2, $3, $4) | Usual, when there is no such row or column.
+table_has | Is It in a Table? | value | table:Table=items; words:Row=sword | bool:Answer | | table_has($1, $2) | Is there a row with this name?
+table_rows | Rows of a Table | value | table:Table=items | list:Names | | table_rows($1) | The names of all rows, for the block For Each.
+table_where | Find in a Table | value | table:Table=items; words:Column=kind; any:Value=weapon | list:Names | | table_where($1, $2, $3) | The names of all rows that have this value.
+language_set | Change the Language | do | language:Language=German | | | set_language($1) | One of the columns of the table words. It stays the next time, too.
+language | Language | value | | words:Language | | language | The one that is chosen.
+translate | Translated | value | words:Words=Play | words:Words | | tr($1) | What stands for it in the table words. Texts in screens, talks and quests need no block for that.
 == Game | 9A4B4B | The game as a whole.
 scene | Load Scene | do | scene:Scene=main | | - | load_scene($1) | The same scene again starts it over.
+load_area | Load World Area | do | object:Area= | | | load_area($1.name) | It comes piece by piece and stays, however far away the player is.
+leave_area | Unload World Area | do | object:Area= | | | leave_area($1.name) | It goes and does not come back by itself.
+auto_area | World Area by Distance | do | object:Area= | | | auto_area($1.name) | It comes and goes with the distance of the player again.
+area_here | World Area Is Loaded | value | object:Area= | bool:Loaded | | area_here($1.name) | Only true when all of it is there.
 scene_fade | Fade to Scene | do | scene:Scene=main; number:Seconds=1 | | - | fade_to_scene($1, $2) | Dark, next scene, light again.
 restart | Start the Scene Again | do | | | - | load_scene(scene_name) | Everything as it was at the beginning.
 scene_name | Name of the Scene | value | | words:Scene | | scene_name | Which scene is running.

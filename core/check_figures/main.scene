@@ -1,0 +1,18 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	figbot;1
+thing	Camera	camera	0	1.6	7	-8	0	0	0.62	1	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ground	box	0	-0.5	0	0	0	0	60	1	60	0.35	0.4	0.35	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Walker	bot.mesh	-4	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=walk|look_with_head;1;target=Ball|stepper;1
+thing	Sword	box	-4.95	1.44	0	0	0	0	0.05	0.9	0.02	1	1	1	plain	0	none	-	4	-	1	-	attach_to_bone;1
+thing	Ball	ball	-3	2.2	3	0	0	0	0.1	0.1	0.1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Climber	bot.mesh	-2	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=stand|feet_on_ground;1
+thing	Step	box	-1.9	0.1	0	0	0	0	0.14	0.2	0.8	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Shooter	bot.mesh	0	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=run|movement_layer;1;when=always|movement_layer;1;when=once;once_signal=nod;movement=duck;from_bone=neck
+thing	Grabber	bot.mesh	2	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=stand|reach;1;target=Knob
+thing	Knob	ball	1.8	1.2	0.45	0	0	0	0.06	0.06	0.06	1	0.6	0.1	plain	0	none	-	0	-	1	-	-
+thing	Traveller	bot.mesh	4	0.903449	-1	0	0	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=travel;carries=true
+thing	Ducker	bot.mesh	5.5	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=duck
+thing	Mover	empty	-6	0.9	0	0	90	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	animator;1;states=legs
+thing	Legs	bot.mesh	-6	0.903449	0	0	90	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	14	-	1	-	-
+thing	Faller	bot.mesh	7	0.903449	0	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=run|ragdoll;1;when=only scripts|capsule_collider;1;radius=0.17
+thing	Old	lineman.mesh	-7.5	1.2768	-1	0	180	0	1.046	2.5536	2.4428	1	1	1	plain	0	none	-	0	-	1	-	animation_player;1;movement=walk

@@ -1,0 +1,7 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	sells	items		
+column	buys	yes	true	
+column	pays	number	0.5	
+row	odo	Odo's Forge	tonic, vest 1, charm 1	true	1

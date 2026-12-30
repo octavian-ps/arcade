@@ -26,9 +26,10 @@ Choose a brush and draw in the Scene with the left mouse button. **Shift** does 
 ## Size and detail
 
 - **Scale** of the object is the size in metres. Y is the largest height difference.
-- **Squares** says how fine the ground is. 256 x 256 shows small paths, but costs more.
+- **Squares** says how fine the ground is. 256 x 256 shows small paths, but costs more. 512 and 1024 are for very large ground, see [Big worlds](big-worlds.html).
 - **Rock on Slopes** shows rock by itself where it is steep.
 - **Leaves** tints everything that grows. Orange makes autumn.
+- **Draw at True Height** is only there for terrains from before Arcade 1.8. They were drawn about 7 percent lower than things stand on them, and stay that way until you press it.
 - **Add Water** puts a lake a little below the flat ground.
 
 ## For scripts

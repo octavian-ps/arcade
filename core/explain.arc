@@ -277,13 +277,13 @@ fn why_is_thing(v) then
     return false
   end
 end
-var WHY_PROPS = ["name", "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz", "r", "g", "b", "glow", "look", "shape", "visible", "active", "kids", "parent", "speed_x", "speed_y", "speed_z", "on_ground", "brain", "gone", "id"]
+var WHY_PROPS = ["name", "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz", "r", "g", "b", "glow", "look", "shape", "visible", "active", "kids", "parent", "speed_x", "speed_y", "speed_z", "on_ground", "brain", "gone", "id", "casts"]
 fn why_prop(t, name) then
   var i = index_in(WHY_PROPS, name)
   if i < 0 then
     return [false, null]
   end
-  return [true, [t.name, t.x, t.y, t.z, t.rx, t.ry, t.rz, t.sx, t.sy, t.sz, t.r, t.g, t.b, t.glow, t.look, t.shape, t.visible, t.active, t.kids, t.parent, t.speed_x, t.speed_y, t.speed_z, t.on_ground, t.brain, t.gone, t.id][i]]
+  return [true, [t.name, t.x, t.y, t.z, t.rx, t.ry, t.rz, t.sx, t.sy, t.sz, t.r, t.g, t.b, t.glow, t.look, t.shape, t.visible, t.active, t.kids, t.parent, t.speed_x, t.speed_y, t.speed_z, t.on_ground, t.brain, t.gone, t.id, t.casts][i]]
 end
 fn why_value(parts, count) then    # the value of the first parts of a chain: [known, value]
   if parts[0] == "null" then

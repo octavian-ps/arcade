@@ -1,0 +1,6 @@
+world	40	50	1	0.5	0.6	0.8	0.5	0	20	0.2
+thing	Trial	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	fightbot;1
+thing	Camera	camera	0	1.6	7	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Ground	box	0	-0.5	0	0	0	0	60	1	60	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Player	capsule	0	0.92	0	0	0	0	0.8	1.8	0.8	1	1	1	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|third_person;1;turns=where it walks|health;1;points=8;at_zero=respawn;falls_for=1|stats;1;strength=5
+thing	Brute	bot.mesh	0	0.903449	-12	0	180	0	1.76	1.8331	1.55603	1	1	1	plain	0	none	-	0	-	1	-	capsule_collider;1|health;1;points=20;falls_for=1|mind;1;sees=8;flinches=true|stats;1|abilities;1;list=smash

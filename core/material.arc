@@ -474,6 +474,7 @@ fn compile_graph(m, text) then           # fills the Material. Its error says wh
     for t in things then                 # they may have to be drawn in another way now
       if find_in(t.look, m.name) == 0 then
         t.look_was = ""
+        crowd_stale = true
       end
     end
   elif not graph_dirty and not m.alone then
@@ -589,13 +590,11 @@ fn graph_corners(list, head) then        # functions for the corners, and one th
   return code + choose + "  return vec3(0.0);\n}\n"
 end
 # Moves the corner at v. The surface is tilted along: two places right beside it are moved too.
-var GRAPH_CORNER = "  gAt = gl_ModelViewMatrix[3].xyz; int look = int(gl_MultiTexCoord0.y + 0.5);\n  if (uLand < 0.5 && look >= 20 && look < 90) {\n    CORNER gN = normalize(gl_NormalMatrix * n); gV = normalize(uEye - vPos); gBase = gl_Color.rgb; gEmit = gl_MultiTexCoord0.x; BEGIN\n    vec3 at = gMove(look);\n"
-var GRAPH_TILT = "    if (dot(at, at) > 0.0) {\n      vec3 w = gWorld, l = gLocal, a = normalize(cross(gN, abs(gN.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), b = cross(gN, a); mat3 back = mat3(normalize(gl_ModelViewMatrix[0].xyz), normalize(gl_ModelViewMatrix[1].xyz), normalize(gl_ModelViewMatrix[2].xyz)); const float e = 0.02;\n      gWorld = w + a * e; gLocal = l + a * e * back; vec3 p1 = a * e + gMove(look) - at; gWorld = w + b * e; gLocal = l + b * e * back; vec3 p2 = b * e + gMove(look) - at;\n      vec3 t = cross(p1, p2); if (dot(t, t) > 0.0) vNormal = normalize(t) * sign(dot(t, gN) + 1e-9);\n      v.xyz += at; vPos = v.xyz;\n    }\n  }\n"
+var GRAPH_CORNER = "  gAt = oPlace[3].xyz; int look = int(oLook.y + 0.5);\n  if (uLand < 0.5 && look >= 20 && look < 90) {\n    CORNER gN = normalize(oTurn * n); gV = normalize(uEye - vPos); gBase = oTint; gEmit = oLook.x; BEGIN\n    vec3 at = gMove(look);\n"
+var GRAPH_TILT = "    if (dot(at, at) > 0.0) {\n      vec3 w = gWorld, l = gLocal, a = normalize(cross(gN, abs(gN.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), b = cross(gN, a); mat3 back = mat3(normalize(oPlace[0].xyz), normalize(oPlace[1].xyz), normalize(oPlace[2].xyz)); const float e = 0.02;\n      gWorld = w + a * e; gLocal = l + a * e * back; vec3 p1 = a * e + gMove(look) - at; gWorld = w + b * e; gLocal = l + b * e * back; vec3 p2 = b * e + gMove(look) - at;\n      vec3 t = cross(p1, p2); if (dot(t, t) > 0.0) vNormal = normalize(t) * sign(dot(t, gN) + 1e-9);\n      v.xyz += at; vPos = v.xyz;\n    }\n  }\n"
 fn graph_text(path, code, place) then
   var out = read_text(ROOT + "/shaders/" + path)
-  if find_in(out, "//LAND") > 0 then
-    out = join(split_string(out, "//LAND"), read_text(ROOT + "/shaders/land.glsl"))
-  end
+  out = shader_parts(out)
   return join(split_string(join(split_string(out, "//GRAPH_CODE"), code), "//GRAPH_PLACE"), place)
 end
 fn graph_ready() then            # before a picture: makes the shaders again when that is needed
@@ -726,14 +725,21 @@ fn graph_make(list) then         # two programs. The driver may go on with them 
   var parts = graph_pixels(list)
   var text = graph_text("scene.frag", parts[0], "")
   text = join(split_string(text, "//GRAPH_SURFACE"), parts[1])
+  var holes = ""                 # these have to be worked out before one knows what is cut out of them
+  for m in list then
+    if m.cuts or m.sheer then
+      holes = holes + " && look != " + to_string(m.look)
+    end
+  end
+  text = join(split_string(text, "/*GRAPH_HOLES*/"), holes)
   text = join(split_string(text, "/*GRAPH_BOUNCE*/"), " + gShine * 3.0 * glow_times * bounce_glow")
   text = join(split_string(text, "//GRAPH_GLOW"), "c += gShine * glow_times; if (gUnlit > 0.5) c = col + gShine * glow_times;")
   out[0] = link_later(compile_text(35633, graph_scene_vert(list), "scene.vert"), compile_text(35632, text, "scene.frag"))
   if moves or cuts then
     var varied = "vec3 vLocal, vFlat; vec2 vUv;"
-    var body = "gSize = vec3(length(gl_ModelViewMatrix[0].xyz), length(gl_ModelViewMatrix[1].xyz), length(gl_ModelViewMatrix[2].xyz)); vLocal = place.xyz * gSize; vUv = gl_MultiTexCoord1.xy; vFlat = gl_Normal; n = gl_Normal; gLook = gl_MultiTexCoord0.xy; vWorld = rel + uCenter; vTurned = gl_NormalMatrix * gl_Normal; vTint = gl_Color.rgb;\n" + join(split_string(graph_corner(), "CORNER"), "vec3 vPos = rel + uCenter;") + "    rel += at;\n  }\n"
+    var body = "gSize = vec3(length(oPlace[0].xyz), length(oPlace[1].xyz), length(oPlace[2].xyz)); vLocal = place.xyz * gSize; vUv = gl_MultiTexCoord1.xy; vFlat = gl_Normal; if (uFig < 0.5) n = gl_Normal; gLook = oLook; vWorld = rel + uCenter; vTurned = oTurn * n; vTint = oTint;\n" + join(split_string(graph_corner(), "CORNER"), "vec3 vPos = rel + uCenter;") + "    rel += at;\n  }\n"
     var vert = graph_text("shadow.vert", graph_corners(list, "uniform float uTime, uPics, uSun; uniform vec3 uEye; out vec3 vLocal, vFlat, vWorld, vTurned, vTint; out vec2 vUv; flat out vec2 gLook;\n"), body)
-    text = "#version 130\n#define GRAPH_PIXELS\n" + graph_head(true) + "uniform float uTime, uPics, uSun; uniform vec3 uEye, uSunDir; in vec3 vLocal, vFlat, vWorld, vTurned, vTint; in vec2 vUv; flat in vec2 gLook; float gInSun() { return 1.0; }\n" + graph_shared()
+    text = "#version 130\n#define GRAPH_PIXELS\n" + graph_head(true) + "uniform sampler2D uCutPic; uniform float uCut; in vec2 vCut; uniform float uTime, uPics, uSun; uniform vec3 uEye, uSunDir; in vec3 vLocal, vFlat, vWorld, vTurned, vTint; in vec2 vUv; flat in vec2 gLook; float gInSun() { return 1.0; }\n" + graph_shared()
     var choose = ""
     for m in list then
       if m.cuts then
@@ -741,7 +747,7 @@ fn graph_make(list) then         # two programs. The driver may go on with them 
         choose = choose + "  if (look == " + to_string(m.look) + ") { if (gOpen" + to_string(m.look) + "() < 0.5) discard; }\n"
       end
     end
-    text = text + "void main() {\n  int look = int(gLook.y + 0.5); if (look < 20 || look >= 90) return;\n  vec3 vPos = vWorld; " + GRAPH_BEGIN + " gN = normalize(vTurned); gV = normalize(uEye - vPos); gBase = vTint; gEmit = gLook.x;\n" + choose + "}\n"
+    text = text + "void main() {\n  if (uCut > 0.0) if (texture2D(uCutPic, vCut).a < uCut) discard;\n  int look = int(gLook.y + 0.5); if (look < 20 || look >= 90) return;\n  vec3 vPos = vWorld; " + GRAPH_BEGIN + " gN = normalize(vTurned); gV = normalize(uEye - vPos); gBase = vTint; gEmit = gLook.x;\n" + choose + "}\n"
     out[1] = link_later(compile_text(35633, vert, "shadow.vert"), compile_text(35632, text, "shadow.frag"))
   end
   return out
@@ -916,6 +922,7 @@ fn read_material(m) then
     for t in things then
       if find_in(t.look, m.name) == 0 then
         t.look_was = ""
+        crowd_stale = true
       end
     end
   end

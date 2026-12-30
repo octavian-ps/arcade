@@ -3,6 +3,7 @@ import "./code.arc"
 import "./build.arc"
 import "./cameras.arc"
 import "./prefs.arc"
+import "./flat_view.arc"
 
 var sel = 0                     # id of the selected thing, 0 = the scene itself
 var tool = "move"               # hand, move, rotate, scale
@@ -74,7 +75,7 @@ fn ray_hits(t, d) then
   end
   var size = [abs(t.sx) / 2, abs(t.sy) / 2, abs(t.sz) / 2]
   if not has_mesh(t) then
-    var s = ((o[0] ^ 2 + o[1] ^ 2 + o[2] ^ 2) ^ 0.5) * 0.02
+    var s = ((o[0] ^ 2 + o[1] ^ 2 + o[2] ^ 2) ^ 0.5) * 0.02 * view_scale()
     size = [s, s, s]
   end
   var near = 0.0
@@ -109,7 +110,7 @@ fn thing_under_mouse(m) then
   var best = 100000.0
   var found = null
   for o in things then
-    if o.on and o.visible and (has_mesh(o) or (gizmos_on and (is_marker(o) or len_of(o.parts) > 0))) then
+    if o.on and o.visible and (has_mesh(o) or (gizmos_on and (is_marker(o) or (len_of(o.parts) > 0 and not has_sprite(o))))) then
       var far = ray_hits(o, d)
       if far > 0 and far < best then
         best = far
@@ -117,10 +118,13 @@ fn thing_under_mouse(m) then
       end
     end
   end
-  return [found, best]
+  return flat_nearer([found, best], d)      # sprites, in flat_view.arc
 end
 # The point a dropped thing should stand on.
 fn drop_point(m) then
+  if flat_view then
+    return flat_spot()
+  end
   var d = mouse_ray(m)
   var hit = thing_under_mouse(m)
   var far = 10.0
@@ -152,6 +156,9 @@ fn stand_at(t, x, y, z) then
   shift_family(branch(t), x - t.x, y - low, z - t.z)
 end
 fn spot_ahead() then
+  if flat_view then
+    return [round_to(cam.x, 0.5), round_to(cam.y, 0.5), 0.0]
+  end
   var m = axes(cam.rx, cam.ry, 0)
   var far = setting("new_far")
   if m[2][1] > 0.05 and far == 8 then      # on the ground, when nothing else is wanted
@@ -160,6 +167,9 @@ fn spot_ahead() then
   return [round_to(cam.x - m[2][0] * far, 0.5), 0.0, round_to(cam.z - m[2][2] * far, 0.5)]
 end
 fn look_at_thing(t) then
+  if flat_view then
+    return flat_frame([t])
+  end
   var m = axes(cam.rx, cam.ry, 0)
   var size = 1.0
   if has_mesh(t) then
@@ -183,13 +193,13 @@ fn handles(m, t) then
   if from[2] < 0 then
     return []
   end
-  var long = from[2] * 0.15 * HANDLES
+  var long = from[2] * 0.15 * HANDLES * view_scale()
   var out = []
   var dirs = tool_axes(t)
   for i in [0, 1, 2] then
     var d = dirs[i]
     var to = on_screen(m, t.x + d[0] * long, t.y + d[1] * long, t.z + d[2] * long)
-    if to[2] > 0 then
+    if to[2] > 0 and not (flat_view and abs(d[2]) > 0.7) then
       append_list(out, [i, d, to, from, long])
     end
   end
@@ -206,7 +216,7 @@ fn ring(m, t, axis) then
   var dirs = tool_axes(t)
   var a = dirs[next_of(axis)]
   var b = dirs[next_of(next_of(axis))]
-  var r = on_screen(m, t.x, t.y, t.z)[2] * 0.14 * HANDLES
+  var r = on_screen(m, t.x, t.y, t.z)[2] * 0.14 * HANDLES * view_scale()
   var out = []
   for i in range(0, 41) then
     var c = cos(i * PI / 20) * r
@@ -264,6 +274,9 @@ end
 
 # ---- moving the camera ----
 fn drive_camera(inside, dt) then
+  if flat_view then
+    return drive_flat(inside)
+  end
   if inside and clicked[3] then
     flying = true
     grab_mouse(true)
@@ -355,7 +368,7 @@ fn slide_camera(f, right, up, back) then
 end
 # The small compass in the corner. A click looks along that axis.
 fn compass(m, x, y) then
-  if COMPASS == 0 then
+  if COMPASS == 0 or flat_view then
     return false
   end
   var hit = false
@@ -508,7 +521,11 @@ fn collider_lines(t, chosen) then
       var a = h.ex
       var b = h.ey
       var d = h.ez
-      if p.kind == "tile_collider" then
+      if p.kind == "collider_2d" then
+        pop()
+        push()
+        flat_hull_lines(t, p)        # in flat_view.arc
+      elif p.kind == "tile_collider" then
         pop()
         push()
         tile_lines(t, p)             # in tile_panel.arc
@@ -629,6 +646,7 @@ fn reach_lines(t) then
     end
   end
   box_lines(t)
+  flat_reach(t)
   var seen_from = camera_lines(t)         # a virtual camera: where it will stand
   if seen_from != null then
     t = seen_from
@@ -638,7 +656,9 @@ fn reach_lines(t) then
     push()
     place_thing(t)
     var far = 3.0
-    if t.shape == "camera" then
+    if is_flat(t) and t.shape == "camera" then
+      flat_frame_lines(flat_half(t) * 16 / 9.0, flat_half(t))
+    elif t.shape == "camera" then
       var u = HALF_TAN * t.sx * far
       var w = u * 16 / 9.0
       lines_3d([[0, 0, 0, w, u, 0 - far], [0, 0, 0, 0 - w, u, 0 - far], [0, 0, 0, w, 0 - u, 0 - far], [0, 0, 0, 0 - w, 0 - u, 0 - far], [w, u, 0 - far, 0 - w, u, 0 - far], [w, 0 - u, 0 - far, 0 - w, 0 - u, 0 - far], [w, u, 0 - far, w, 0 - u, 0 - far], [0 - w, u, 0 - far, 0 - w, 0 - u, 0 - far]])
@@ -663,10 +683,10 @@ fn reach_lines(t) then
       gl_i("glEnable", 2929)
     end
   end
-  for kind in ["reflection_probe", "light_volume", "light_settings"] then      # rooms and shining panels
+  for kind in ["reflection_probe", "light_volume", "light_settings", "world_area"] then      # rooms and shining panels
     var p = part_of(t, kind)
     if p != null then
-      var usual = [["10", "5", "10"], ["20", "6", "20"], ["0", "0", "0"]][index_in(["reflection_probe", "light_volume", "light_settings"], kind)]
+      var usual = [["10", "5", "10"], ["20", "6", "20"], ["0", "0", "0"], ["100", "4", "100"]][index_in(["reflection_probe", "light_volume", "light_settings", "world_area"], kind)]
       var a = to_float(val_of(p, "width", usual[0])) / 2
       var b = to_float(val_of(p, "height", usual[1])) / 2
       var c = to_float(val_of(p, "depth", usual[2])) / 2
@@ -815,7 +835,7 @@ end
 var view_stats = false
 var work_light = false           # goes on by itself when a dark scene is opened
 fn is_dark() then
-  return world.sun < 0.2 and world.r + world.g + world.b < 0.3
+  return not flat_view and world.sun < 0.2 and world.r + world.g + world.b < 0.3
 end
 fn draw_lit(x, y, w, h) then     # the scene as it is, or under the work light
   var keep = [world.r, world.g, world.b, world.ambient, world.fog, world.sun]
@@ -842,10 +862,12 @@ fn draw_lit(x, y, w, h) then     # the scene as it is, or under the work light
     LAMP_SHADOWS = 0
   end
   gi_show = not work_light and inside_prefab == ""
+  FLAT_LIT = not work_light
   draw_extra = draw_probes
   draw_scene(cam, x, y, w, h)
   draw_extra = null
   gi_show = inside_prefab == ""
+  FLAT_LIT = true
   LOOK_ALL = 0
   world.bloom = shine
   SUN_SHADOWS = shades[0]
@@ -879,6 +901,16 @@ fn scene_toolbar(x, y, w) then
   if step != snap_size then
     put_setting("snap_size", num(step))
   end
+  if ui_button("2D", x + 172, y + 4, 34, 19) then
+    flat_mode(not flat_view)
+  end
+  if flat_view then
+    ink(C_ACCENT, 1)
+    rect(x + 172, y + 23, 34, 2)
+  end
+  if over(x + 172, y + 4, 34, 19) then
+    hint("flat view", "Looks straight on, for 2D games")
+  end
   var list = [["", "Show"]]
   for o in [["flip grid_on", "Grid", grid_on], ["flip gizmos_on", "Gizmos and Icons", gizmos_on], ["flip all_colliders", "All Colliders", all_colliders], ["wire", "Wireframe", wireframe], ["work light", "Work Light for Dark Scenes", work_light], ["flip lod_view", "Simpler From Afar", lod_view], ["flip view_stats", "How Much Is Drawn", view_stats]] then
     append_list(list, [o[0], o[1], ["", "on"][o[2] != 0]])
@@ -905,6 +937,7 @@ fn tool_strip(x, y) then
 end
 
 fn scene_panel(x, y, w, h, dt) then
+  flat_eye()
   scene_toolbar(x, y, w)
   y = y + 27
   h = h - 27
@@ -915,7 +948,7 @@ fn scene_panel(x, y, w, h, dt) then
   end
   view = [x, y, w, h]
   var strip = [x + 5, y + 5, 34 * STRIP_ON, 118]
-  var inside = over(x, y, w, h) and not in_box(strip) and not in_box([x + w - 100, y, 100, 100 * (COMPASS > 0)])
+  var inside = over(x, y, w, h) and not in_box(strip) and not in_box([x + w - 100, y, 100, 100 * (COMPASS > 0 and not flat_view)])
   var t = thing_by_id(sel)
   var brushing = brush_scene(axes(cam.rx, cam.ry, 0), t, inside, dt)      # in ground.arc
   if level_scene(axes(cam.rx, cam.ry, 0), t, inside, dt) then             # in level.arc
@@ -949,7 +982,7 @@ fn scene_panel(x, y, w, h, dt) then
       end
     elif tool == "rotate" then
       var closest = 9.0
-      for i in [0, 1, 2] then
+      for i in turn_ways() then
         var r = near_ring(ring(m, t, i))
         if r[0] < closest then
           closest = r[0]
@@ -1012,12 +1045,17 @@ fn scene_panel(x, y, w, h, dt) then
           also = []
         end
         var d = mouse_ray(m)
-        if land_of(t) == null and tiles_of(t) == null then             # a ground is not dragged by accident, only by its arrows
+        if flat_view and part_of(t, "parallax") != null and had != t.id then      # a background fills the view: one can still draw a box over it
+          flat_box = [mouse_x, mouse_y, [], t.id]
+        elif flat_view and tiles_of(t) == null then
+          grab = ["plane", [t.x, t.y], flat_mouse(), mouse_x, mouse_y, false]
+        elif land_of(t) == null and tiles_of(t) == null then             # a ground is not dragged by accident, only by its arrows
           grab = ["ground", cam.y + d[1] * found[1], [t.x, t.z], [cam.x + d[0] * found[1], cam.z + d[2] * found[1]], mouse_x, mouse_y, false]
         end
       else
         t = null
         also = []
+        flat_box = [null, [mouse_x, mouse_y, [], 0]][flat_view]
       end
     end
   end
@@ -1050,7 +1088,9 @@ fn scene_panel(x, y, w, h, dt) then
   var from = perf_counter()
   draw_lit(to_int(x * k), to_int((ui_h - y - h) * k), to_int(w * k), to_int(h * k))
   var facts = [drawn, drawn_tris, perf_counter() - from, drawn_not]
-  if grid_on then
+  if grid_on and flat_view then
+    flat_grid()
+  elif grid_on then
     ground_grid()
   end
   draw_nav()                     # in nav_panel.arc
@@ -1075,6 +1115,7 @@ fn scene_panel(x, y, w, h, dt) then
       chosen = branch(t)
     end
     outline(chosen)
+    flat_outline(chosen)
     if gizmos_on then
       gl_i("glEnable", 3042)
       for o in branch(t) then
@@ -1091,7 +1132,7 @@ fn scene_panel(x, y, w, h, dt) then
   window_clip(x, y, w, h)
   if gizmos_on then
     for l in things then
-      if not has_mesh(l) and l.on and (is_marker(l) or len_of(l.parts) > 0) then
+      if not has_mesh(l) and not has_sprite(l) and l.on and (is_marker(l) or len_of(l.parts) > 0) then
         var p = on_screen(m, l.x, l.y, l.z)
         if p[2] > 0 and (ICON_FAR == 0 or p[2] < ICON_FAR) then
           var c = C_OVER
@@ -1135,6 +1176,7 @@ fn scene_panel(x, y, w, h, dt) then
     end
   end
   level_over(m)
+  flat_choose()
   if compass(m, x + w - 52, y + 52) then
     grab = null
   end
@@ -1162,6 +1204,11 @@ fn scene_panel(x, y, w, h, dt) then
       wireframe = wire
       unclip()
       begin_2d()
+    end
+  end
+  for kind in ["picture", "frames"] then
+    if dropped_on(kind, x, y, w, h) then
+      put_sprite(carry[1], drop_point(m))
     end
   end
   # things dropped from the project browser
@@ -1195,7 +1242,7 @@ fn scene_panel(x, y, w, h, dt) then
 end
 fn draw_handles(m, t, hot) then
   if tool == "rotate" then
-    for i in [0, 1, 2] then
+    for i in turn_ways() then
       var c = AXIS_INK[i]
       if i == hot then
         c = C_YELLOW
@@ -1243,7 +1290,9 @@ fn draw_handles(m, t, hot) then
   end
 end
 fn drag_thing(m, t) then
-  if grab[0] == "ring" then
+  if grab[0] == "plane" then
+    drag_flat(t)
+  elif grab[0] == "ring" then
     var r = grab[5]
     var degrees = ((mouse_x - grab[3]) * r[1] + (mouse_y - grab[4]) * r[2]) / r[3]
     if snap_on or held[352] then

@@ -17,10 +17,12 @@ The selected objects become one model. A second export over the same file replac
 ## What is kept
 
 | In Blender | In Arcade |
-| All materials, also procedural ones | baked into a picture, `name.webp` |
-| Bumps and normal maps | `name_n.webp` |
-| Roughness, metal, glow | `name_k.webp` |
-| Dark corners | baked in, so rooms look real without costing time |
+| Materials with pictures | kept, each with its own pictures up to 4096 pixels |
+| Bumps from a normal map | a picture that ends with `_n.webp` |
+| Roughness, metal, glow | a picture that ends with `_k.webp`, or plain numbers |
+| Procedural materials | baked into a picture, together with their dark corners |
+| Holes in a picture | cut out, for hair and leaves |
+| Bones | kept, see [Figures with bones](figures.html) |
 | Modifiers | applied |
 | Actions of an armature | movements with the same name |
 
@@ -40,9 +42,7 @@ Give an armature one action for each movement, for example `stand`, `walk` and `
   end
 ```
 
-The change from one to the next is blended. A character should look along +Y in Blender, then it walks forward in Arcade.
-
-> Every pose is stored as a whole model. Keep movements short: 12 poses per second are enough for walking. The number `poses_per_second` on an action changes that.
+The change from one to the next is blended. A figure with feet walks forward in Arcade, whichever way it looks in Blender. Movements can be long: only the bones are stored.
 
 ## Without a window
 
@@ -51,4 +51,4 @@ blender -b chair.blend -P tools/arcade_export.py -- models
 blender -b -P tools/arcade_export.py -- chair.glb models 1024
 ```
 
-The number at the end is the size of the pictures. 39 models of Dead Circuit are made this way, by the Python files in `tools/dead_circuit`.
+The number at the end is the size of baked pictures. 39 models of Dead Circuit are made this way, by the Python files in `tools/dead_circuit`.

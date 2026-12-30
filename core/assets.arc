@@ -1,5 +1,6 @@
 # Files of the project: their settings in the Inspector, the Viewer for models and textures, and prefabs opened alone.
 import "./setup.arc"
+import "./figure_panel.arc"
 
 # ---- a prefab opened alone, away from the scene ----
 var inside_prefab = ""           # the name of the opened one
@@ -185,6 +186,7 @@ var PICTURE_OPTS = [
   ["metres", "Metres", "number", "2.0", "Metres on the surface of an object.", null],
   ["shine", "Shine", "slider", "0.1", "0 is chalk, 1 is polished.", [0, 1]],
   ["metal", "Metal", "slider", "0.0", "", [0, 1]],
+  ["relief", "Relief", "slider", "0.0", "Centimetres that dark parts lie deeper, such as the joints of a wall. Only with Graphics: modern.", [0, 10]],
   ["filter", "Filter", "choice", "project", "Pixels: sharp squares, for pixel art.", ["project", "smooth", "pixels"]],
   ["repeat", "Repeat", "choice", "tiled", "Mirrored hides the edges of pictures that do not fit together.", ["tiled", "mirrored"]]]
 var PLACE_OPTS = [
@@ -241,6 +243,7 @@ fn reset_marks(a) then
     for t in things then
       if t.shape == a[1] then
         t.shape_was = ""
+        crowd_stale = true
       end
     end
   end
@@ -541,12 +544,19 @@ fn model_cards(a) then
           set_mark(a, name, new, "1.0")
         end
       end
+      if m.kit != null then
+        figure_moves(a, m)
+      end
     end
   end
   if card("About This File", "info", null, null, "") then
     fact("Triangles", to_string(m.tris))
     if m.size != null then
       fact("Real Size", num(round_to(m.size[0], 0.01)) + " x " + num(round_to(m.size[1], 0.01)) + " x " + num(round_to(m.size[2], 0.01)) + " m")
+    end
+    if m.kit != null then
+      fact("Materials", to_string(len_of(m.kit.coats)))
+      fact("Bones", to_string(len_of(m.kit.bones)))
     end
     fact("Pictures", to_string((m.pic > 0) + (m.bump > 0) + (m.kind > 0)))
     fact("Copies Here", to_string(count_copies(a[1])))
@@ -789,6 +799,7 @@ fn build_studio(a) then
     append_list(studio, f)
   end
 end
+var view_bones = false
 fn viewer_panel(x, y, w, h, dt) then
   fill(C_PANEL, x, y, w, 27)
   if viewer_file == null then
@@ -823,6 +834,13 @@ fn viewer_panel(x, y, w, h, dt) then
   end
   if icon_button("light", bx - 150, y + 3, 26, 21, false, "Drag with the right mouse button to move the light") then
     view_sun = view_sun + 45
+  end
+  if a[0] == "model" then
+    if model_of(a[1]).kit != null then
+      if icon_button("joint", bx - 180, y + 3, 26, 21, view_bones, "Show the bones") then
+        view_bones = not view_bones
+      end
+    end
   end
   y = y + 27
   h = h - 27
@@ -881,6 +899,7 @@ fn viewer_panel(x, y, w, h, dt) then
   view_eye.x = m[2][0] * far + m[0][0] * view_shift[0] + m[1][0] * view_shift[1]
   view_eye.y = view_mid + m[2][1] * far + m[0][1] * view_shift[0] + m[1][1] * view_shift[1]
   view_eye.z = m[2][2] * far + m[0][2] * view_shift[0] + m[1][2] * view_shift[1]
+  var figure = false
   if len_of(moves) > 0 then
     var one = moves[0]
     for o in moves then
@@ -899,7 +918,12 @@ fn viewer_panel(x, y, w, h, dt) then
     if next >= one[2] then
       next = 0
     end
-    studio[0].pose = [one[1] + to_int(at), one[1] + next, at - to_int(at)]
+    if model_of(a[1]).kit != null then
+      figure_show(studio[0], one, view_at)
+      figure = true
+    else
+      studio[0].pose = [one[1] + to_int(at), one[1] + next, at - to_int(at)]
+    end
     unbake(studio[0])
   end
   # the picture: the scene steps aside for a moment
@@ -919,6 +943,9 @@ fn viewer_panel(x, y, w, h, dt) then
   REACH = clamp(view_fit * 2.5, 0.5, 400)
   var k = win_w / (ui_w + 0.0)
   draw_scene(view_eye, to_int(x * k), to_int((ui_h - y - h + bar) * k), to_int(w * k), to_int((h - bar) * k))
+  if figure and view_bones then
+    figure_bones(studio[0])
+  end
   things = keep[0]
   world = keep[1]
   wireframe = keep[2]

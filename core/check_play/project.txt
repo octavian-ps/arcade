@@ -1,0 +1,6 @@
+win_width	1280
+win_height	720
+lines_most	500
+depth_first	true
+sun_parts	3
+shadow_turns	true

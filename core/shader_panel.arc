@@ -262,7 +262,7 @@ end
 fn mat_only(v) then              # leaves only blocks that belong on this page
   var good = []
   for n in v.nodes then
-    if n.type == "note" or (mat_on == (cut(n.type, 0, 4) == "mat:") and n.type != "mat:output") then
+    if n.type == "note" or (mat_on == (cut(n.type, 0, 4) == "mat:") and talk_on == (cut(n.type, 0, 5) == "talk:") and n.type != "mat:output" and n.type != "talk:start") then
       append_list(good, n)
     end
   end

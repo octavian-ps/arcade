@@ -5,6 +5,15 @@ import "./cameras.arc"
 import "./motion.arc"
 import "./helpers.arc"
 import "./profile.arc"
+import "./stream.arc"
+import "./flat_walk.arc"
+import "./limbs.arc"
+import "./saving.arc"
+import "./items.arc"
+import "./quests.arc"
+import "./talk.arc"
+import "./minds.arc"
+import "./pages.arc"
 MOTION_LIVE = true
 
 var game_time = 0.0
@@ -93,6 +102,16 @@ fn find(name) then
 end
 var scene_count = 0
 fn search(name, k) then
+  if many_on then
+    for t in many_named(name) then
+      if t.name == name and not t.gone then
+        k[1] = t
+        k[2] = scene_count
+        return t
+      end
+    end
+    return null
+  end
   for t in things then
     if t.name == name and not t.gone then
       k[1] = t
@@ -104,7 +123,11 @@ fn search(name, k) then
 end
 fn find_all(name) then
   var out = []
-  for t in things then
+  var list = things
+  if many_on then
+    list = many_named(name)
+  end
+  for t in list then
     if t.name == name and not t.gone then
       append_list(out, t)
     end
@@ -125,6 +148,9 @@ var PLAYER_PACE = 1.0
 var OTHER_PACE = 1.0
 var PLAYER_JUMP = 1.0
 fn pace_of(t) then
+  if paces_stale or len_of(paces) > 0 then        # slowed, or with fast boots, see minds.arc
+    return [OTHER_PACE, PLAYER_PACE][t.name == "Player"] * pace_times(t)
+  end
   return [OTHER_PACE, PLAYER_PACE][t.name == "Player"]
 end
 fn jump(t, speed) then
@@ -144,13 +170,58 @@ end
 fn turn_to(t, x, z) then
   t.ry = atan2(t.x - x, t.z - z) * 180 / PI
 end
-fn copy_of(t, x, y, z) then
+fn link_new() then
+  if many_on then
+    return many_link()
+  end
   link_things()
-  return wake_all(copy_family(t, x, y, z))
+end
+fn copy_of(t, x, y, z) then
+  link_new()
+  return wake_family(copy_family(t, x, y, z))
 end
 # puts a prefab into the running game
 fn spawn(prefab, x, y, z) then
-  return wake_all(add_prefab(prefab, x, y, z))
+  return wake_family(add_prefab(prefab, x, y, z))
+end
+# Reads the models and pictures of a prefab now, so that the first spawn() does not take longer than the others.
+fn ready_prefab(name) then
+  if contains(prefabs_ready, name) or not exists(prefab_path(name)) then
+    return 0
+  end
+  append_list(prefabs_ready, name)
+  var world_things = things
+  var id = next_id
+  things = []
+  for t in rows_from(prefab_text(name), null) then
+    dress(t)
+  end
+  things = world_things
+  next_id = id
+end
+var prefabs_ready = []
+fn ready_prefabs() then          # those that components of this scene name
+  var names = []
+  for f in project_files then
+    if ends_with(f, ".prefab") then
+      append_list(names, cut(last_name(f), 0, len_of(last_name(f)) - 7))
+    end
+  end
+  if len_of(names) > 0 then
+    for t in things then
+      for p in t.parts then
+        for v in p.vals then
+          if v[1] != "" and contains(names, v[1]) then
+            ready_prefab(v[1])
+          end
+        end
+      end
+    end
+  end
+end
+fn wake_family(t) then           # it was just made, and linked by that
+  wake_things(branch(t))
+  return t
 end
 # ---- components of other things ----
 fn part(t, kind) then            # part(other, "health").points
@@ -166,7 +237,7 @@ fn part(t, kind) then            # part(other, "health").points
 end
 fn find_with(kind) then          # all things that have this component
   var out = []
-  for t in things then
+  for t in with_part(kind) then
     if t.on and not t.gone then
       if part(t, kind) != null then
         append_list(out, t)
@@ -202,6 +273,11 @@ fn send(t, name, value) then
         hurt_from = [t.id, now_thing.x, now_thing.y, now_thing.z]
       end
     end
+    if name == "hurt" then
+      value = hurt_after(t, value)
+    elif name == "died" then
+      fallen(t)
+    end
     for p in t.parts then
       if p.brain != null and p.hooks != null and not t.gone then
         if p.hooks[5] then
@@ -224,8 +300,12 @@ end
 fn send_to(names, name, value) then
   if names != "" then
     for n in split_string(names, ",") then
-      for t in find_all(trim(n)) then
+      var list = find_all(trim(n))
+      for t in list then
         send(t, name, value)
+      end
+      if len_of(list) == 0 then
+        area_post(trim(n), name, value)      # it may be in a part of the world that is not loaded
       end
     end
   end
@@ -268,11 +348,8 @@ fn look_ray(t, far) then
   return ray_from(t.x, t.y, t.z, d[0], d[1], d[2], far, t)
 end
 fn mouse_ray_hit(far) then       # what the mouse points at
-  var m = axes(camera.rx, camera.ry, camera.rz)
-  var k = HALF_TAN * camera.sx / (ui_h / 2.0)
-  var a = (mouse_x - ui_w / 2.0) * k
-  var b = (ui_h / 2.0 - mouse_y) * k
-  return ray_from(camera.x, camera.y, camera.z, m[0][0] * a + m[1][0] * b - m[2][0], m[0][1] * a + m[1][1] * b - m[2][1], m[0][2] * a + m[1][2] * b - m[2][2], far, null)
+  var r = view_ray(camera, (mouse_x - ui_w / 2.0) / (ui_h / 2.0), 1 - mouse_y / (ui_h / 2.0))
+  return ray_from(r[0], r[1], r[2], r[3], r[4], r[5], far, null)
 end
 var KICK_TIMES = 1.0
 var BLAST_TIMES = 1.0
@@ -286,7 +363,7 @@ fn explode(x, y, z, reach, power) then
     if far < reach and t.on then
       var k = power * BLAST_TIMES * (1 - far / reach) / (far + 0.1)
       shove(t, dx * k, dy * k, dz * k)
-      if g.ia > 0 then
+      if g.ic > 0 then
         g.wx = g.wx + random(-1, 1) * k * g.im
         g.wz = g.wz + random(-1, 1) * k * g.im
       end
@@ -473,13 +550,16 @@ fn load_number(name, usual) then
   return usual
 end
 fn wake_all(t) then
-  link_things()
+  link_new()
   wake_things(branch(t))
   return t
 end
 var any_gone = false
 fn remove(t) then
   any_gone = true
+  if many_on and not t.gone then
+    append_list(many_gone, t)
+  end
   t.gone = 1
   t.visible = 0
   t.active = 0
@@ -506,7 +586,7 @@ fn on_view(x, y, z) then
   if deep < 0.1 then
     return null
   end
-  var k = 50 / (HALF_TAN * camera.sx) / deep
+  var k = 50 / view_opens(camera, deep)
   return [50 + dot(p, m[0]) * k * ui_h / ui_w, 50 - dot(p, m[1]) * k]
 end
 fn show_color(r, g, b) then
@@ -899,7 +979,11 @@ end
 fn animate(t, name, speed) then
   if t.moves == null then
     t.moves = [name, 0.0, speed, 0.0, null]
-    append_list(actors, t)
+    if fig_for(t) != null then
+      fig_wake(t)
+    else
+      append_list(actors, t)
+    end
   elif t.moves[0] != name then
     t.moves = [name, 0.0, speed, 0.0, t.pose]
   end
@@ -909,8 +993,11 @@ var actors = []
 fn move_actors(dt) then
   var left = false
   for t in actors then
-    if t.gone or t.moves == null then
+    if t.gone or (t.moves == null and t.fig == null) then
       left = true
+    elif t.fig != null then
+      fig_step(t, dt)            # it has bones, see bones.arc
+      fig_walk(t)
     elif t.on and t.visible and t.model != null then
       var m = t.model
       for one in m.moves then
@@ -941,42 +1028,18 @@ fn move_actors(dt) then
   if left then
     var keep = []
     for t in actors then
-      if not t.gone and t.moves != null then
+      if not t.gone and (t.moves != null or t.fig != null) then
         append_list(keep, t)
       end
     end
     actors = keep
   end
+  fig_tell()
 end
 
 # ---- things to carry ----
 var taken_places = []            # used by Random Place
-var bag = []                     # [name, how many]
-fn has(name) then
-  for b in bag then
-    if b[0] == name then
-      return b[1]
-    end
-  end
-  return 0
-end
-fn give(name, count) then
-  for b in bag then
-    if b[0] == name then
-      b[1] = clamp(b[1] + count, 0, 999999)
-      return b[1]
-    end
-  end
-  append_list(bag, [name, count])
-  return count
-end
-fn take(name, count) then        # true when there were enough
-  if has(name) < count then
-    return false
-  end
-  give(name, 0 - count)
-  return true
-end
+var bag = []                     # [name, how many], see items.arc
 
 # ---- later, and slowly ----
 var alarms = []                  # [seconds left, names, signal, value]
@@ -1018,7 +1081,7 @@ end
 # A line at the bottom of the screen, as in a film.
 var spoken = ["", 0.0]
 fn say(words, secs) then
-  spoken = [words, secs]
+  spoken = [tr(words), secs]
 end
 
 # ---- the picture: effects, fades and images ----
@@ -1089,7 +1152,13 @@ end
 # Brings things to life. In three rounds, because a collider needs to know the body above it
 # and a script may want to use both in its start.
 fn wake_things(list) then
-  fresh_parts = true
+  if many_on then
+    for t in list then
+      append_list(many_woken, t)
+    end
+  else
+    fresh_parts = true
+  end
   var fresh2 = []
   for t in list then
     if t.on and t.awake == 0 and not t.gone then
@@ -1117,6 +1186,9 @@ fn wake_things(list) then
           end
           append_list(p.vals, null)          # marks it as new until its start has run
         end
+      end
+      if part(t, "table_values") != null then
+        fill_from_table(t)
       end
     end
   end
@@ -1152,14 +1224,22 @@ fn wake_things(list) then
     end
   end
 end
+var builtin_known = []           # [kind, is it a component of the engine]
 fn is_builtin(kind) then
-  return exists(ROOT + "/core/components/" + kind + ".arc")
+  for k in builtin_known then
+    if k[0] == kind then
+      return k[1]
+    end
+  end
+  append_list(builtin_known, [kind, exists(ROOT + "/core/components/" + kind + ".arc")])
+  return builtin_known[len_of(builtin_known) - 1][1]
 end
 fn open_scene(name) then
   var path = scene_path(name)
   if not exists(path) then
     RuntimeError("Scene not found: " + name)
   end
+  saving_leave(name)
   scene_name = name
   next_scene = ""
   scene_count = scene_count + 1
@@ -1168,22 +1248,29 @@ fn open_scene(name) then
   laters = []
   feelers = []
   roots = []
-  scene_from(read_text(path), null)
+  many_on = false
+  var text = read_text(path)
+  scene_from(text, null)
+  saving_things(text)
   for t in things then               # models and pictures are read now, not when they first come into view: that made the game stand still
-    dress(t)                         # shortcut: a prefab whose model is not in the scene is still read at its first spawn, read prefabs here when that shows
+    dress(t)
   end
+  ready_prefabs()
   load_light(name)
   world.gravity = world.gravity * GRAVITY_TIMES
   camera = null
   clear_physics()
   clear_decals()
   tiles_reset()                    # in tiles.arc
+  flat_reset()                     # in flat.arc
+  read_flat_layers()
   nav_load(name)
   way_map = null
   way_cell = 1.0
   way_width = 0.35
   actors = []
   motions = []
+  limbs = []
   glides = []
   alarms = []
   taken_places = []
@@ -1219,7 +1306,13 @@ fn open_scene(name) then
     screen_effects().covered = 1.0
     fade(c[0], c[1], c[2], 0, FADE_IN)
   end
+  minds_reset()
+  many_begin()
+  areas_find()
+  var first_new = next_id
   wake_things(things)
+  saving_woken(first_new)
+  areas_begin()                    # in stream.arc
 end
 # Who has something to do every frame. Worked out again only when something was added, removed or switched.
 var updaters = []
@@ -1228,6 +1321,9 @@ var feelers = []
 var roots = []                   # things that take children along
 var crowd = -1
 fn survey() then
+  if many_on then
+    return many_survey()
+  end
   var changed = len_of(things) != crowd or fresh_parts
   for t in things then
     if t.active != t.active_was or t.parent != t.parent_was or t.gone then
@@ -1434,6 +1530,7 @@ fn step_game(real_dt) then
   end
   if ui_step(real_dt) then             # a menu is open that lets the game rest
     notes = []
+    systems_step(real_dt, 0)
     if next_scene != "" then
       open_scene(next_scene)
     end
@@ -1536,6 +1633,7 @@ fn step_game(real_dt) then
   move_bits(dt)
   move_fx(dt)
   move_actors(dt)
+  move_limbs(dt)
   doll_update(dt)
   move_fade(real_dt)
   var ears = who_hears()
@@ -1562,23 +1660,29 @@ fn step_game(real_dt) then
     show(spoken[0], 50, SAY_HIGH, 3.6 * SAY_SIZE)
     show_color(1, 1, 1)
   end
-  if any_gone then
+  if any_gone and many_on then
     any_gone = false
+    many_sweep()
+  elif any_gone then
+    any_gone = false
+    many_bulk = true               # their colliders and bodies are taken out of the lists together
     var left = []
     for t in things then
       if not t.gone then
         append_list(left, t)
       else
-        drop_hulls(t)
-        drop_rig(t)
+        many_leave(t)
         unbake(t)
       end
     end
     things = left
+    many_swept()
   end
+  systems_step(real_dt, dt)
   if next_scene != "" then
     open_scene(next_scene)
   end
+  areas_tick()
 end
 # What the page Display adds to every scene.
 var fps_shown = 60.0
@@ -1614,34 +1718,41 @@ end
 var want_picture = false
 fn save_png() then
   want_picture = false
-  if png == null then
-    png = dl_open("libpng16.so.16")
-  end
   call(libc, "mkdir", [I, S, I], [SAVES + "/pictures", 493])
   var n = 1
   while exists(SAVES + "/pictures/picture" + to_string(n) + ".png") then
     n = n + 1
   end
   var path = SAVES + "/pictures/picture" + to_string(n) + ".png"
-  var pixels = alloc(win_w * win_h * 3)
+  write_png(path, win_w, win_h)
+  print("Saved " + path)
+end
+fn write_png(path, w, h) then      # from the lower left corner of the window
+  if png == null then
+    png = dl_open("libpng16.so.16")
+  end
+  var pixels = alloc(w * h * 3)
   gl_ii("glPixelStorei", 3333, 1)
-  call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 6407, 5121, pixels])
+  call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, w, h, 6407, 5121, pixels])
   gl_ii("glPixelStorei", 3333, 4)
   var info = alloc(104)                    # the same struct as in load_texture()
   put_int(offset(info, 8), 1)
-  put_int(offset(info, 12), win_w)
-  put_int(offset(info, 16), win_h)
+  put_int(offset(info, 12), w)
+  put_int(offset(info, 16), h)
   put_int(offset(info, 20), 2)
-  call(png, "png_image_write_to_file", [I, P, S, I, P, I, P], [info, path, 0, pixels, 0 - win_w * 3, null])
+  call(png, "png_image_write_to_file", [I, P, S, I, P, I, P], [info, path, 0, pixels, 0 - w * 3, null])
   call(libc, "free", [V, P], [pixels])
   call(libc, "free", [V, P], [info])
-  print("Saved " + path)
 end
 # Fewer pixels, then pulled up to the size of the window.
 var small_tex = 0
-fn draw_small() then
-  var w = clamp(to_int(win_w * RENDER_SCALE), 16, win_w)
-  var h = clamp(to_int(win_h * RENDER_SCALE), 16, win_h)
+fn draw_small(times) then
+  var w = clamp(to_int(win_w * times), 16, win_w)
+  var h = clamp(to_int(win_h * times), 16, win_h)
+  var own = small_samples > 1 and MODERN == "classic"
+  if own then
+    own = small_target(w, h)
+  end
   draw_scene(camera, 0, 0, w, h)
   if small_tex == 0 then
     small_tex = gen("glGenTextures")
@@ -1650,9 +1761,92 @@ fn draw_small() then
   begin_2d()
   gl_ii("glBindTexture", 3553, small_tex)
   copy_screen(small_tex, 32849, 0, 0, w, h)
+  if own then
+    HOME_FB = 0
+    HOME_MANY = false
+    SCREEN_FB = 0
+    SCREEN_MANY = false
+    gl_ii("glBindFramebuffer", 36160, 0)
+    gl_ii("glBindTexture", 3553, small_tex)
+  end
   tex_filter([9729, 9728][PIXEL_LOOK], [9729, 9728][PIXEL_LOOK])
   gl_i("glDisable", 3042)
+  if LINES_MOST > 0 and not PIXEL_LOOK and h < win_h then
+    enlarge(w, h)
+    return 0
+  end
   image_2d(small_tex, 0, ui_h, ui_w, 0 - ui_h, [1, 1, 1])
+  gl_i("glEnable", 3042)
+end
+var LINES_MOST = 0
+var small_samples = 0            # above 1: the window has no smooth edges of its own, the scene gets a target that has
+var small_own = [0, 0, 0, 0, 0]  # framebuffer, colours, depth, width, height
+fn small_target(w, h) then       # everything is drawn into it from now on. false when the card cannot do it
+  var o = small_own
+  if o[3] != w or o[4] != h then
+    if o[0] == 0 then
+      small_own = [gen("glGenFramebuffers"), gen("glGenTextures"), gen("glGenTextures"), w, h]
+      o = small_own
+    end
+    o[3] = w
+    o[4] = h
+    if hdr_fb[0] == 0 then
+      setup_finish()             # else the first copy of the picture would do it, in the middle of another program
+    end
+    gl_i("glActiveTexture", 33984)
+    gl_ii("glBindFramebuffer", 36160, o[0])
+    for q in [[1, 32856, 36064], [2, 33190, 36096]] then
+      gl_ii("glBindTexture", 37120, o[q[0]])
+      call(gl, "glTexImage2DMultisample", [V, I, I, I, I, I, I], [37120, small_samples, q[1], w, h, 1])
+      call(gl, "glFramebufferTexture2D", [V, I, I, I, I, I], [36160, q[2], 37120, o[q[0]], 0])
+    end
+    if not whole_target() then
+      small_samples = 0
+      gl_ii("glBindFramebuffer", 36160, 0)
+      return false
+    end
+  end
+  gl_ii("glBindFramebuffer", 36160, o[0])
+  HOME_FB = o[0]
+  HOME_MANY = true
+  SCREEN_FB = o[0]
+  SCREEN_MANY = true
+  return true
+end
+var enlarge_prog = 0
+fn enlarge(w, h) then            # the small picture, bound already, over the whole window with clear edges
+  if enlarge_prog == 0 then
+    enlarge_prog = make_program(ROOT + "/shaders/bloom.vert", ROOT + "/shaders/enlarge.frag")
+  end
+  use_program(enlarge_prog)
+  set3(uniform(enlarge_prog, "uSize"), w, h, 0.85)
+  screen_quad()
+  gl_i("glUseProgram", 0)
+  gl_i("glEnable", 3042)
+end
+# A flat camera with Big Pixels: every pixel of the art becomes a square of whole pixels on the screen.
+fn draw_rows() then
+  var rows = clamp(to_int(camera.sz), 16, 4096)
+  var k = clamp(to_int(win_h / rows), 1, 100)
+  var h = to_int((win_h + k - 1) / k)
+  var w = to_int((win_w + k - 1) / k)
+  var p = camera.sy * camera.sx / rows
+  camera.x = (floor(camera.x / p) + 0.5 * (w - to_int(w / 2) * 2)) * p
+  camera.y = (floor(camera.y / p) + 0.5 * (h - to_int(h / 2) * 2)) * p
+  FLAT_WIDER = h / (rows + 0.0)
+  draw_scene(camera, 0, 0, w, h)
+  FLAT_WIDER = 1.0
+  if small_tex == 0 then
+    small_tex = gen("glGenTextures")
+  end
+  unclip()
+  begin_2d()
+  gl_ii("glBindTexture", 3553, small_tex)
+  copy_screen(small_tex, 32849, 0, 0, w, h)
+  tex_filter(9728, 9728)
+  gl_i("glDisable", 3042)
+  var s = k * ui_h / (win_h + 0.0)
+  image_2d(small_tex, 0, h * s, w * s, 0 - h * s, [1, 1, 1])
   gl_i("glEnable", 3042)
 end
 # ---- the project settings, see settings.arc ----
@@ -1794,6 +1988,7 @@ fn apply_project() then
   MOUSE_Y = setting("mouse_times") * setting("mouse_high") * [1, -1][setting("mouse_flip")]
   RENDER_SCALE = setting("render_scale")
   PIXEL_LOOK = setting("pixel_look")
+  LINES_MOST = setting("lines_most")
   F3_COSTS = setting("f3_costs")
   MAX_FPS = setting("max_fps")
   BITS_MAX = setting("bits_max")
@@ -1832,8 +2027,10 @@ fn draw_game() then
     camera.y = camera.y + random(-1, 1) * shake * 0.25
     camera.rz = camera.rz + random(-1, 1) * shake * 2
   end
-  if RENDER_SCALE < 1 then
-    draw_small()
+  if is_flat(camera) and camera.sz > 1.5 then
+    draw_rows()
+  elif RENDER_SCALE < 1 or small_samples > 1 or (LINES_MOST > 0 and win_h > LINES_MOST) then
+    draw_small([RENDER_SCALE, clamp(LINES_MOST / (win_h + 0.0), 0.2, RENDER_SCALE)][LINES_MOST > 0])
   else
     draw_scene(camera, 0, 0, win_w, win_h)
   end
@@ -1854,6 +2051,11 @@ fn draw_game() then
     if kind == "shade" then
       ink(n[4], n[6])
       rect(0, 0, ui_w, ui_h)
+      continue
+    elif kind == "sprite" then       # of show_sprite, in flat_walk.arc
+      var p = flat_pic(n[0])
+      var h = n[3] / 100.0 * ui_h
+      cell_2d(p, p.cells[cell_named(p, n[6])], n[1] / 100.0 * ui_w - h * 2, n[2] / 100.0 * ui_h - h / 2, h * 4, h, n[4])
       continue
     elif kind == "picture" then
       var h = n[3] / 100.0 * ui_h
@@ -1897,6 +2099,9 @@ fn draw_game() then
     ink([n[4][0] * HUD_TINT[0], n[4][1] * HUD_TINT[1], n[4][2] * HUD_TINT[2]], HUD_STRONG)
     text(note_font, n[0], -w / 2, 0)
     pop()
+  end
+  if HUD_ON then
+    draw_edges()
   end
   draw_screens()
   if want_picture then
@@ -1944,7 +2149,13 @@ end
 fn run_game(name) then
   load_settings(PROJECT + "/project.txt", 1)
   load_file_marks()
+  prefab_texts = []
   WIN_MSAA = to_int(setting("msaa"))
+  small_samples = 0
+  if setting("lines_most") > 0 then      # the window only gets the finished picture: smoothing it again would cost a millisecond on fine screens
+    small_samples = WIN_MSAA
+    WIN_MSAA = 0
+  end
   WIN_VSYNC = setting("vsync")
   WIN_FLAGS = 32 * setting("win_resize") + 16 * setting("win_plain") + 32768 * setting("win_top")
   win_w = clamp(setting("win_width"), 160, 16000)
@@ -1990,14 +2201,18 @@ fn run_game(name) then
   ui_live = true
   open_sound()
   apply_project()
+  language = load_text("language", "")
+  read_languages()
   typing(false)
   if not guarded("scene", name) then
     return 0
   end
   if remote then
-    run_inside_editor()
+    loop_last = perf_counter()
+    run_inside_editor(false)
   else
-    run_window()
+    loop_last = perf_counter()
+    run_window(false)
   end
   call(sdl, "SDL_Quit", [V], [])
 end
@@ -2061,17 +2276,18 @@ fn talk_to_mixer() then
     end
   end
 end
-fn run_inside_editor() then
-  var last = perf_counter()
-  var steps = 0
+var loop_last = 0.0              # when this picture began
+var loop_steps = 0
+var loop_count = 0               # pictures so far
+# one: play only one picture, while an area is loaded, see area_pause()
+fn run_inside_editor(one) then
   var editor = "/proc/" + getenv("EDITOR_PID")
-  var drawn = 0
   while not quit then
-    var dt = clamp(perf_counter() - last, 0.0005, LONGEST_STEP)
-    last = perf_counter()
+    var dt = clamp(perf_counter() - loop_last, 0.0005, LONGEST_STEP)
+    loop_last = perf_counter()
     var paused = share_get(8)
-    if share_get(12) != steps then       # the step button: one picture at a time
-      steps = share_get(12)
+    if share_get(12) != loop_steps then       # the step button: one picture at a time
+      loop_steps = share_get(12)
       paused = 0
       dt = 1 / 60.0
     end
@@ -2093,15 +2309,15 @@ fn run_inside_editor() then
     end
     prof_mark(2)
     # no waiting picture is overwritten: two take turns
-    call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 32993, 5121, picture_slot(drawn + 1)])
+    call(gl, "glReadPixels", [V, I, I, I, I, I, I, P], [0, 0, win_w, win_h, 32993, 5121, picture_slot(loop_count + 1)])
     prof_mark(3)
     share_set(36, win_w)
     share_set(40, win_h)
-    hold_back(last)
-    drawn = drawn + 1
-    share_set(32, drawn)
+    hold_back(loop_last)
+    loop_count = loop_count + 1
+    share_set(32, loop_count)
     var waited = 0
-    while share_get(52) < drawn and waited < 40 then
+    while share_get(52) < loop_count and waited < 40 then
       sleep(1)
       waited = waited + 1
     end
@@ -2109,7 +2325,11 @@ fn run_inside_editor() then
       quit = true
     end
     prof_tell()
+    if one then
+      return 1
+    end
   end
+  return 1
 end
 # Waits when there would be more pictures per second than the project wants.
 fn hold_back(from) then
@@ -2125,12 +2345,10 @@ fn hold_back(from) then
   end
 end
 var asked_at = -10.0
-fn run_window() then
-  var last = perf_counter()
+fn run_window(one) then
   # TEST_FRAMES=100 TEST_SHOT=x.ppm runs without a clock, saves a picture and stops
   var test = getenv("TEST_FRAMES")
   var skip = getenv("TEST_FAST") != ""      # only every 20th picture, for robots that play a whole game
-  var frames = 0
   while not quit then
     read_events()
     if was_hit(fresh, "esc") and setting("esc_quits") and not ui_wants_esc() then
@@ -2146,8 +2364,8 @@ fn run_window() then
       call(sdl, "SDL_SetWindowFullscreen", [I, P, I], [window, is_full * 4097])
     end
     var now = perf_counter()
-    var dt = clamp(now - last, 0.0005, LONGEST_STEP)
-    last = now
+    var dt = clamp(now - loop_last, 0.0005, LONGEST_STEP)
+    loop_last = now
     if test != "" then
       dt = 1 / 60.0
     end
@@ -2168,21 +2386,25 @@ fn run_window() then
     if not guarded("step", dt) then
       return 0
     end
-    frames = frames + 1
-    if skip == 0 or frames - to_int(frames / 20) * 20 == 0 then
+    loop_count = loop_count + 1
+    if skip == 0 or loop_count - to_int(loop_count / 20) * 20 == 0 then
       if not guarded("draw", 0) then
         return 0
       end
     end
     if test != "" then
-      if frames >= to_int(test) then
+      if loop_count >= to_int(test) then
         screenshot(getenv("TEST_SHOT"))
         quit = true
       end
     end
     show_frame()
     if test == "" then
-      hold_back(last)
+      hold_back(loop_last)
+    end
+    if one then
+      return 1
     end
   end
+  return 1
 end

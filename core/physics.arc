@@ -4,7 +4,7 @@
 # on its own surface. Two colliders touch when points of one are inside the other. That one rule covers all pairs.
 import "./render.arc"
 
-var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider", "terrain_collider", "tile_collider"]
+var COLLIDER_KINDS = ["box_collider", "ball_collider", "capsule_collider", "drum_collider", "cone_collider", "ramp_collider", "mesh_collider", "ground_collider", "terrain_collider", "tile_collider", "collider_2d"]
 
 class Hull                       # one collider in the running game
   var t = null                   # the thing it sits on
@@ -23,6 +23,7 @@ class Hull                       # one collider in the running game
   var planes = []                # ramp: [nx, ny, nz, distance]
   var tris = []                  # mesh: see make_triangles
   var land = null                # terrain: see land.arc
+  var one_way = false            # carries from above only, see flat_shape.arc
   var chunk = -1                 # tilemap: the part of it, see tiles.arc
   var m = null                   # directions of its three axes
   var x = 0.0                    # its middle in the world
@@ -42,6 +43,9 @@ class Hull                       # one collider in the running game
   var belt_z = 0.0
   var moving = 0
   var mark = 0
+  var home = null                # the squares of the grid it is in, see add_fixed()
+  var gone = 0
+  var place = -1                 # see many.arc
 end
 class Rig                        # one physics body
   var t = null
@@ -58,6 +62,10 @@ class Rig                        # one physics body
   var spin_drag = 0.05
   var frozen = 0                   # too far away to be calculated, see BODY_FAR
   var upright = 0
+  var flat = 0                   # stays in the plane of X and Y, see flat_shape.arc
+  var drops = 0.0                # falls through one-way platforms until this moment
+  var way_id = 0                 # the one it stands on, and since which step
+  var way_step = -10
   var hold_x = 0
   var hold_y = 0
   var hold_z = 0
@@ -430,6 +438,8 @@ fn probe(h, x, y, z) then
         q_z = p[2]
       end
     end
+  elif kind == "poly" then       # in flat_shape.arc
+    probe_poly(h, x, y)
   elif kind == "ground_collider" then
     q_d = y
     q_x = 0.0
@@ -517,6 +527,9 @@ fn contacts_of(a, b, slack) then
   if a.x0 > b.x1 + slack or a.x1 < b.x0 - slack or a.y0 > b.y1 + slack or a.y1 < b.y0 - slack or a.z0 > b.z1 + slack or a.z1 < b.z0 - slack then
     return out
   end
+  if a.one_way or b.one_way then
+    return one_way_contacts(a, b, slack)
+  end
   points_in(a, b, slack, 1, out)
   if len_of(out) < 4 and b.kind != "ground_collider" and b.kind != "terrain_collider" and a.kind != "mesh_collider" then
     points_in(b, a, slack, -1, out)
@@ -596,11 +609,34 @@ fn add_fixed(h) then
     append_list(fixed_big, h)
     return 0
   end
-  for cx in range(floor(h.x0 / CELL), floor(h.x1 / CELL) + 1) then
-    for cz in range(floor(h.z0 / CELL), floor(h.z1 / CELL) + 1) then
+  h.home = [floor(h.x0 / CELL), floor(h.x1 / CELL), floor(h.z0 / CELL), floor(h.z1 / CELL)]
+  for cx in range(h.home[0], h.home[1] + 1) then
+    for cz in range(h.home[2], h.home[3] + 1) then
       append_list(cell_of(cx, cz), h)
     end
   end
+end
+fn leave_cells(h) then           # it is no longer in the game
+  h.gone = 1
+  if h.home != null then
+    for cx in range(h.home[0], h.home[1] + 1) then
+      for cz in range(h.home[2], h.home[3] + 1) then
+        var n = index_of_cell(cx, cz)
+        cells[n] = not_gone(cells[n])
+      end
+    end
+  elif h.rig == null then
+    fixed_big = not_gone(fixed_big)
+  end
+end
+fn not_gone(list) then
+  var out = []
+  for o in list then
+    if not o.gone then
+      append_list(out, o)
+    end
+  end
+  return out
 end
 # All colliders without a body that come near the box, each once.
 fn fixed_near(x0, z0, x1, z1, out) then
@@ -696,6 +732,9 @@ fn add_hull(t, kind, c) then
   if kind == "tile_collider" then
     add_tile_hulls(t, c, null)           # in tiles.arc
     return 0
+  elif kind == "collider_2d" then
+    add_flat_hulls(t, c)                 # in flat_shape.arc
+    return 0
   end
   var size = [1.0, 1.0, 1.0]
   var radius = 0.5
@@ -721,6 +760,9 @@ fn add_hull(t, kind, c) then
   append_list(t.hulls, h)
   if h.rig == null then
     append_list(loose, h)
+    if many_on then
+      hull_put(h)
+    end
     add_fixed(h)
     if h.land != null then
       if c.solid_plants then
@@ -800,16 +842,24 @@ fn weigh(g) then
   g.ia = g.im * k / (b * b + c * c)
   g.ib = g.im * k / (a * a + c * c)
   g.ic = g.im * k / (a * a + b * b)
+  if g.flat then
+    g.ia = 0.0
+    g.ib = 0.0
+  end
 end
 fn drop_hulls(t) then             # the thing leaves the game or its colliders change
   if t.hulls == null then
     return 0
   end
   wake_near(t)
+  if many_on then
+    return many_drop(t)
+  end
   var left = []
   for h in hulls then
     if h.t.id == t.id then
       h.moving = 2                # the grid ignores it from now on
+      leave_cells(h)
       if h.rig != null then
         var keep = []
         for o in h.rig.hulls then
@@ -940,7 +990,7 @@ fn make_row(a, b, px, py, pz, nx, ny, nz) then
     r.ay = z * nx - x * nz
     r.az = x * ny - y * nx
     sum = sum + a.im
-    if a.ia > 0 then
+    if a.ic > 0 then
       var i = turn_part(a, r.ax, r.ay, r.az)
       r.iax = i[0]
       r.iay = i[1]
@@ -956,7 +1006,7 @@ fn make_row(a, b, px, py, pz, nx, ny, nz) then
     r.by = z * nx - x * nz
     r.bz = x * ny - y * nx
     sum = sum + b.im
-    if b.ia > 0 then
+    if b.ic > 0 then
       var i = turn_part(b, r.bx, r.by, r.bz)
       r.ibx = i[0]
       r.iby = i[1]
@@ -1021,7 +1071,7 @@ fn solve_row(r) then
     t.speed_x = t.speed_x + r.nx * k
     t.speed_y = t.speed_y + r.ny * k
     t.speed_z = t.speed_z + r.nz * k
-    if a.ia > 0 then
+    if a.ic > 0 then
       a.wx = a.wx + r.iax * j
       a.wy = a.wy + r.iay * j
       a.wz = a.wz + r.iaz * j
@@ -1033,7 +1083,7 @@ fn solve_row(r) then
     t.speed_x = t.speed_x - r.nx * k
     t.speed_y = t.speed_y - r.ny * k
     t.speed_z = t.speed_z - r.nz * k
-    if b.ia > 0 then
+    if b.ic > 0 then
       b.wx = b.wx - r.ibx * j
       b.wy = b.wy - r.iby * j
       b.wz = b.wz - r.ibz * j
@@ -1198,6 +1248,7 @@ fn meet(a, b, h, rows, grips) then
   end
 end
 fn step_physics(h, first) then
+  FLAT_STEPS = FLAT_STEPS + 1
   follow_movers(h, first)
   var awake = []
   for g in rigs then
@@ -1357,6 +1408,10 @@ fn body_pairs(h, rows, grips) then
   end
 end
 fn hold_axes(g) then
+  if g.flat then
+    g.wx = 0.0
+    g.wy = 0.0
+  end
   if g.hold_x then
     g.t.speed_x = 0.0
   end
@@ -1387,7 +1442,11 @@ fn advance(g, h) then
   var way = energy ^ 0.5 * h
   if way > g.size and len_of(g.hulls) > 0 then
     if g.hulls[0].trigger == 0 then
-      var hit = ray_from(t.x, t.y, t.z, vx, vy, vz, way + g.size, t)
+      var from = t
+      if g.flat then             # the place of a sprite can be at its feet: look from the middle of its collider
+        from = g.hulls[0]
+      end
+      var hit = ray_from(from.x, from.y, from.z, vx, vy, vz, way + g.size, t)
       if hit != null and g.band != null then
         if rig_above(hit.thing) != null then
           if band_has(g.band, rig_above(hit.thing)) then      # an arm of its own body is no wall
@@ -1403,7 +1462,7 @@ fn advance(g, h) then
   t.x = t.x + vx * h * part
   t.y = t.y + vy * h * part
   t.z = t.z + vz * h * part
-  if g.ia > 0 then
+  if g.ia + g.ic > 0 then
     var spin = g.wx * g.wx + g.wy * g.wy + g.wz * g.wz
     energy = energy + spin * 0.2
     if spin > 0.0000001 then
@@ -1455,7 +1514,11 @@ end
 fn follow_movers(h, first) then
   var list = movers                 # scripts only run between frames, so one look at all of them is enough
   if first then
-    list = loose
+    if many_on then
+      list = hull_moved()
+    else
+      list = loose
+    end
   end
   for o in list then
     if o.rig == null then
@@ -1622,11 +1685,23 @@ fn ray_from(x, y, z, dx, dy, dz, far, skip) then
       end
     end
   end
+  var x0 = clamp(x + dx * far, -1000000000, x) - 0.01        # the box around the ray: with hundreds of bodies most are nowhere near
+  var x1 = clamp(x + dx * far, x, 1000000000) + 0.01
+  var z0 = clamp(z + dz * far, -1000000000, z) - 0.01
+  var z1 = clamp(z + dz * far, z, 1000000000) + 0.01
   for g in rigs then
     for h in g.hulls then
-      best = ray_try(h, x, y, z, dx, dy, dz, far, skip, best)
-      if best != null then
-        far = best.far
+      if h.x1 > x0 then
+        if h.x0 < x1 then
+          if h.z1 > z0 then
+            if h.z0 < z1 then
+              best = ray_try(h, x, y, z, dx, dy, dz, far, skip, best)
+              if best != null then
+                far = best.far
+              end
+            end
+          end
+        end
       end
     end
   end
@@ -1681,6 +1756,9 @@ fn ray_from(x, y, z, dx, dy, dz, far, skip) then
 end
 fn ray_try(h, x, y, z, dx, dy, dz, far, skip, best) then
   if h.trigger == 0 and h.t.on and h.moving != 2 then
+    if h.one_way and dx * h.m[1][0] + dy * h.m[1][1] >= -0.0001 then
+      return best
+    end
     if not is_part_of(h, skip) then
       var near = box_enter(h, x, y, z, dx, dy, dz, far)
       if near >= 0 then
@@ -1795,6 +1873,7 @@ fn ray_hull(h, x, y, z, dx, dy, dz, near, far) then
   end
   var hit = Hit()
   hit.thing = actor(h)
+  hit.hull = h
   hit.far = at
   hit.x = x + dx * at
   hit.y = y + dy * at

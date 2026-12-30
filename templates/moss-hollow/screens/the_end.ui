@@ -1,0 +1,52 @@
+arcade-screen	1	mouse	
+item	1	0	box	Veil	1
+anchor	middle
+y	-20
+w	1240
+h	460
+comes	fades in
+color	0.03 0.08 0.09
+clear	0.72
+round	40
+item	2	0	text	Title	1
+anchor	middle
+y	-170
+w	1200
+h	110
+comes	from above
+words	The Hollow Wakes
+letters	88
+ink	1 0.95 0.85
+clear	0
+item	3	0	text	Seeds	1
+anchor	middle
+y	-85
+w	900
+h	40
+comes	fades in
+words	{found} light seeds, {naps} times asleep
+letters	30
+clear	0
+item	4	0	button	Again	1
+anchor	middle
+y	60
+w	300
+h	62
+comes	from below
+words	Play Again
+color	0.16 0.42 0.36
+shade	0.25
+round	31
+action	start again
+item	5	0	button	Title Button	1
+anchor	middle
+y	140
+w	300
+h	62
+comes	from below
+words	Title
+color	0.2 0.27 0.3
+shade	0.25
+round	31
+action	open scene
+target	main

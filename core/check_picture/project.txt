@@ -1,0 +1,7 @@
+graphics	modern
+shading	real
+sun_parts	3
+shadow_kind	real
+ao_strong	0.7
+lamp_pictures	9
+clouds	0.5

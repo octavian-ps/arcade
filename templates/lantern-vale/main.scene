@@ -1,0 +1,122 @@
+world	-97	8	1.45	0.62	0.46	0.54	0.6	0.0046	22	0.35
+thing	Terrain	terrain.land	0	16	0	0	0	0	190	42	190	1	1	1	plain	0	none	-	0	-	1	-	terrain_collider;1
+thing	Lake	box	-36	-4.45	6	0	0	0	82	8	62	0.1	0.22	0.26	water	0	none	-	0	-	1	-	-
+thing	Inn	inn.mesh	20.9969	5.4317	-6.8043	0	0	0	8.7734	9.075	7.4732	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0003,-0.3176,-0.0262;size=0.7865,0.3306,0.6824|box_collider;1;center=0.0003,-0.0201,-0.0262;size=0.8549,0.2865,0.7627|box_collider;1;center=0.0003,0.2113,-0.0262;size=0.8549,0.2204,0.3747
+thing	Smithy	smithy.mesh	34.9812	4.2957	8.9973	0	-90	0	9.1685	6.75	5.9097	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.2069,-0.2585,-0.0032;size=0.4581,0.4444,0.7615|box_collider;1;center=0.1094,-0.303,-0.2147;size=0.1745,0.3556,0.2707|box_collider;1;center=0.3166,-0.3919,0.0983;size=0.0763,0.163,0.0677|box_collider;1;center=0.0003,0.1119,-0.0032;size=0.8726,0.237,0.4061|box_collider;1;center=0.0003,0.0007,-0.0032;size=0.9162,0.0889,0.9138|box_collider;1;center=0.2293,-0.2585,-0.3755;size=0.0284,0.4444,0.044|box_collider;1;center=0.2293,-0.2585,0.3691;size=0.0284,0.4444,0.044|box_collider;1;center=0.4366,-0.2585,-0.3755;size=0.0284,0.4444,0.044|box_collider;1;center=0.4366,-0.2585,0.3691;size=0.0284,0.4444,0.044
+thing	Cottage	cottage.mesh	7.5056	3.7993	0.0002	0	42	0	6.475	6.275	5.5881	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0006,-0.2522,-0.0007;size=0.8185,0.4462,0.7337|box_collider;1;center=-0.0006,0.0984,-0.0007;size=0.8185,0.255,0.3937|box_collider;1;center=-0.0006,0.0028,-0.0007;size=0.9112,0.0956,0.8411
+thing	Cottage	cottage.mesh	32.9941	4.5111	24.999	0	-145	0	6.7988	6.5888	5.8675	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0006,-0.2522,-0.0007;size=0.8185,0.4462,0.7337|box_collider;1;center=-0.0006,0.0984,-0.0007;size=0.8185,0.255,0.3937|box_collider;1;center=-0.0006,0.0028,-0.0007;size=0.9112,0.0956,0.8411
+thing	Cottage	cottage.mesh	8.9995	3.8931	24.9947	0	140	0	6.1513	5.9612	5.3087	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0006,-0.2522,-0.0007;size=0.8185,0.4462,0.7337|box_collider;1;center=-0.0006,0.0984,-0.0007;size=0.8185,0.255,0.3937|box_collider;1;center=-0.0006,0.0028,-0.0007;size=0.9112,0.0956,0.8411
+thing	Smoke	empty	23.3	9.2	-8.2	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=chimney
+thing	Smoke	empty	6.8	6.6	0.7	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=chimney
+thing	Boathouse	boathouse.mesh	-5.6798	0.8942	20.9977	0	90	0	4.86	7.1948	5.2494	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0005,-0.1034,0.0057;size=0.9877,0.0417,0.9715|box_collider;1;center=-0.0005,0.0703,-0.08;size=0.8025,0.3058,0.5715|box_collider;1;center=-0.0005,0.3205,-0.08;size=0.8025,0.1668,0.2857
+thing	Pier	pier.mesh	-4.801	-0.8001	12	0	-90	0	2.3	3.8034	11.9918	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0,0.2498,-0.0001;size=0.8478,0.0789,1.0174
+thing	Boat	boat.mesh	-6.9524	-0.1849	8.6492	0	72	0	1.6071	0.7303	3.4312	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Boat	boat.mesh	-2.3476	-0.1349	24.9578	0	15	0	1.6071	0.7303	3.4312	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Well	well.mesh	17.4932	2.6247	8.997	0	25	0	2.5259	3.0495	1.9304	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0019,-0.3524,0.0029;size=0.673,0.2951,0.8807
+thing	Stall	stall.mesh	27.4812	2.38	1.5353	0	-28	0	3.1	2.56	2.12	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0,-0.3047,0.1934;size=0.8387,0.3906,0.4245
+thing	Great Tree	great_tree.mesh	12.6672	5.127	11.6448	0	20	0	10.1137	10.4538	10.1782	1	1	1	plain	0	none	-	0	-	1	-	capsule_collider;1;radius=0.07
+thing	Shrine	shrine.mesh	24.4944	1.9528	18.5056	0	215	0	1.2393	1.8726	1.0206	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1|save_point;1;slot=vale;use_key=e;words=E  Rest;heals=true;reach=2.2
+thing	Shrine Light	light	24.2	2.2	18.1	0	0	0	0.5	0.8	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false
+thing	Signpost	signpost.mesh	12.3328	2.0803	-11.9991	0	95	0	1.6764	2.501	1.0655	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Barrel	barrel.mesh	30.6	1.5	14.6	0	0	0	0.696	0.84	0.696	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Barrel	barrel.mesh	31.3	1.5	15.2	0	40	0	0.696	0.84	0.696	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Crate	crate.mesh	30.2	1.404	3.6	0	12	0	0.729	0.648	0.729	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Crate	crate.mesh	25.4	1.332	3.4	0	30	0	0.567	0.504	0.567	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Barrel	barrel.mesh	16.2	1.5	-3.6	0	0	0	0.696	0.84	0.696	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Barrel	barrel.mesh	16.9	1.458	-3.9	0	0	0	0.6264	0.756	0.6264	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Crate	crate.mesh	2.6	1.4339	15.4	0	15	0	0.729	0.648	0.729	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Crate	crate.mesh	3.4	1.3554	15.7	0	50	0	0.567	0.504	0.567	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Barrel	barrel.mesh	2.5	1.2178	8.8	0	0	0	0.696	0.84	0.696	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	2.9869	2.2619	29.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	4.9869	2.2842	30.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	6.9869	2.1984	31.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	8.9869	1.9859	32.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	10.9869	1.5302	33.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	12.9869	1.3523	34.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	14.9869	1.3621	35.5262	0	-26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	29.0131	2.1331	33.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	31.0131	2.4031	32.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	33.0131	2.6303	31.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	35.0131	2.7776	30.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	37.0131	2.9249	29.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	39.0131	3.0386	28.5262	0	26.5651	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.1006	2.3981	15.7874	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.2435	2.2397	13.3589	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.3864	2.113	10.9303	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.5292	1.9498	8.5017	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.6721	1.8699	6.0731	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.8149	2.0023	3.6446	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	41.9578	2.2505	1.216	0	86.6335	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	27.9853	1.3093	-12.3914	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	29.9853	1.3498	-11.2247	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	31.9853	1.3872	-10.0581	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	33.9853	1.4593	-8.8914	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	35.9853	1.5451	-7.7247	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Fence	fence.mesh	37.9853	1.73	-6.5581	0	-30.2564	0	2.2405	1.4357	0.2064	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Reeds	reeds.mesh	1.4404	0.5671	6.5596	0	60	0	1.2714	2.1343	1.4196	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	0.5001	0.7006	4.6158	0	24	0	1.5257	2.5611	1.7036	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	1.33	0.6339	16.6608	0	56	0	1.3986	2.3477	1.5616	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	-1.5261	0.7006	28.4023	0	-60	0	1.5257	2.5611	1.7036	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	-3.9161	0.5671	29.5927	0	-160	0	1.2714	2.1343	1.4196	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	0.108	0.6339	1.4887	0	8	0	1.3986	2.3477	1.5616	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	-1.8053	0.7006	-3.101	0	-72	0	1.5257	2.5611	1.7036	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	-5.976	0.6208	-7.9105	0	-240	0	1.3986	2.3477	1.5616	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Reeds	reeds.mesh	0.5251	0.5004	24.0118	0	24	0	1.1443	1.9209	1.2777	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Rock	rock1.mesh	-0.4678	0.3184	8.5942	0	0	0	1.3788	1.2576	1.2551	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Rock	rock2.mesh	42.8429	3.001	11.9564	0	40	0	2.7959	2.6404	2.635	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rock	rock1.mesh	15.5998	1.5653	-13.5393	0	80	0	1.6545	1.5091	1.5061	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Rock	rock2.mesh	3.0952	3.0238	-26.1066	0	10	0	2.5629	2.4203	2.4154	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rock	rock1.mesh	12.7419	3.1131	-27.5076	0	0	0	1.7924	1.6349	1.6316	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0234,0.0644,0.0046;size=0.9429,0.5964,0.8764
+thing	Rock	rock2.mesh	14.1438	4.8878	-39.8974	0	200	0	3.0289	2.8604	2.8546	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rock	rock3.mesh	-8.968	7.5665	-60.0851	0	30	0	5.2815	5.6188	5.1215	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0133,-0.1368,0.0113;size=0.871,0.6407,0.781
+thing	Rock	rock3.mesh	11.4514	8.073	-60.9178	0	200	0	5.5455	5.8997	5.3776	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0133,-0.1368,0.0113;size=0.871,0.6407,0.781
+thing	Rock	rock2.mesh	-5.1456	5.2585	-53.8999	0	90	0	3.0289	2.8604	2.8546	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rock	rock3.mesh	46.9538	7.3692	-44.0563	0	90	0	4.2252	4.495	4.0972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0133,-0.1368,0.0113;size=0.871,0.6407,0.781
+thing	Rock	rock2.mesh	26.9076	5.4477	-46.6344	0	0	0	2.7959	2.6404	2.635	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Rock	rock2.mesh	-3.6106	0.8184	-11.0789	0	20	0	2.33	2.2003	2.1959	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.033,-0.0117,0.051;size=0.8155,0.7272,0.7742
+thing	Gate	gate.mesh	1.0148	8.3393	-61.4105	0	0	0	8.338	8.2084	2.2891	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.3418,-0.1473,-0.0828;size=0.2896,0.6652,0.5963|box_collider;1;center=0.3382,-0.1473,-0.0828;size=0.2896,0.6652,0.5963
+thing	Darkness	box	1	7.1	-62.5	0	0	0	4.2	5.6	0.3	0.012	0.014	0.03	plain	0	none	-	0	-	1	-	-
+thing	Column	stump.mesh	-4.4143	5.6668	-55.9867	0	20	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Column	stump.mesh	6.3806	5.6668	-56.0024	0	-30	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1
+thing	Old Watch	broken.mesh	34.9981	5.9635	-46.0414	0	0	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Old Watch	broken.mesh	40.2414	5.9635	-41.5019	0	-90	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Old Watch	broken.mesh	30.9807	5.9635	-45.0367	0	25	0	4.0205	3.4667	2.5522	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0005,-0.1481,0.0162;size=0.9949,0.5769,0.2939
+thing	Old Watch	stump.mesh	38.782	5.7171	-36.7924	0	0	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Old Watch	stump.mesh	31.5942	5.7168	-37.5813	0	50	0	1.2963	2.5579	1.332	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=0.0139,-0.0652,-0.0057;size=0.7329,0.8601,0.7132
+thing	Old Watch	bay.mesh	39.5987	7.5668	-45.7801	0	-45	0	4.0595	6.1391	0.9972	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;center=-0.0032,0.0048,-0.0151;size=0.9853,1.0099,0.8022
+thing	Watch Chest	chest.mesh	36.2032	5.0445	-43.5851	0	12	0	1.078	0.845	0.7616	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1|chest;1;title=Chest of the Watch;holds=dawn 1, tonic 2, amber 3;needs=watch key;reach=2.2
+thing	Candles	candles.mesh	34.9004	4.8846	-43.9006	0	0	0	0.8267	0.5693	0.8263	1	1	1	plain	0	none	-	0	-	1	-	-
+thing	Candle Light	light	34.9	5.4	-43.8	0	0	0	0.6	0.9	1	1	0.72	0.43	plain	0	none	-	0	-	1	-	light_settings;1;shadows=false|flicker;1;strength=0.18
+thing	Village Lantern	post.mesh	14.7069	2.49	4.7067	0	200	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=true
+thing	Flame	flame.mesh	14.3422	3.252	4.8394	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	89	-	1	-	-
+thing	Lantern Light	light	14.3422	3.3	4.8394	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	89	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Village Lantern	post.mesh	24.9069	2.49	11.6933	0	160	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=true
+thing	Flame	flame.mesh	24.5422	3.252	11.5606	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	92	-	1	-	-
+thing	Lantern Light	light	24.5422	3.3	11.5606	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	92	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Village Lantern	post.mesh	18.6	2.49	21.1881	0	90	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=true
+thing	Flame	flame.mesh	18.6	3.252	20.8	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	95	-	1	-	-
+thing	Lantern Light	light	18.6	3.3	20.8	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	95	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Village Lantern	post.mesh	6.7119	2.4902	15.8	0	0	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=true
+thing	Flame	flame.mesh	7.1	3.2522	15.8	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	98	-	1	-	-
+thing	Lantern Light	light	7.1	3.3002	15.8	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	98	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Old Lantern	post.mesh	12.8881	2.5061	-10	0	180	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=false
+thing	Flame	flame.mesh	12.5	3.2681	-10	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	101	-	1	-	-
+thing	Lantern Light	light	12.5	3.3161	-10	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	101	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Old Lantern	post.mesh	6.3119	4.632	-34	0	0	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=false
+thing	Flame	flame.mesh	6.7	5.394	-34	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	104	-	1	-	-
+thing	Lantern Light	light	6.7	5.442	-34	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	104	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Old Lantern	post.mesh	5.3299	5.951	-50.6559	0	150	0	1.1438	2.98	0.52	1	1	1	plain	0	none	-	0	-	1	-	box_collider;1;size=0.25,1,0.5;center=-0.32,0,0|village_lamp;1;village=false
+thing	Flame	flame.mesh	4.9938	6.713	-50.85	0	0	0	0.1312	0.264	0.1248	1	1	1	plain	0	none	-	107	-	1	-	-
+thing	Lantern Light	light	4.9938	6.761	-50.85	0	0	0	0	1.8	1	1	0.72	0.43	plain	0	none	-	107	-	1	-	light_settings;1;shadows=false;air=0.35
+thing	Fireflies	empty	3	2.3966	18	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Fireflies	empty	28	2.7775	30	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Fireflies	empty	8	2.512	-20	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Fireflies	empty	6	5.4253	-44	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Fireflies	empty	34	5.7	-40	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Fireflies	empty	-3	1.2447	-10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=glowflies
+thing	Mist	empty	-28	0.05	6	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	particle_effect;1;effect=lake_mist
+thing	Shore	empty	-4	0	10	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=shore.wav;loud=0.7;reach=26
+thing	Evening	empty	15	3	-20	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	sound_source;1;sound_name=evening.wav;loud=0.45;reach=120;walls_dampen=false
+thing	Camera	camera	-27	1.9	15	1	-76	0	0.8	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	title_view;1
+thing	Menu	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	ui_screen;1;screen=title
+thing	Music	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	music;1;sound_name=vale.wav;loud=0.5

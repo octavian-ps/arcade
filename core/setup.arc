@@ -103,8 +103,20 @@ fn open_settings(page) then
   set_top = 0.0
   show_tab("Settings")
 end
+# Modern needs finer light and shadows next to it: what still has its usual value goes along, and back again.
+var WITH_MODERN = [["shading", "real"], ["shadow_kind", "real"], ["sun_parts", "3"], ["ao_strong", "0.7"], ["lamp_pictures", "9"], ["max_lights", "16"], ["anisotropic", "16"]]
 fn change_opt(s, value) then
   if value != s.now then
+    if s.key == "graphics" and (value == "classic" or s.now == "classic") then
+      for p in WITH_MODERN then
+        var o = setting_named(p[0])
+        if value == "classic" and o.now == p[1] then
+          o.now = o.usual
+        elif value != "classic" and o.now == o.usual then
+          o.now = p[1]
+        end
+      end
+    end
     s.now = value
     mark_dirty(1 + s.own)
     apply_all()
@@ -246,6 +258,9 @@ fn use_quality(name) then
   var i = index_in(["Lowest", "Low", "Usual", "High", "Best"], name)
   for q in [["render_scale", ["0.5", "0.8", "1.0", "1.0", "1.0"]], ["msaa", ["0", "2", "4", "4", "8"]], ["sun_shadows", ["false", "true", "true", "true", "true"]], ["lamp_shadows", ["false", "true", "true", "true", "true"]], ["shadow_size", ["512", "1024", "2048", "4096", "4096"]], ["max_lights", ["3", "5", "8", "8", "8"]], ["anisotropic", ["1", "4", "8", "16", "16"]], ["bloom_on", ["false", "true", "true", "true", "true"]], ["bits_max", ["200", "500", "900", "1200", "1500"]]] then
     change_opt(setting_named(q[0]), q[1][i])
+  end
+  if setting("graphics") != "classic" then
+    change_opt(setting_named("graphics"), ["modern fast", "modern fast", "modern", "modern", "modern"][i])
   end
 end
 fn setting_row(s) then

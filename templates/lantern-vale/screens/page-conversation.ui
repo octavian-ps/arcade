@@ -1,0 +1,12 @@
+arcade-screen	1	mouse
+item	1	0	page	conversation	1
+anchor	bottom
+y	34
+w	900
+h	230
+page	conversation
+fill	1 0.80 0.48
+color	0.07 0.05 0.10
+clear	0.9
+round	14
+comes	from below

@@ -1,0 +1,3 @@
+title	Moss Hollow
+smooth_pics	true
+bloom	0.35

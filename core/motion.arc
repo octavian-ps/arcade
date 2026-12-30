@@ -672,12 +672,12 @@ end
 class States
   var name = ""
   var params = []
-  var states = []                  # [name, clip or movement, speed, x, y]
+  var states = []                  # [name, clip or movement, speed, x, y] and maybe a mix, see mix_of
   var ways = []                    # [from, to, blend, wait for the end, conditions], from "*" = any state
   var first = ""
   var any = [40.0, 220.0]          # where the box Any State is drawn
 end
-var PARAM_KINDS = [["number", "Number"], ["switch", "Switch"], ["signal", "Signal"], ["speed", "Speed over Ground (measured)"], ["rising", "Speed Upwards (measured)"], ["ground", "On Ground (measured)"]]
+var PARAM_KINDS = [["number", "Number"], ["switch", "Switch"], ["signal", "Signal"], ["speed", "Speed over Ground (measured)"], ["ahead", "Speed Ahead (measured)"], ["aside", "Speed to the Right (measured)"], ["rising", "Speed Upwards (measured)"], ["ground", "On Ground (measured)"]]
 var STATE_OPS = [[">", "more than"], ["<", "less than"], ["on", "is on"], ["off", "is off"]]
 fn states_path(name) then
   return asset_file("animations", name + ".states")
@@ -689,6 +689,14 @@ fn states_text(s) then
   end
   for a in s.states then
     append_list(out, "state\t" + a[0] + "\t" + a[1] + "\t" + num(a[2]) + "\t" + num(a[3]) + "\t" + num(a[4]))
+    var mix = mix_of(a)
+    if mix != null then
+      var line = "mix\t" + mix[0] + "\t" + mix[1]
+      for m in mix[2] then
+        line = line + "\t" + m[0] + ":" + num(m[1]) + ":" + num(m[2])
+      end
+      append_list(out, line)
+    end
   end
   for w in s.ways then
     var line = "way\t" + w[0] + "\t" + w[1] + "\t" + num(w[2]) + "\t" + to_string(0 + (w[3] == 1))
@@ -716,6 +724,15 @@ fn states_from(name, words) then
       append_list(s.params, [w[1], w[2], to_float(w[3])])
     elif w[0] == "state" and len_of(w) > 5 then
       append_list(s.states, [w[1], w[2], to_float(w[3]), to_float(w[4]), to_float(w[5])])
+    elif w[0] == "mix" and len_of(w) > 2 and len_of(s.states) > 0 then
+      var mix = [w[1], w[2], []]
+      for i in range(3, len_of(w)) then
+        var m = split_string(w[i], ":")
+        if len_of(m) == 3 then
+          append_list(mix[2], [m[0], file_number(m[1]), file_number(m[2])])
+        end
+      end
+      set_mix(s.states[len_of(s.states) - 1], mix)
     elif w[0] == "way" and len_of(w) > 4 then
       var conds = []
       for i in range(5, len_of(w)) then
@@ -728,6 +745,44 @@ fn states_from(name, words) then
     end
   end
   return s
+end
+# A state can play several movements of a model with bones at once: [param, second param or "", [[movement, at, at], ...]].
+# The closer the params are to where a movement stands, the more of it one sees: stand at 0, walk at 1.5, run at 4.
+fn mix_of(state) then
+  if len_of(state) > 5 then
+    return state[5]
+  end
+  return null
+end
+fn set_mix(state, mix) then
+  if len_of(state) > 5 then
+    state[5] = mix
+  else
+    append_list(state, mix)
+  end
+end
+fn mix_shares(list, x, y) then   # [movement, how much, movement, how much, ...], together 1
+  var much = []
+  var all = 0.0
+  for a in list then
+    var k = 1.0
+    for b in list then
+      var dx = b[1] - a[1]
+      var dy = b[2] - a[2]
+      var far = dx * dx + dy * dy
+      if far > 0 then
+        k = clamp(1 - ((x - a[1]) * dx + (y - a[2]) * dy) / far, 0, k)
+      end
+    end
+    append_list(much, k)
+    all = all + k
+  end
+  var out = []
+  for i in range(0, len_of(list)) then
+    append_list(out, list[i][0])
+    append_list(out, much[i] / clamp(all, 0.0001, 1000))
+  end
+  return out
 end
 fn state_named(s, name) then
   for a in s.states then
@@ -917,16 +972,39 @@ fn enter_state(u, state, blend) then
     c.tracks = []
     c.events = []
     if u.model != null then
-      for one in model_of(u.model.shape).moves then
-        if one[0] == state[1] then
-          animate(u.model, state[1], state[2])
-          u.long = one[2] / (one[3] + 0.0) / clamp(abs(state[2]), 0.001, 1000)
+      animate_soft(u.model, blend)
+      var plays = state[1]
+      var mix = mix_of(state)
+      if mix != null then
+        if len_of(mix[2]) > 0 then
+          plays = mix[2][0][0]
+          play_mix(u)
         end
+        mix = len_of(mix[2]) > 0
+      end
+      var one = kit_move(model_of(u.model.shape), plays)
+      if one != null then
+        if mix == null or mix == 0 then
+          animate(u.model, plays, state[2])
+        end
+        u.long = one[2] / (one[3] + 0.0) / clamp(abs(state[2]), 0.001, 1000)
       end
     end
+    u.long = u.long + sprite_state(u.me, state)          # in flat_walk.arc
   end
   m.speed = state[2]
   blend_to(m, c, blend)
+end
+fn play_mix(u) then
+  var mix = mix_of(u.state)
+  var at = [0.0, 0.0]
+  for i in [0, 1] then
+    var p = param_named(u.plan, mix[i])
+    if p != null then
+      at[i] = p[2]
+    end
+  end
+  animate_mix(u.model, mix_shares(mix[2], at[0], at[1]), u.state[2])
 end
 fn step_puppet(u, dt) then
   if u.state == null or dt == 0 then
@@ -937,7 +1015,16 @@ fn step_puppet(u, dt) then
   if u.before != null then
     for p in u.plan.params then
       if p[1] == "speed" then
-        p[2] = p[2] + ((((me.x - u.before[0]) ^ 2 + (me.z - u.before[2]) ^ 2) ^ 0.5) / dt - p[2]) * clamp(dt * 12, 0, 1)
+        p[2] = p[2] + ((((me.x - u.before[0]) ^ 2 + ([me.z - u.before[2], me.y - u.before[1]][part_of(me, "top_down_2d") != null]) ^ 2) ^ 0.5) / dt - p[2]) * clamp(dt * 12, 0, 1)
+      elif p[1] == "ahead" or p[1] == "aside" then
+        var a = me.ry * PI / 180
+        var x = (me.x - u.before[0]) / dt
+        var z = (me.z - u.before[2]) / dt
+        var v = 0 - sin(a) * x - cos(a) * z
+        if p[1] == "aside" then
+          v = cos(a) * x - sin(a) * z
+        end
+        p[2] = p[2] + (v - p[2]) * clamp(dt * 12, 0, 1)
       elif p[1] == "rising" then
         p[2] = (me.y - u.before[1]) / dt
       elif p[1] == "ground" then
@@ -946,6 +1033,11 @@ fn step_puppet(u, dt) then
     end
   end
   u.before = [me.x, me.y, me.z]
+  if mix_of(u.state) != null and u.model != null then
+    if len_of(mix_of(u.state)[2]) > 0 then
+      play_mix(u)
+    end
+  end
   for w in u.plan.ways then
     if (w[0] == u.state[0] or w[0] == "*") and w[1] != u.state[0] then
       if (w[3] == 0 or u.since >= u.long) and (len_of(w[4]) > 0 or w[3]) then

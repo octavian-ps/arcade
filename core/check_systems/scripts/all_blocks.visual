@@ -1,0 +1,123 @@
+visual	1
+node	1	signal	0	0	try
+node	2	is_saved	40	0	game 1
+node	3	shared_set	60	90	v is_saved	0
+node	4	close_page	80	0	inventory
+node	5	page_open	100	0	inventory
+node	6	shared_set	120	90	v page_open	0
+node	7	pick_up	140	0	coin	1
+node	8	use_item	160	0	potion
+node	9	wear	180	0	sword
+node	10	take_off	200	0	hand
+node	11	is_worn	220	0	sword
+node	12	shared_set	240	90	v is_worn	0
+node	13	drop_items	260	0	me	coin 2-6, potion 1 20%
+node	14	craft	280	0	Iron Sword
+node	15	can_make	300	0	Iron Sword
+node	16	shared_set	320	90	v can_make	0
+node	17	do_effects	340	0	heal 50, give coin 5	me
+node	18	is_true	360	0	has coin 5
+node	19	shared_set	380	90	v is_true	0
+node	20	news	400	0	Something has changed.
+node	21	quest_changes	420	0	wolves
+node	22	quest_start	440	0	wolves
+node	23	quest_finish	460	0	wolves
+node	24	quest_fail	480	0	wolves
+node	25	quest_state	500	0	wolves
+node	26	shared_set	520	90	v quest_state	0
+node	27	quest_event	540	0	signal	lamp	1
+node	28	talk_end	560	0
+node	29	is_talking	580	0
+node	30	shared_set	600	90	v is_talking	0
+node	31	hurt_by	620	0	other	20	fire	me
+node	32	affect	640	0	other	burning
+node	33	cure	660	0	me	
+node	34	has_effect	680	0	me	burning
+node	35	shared_set	700	90	v has_effect	0
+node	36	use_ability	720	0	me	slash	nothing
+node	37	ability_wait	740	0	me	slash
+node	38	shared_set	760	90	v ability_wait	0
+node	39	stat_of	780	0	me	strength
+node	40	shared_set	800	90	v stat_of	0
+node	41	give_points	820	0	Player	20
+node	42	make_friends	840	0	Player	wolves	true
+node	43	hostile	860	0	me	other
+node	44	shared_set	880	90	v hostile	0
+node	45	mind_attack	900	0	me	Player
+node	46	mind_calm	920	0	me
+node	47	mind_go	940	0	me	0	0	0
+node	48	mind_state	960	0	me
+node	49	shared_set	980	90	v mind_state	0
+node	50	table_value	1000	0	items	sword	price	0
+node	51	shared_set	1020	90	v table_value	0
+node	52	table_has	1040	0	items	sword
+node	53	shared_set	1060	90	v table_has	0
+node	54	table_rows	1080	0	items
+node	55	shared_set	1100	90	v table_rows	0
+node	56	table_where	1120	0	items	kind	weapon
+node	57	shared_set	1140	90	v table_where	0
+node	58	language	1160	0
+node	59	shared_set	1180	90	v language	0
+node	60	translate	1200	0	Play
+node	61	shared_set	1220	90	v translate	0
+node	62	shared_set	1240	0	blocks done	1
+flow	1	0	3
+flow	3	0	4
+flow	4	0	6
+flow	6	0	7
+flow	7	0	8
+flow	8	0	9
+flow	9	0	10
+flow	10	0	12
+flow	12	0	13
+flow	13	0	14
+flow	14	2	16
+flow	16	0	17
+flow	17	0	19
+flow	19	0	20
+flow	20	0	22
+flow	22	0	23
+flow	23	0	24
+flow	24	0	26
+flow	26	0	27
+flow	27	0	28
+flow	28	0	30
+flow	30	0	31
+flow	31	0	32
+flow	32	0	33
+flow	33	0	35
+flow	35	0	36
+flow	36	0	38
+flow	38	0	40
+flow	40	0	41
+flow	41	0	42
+flow	42	0	44
+flow	44	0	45
+flow	45	0	46
+flow	46	0	47
+flow	47	0	49
+flow	49	0	51
+flow	51	0	53
+flow	53	0	55
+flow	55	0	57
+flow	57	0	59
+flow	59	0	61
+flow	61	0	62
+wire	2	0	3	1
+wire	5	0	6	1
+wire	11	0	12	1
+wire	15	0	16	1
+wire	18	0	19	1
+wire	25	0	26	1
+wire	29	0	30	1
+wire	34	0	35	1
+wire	37	0	38	1
+wire	39	0	40	1
+wire	43	0	44	1
+wire	48	0	49	1
+wire	50	0	51	1
+wire	52	0	53	1
+wire	54	0	55	1
+wire	56	0	57	1
+wire	58	0	59	1
+wire	60	0	61	1

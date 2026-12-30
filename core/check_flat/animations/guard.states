@@ -1,0 +1,6 @@
+first	calm
+param	go	signal	0
+state	calm	swing	1	40	40
+state	hit	hit	1	240	40
+way	calm	hit	0	0	go on 0
+way	hit	calm	0	1

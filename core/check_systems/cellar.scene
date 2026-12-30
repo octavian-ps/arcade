@@ -1,0 +1,5 @@
+world	40	50	1	0.55	0.7	0.9	0.6	0.008	20	0.3
+thing	Ground	box	0	-0.5	0	0	0	0	20	1	20	0.4	0.4	0.42	stone	0	none	-	0	-	1	-	box_collider;1
+thing	Main Camera	camera	0	6	12	-24	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	follow_camera;1
+thing	Player	capsule	0	1	4	0	0	0	0.8	1.8	0.8	0.3	0.5	0.85	plain	0	none	-	0	-	1	-	physics_body;1;stay_upright=true|capsule_collider;1|health;1|stats;1|saved;1;goes_along=true
+thing	Rules	empty	0	0	0	0	0	0	1	1	1	0.8	0.8	0.8	plain	0	none	-	0	-	1	-	game_pages;1|systems_bot;1

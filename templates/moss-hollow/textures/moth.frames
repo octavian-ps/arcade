@@ -1,0 +1,11 @@
+arcade-frames 1
+picture moth.png
+pixels 96
+normal moth_n.png
+part 0 0 160 144 0.5 0.5
+part 160 0 160 144 0.5 0.5
+part 320 0 160 144 0.5 0.5
+part 480 0 160 144 0.5 0.5
+part 640 0 160 144 0.5 0.5
+move 14 loop 0,1,2,3 stand
+move 1 once 4 flat

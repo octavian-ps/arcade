@@ -252,8 +252,8 @@ fn lens_was(vx, vy, vw, vh, now) then
   return now
 end
 fn lens(mix, cam, m, wide, high, vx, vy, vw, vh) then
-  var focus = mix[5] > 0.01
-  var moving = mix[8] > 0.01
+  var focus = mix[5] > 0.01 and not flat_now
+  var moving = mix[8] > 0.01 and not flat_now
   var old = null
   if moving then
     old = lens_was(vx, vy, vw, vh, [[cam.x, cam.y, cam.z], m, wide, high])
@@ -314,7 +314,7 @@ fn lens(mix, cam, m, wide, high, vx, vy, vw, vh) then
     screen_quad()
     bind_texture(9, lens_tex[2])
     gl_i("glActiveTexture", 33984)
-    gl_ii("glBindFramebuffer", 36160, 0)
+    gl_ii("glBindFramebuffer", 36160, SCREEN_FB)
     call(gl, "glViewport", [V, I, I, I, I], [vx, vy, vw, vh])
     gl_i("glEnable", 3089)
   end

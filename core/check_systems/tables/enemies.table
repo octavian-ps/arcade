@@ -1,0 +1,7 @@
+arcade-table	1
+column	name	words		
+column	health.points	number	30	
+column	mind.fast	number	3	
+column	stats.gives	number	10	
+column	mind.damage	number	5	
+row	Wolf	36	3.6	25	6

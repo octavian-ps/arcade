@@ -1,0 +1,4 @@
+name = Moss Hollow
+kind = 2D
+order = 3
+description = A complete 2D platformer: a misty wood, a dark cave, climbing, water and an old toad. With lamps, shadows, parallax and sprites.

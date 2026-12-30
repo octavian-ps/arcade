@@ -1,0 +1,21 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	picture	picture		
+column	about	words		
+column	kind	words		
+column	stack	number	99	
+column	weight	number	0	
+column	price	number	0	
+column	slot	words		
+column	gives	words		
+column	use	words		
+column	prefab	prefab		
+row	coin	Coin	coin.png	Everybody takes it.	money	9999	0	0				
+row	potion	Red Potion	potion.png	Heals 50 points.	drink	5	0.5	20			heal 50	
+row	sword	Iron Sword	sword.png	Heavy, but sharp.	weapon	1	4	60	hand	strength +10		
+row	helmet	Old Helmet	helmet.png	It has seen better days.	armor	1	2	35	head	armor +10, health +20		
+row	boots	Swift Boots	boots.png	They never stand still.	armor	1	1	30	feet	speed *1.2		
+row	wood	Wood	wood.png	Good for building.	material	50	1	2				
+row	iron	Iron	iron.png	Hot from the mine.	material	50	2	8				
+row	pelt	Wolf Pelt	pelt.png	Warm and a little smelly.	material	20	1	6				

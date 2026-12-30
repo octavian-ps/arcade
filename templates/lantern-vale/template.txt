@@ -1,0 +1,4 @@
+name = Lantern Vale
+kind = Adventure
+order = 4
+description = A small adventure at dusk with everything in it: own figures, talks, quests, fights, a shop, saved games, and the modern graphics.

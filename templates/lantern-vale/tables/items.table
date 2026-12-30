@@ -1,0 +1,21 @@
+arcade-table	1
+column	name	words		
+column	title	words		
+column	picture	picture		
+column	about	words		
+column	kind	words		
+column	stack	number	99	
+column	weight	number	0	
+column	price	number	0	
+column	slot	words		
+column	gives	words		
+column	use	words		
+column	prefab	prefab		
+row	coin	Copper	coin.webp	The smith counts it twice.	money	9999	0	0				pouch
+row	tonic	Rosehip Tonic	tonic.webp	Warms from the inside. Heals 50.	drink	20	0	12			heal 50	tonic
+row	amber	Amber	amber.webp	What is left of a wickling. The smith can use it.	thing	99	0	6				amber
+row	sword	Lamplighter's Blade	sword.webp	Short and honest.	weapon	1	0	20	hand	strength +4		
+row	dawn	Dawnblade	dawn.webp	It hums when it is dark.	weapon	1	0	200	hand	strength +14		
+row	vest	Studded Vest	vest.webp	Odo swears it stops claws.	clothes	1	0	45	body	armor +40		
+row	charm	Swift Charm	charm.webp	A feather in a ring. One walks lighter.	clothes	1	0	30	neck	speed +12		
+row	watch key	Key of the Watch	key.webp	It belongs to the chest in the old watch.	key	1	0	0				

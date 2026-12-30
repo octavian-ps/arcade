@@ -331,6 +331,7 @@ fn nav_here() then                 # a scene that was not baked gets its NavMesh
     if nav_start(list, "live") then
       while not nav_work(10) then
       end
+      nav_areas(nav)               # now, while the scene begins, and not when the first one looks for a way
     end
     if nav_note != "" then
       print(nav_note)
@@ -421,12 +422,39 @@ fn nav_step(t, p, speed, turning, foot, dt) then
 end
 var nav_crowd = []                 # everybody with a NavMesh Agent, looked up once per picture
 var nav_crowd_at = -1.0
+var nav_squares = []
+fn nav_square(i, k) then
+  var n = i * 73 + k * 179
+  return n - floor(n / 1021.0) * 1021
+end
 fn nav_apart(t, room, foot, dt) then
   if nav_crowd_at != game_time then
     nav_crowd_at = game_time
     nav_crowd = find_with("nav_agent")
+    nav_squares = []
+    if len_of(nav_crowd) > 40 then           # a large crowd is sorted into squares of two metres, and everybody looks only at the next ones
+      for i in range(0, 1021) then
+        append_list(nav_squares, [])
+      end
+      for o in nav_crowd then
+        append_list(nav_squares[nav_square(floor(o.x / 2), floor(o.z / 2))], o)
+      end
+    end
   end
-  for o in nav_crowd then
+  var list = nav_crowd
+  if len_of(nav_squares) > 0 and room < 1.8 then
+    list = []
+    var a = floor(t.x / 2)
+    var b = floor(t.z / 2)
+    for i in range(a - 1, a + 2) then
+      for k in range(b - 1, b + 2) then
+        for o in nav_squares[nav_square(i, k)] then
+          append_list(list, o)
+        end
+      end
+    end
+  end
+  for o in list then
     if o.id != t.id and abs(o.y - t.y) < 1.5 then
       var dx = t.x - o.x
       var dz = t.z - o.z

@@ -20,6 +20,7 @@ class PartRagdoll
     var fig = doll_figure(doll_shown(me), self)
     if fig != null then             # cut now, so the game does not stand still later
       doll_model(fig.shape, self.neck, self.hips, self.knees, self.rest_move)
+      limp_bones(fig)
     end
     if self.when == "start" then
       ragdoll(me)

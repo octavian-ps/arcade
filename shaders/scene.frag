@@ -33,6 +33,7 @@ uniform samplerCubeArray uMirror;
 uniform vec3 uMirrorAt[8], uMirrorHalf[8];
 uniform float uMirrors;
 uniform sampler2D uPic, uBump, uKind;       // colour, normals, and roughness + metal + where it shines
+uniform vec3 uCoat;                          // materials of a model from Blender: where its picture is cut out, how strong it shines by itself
 uniform vec3 uSoft, uTraits;                 // softness of shadows; bumps, roughness, metal of a model, or metres, shine, metal of a picture
 uniform float uPics;                         // 0 none, 1 a model with pictures, 2 one picture laid over any shape
 uniform float uSpot, uBeam;                  // the lamp whose beam a script shows, or -1, and how dusty its air is
@@ -52,7 +53,12 @@ float noise(vec3 x) {
 }
 float fbm(vec3 p) { return 0.5 * noise(p) + 0.25 * noise(p * 2.1) + 0.125 * noise(p * 4.3) + 0.0625 * noise(p * 8.7); }
 
+//MODERN
+//TONE
 vec3 sky(vec3 d) {
+#ifdef MODERN
+  if (uHdr > -0.5) return skyAt(d, 0.0) + uSun * uSunTint * vec3(1.0, 0.85, 0.6) * 0.10 * sun_halo * pow(max(dot(d, uSunDir), 0.0), 12.0);
+#endif
   float up = clamp(d.y, 0.0, 1.0);
   vec3 c = mix(uSky, uSky * vec3(0.30, 0.42, 0.68), pow(up, 0.55) * sky_deep);
   float s = max(dot(d, uSunDir), 0.0), big = sun_size * sun_size;
@@ -61,10 +67,23 @@ vec3 sky(vec3 d) {
 // what is only in the sky itself and in no reflection
 vec3 heaven(vec3 d) {
   vec3 c = sky(d);
+#ifdef MODERN
+  if (uHdr < -0.5) return c;
+  float big = sun_size * sun_size, s = max(dot(d, uSunDir), 0.0);
+  c *= mix(vec3(1.0), vec3(1.9, 2.05, 2.2), smoothstep(0.02, -0.12, d.y));          // where no ground is, haze is better than a dark hole
+  c += uSun * uSunTint * sun_color * (45.0 * step(0.001, big) * smoothstep(1.0 - 0.0003 * big, 1.0 - 0.00015 * big, s) + sun_halo * (0.14 * pow(s, 60.0) + 1.2 * pow(s, 900.0)));
+#endif
   if (stars > 0.0 && d.y > 0.0) {
     vec3 g = d * 90.0, i = floor(g); float h = hash(i + 0.37), far = length(fract(g) - 0.5);
+#ifdef MODERN
+    c += stars * 1.5 * step(0.93, h) * smoothstep(0.28, 0.0, far) * max(0.4 + 0.6 * sin(uTime * (1.0 + 3.0 * h) + h * 90.0), 0.0) * smoothstep(0.0, 0.2, d.y) * smoothstep(0.35, 0.08, dot(uSky, vec3(0.3333)));      // not by day
+    return cloudy(c, d);
+#endif
     c += stars * step(0.93, h) * smoothstep(0.28, 0.0, far) * (0.4 + 0.6 * sin(uTime * (1.0 + 3.0 * h) + h * 90.0)) * 1.5 * smoothstep(0.0, 0.2, d.y);
   }
+#ifdef MODERN
+  return cloudy(c, d);
+#endif
   if (clouds > 0.0 && d.y > 0.02) {
     vec2 q = d.xz / (d.y + 0.12) / cloud_size * 1.6 + uTime * 0.012 * cloud_speed;
     float n = fbm(vec3(q, uTime * 0.01 * cloud_speed) * 1.7) * 1.07, k = smoothstep(0.78 - 0.55 * clouds, 1.0 - 0.45 * clouds, n + 0.2);
@@ -72,10 +91,7 @@ vec3 heaven(vec3 d) {
   }
   return c;
 }
-vec3 tone(vec3 c) { c *= exposure;
-  if (tone_curve > 1.5) return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
-  if (tone_curve > 0.5) return pow(c / (1.0 + c), vec3(1.0 / 2.2));
-  c = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
+vec3 tone(vec3 c) { return curve(c * exposure, tone_curve); }
 
 // the side of a box the pixel is on: two coordinates to lay a flat pattern over it, in metres
 vec2 side(vec3 p) { vec3 a = abs(vFlat); return a.y > a.x && a.y > a.z ? p.xz : (a.x > a.z ? p.zy : p.xy); }
@@ -335,34 +351,58 @@ void main() {
 #endif
   vec3 toEye = uEye - vPos; float dist = length(toEye); vec3 V = toEye / dist;
   int look = int(vMat.y + 0.5);
+#ifdef MODERN
+  if (look == 98) { gl_FragColor = vec4(uHdr > 0.5 ? pow(vColor, vec3(2.2)) * 1.4 : vColor, vMat.x * smoothstep(1.0, 0.45, length(vNormal))); return; }
+  if (uPass > 2.5 && uPass < 3.5) { vec2 k = gl_FragCoord.xy / float(textureSize(uSkyMap, 0).x) * 2.0 - 1.0; gl_FragColor = vec4(skyMade(normalize(uViewRight * k.x + uViewUp * k.y - uViewBack)), 1.0); return; }
+#endif
   if (look == 98) { gl_FragColor = vec4(vColor, vMat.x * smoothstep(1.0, 0.45, length(vNormal))); return; }   // particles: a soft dot
-  if (uPass > 1.5) {                                  // the light in the air, on a sheet over the whole picture
+  if (uPass > 1.5 && uPass < 2.5) {                    // the light in the air, on a sheet over the whole picture
     vec2 q = gl_FragCoord.xy / (vec2(textureSize(uDepth, 0)) * uOpen.z); float z = texture2D(uDepth, q).r; vec2 k = (q * 2.0 - 1.0) * uOpen.xy;
     vec3 way = uViewRight * k.x + uViewUp * k.y - uViewBack; float len = length(way), far = 60.0 / (600.05 - (z * 2.0 - 1.0) * 599.95);
     gl_FragColor = vec4(airLight(uEye, way / len, far * len, square(gl_FragCoord.xy)), far); return;
   }
   if (look == 99 && uPass > 0.5) { gl_FragColor = vec4(sky(-V) * uAmbient, 1000.0); return; }
+#ifdef MODERN
+  if (look == 99 && uHdr > 0.5) { gl_FragColor = vec4(heaven(-V), 1.0); return; }
+#endif
   if (look == 99) { gl_FragColor = vec4(tone(heaven(-V)), 1.0); return; }
   vec3 N = normalize(vNormal);
+  float leafy = 1.0;                               // how much of the pixel a leaf covers
   bool leaf = look == 97 || (look == 96 && vUv.x > 0.015);       // these keep their direction, also seen from behind
   if (look == 96 && vPaint.z > 0.5) {               // a flat piece that carries leaves (1) or needles (2): what is between them is cut out
     vec2 q = vPaint.xy * 2.0 - 1.0; float hole;
     if (vPaint.z < 1.5) { float a = atan(q.y, q.x) + vPaint.w * 6.2832; hole = length(q) - (0.30 + 0.70 * pow(abs(cos(a * 3.5)), 0.8)); }
     else hole = abs(q.y) < 0.10 ? -1.0 : fract(vPaint.x * 7.0 + abs(q.y) * 1.3) - 0.66 + 0.25 * abs(q.y);
+#ifdef MODERN
+    leafy = dist < 90.0 ? clamp(0.5 - hole / max(fwidth(hole), 0.0001), 0.0, 1.0) : 1.0; if (leafy <= 0.0) discard;
+#else
     if (hole > 0.0 && dist < 90.0) discard;
+#endif
   }
+  if (uPass > 3.5 && uPics < 2.5 && uCoat.x <= 0.0/*GRAPH_HOLES*/) { gl_FragColor = vec4(0.0, 0.0, 0.0, leafy); return; }                   // only how far away things are, see hdr_solid()
+#ifdef MODERN
+  { float k = dot(N, V); if (k < 0.0 && k > -0.35 && !leaf) N = normalize(N - 1.01 * k * V); }                      // the rounded edge of a coarse ball: seen from the side, not from behind
+#endif
   if (dot(N, V) < 0.0 && !leaf) N = -N;
   vec3 col = pow(vColor, vec3(2.2)); float gloss = 24.0, spec = 0.10, metal = 0.0, glow = vMat.x, clear = 1.0; vec3 p = vLocal / pattern_size, paint = col;
+#ifdef MODERN
+  if (uPics < 0.5) p = sunken(p, N, V, look, dist);
+  float high = 0.0;                                  // how far the surface stands out here, in metres
+#endif
   if (uPics > 2.5) {                                  // a tilemap: what is see-through in its picture is cut out, plain tiles have no picture
     if (vUv.x > -0.5) { vec4 k = texture2D(uPic, vTile); if (k.a < 0.5) discard; col *= pow(k.rgb, vec3(2.2)); }
     spec = 0.02;
   }
   else if (uPics > 0.5) {
     vec2 uv = uPics > 1.5 ? side(vLocal) * uTraits.x : vUv;
-    col *= pow(texture2D(uPic, uv).rgb, vec3(2.2));
+#ifdef MODERN
+    if (uPics > 1.5 && uRelief > 0.0) { uv = dug(uPic, uv, N, V, dist); high = dot(texture2D(uPic, uv).rgb, vec3(0.30, 0.59, 0.11)) * uRelief; }
+#endif
+    vec4 q = texture2D(uPic, uv); col *= pow(q.rgb, vec3(2.2));
+    if (uCoat.x > 0.0 && uPics < 1.5) { clear = clamp((q.a - uCoat.x) / max(fwidth(q.a), 0.0001) + 0.5, 0.0, 1.0); if (clear < 0.05) discard; }     // hair and leaves
     if (uPics < 1.5) {
       vec3 k = texture2D(uKind, uv).rgb; k.r = min(k.r * uTraits.y, 1.0); k.g = min(k.g * uTraits.z, 1.0);
-      gloss = exp2(1.0 + 8.5 * (1.0 - k.r)); spec = mix(0.05, 0.9, k.g) * (gloss + 6.0) / 30.0; metal = k.g; glow *= k.b;
+      gloss = exp2(1.0 + 8.5 * (1.0 - k.r)); spec = mix(0.05, 0.9, k.g) * (gloss + 6.0) / 30.0; metal = k.g; glow = max(glow, uCoat.y) * k.b;
       vec3 a = dFdx(vPos), b = dFdy(vPos); vec2 u = dFdx(uv), v = dFdy(uv);              // the picture's directions on the surface
       vec3 b2 = cross(b, N), a2 = cross(N, a), T = b2 * u.x + a2 * v.x, B = b2 * u.y + a2 * v.y;
       float big = max(dot(T, T), dot(B, B)); vec3 t = texture2D(uBump, uv).rgb * 2.0 - 1.0; t.xy *= uTraits.x;
@@ -390,6 +430,9 @@ void main() {
   else if (look == 11) { float n = fbm(p * 1.7), v = abs(sin((p.x + p.y * 0.6 + p.z * 0.8) * 2.2 + n * 11.0));                           // marble
     col *= mix(0.42, 1.0, smoothstep(0.0, 0.35, v)) * (0.9 + 0.2 * n); gloss = 120.0; spec = 0.5; }
   else if (look == 12) { gloss = 260.0; spec = 1.6; clear = 1.0 - glass_clear + (glass_clear - 0.15) * pow(1.0 - max(dot(N, V), 0.0), 4.0); }                       // glass
+  else if (look == 13) { spec = 0.05; gloss = 14.0; }                                                                                  // skin
+  else if (look == 14) { col *= 0.86 + 0.28 * noise(p * 170.0); spec = 0.01; gloss = 4.0; }                                             // cloth
+  else if (look == 15) { spec = 0.6; gloss = 200.0; }                                                                                   // car paint
   else if (look == 97) {                                                                                                               // the ground of a terrain
     float n = fbm(vPos * 0.33), k = fbm(vPos * 2.7), g = fbm(vPos * vec3(11.0, 5.0, 11.0)), wide = fbm(vPos * 0.06); vec4 w = vPaint;
     float steep = smoothstep(uLayerMore.x - 0.12, uLayerMore.x + 0.12, 1.0 - N.y + (k - 0.45) * 0.22) * step(0.001, uLayerMore.x); w = mix(w, vec4(1.0, 0.0, 0.0, 0.0), steep * (1.0 - w.w * 0.4));
@@ -409,6 +452,21 @@ void main() {
 #endif
   if (uPics < 0.5 && look < 90 && look != 10 && look != 12) col = mix(paint, col, pattern_strong);
   //GRAPH_SURFACE
+  if (uPass > 3.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, uPics > 0.5 && uPics < 1.5 ? clear * leafy : 1.0); return; }
+#ifdef MODERN
+  bool flatPaint = look == 0 || look == 5 || look > 9;
+  if (uPics < 0.5 && look < 10 && !flatPaint && dist < 45.0) {                // what is darker in a pattern lies deeper
+    vec2 q = side(p); float deep = look == 3 || look == 4 ? 0.018 : (look == 1 ? 0.0006 : 0.006); high = dot(col, vec3(1.0)) / max(dot(paint, vec3(1.0)), 0.001) * deep;
+    if (look == 6) high = stones(q, vec2(0.44, 0.15), 0.5, 0.008).x * -0.010 + 0.003 * fbm(p * 11.0); else if (look == 9) high = stones(q, vec2(0.30), 0.0, 0.006).x * -0.003;
+    high *= pattern_strong * smoothstep(45.0, 12.0, dist);
+  }
+#ifndef FAST
+  if (dist < 5.0 && uPics < 2.5 && gloss < 60.0 && look < 10 && (uPics > 0.5 || !flatPaint)) {                                         // up close: finer than the picture is
+    float k = noise(vLocal * 95.0) * 0.6 + noise(vLocal * 240.0) * 0.4, near = smoothstep(5.0, 1.2, dist) * (1.0 - metal); col *= 1.0 + (k - 0.5) * 0.22 * near; high += k * 0.0007 * near;
+  }
+#endif
+  if (high != 0.0) N = raised(N, high);
+#endif
   if (moss > 0.0) { float k = smoothstep(1.0 - moss, 1.15 - moss, fbm(vPos * 1.3) * 1.07 + 0.12 * N.y); col = mix(col, vec3(0.05, 0.11, 0.025) * (0.6 + 0.8 * fbm(vPos * 9.0)), k); spec *= 1.0 - k; metal *= 1.0 - k; }
   if (wet > 0.0) { col *= 1.0 - 0.45 * wet; spec = mix(spec, 0.9, wet * (0.35 + 0.65 * max(N.y, 0.0))); gloss = mix(gloss, 180.0, wet); }
   if (snow > 0.0) { float k = smoothstep(0.75 - 0.6 * snow, 1.0 - 0.6 * snow, N.y + 0.25 * (fbm(vPos * 2.3) - 0.45)) * min(snow * 3.0, 1.0); col = mix(col, vec3(0.55, 0.59, 0.66), k); spec = mix(spec, 0.08, k); metal *= 1.0 - k; }
@@ -418,6 +476,19 @@ void main() {
   vec3 around = uAmbient * mix(uSky * vec3(0.35, 0.32, 0.30), uSky, 0.5 + 0.5 * N.y), heavens = sky(R) * uAmbient;
   if (uPass > 0.5) around = vec3(0.0);               // light from nowhere must not get into the probes
   vec4 pr, pg, pb; float inside, rough = sqrt(2.0 / (gloss + 2.0)); rough = sqrt(rough);
+#ifdef MODERN
+  bool sheet = look == 10 || look == 12;             // water or glass
+  if (look >= 20 && look < 90 || uPics > 0.5 && uPics < 1.5) rough = 1.0 - (log2(gloss) - 1.0) / 8.5;             // as the author wrote it
+  if (look == 9) rough = mix(rough, 0.16, smoothstep(0.5, 0.7, spec)); else if (look == 11) rough = 0.14; else if (look == 12) { rough = 0.03; metal = 0.0; } else if (look == 10) { rough = 0.05; metal = 0.0; } else if (look == 15) rough = 0.42;
+  if (wet > 0.0 && !sheet) {                         // rain: everything glistens, and water stands in the hollows of floors
+    float pool = wet * smoothstep(0.90, 0.98, flatN.y) * smoothstep(0.62 - 0.30 * wet, 0.72 - 0.30 * wet, fbm(vec3(vPos.xz * 0.45, 0.3)) * 1.07);
+    N = normalize(mix(N, flatN, pool)); R = reflect(-V, N); facing = dot(N, uSunDir); rough = mix(rough, mix(0.26, 0.03, pool), wet * (0.35 + 0.65 * max(flatN.y, 0.0))); col *= 1.0 - 0.35 * pool;
+  }
+  { vec3 a = dFdx(N), b = dFdy(N); float r2 = rough * rough; rough = sqrt(sqrt(min(r2 * r2 + min(0.5 * (dot(a, a) + dot(b, b)), 0.18), 1.0))); }                                     // bumps smaller than a pixel only make it duller, or they would sparkle
+  if (uSun > 0.0 && facing > 0.0 && lit > 0.0 && !leaf) lit *= mix(1.0, touching(vPos, flatN, uSunDir, dist), shadow_dark);
+  sunCol *= uSunTint; around = uAmbient * skyAt(N, 5.0); heavens = skyAt(R, rough * 6.0) * uAmbient;
+  if (uPass > 0.5) around = vec3(0.0);
+#endif
   if (probes(vPos, flatN, V, pr, pg, pb, inside)) {
     around = mix(around, uGi * vec3(fromBall(pr, N), fromBall(pg, N), fromBall(pb, N)), inside);
     heavens = mix(heavens, uGi * vec3(fromBall(pr, R), fromBall(pg, R), fromBall(pb, R)), inside);
@@ -426,10 +497,15 @@ void main() {
   float shaded = mix(1.0, corner, ao_direct); bool real = shading > 0.5;
   vec3 light = around, shine = vec3(0.0), beam = vec3(0.0), L, F0 = mix(vec3(0.04 * min(spec * 10.0, 1.0)), col, metal);
   float nv = max(dot(N, V), 0.001), a2 = max(rough * rough, 0.03); a2 *= a2;
+#ifdef MODERN
+  F0 = mix(sheet ? vec3(0.03) : vec3(0.04 * min(spec * 10.0, 1.0)), col, metal); a2 = max(rough, 0.045); a2 *= a2; a2 *= a2; real = true;
+  light += sunCol * taken(facing, leaf, look) * lit * shaded; shine += sunCol * lit * glint(N, V, uSunDir, a2, F0); if (look == 15) shine += sunCol * lit * glint(flatN, V, uSunDir, 0.00003, vec3(0.04));
+#else
   light += sunCol * max(facing, 0.0) * lit * shaded;
   if (!real) shine += sunCol * lit * step(0.0, facing) * pow(max(dot(N, normalize(uSunDir + V)), 0.0), gloss);
   else if (facing > 0.0) { vec3 H = normalize(uSunDir + V); float nh = max(dot(N, H), 0.0), k = (nh * a2 - nh) * nh + 1.0, g = 0.5 / (facing * sqrt(nv * nv * (1.0 - a2) + a2) + nv * sqrt(facing * facing * (1.0 - a2) + a2));
     shine += sunCol * lit * facing * min(a2 / (k * k) * g, 60.0) * (F0 + (1.0 - F0) * pow(1.0 - max(dot(V, H), 0.0), 5.0)); }
+#endif
   for (int i = 0; i < 32; i++) {
     if (float(i) >= uLights) break;
     vec3 c = lamp(i, vPos, L);
@@ -441,6 +517,11 @@ void main() {
       vec2 on = clamp(vec2(dot(hit, uLightRight[i]), dot(hit, uLightUp[i])), -uLightKind[i].yz, uLightKind[i].yz);
       L = normalize(rel + uLightRight[i] * on.x + uLightUp[i] * on.y);
     }
+#ifdef MODERN
+    vec3 some = uLightKind[i].y > 0.0 ? vec3(nl) : taken(dot(N, L), leaf, look); if (some.r <= 0.0) continue;
+    c *= mix(1.0, lampOpen(i, vPos + flatN * (0.012 + 0.0022 * dist), dist), shadow_dark) * shaded;
+    light += c * some; shine += c * glint(N, V, L, a2, F0); if (look == 15) shine += c * glint(flatN, V, L, 0.00003, vec3(0.04)); continue;
+#endif
     if (nl <= 0.0) continue;
     c *= mix(1.0, lampOpen(i, vPos + flatN * (0.012 + 0.0022 * dist), dist), shadow_dark) * shaded;
     light += c * nl;
@@ -455,6 +536,27 @@ void main() {
   if (cartoon > 0.5) { float top = max(light.r, max(light.g, light.b)) + 0.0001; light *= (floor(sqrt(top) * cartoon) + 0.5) / cartoon * (floor(sqrt(top) * cartoon) + 0.5) / cartoon / top; shine = step(0.5, shine) * 1.5; }
   shine *= shine_times;
   vec3 c;
+#ifdef MODERN
+  {
+    vec2 e = mirrorParts(rough, nv); vec3 once = F0 * e.x + e.y, more = 1.0 + F0 * (1.0 / max(e.x + e.y, 0.05) - 1.0);                // light that bounces between the tiny bumps is not lost
+    if (uPass < 0.5 && (look < 90 || wet > 0.0)) { vec4 seen = traced(vPos, flatN, R, rough, dist); heavens = mix(heavens, seen.rgb, seen.a); }
+    float dull = mix((1.0 - 0.6 * smoothstep(0.6, 0.95, rough)) * max(min(spec * 10.0, 1.0), wet), 1.0, metal);                    // grass and earth shade themselves: no glare at a flat angle
+    once *= dull; shine *= more * dull; vec3 mirror = heavens * once * more * mirror_times; c = col * light * (1.0 - metal) * (1.0 - max(once.r, max(once.g, once.b)));
+    if (look == 14) c += col * light * 0.9 * pow(1.0 - nv, 4.0);                                                                      // cloth: fibres stand out at the edge
+    if (look == 15) { vec3 R2 = reflect(-V, flatN); vec4 s2 = traced(vPos, flatN, R2, 0.05, dist); vec3 h2 = mix(mirrored(vPos, R2, 0.05, skyAt(R2, 0.0) * uAmbient), s2.rgb, s2.a); float f = 0.04 + 0.96 * pow(1.0 - max(dot(flatN, V), 0.0), 5.0); c *= 1.0 - f; mirror = mirror * (1.0 - f) + h2 * f * mirror_times; }
+    if (sheet && uHdr > 0.5) {                       // what lies behind it, bent
+      vec2 size = vec2(textureSize(uDepth, 0)), q = gl_FragCoord.xy / size; float z = dot(uEye - vPos, uViewBack); vec2 bend = vec2(dot(N, uViewRight), dot(N, uViewUp)) - (look == 10 ? vec2(dot(flatN, uViewRight), dot(flatN, uViewUp)) : vec2(0.0));
+      vec2 k = clamp(q - bend * (look == 10 ? 0.10 : 0.07) / (1.0 + 0.25 * z), 0.001, 0.999); float there = 60.0 / (600.05 - (texture2D(uDepth, k).r * 2.0 - 1.0) * 599.95); if (there < z) { k = q; there = 60.0 / (600.05 - (texture2D(uDepth, k).r * 2.0 - 1.0) * 599.95); }
+      vec3 back = texture2D(uBehind, k).rgb;
+      if (look == 10) {
+        float deep = max(there - z, 0.0) * dist / max(z, 0.01); vec3 hue = paint / max(max(paint.r, max(paint.g, paint.b)), 0.001);
+        vec3 pass = exp(-deep * (1.2 - water_clear) * 0.9 * (1.25 - hue)); c = back * pass + paint * light * 0.22 * (1.0 - pass);
+      } else c = mix(back * mix(vec3(1.0), paint, 0.55), paint * light, (1.0 - glass_clear) * 0.6);
+      c *= 1.0 - max(once.r, max(once.g, once.b)); clear = 1.0;
+    }
+    c += shine + mirror;
+  }
+#else
   if (real) {                                         // what is mirrored is missing in the colour below, as on real things
     vec4 k = rough * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); vec2 e = vec2(-1.04, 1.04) * (min(k.x * k.x, exp2(-9.28 * nv)) * k.x + k.y) + k.zw;
     c = col * light * (1.0 - metal) + shine + heavens * (F0 * e.x + e.y) * mirror_times;
@@ -462,11 +564,19 @@ void main() {
     vec3 bounce = mirror_times * heavens * (0.04 + 0.5 * pow(1.0 - max(dot(N, V), 0.0), 5.0));
     c = col * light * (1.0 - 0.6 * metal) + shine * spec * mix(vec3(1.0), col, metal) + bounce * mix(0.35, 1.0, metal) + metal * col * heavens * 0.7 * mirror_times;
   }
+#endif
+#ifdef MODERN
+  glow *= 1.6;                                       // the target holds it, and bloom makes something of it
+#endif
   c += col * glow * 3.0 * glow_times + edge_color * edge_light * pow(1.0 - max(dot(N, V), 0.0), 3.0);
   //GRAPH_GLOW
   float air = max(dist - fog_from, 0.0), veil = 1.0 - exp(-air * air * uFog * uFog);
   if (fog_ground > 0.0) veil = 1.0 - (1.0 - veil) * exp(-fog_ground * min(dist, 60.0) * 0.12 * exp(-max(vPos.y, 0.0) / fog_height));
+#ifdef MODERN
+  c = mix(c, mix(skyAt(normalize(vec3(-V.x, max(-V.y, 0.03), -V.z)), 3.0) + uSun * uSunTint * sun_color * 0.10 * sun_halo * pow(max(dot(-V, uSunDir), 0.0), 12.0), pow(fog_color, vec3(2.2)), fog_own), veil * fog_most);   // far things take on the colour of the sky behind them
+#else
   c = mix(c, mix(uSky, pow(fog_color, vec3(2.2)), fog_own), veil * fog_most);
+#endif
   if (uBeam > 0.0 && uSpot > -0.5) {                 // dust in the light of the torch: a few steps through the air
     int i = int(uSpot); float far = min(dist, 13.0), one = far / 14.0, start = hash(vec3(gl_FragCoord.xy, uTime));
     for (int n = 0; n < 14; n++) {
@@ -475,5 +585,8 @@ void main() {
     }
     c += beam * uBeam;
   }
+#ifdef MODERN
+  clear *= leafy; if (uHdr > 0.5) { gl_FragColor = vec4(clamp(c, 0.0, 400.0), clear); return; }
+#endif
   gl_FragColor = vec4(tone(c), clear);
 }

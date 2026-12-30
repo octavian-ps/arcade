@@ -1,0 +1,9 @@
+first	go
+any	40	200
+param	speed	speed	0
+param	hide	switch	0
+state	go		1	40	40
+mix	speed		stand:0:0	walk:1.5:0	run:4:0
+state	low	duck	1	240	40
+way	go	low	0.3	0	hide on 0
+way	low	go	0.3	0	hide off 0

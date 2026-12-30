@@ -228,6 +228,9 @@ fn lod_models(m) then
   if m.land != null or m.tris < 60 then         # shortcut: ball, cylinder, cone and capsule stay whole, they are small already
     return m.lods
   end
+  if m.kit != null then
+    return kit_lods(m)
+  end
   var b = block_of(m.name)
   var n = 96
   var step = 0
@@ -324,7 +327,7 @@ fn lod_find() then
   var before = lod_items
   lod_items = []
   if lod_view then
-    for t in things then
+    for t in with_part("lod_group") then
       var p = null
       if len_of(t.parts) > 0 then
         p = lod_part(t)

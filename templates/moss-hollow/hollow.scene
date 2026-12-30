@@ -1,0 +1,365 @@
+world	40	50	0.4	0.05	0.06	0.1	0.5	0.0	25	0.3
+thing	Main Camera	camera	8	10	10	0	0	0	1	12	1	1	1	1	flat	0	none	-	0	-	1	-	camera_2d;1;limits=Room Wood;offset=0,1.4,0;look_ahead=1.8;softness_x=0.12;softness_y=0.22
+thing	Mood	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	mood_2d;1;color=0.55,0.72,0.8;strength=0.62
+thing	Sky	empty	0	117.4	0	0	0	0	1.2	1.2	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=sky.png;layer=Sky;order=0;pixels=40;light=none|parallax;1;move_x=0.97;move_y=0.95
+thing	Far Trees	empty	0	53.9565	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_far.png;layer=Far;order=0;pixels=46;light=mood only;glow=0.62|parallax;1;move_x=0.82;move_y=0.95
+thing	Mist	empty	0	-15.3529	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=mist.png;layer=Far;order=1;pixels=34;alpha=0.55;light=mood only;glow=0.7|parallax;1;move_x=0.74;move_y=0.9;drift_x=0.35
+thing	Trees	empty	0	40.5404	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_mid.png;layer=Far;order=2;pixels=46;light=mood only;glow=0.6|parallax;1;move_x=0.62;move_y=0.93
+thing	Low Mist	empty	0	-7.4	0	0	0	0	0.9	0.9	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=mist.png;layer=Near;order=0;pixels=30;alpha=0.4;light=mood only;glow=0.7|parallax;1;move_x=0.5;move_y=0.85;drift_x=-0.5
+thing	Near Trees	empty	0	30.4783	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=trees_near.png;layer=Near;order=1;pixels=46;light=mood only;glow=0.45|parallax;1;move_x=0.36;move_y=0.9
+thing	Player	empty	7	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=pip.frames;layer=Main;order=20|sprite_animation;1|physics_body;1|collider_2d;1;shape=capsule;width=0.62;height=1.25|platformer_2d;1;jump_sound=hop.wav;dash_sound=whoosh.wav|sprite_states;1|hero;1|trail_2d;1;color=0.6,1,0.9;width=0.9;seconds=0.25;offset_y=0.65;alpha=0.4;order=10;at_start=false|lamp_2d;1;color=0.75,0.95,0.85;strength=0.55;reach=4.5;shadows=false
+thing	Ground	hollow.tiles	106	19	0	0	0	0	212	38	1	1	1	1	plain	0	none	-	0	-	1	-	tile_collider;1|light_blocker;1|flat_layer;1;order=0;normal_map=ground_n.png
+thing	Cave Wall	empty	80.5	9.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=cave_wall.png;layer=Near;order=5;pixels=64;repeat_x=15;repeat_y=7;normal_map=cave_wall_n.png
+thing	Cave Mouth	empty	57	9.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=cave_mouth.png;layer=Near;order=5;pixels=64;repeat_y=7;flip_x=false;normal_map=cave_mouth_n.png
+thing	Cave Mouth	empty	104	9.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=cave_mouth.png;layer=Near;order=5;pixels=64;repeat_y=7;flip_x=true;normal_map=cave_mouth_n.png
+thing	Room Wood	empty	29	11	0	0	0	0	56	18	1	1	1	1	plain	0	none	-	0	-	1	-	room;1
+thing	Room Cave	empty	80.5	9.5	0	0	0	0	47	17	1	1	1	1	plain	0	none	-	0	-	1	-	room;1
+thing	Room Heights	empty	125	18.5	0	0	0	0	42	35	1	1	1	1	plain	0	none	-	0	-	1	-	room;1
+thing	Room Grotto	empty	165.5	14	0	0	0	0	39	24	1	1	1	1	plain	0	none	-	0	-	1	-	room;1
+thing	Room Bramble	empty	198	12	0	0	0	0	26	16	1	1	1	1	plain	0	none	-	0	-	1	-	room;1
+thing	Song	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	music;1;sound_name=hollow.wav;loud=0.5
+thing	Bramble Song	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	music;1;sound_name=bramble.wav;loud=0.55;playing=false;fade_seconds=1
+thing	Pause	empty	0	0	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	pause_menu;1
+thing	Cave Dark	empty	81	9	0	0	0	0	50	24	1	1	1	1	plain	0	none	-	0	-	1	-	dark_area;1;darkness=0.74;soft=5
+thing	Grotto Dark	empty	165	6	0	0	0	0	36	14	1	1	1	1	plain	0	none	-	0	-	1	-	dark_area;1;darkness=0.45;soft=6
+thing	Sign	empty	9.5	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=sign|hint;1;words=Run with A and D, jump with Space
+thing	Seed	empty	12	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	15.5	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	17.5	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	19.5	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	22.4	12.3	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	23.5	12.7	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	24.6	12.3	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Thorns	empty	23.5	4.35	0	0	0	0	5	0.7	1	1	1	1	plain	0	none	-	0	-	1	-	thorns;1
+thing	Thorn Bush	empty	21.8	3.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	23.3	3.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	24.8	3.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	25.2	3.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Sign	empty	28	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=sign|hint;1;words=Jump on whoever is in your way
+thing	Snail	empty	33.5	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=snail.frames;layer=Main;order=8|sprite_animation;1;any_start=true|snail;1;reach=3.2
+thing	Log	empty	32	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true
+thing	Seed	empty	31	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	32	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	33	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	36.5	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	41	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	43	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	46	12.8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	48	12.8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Thorns	empty	47	5.35	0	0	0	0	4	0.7	1	1	1	1	plain	0	none	-	0	-	1	-	thorns;1
+thing	Thorn Bush	empty	45.8	4.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	47.3	4.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	48.2	4.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Lantern	empty	52	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-4;part=lantern|lantern;1
+thing	Flame	empty	52.38	10.15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	52	-	1	-	lamp_2d;1;color=1,0.75,0.4;reach=7;strength=1.5;haze=0.22;flicker=0.25;at_start=false
+thing	Glow Mushrooms	empty	55.5	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Glow Mushrooms	empty	61.5	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Crystals	empty	65.8	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=crystals;glow=0.75|lamp_2d;1;color=0.35,0.65,1;reach=4.5;strength=0.9;haze=0.1
+thing	Snail	empty	63.5	8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=snail.frames;layer=Main;order=8|sprite_animation;1;any_start=true|snail;1;reach=2.6
+thing	Seed	empty	60	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	66.5	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	70	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	72	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Glow Mushrooms	empty	71	5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5.5;strength=1;haze=0.14
+thing	Wind Leaf	empty	76	6.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=5;part=leaf;glow=1.1|wind_leaf;1|lamp_2d;1;color=0.5,1,0.9;reach=5.5;strength=1.3;haze=0.35
+thing	Crystals	empty	80.6	5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=crystals;glow=0.75|lamp_2d;1;color=0.35,0.65,1;reach=4.5;strength=0.9;haze=0.1
+thing	Thorns	empty	85.5	1.35	0	0	0	0	7	0.7	1	1	1	1	plain	0	none	-	0	-	1	-	thorns;1
+thing	Thorn Bush	empty	82.8	0.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	84.3	0.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	85.8	0.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	87.3	0.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	88.2	0.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Seed	empty	83.8	8.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	85.5	8.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	87.2	8.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Glow Mushrooms	empty	85.5	1	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=4.5;strength=0.7;haze=0.14
+thing	Glow Mushrooms	empty	92.2	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Spitter	empty	100	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=spitter.frames;layer=Main;order=7|sprite_animation;1|spitter;1
+thing	Seed	empty	94	7	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	96.5	10.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	97.5	10.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Lantern	empty	102.6	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-4;part=lantern|lantern;1
+thing	Flame	empty	102.98	7.15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	80	-	1	-	lamp_2d;1;color=1,0.75,0.4;reach=7;strength=1.5;haze=0.22;flicker=0.25;at_start=false
+thing	Sign	empty	107.5	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=sign|hint;1;words=The mushroom is soft
+thing	Bouncer	empty	112	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=bouncer.frames;layer=Main;order=6|sprite_animation;1|bouncer;1
+thing	Seed	empty	112	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	112	13	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	112	15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	117	16	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	119	16	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Glow Mushrooms	empty	116.3	15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Thorns	empty	126.5	3.35	0	0	0	0	9	0.7	1	1	1	1	plain	0	none	-	0	-	1	-	thorns;1
+thing	Thorn Bush	empty	122.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	124.3	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	125.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	127.3	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	128.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	130.2	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	130.2	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Drifting Log	empty	123.6	14.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true|log_lift;1;way_x=5.6;secs=3
+thing	Moth	empty	127.5	18	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=moth.frames;layer=Main;order=9;glow=0.35|sprite_animation;1;any_start=true|moth;1
+thing	Seed	empty	125	16.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	127.5	16.8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	130	16.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Lantern	empty	134.3	15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-4;part=lantern|lantern;1
+thing	Flame	empty	134.68	16.15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	103	-	1	-	lamp_2d;1;color=1,0.75,0.4;reach=7;strength=1.5;haze=0.22;flicker=0.25;at_start=false
+thing	Sign	empty	135.8	15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=sign|hint;1;words=Hold on to a wall, and jump off it
+thing	Seed	empty	135	19.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	133.9	21.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	136	23.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	140	26	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	142	26	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	144	26	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Glow Mushrooms	empty	139	25	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Crystals	empty	143.2	25	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=crystals;glow=0.75|lamp_2d;1;color=0.35,0.65,1;reach=4.5;strength=0.9;haze=0.1
+thing	Seed	empty	147.6	20	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	147.6	17	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	147.6	14	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Glow Mushrooms	empty	149.8	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Pond	empty	155.5	7.1	0	0	0	0	9	2.2	1	1	1	1	plain	0	none	-	0	-	1	-	water_2d;1;order=5|collider_2d;1;trigger=true
+thing	Log	empty	153.2	10.1	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true
+thing	Log	empty	157.4	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true
+thing	Seed	empty	153.2	11.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	157.4	13.1	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	155.5	14.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Crystals	empty	154.3	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=crystals;glow=0.75|lamp_2d;1;color=0.35,0.65,1;reach=4.5;strength=0.9;haze=0.1
+thing	Glow Mushrooms	empty	158.5	6	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=4;strength=1;haze=0.14
+thing	Moth	empty	156	14.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=moth.frames;layer=Main;order=9;glow=0.35|sprite_animation;1;any_start=true|moth;1
+thing	Lantern	empty	161.2	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-4;part=lantern|lantern;1
+thing	Flame	empty	161.58	10.15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	127	-	1	-	lamp_2d;1;color=1,0.75,0.4;reach=7;strength=1.5;haze=0.22;flicker=0.25;at_start=false
+thing	Spitter	empty	164.8	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=spitter.frames;layer=Main;order=7|sprite_animation;1|spitter;1
+thing	Seed	empty	162	10	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	166	11.8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Deep Pond	empty	172	4.2	0	0	0	0	10	2.4	1	1	1	1	plain	0	none	-	0	-	1	-	water_2d;1;order=5
+thing	Thorns	empty	172	3.35	0	0	0	0	10	0.7	1	1	1	1	plain	0	none	-	0	-	1	-	thorns;1
+thing	Thorn Bush	empty	167.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	169.3	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	170.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	172.3	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	173.8	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	175.3	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Thorn Bush	empty	176.2	2.95	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-1;part=thorns
+thing	Rising Log	empty	169.2	8.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true|log_lift;1;way_x=0;way_y=2.6;secs=2.6
+thing	Rising Log 2	empty	174	8.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=log.png;layer=Main;order=-2;pixels=96;normal_map=log_n.png|collider_2d;1;width=2.7;height=0.4;center=0,0.2,0;one_way=true|log_lift;1;way_x=0;way_y=2.6;secs=2.6;begin=0.6
+thing	Seed	empty	169.2	12.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	171.6	13	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Seed	empty	174	12.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=small.frames;layer=Main;order=5;part=seed;glow=1.1|sprite_animation;1;play=turn;any_start=true|seed;1
+thing	Moth	empty	172	15.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=moth.frames;layer=Main;order=9;glow=0.35|sprite_animation;1;any_start=true|moth;1
+thing	Lantern	empty	180	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-4;part=lantern|lantern;1
+thing	Flame	empty	180.38	10.15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	147	-	1	-	lamp_2d;1;color=1,0.75,0.4;reach=7;strength=1.5;haze=0.22;flicker=0.25;at_start=false
+thing	Glow Mushrooms	empty	183	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-6;part=glow mushrooms;glow=0.9|lamp_2d;1;color=0.3,0.95,0.9;reach=5;strength=1;haze=0.14
+thing	Gate In	empty	186.2	11.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=gate.png;layer=Main;order=12;pixels=96;normal_map=gate_n.png|collider_2d;1;width=1.4;height=5|gate;1
+thing	Old Bramble	empty	197.5	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=toad.frames;layer=Main;order=10|sprite_animation;1;play=sleep|toad;1
+thing	Bloom	empty	205.6	9	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=bloom.frames;layer=Main;order=4;glow=0.5|sprite_animation;1;play=asleep|bloom;1
+thing	Bloom Light	empty	205.6	11.2	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	152	-	1	-	lamp_2d;1;color=1,0.75,0.85;reach=16;strength=0.7;haze=0.16;at_start=false
+thing	Bud Light	empty	205.6	10.8	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	152	-	1	-	lamp_2d;1;color=0.5,0.75,1;reach=4;strength=0.8;haze=0.15
+thing	Gate Out	empty	203	11.4	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=gate.png;layer=Main;order=12;pixels=96;normal_map=gate_n.png|collider_2d;1;width=1.4;height=5|gate;1;shut=true
+thing	Hanging Lamp	empty	190	15	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=1,0.8,0.5;reach=8.5;strength=1;haze=0.18;flicker=0.15|sprite;1;picture=small.frames;layer=Main;order=5;part=spark;glow=1.6;color=1,0.85,0.5
+thing	Hanging Lamp	empty	200	15.5	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=1,0.8,0.5;reach=8.5;strength=1;haze=0.18;flicker=0.15|sprite;1;picture=small.frames;layer=Main;order=5;part=spark;glow=1.6;color=1,0.85,0.5
+thing	Moonlight	empty	17	21	0	0	0	14	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Moonlight	empty	35	21	0	0	0	-10	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Moonlight	empty	50	21	0	0	0	12	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Moonlight	empty	112	34	0	0	0	10	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Moonlight	empty	141	36	0	0	0	-12	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Moonlight	empty	163	25	0	0	0	8	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	lamp_2d;1;color=0.6,0.95,0.9;reach=17;angle=26;edge=14;strength=0.85;haze=0.28;soft=0.7
+thing	Fireflies	empty	20	11	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Fireflies	empty	43	13	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Fireflies	empty	118	18	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Fireflies	empty	155	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Fireflies	empty	180	12	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Fireflies	empty	197	13	0	0	0	0	1	1	1	1	1	1	plain	0	none	-	0	-	1	-	particle_effect;1;effect=fireflies|flat_layer;1;layer=Front
+thing	Grass	empty	4.5751	7.94	0	0	0	0	0.9934	1.1037	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	5.7241	7.94	0	0	0	0	0.7024	0.7024	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	6.6782	7.94	0	0	0	0	0.8195	0.9106	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	7.467	7.94	0	0	0	0	0.8343	0.927	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	8.6756	7.94	0	0	0	0	0.882	0.98	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	9.5675	7.94	0	0	0	0	0.6478	0.7198	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	10.4797	7.94	0	0	0	0	1.0015	1.1127	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	11.3485	7.94	0	0	0	0	0.6348	0.7053	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Mushrooms	empty	11.3485	7.96	0	0	0	0	0.4937	0.4937	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=true
+thing	Fern	empty	12.3204	7.94	0	0	0	0	0.8663	0.8663	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Fern	empty	13.2927	7.94	0	0	0	0	0.8204	0.8204	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	14.5	9.94	0	0	0	0	0.5947	1.0812	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Fern	empty	15.5247	9.94	0	0	0	0	0.9285	0.9285	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	16.4168	9.94	0	0	0	0	0.8723	0.9692	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	17.2901	9.94	0	0	0	0	0.9606	1.0674	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	18.554	9.94	0	0	0	0	0.875	0.9723	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Fern	empty	18.554	9.94	0	0	0	0	0.9723	0.9723	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	19.4642	9.94	0	0	0	0	0.727	0.8078	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	20.5	9.94	0	0	0	0	0.4382	0.7968	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	27.767	7.94	0	0	0	0	0.9961	1.1068	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	28.7567	7.94	0	0	0	0	0.8537	0.9485	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	29.5849	7.94	0	0	0	0	0.8607	0.9564	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	30.2228	7.94	0	0	0	0	0.9849	1.0943	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	31.3933	7.94	0	0	0	0	0.9343	1.0381	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	32.2737	7.94	0	0	0	0	1.0217	1.1352	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Fern	empty	32.2737	7.94	0	0	0	0	1.1352	1.1352	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	33.5142	7.94	0	0	0	0	0.9835	1.0928	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	34.4132	7.94	0	0	0	0	0.8402	0.9336	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Fern	empty	34.4132	7.94	0	0	0	0	0.9336	0.9336	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	35.2906	7.94	0	0	0	0	1.008	1.12	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Fern	empty	35.2906	7.94	0	0	0	0	1.12	1.12	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Fern	empty	36.2821	7.94	0	0	0	0	0.8885	0.8885	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	37.2086	7.94	0	0	0	0	0.8845	0.9828	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	38.3359	7.94	0	0	0	0	0.7104	0.7893	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	39.5	10.94	0	0	0	0	0.6197	1.1267	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Fern	empty	40.7712	10.94	0	0	0	0	0.9	0.9	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	41.5093	10.94	0	0	0	0	0.8411	0.9345	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	41.5093	10.94	0	0	0	0	0.9345	0.9345	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	42.456	10.94	0	0	0	0	0.9857	1.0952	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	43.2412	10.94	0	0	0	0	0.8935	0.8935	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	44.5	10.94	0	0	0	0	0.5845	1.0627	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	49.5	8.94	0	0	0	0	0.6255	1.1372	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Fern	empty	50.2304	8.94	0	0	0	0	0.7958	0.7958	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	51.7041	8.94	0	0	0	0	0.6755	0.7506	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	53.4795	8.94	0	0	0	0	0.8844	0.9826	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Mushrooms	empty	53.4795	8.96	0	0	0	0	0.6879	0.6879	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Fern	empty	54.4469	8.94	0	0	0	0	1.0438	1.0438	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Fern	empty	55.638	8.94	0	0	0	0	0.7509	0.7509	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Fern	empty	56.7266	8.94	0	0	0	0	0.9355	0.9355	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	57.5	8.94	0	0	0	0	0.3925	0.7136	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass Blue	empty	58.3125	7.94	0	0	0	0	0.8597	0.9552	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	59.2996	7.94	0	0	0	0	0.9045	1.005	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	60.523	7.94	0	0	0	0	0.9587	1.0652	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	62.776	7.94	0	0	0	0	0.9759	1.0843	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	63.3908	7.94	0	0	0	0	0.6757	0.7507	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	64.7177	7.94	0	0	0	0	0.9528	1.0587	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	65.7296	7.94	0	0	0	0	0.7099	0.7888	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	66.2577	7.94	0	0	0	0	0.8978	0.9975	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	68.7358	4.94	0	0	0	0	0.6954	0.7727	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	69.3288	4.94	0	0	0	0	0.8583	0.9537	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	70.4739	4.94	0	0	0	0	0.8962	0.9958	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	71.2802	4.94	0	0	0	0	0.8983	0.9981	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	72.5237	4.94	0	0	0	0	0.7171	0.7968	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	73.4745	4.94	0	0	0	0	0.663	0.7367	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=false
+thing	Grass Blue	empty	74.2465	4.94	0	0	0	0	0.9391	1.0434	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	75.2784	4.94	0	0	0	0	0.6629	0.7366	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	76.6997	4.94	0	0	0	0	0.8811	0.979	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	77.7304	4.94	0	0	0	0	0.782	0.8689	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	78.6659	4.94	0	0	0	0	0.9644	1.0716	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	79.2385	4.94	0	0	0	0	0.8401	0.9334	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	81.5	4.94	0	0	0	0	0.4306	0.7829	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	90.6663	5.94	0	0	0	0	0.79	0.8778	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	91.6546	5.94	0	0	0	0	0.9221	1.0246	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	92.4519	5.94	0	0	0	0	0.6435	0.715	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	93.5288	5.94	0	0	0	0	0.9223	1.0247	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	94.7517	5.94	0	0	0	0	0.7869	0.8743	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	97.5	7.94	0	0	0	0	0.4288	0.7796	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	98.6502	5.94	0	0	0	0	0.7072	0.7858	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	99.2406	5.94	0	0	0	0	0.8217	0.913	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	100.3873	5.94	0	0	0	0	0.9215	1.0239	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	101.7332	5.94	0	0	0	0	1.0011	1.1123	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	102.3363	5.94	0	0	0	0	0.6806	0.7562	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=false
+thing	Grass Blue	empty	103.3058	5.94	0	0	0	0	0.9785	1.0872	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=false
+thing	Grass Blue	empty	104.6019	5.94	0	0	0	0	0.7377	0.8196	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	105.5771	5.94	0	0	0	0	0.8472	0.9413	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	106.7241	5.94	0	0	0	0	0.7026	0.7807	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	109.2243	5.94	0	0	0	0	0.7577	0.8419	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=false
+thing	Grass Blue	empty	110.3419	5.94	0	0	0	0	0.8184	0.9093	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	112.6089	5.94	0	0	0	0	0.928	1.0311	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	113.2995	5.94	0	0	0	0	1.0024	1.1138	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	114.762	5.94	0	0	0	0	0.6928	0.7698	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	115.5	14.94	0	0	0	0	0.5839	1.0616	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	116.6217	14.94	0	0	0	0	0.8907	0.9897	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	117.6153	14.94	0	0	0	0	0.9682	1.0758	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	118.3254	14.94	0	0	0	0	0.8534	0.9483	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	119.2093	14.94	0	0	0	0	1.0181	1.1313	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	120.6323	14.94	0	0	0	0	0.8419	0.9355	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	121.5	14.94	0	0	0	0	0.6157	1.1195	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	131.5	14.94	0	0	0	0	0.5213	0.9478	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	131.3173	28.94	0	0	0	0	0.9859	1.0954	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	133.6069	14.94	0	0	0	0	0.8899	0.9888	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	134.6466	14.94	0	0	0	0	0.7841	0.8712	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	135.5022	14.94	0	0	0	0	0.7669	0.8521	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	136.6711	14.94	0	0	0	0	0.8112	0.9013	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	137.5	24.94	0	0	0	0	0.5979	1.0872	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	138.6066	24.94	0	0	0	0	0.8664	0.9626	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass blue;flip_x=true
+thing	Grass Blue	empty	140.4115	24.94	0	0	0	0	0.8112	0.9013	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	141.7687	24.94	0	0	0	0	0.9901	1.1001	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=true
+thing	Grass Blue	empty	142.4963	24.94	0	0	0	0	0.9076	1.0085	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	143.3878	24.94	0	0	0	0	0.8303	0.9225	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	144.6965	24.94	0	0	0	0	0.8218	0.9132	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass Blue	empty	145.5	24.94	0	0	0	0	0.5201	0.9457	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass blue;flip_x=false
+thing	Grass	empty	146.6623	8.94	0	0	0	0	0.653	0.7255	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Fern	empty	146.6623	8.94	0	0	0	0	0.7255	0.7255	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	147.4671	8.94	0	0	0	0	0.6553	0.7281	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	148.426	8.94	0	0	0	0	0.8881	0.9867	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	149.5148	8.94	0	0	0	0	0.984	0.984	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	150.5	8.94	0	0	0	0	0.4607	0.8377	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	151.4538	5.94	0	0	0	0	0.9426	1.0473	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Mushrooms	empty	151.4538	5.96	0	0	0	0	0.7331	0.7331	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Grass	empty	152.3929	5.94	0	0	0	0	0.9411	1.0457	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	153.5938	5.94	0	0	0	0	0.8815	0.9794	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	153.5938	5.94	0	0	0	0	0.9794	0.9794	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	154.3542	5.94	0	0	0	0	0.8072	0.8969	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	155.4648	5.94	0	0	0	0	0.8891	0.9879	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Mushrooms	empty	155.4648	5.96	0	0	0	0	0.6915	0.6915	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Grass	empty	156.37	5.94	0	0	0	0	1.0195	1.1328	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Flowers	empty	156.37	5.96	0	0	0	0	1.0195	1.0195	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=flowers;flip_x=false
+thing	Grass	empty	157.299	5.94	0	0	0	0	0.8221	0.9135	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	158.3618	5.94	0	0	0	0	0.9509	1.0566	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Mushrooms	empty	158.3618	5.96	0	0	0	0	0.7396	0.7396	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Grass	empty	159.4438	5.94	0	0	0	0	0.7991	0.8879	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Mushrooms	empty	159.4438	5.96	0	0	0	0	0.6215	0.6215	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Grass	empty	160.5	8.94	0	0	0	0	0.5504	1.0007	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	162.7317	8.94	0	0	0	0	0.6763	0.7515	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	163.6986	8.94	0	0	0	0	1.0006	1.1118	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	164.607	8.94	0	0	0	0	0.9566	0.9566	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	165.5647	8.94	0	0	0	0	0.766	0.8511	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Flowers	empty	165.5647	8.96	0	0	0	0	0.766	0.766	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=flowers;flip_x=false
+thing	Grass	empty	177.5	8.94	0	0	0	0	0.4683	0.8515	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Fern	empty	178.3824	8.94	0	0	0	0	0.9014	0.9014	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=false
+thing	Grass	empty	180.442	8.94	0	0	0	0	0.6313	0.7015	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	181.2855	8.94	0	0	0	0	0.9538	1.0598	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	182.7635	8.94	0	0	0	0	0.7388	0.8208	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Fern	empty	182.7635	8.94	0	0	0	0	0.8208	0.8208	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	183.689	8.94	0	0	0	0	0.6776	0.7529	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Flowers	empty	183.689	8.96	0	0	0	0	0.6776	0.6776	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=flowers;flip_x=true
+thing	Grass	empty	184.708	8.94	0	0	0	0	0.6642	0.738	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	185.5649	8.94	0	0	0	0	0.7567	0.8408	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	186.3758	8.94	0	0	0	0	0.9369	1.041	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	186.3758	8.94	0	0	0	0	1.041	1.041	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	187.427	8.94	0	0	0	0	0.9236	1.0262	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	188.7777	8.94	0	0	0	0	0.919	1.0211	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	189.3672	8.94	0	0	0	0	0.8201	0.9112	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	190.3833	8.94	0	0	0	0	0.6612	0.7347	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	191.3038	8.94	0	0	0	0	0.6555	0.7284	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Grass	empty	192.7535	8.94	0	0	0	0	0.7406	0.8228	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	193.2451	8.94	0	0	0	0	0.6806	0.7562	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	194.2399	8.94	0	0	0	0	0.9677	0.9677	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	195.7202	8.94	0	0	0	0	0.6323	0.7026	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Fern	empty	196.2439	8.94	0	0	0	0	0.8192	0.8192	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	197.4817	8.94	0	0	0	0	0.8135	0.9039	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=true
+thing	Grass	empty	198.4353	8.94	0	0	0	0	0.6921	0.769	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Flowers	empty	198.4353	8.96	0	0	0	0	0.6921	0.6921	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=flowers;flip_x=true
+thing	Grass	empty	199.7721	8.94	0	0	0	0	0.8647	0.9607	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Fern	empty	200.6513	8.94	0	0	0	0	0.9652	0.9652	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-9;part=fern;flip_x=true
+thing	Grass	empty	201.5303	8.94	0	0	0	0	0.7102	0.7892	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	202.5715	8.94	0	0	0	0	0.9609	1.0676	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Mushrooms	empty	202.5715	8.96	0	0	0	0	0.7473	0.7473	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=true
+thing	Grass	empty	203.6402	8.94	0	0	0	0	0.7932	0.8814	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Grass	empty	204.612	8.94	0	0	0	0	0.8565	0.9516	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Flowers	empty	204.612	8.96	0	0	0	0	0.8565	0.8565	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=flowers;flip_x=false
+thing	Grass	empty	205.7543	8.94	0	0	0	0	0.671	0.7456	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=false
+thing	Mushrooms	empty	205.7543	8.96	0	0	0	0	0.5219	0.5219	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=false
+thing	Grass	empty	206.7462	8.94	0	0	0	0	0.6479	0.7199	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=25;part=grass;flip_x=false
+thing	Grass	empty	207.4817	8.94	0	0	0	0	1.0032	1.1147	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=grass;flip_x=true
+thing	Mushrooms	empty	207.4817	8.96	0	0	0	0	0.7803	0.7803	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-7;part=mushrooms;flip_x=true
+thing	Vines	empty	59.5	18.08	0	0	0	0	0.9	0.8475	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	62.5	16.08	0	0	0	0	0.9	1.1657	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	64.5	16.08	0	0	0	0	0.9	1.2099	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	65.5	16.08	0	0	0	0	0.9	0.919	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	67.5	12.08	0	0	0	0	0.9	0.6974	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	68.5	12.08	0	0	0	0	0.9	0.6367	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	69.5	12.08	0	0	0	0	0.9	0.9254	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	72.5	12.08	0	0	0	0	0.9	0.6237	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	74.5	12.08	0	0	0	0	0.9	0.8832	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	81.5	14.08	0	0	0	0	0.9	0.6977	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	84.5	14.08	0	0	0	0	0.9	1.0987	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	86.5	14.08	0	0	0	0	0.9	1.2809	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	87.5	14.08	0	0	0	0	0.9	1.234	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	88.5	14.08	0	0	0	0	0.9	0.6649	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	90.5	14.08	0	0	0	0	0.9	1.2427	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	92.5	15.08	0	0	0	0	0.9	0.998	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=true
+thing	Vines	empty	97.5	15.08	0	0	0	0	0.9	1.169	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false
+thing	Vines	empty	102.5	18.08	0	0	0	0	0.9	0.9171	1	1	1	1	plain	0	none	-	0	-	1	-	sprite;1;picture=props.frames;layer=Main;order=-8;part=vines;flip_x=false

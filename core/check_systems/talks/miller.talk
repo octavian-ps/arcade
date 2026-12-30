@@ -1,0 +1,30 @@
+talk	1
+node	1	talk:start	0	0
+node	2	talk:if	200	0	done	wolves	1
+node	3	talk:if	400	60	ready	wolves	1
+node	4	talk:if	600	120	active	wolves	1
+node	5	talk:say	800	200		Good day, traveller. You look as if you could hold a sword. The wolves have come down to my mill, and I have not slept for three nights.	miller.png	
+node	6	talk:choices	1000	200	I will drive them away.		What is it worth to you?		I have a sword already.	has sword	Not my problem.	
+node	7	talk:quest	1200	100	start	wolves
+node	8	talk:say	1400	100		Thank you! There are three of them. The smith over there can help you with iron.	miller.png	
+node	9	talk:say	1200	300		Fifty coins, and two of my red potions.	miller.png	
+node	10	talk:say	800	60		Welcome back! They are gone, all three. Here, you have earned it.	miller.png	
+node	11	talk:signal	1000	60	Rules	thanks	1
+node	12	talk:say	800	-60		My mill turns again, thanks to you.	miller.png	
+node	13	talk:say	1000	0		They are still out there. Take care of yourself.	miller.png	
+node	14	talk:do	1600	100	give	wood	1
+flow	1	0	2
+flow	2	0	12
+flow	2	1	3
+flow	3	0	10
+flow	3	1	4
+flow	4	0	13
+flow	4	1	5
+flow	5	0	6
+flow	6	0	7
+flow	6	1	9
+flow	6	2	7
+flow	9	0	6
+flow	7	0	8
+flow	8	0	14
+flow	10	0	11

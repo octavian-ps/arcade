@@ -24,11 +24,15 @@ class Land
   var slope = 0.32               # rock shows where it is steeper than this. 0 = never
   var wind = 0.5
   var size = [100.0, 30.0, 100.0]
+  var exact = true               # false: from before 1.8, when the ground was drawn 7 percent too low. Such a terrain keeps its look
   # for the graphics card
   var tex = null                 # heights, paint, plants
   var stale = null               # rows that changed: [first, last]
   var plants_stale = true
-  var groups = []                # [kind, tile, first plant, how many]
+  var top_node = null            # the tree of its tiles, see far_land.arc
+  var leaves_by_tile = []
+  var kinds_here = []            # numbers of the plants that grow on it
+  var in_order = false           # they stand in the texture in the order of the tree
   var grown = []                 # which kinds of grass every tile has
   var saved = 0                  # the state that is in the file
   var waits = false              # changed in the Inspector while the mouse is still down
@@ -39,22 +43,25 @@ var LAND_GRASS_FAR = 55.0        # metres. These come from the project settings
 var LAND_GRASS_ON = 1
 var LAND_WIND = 1.0
 
+fn land_fill(list, many, value) then
+  while many > 0 then
+    for i in range(0, clamp(many, 0, 4096)) then
+      append_list(list, value)
+    end
+    many = many - 4096
+    breathe()
+  end
+end
 fn fresh_land(n, level) then
   var l = Land()
   l.n = n
-  for i in range(0, (n + 1) * (n + 1)) then
-    append_list(l.high, level)
-  end
+  land_fill(l.high, (n + 1) * (n + 1), level)
   for k in range(0, 4) then
     var row = []
-    for i in range(0, (n + 1) * (n + 1)) then
-      append_list(row, 0.0)
-    end
+    land_fill(row, (n + 1) * (n + 1), 0.0)
     append_list(l.paint, row)
   end
-  for i in range(0, n * n) then
-    append_list(l.grass, 0)
-  end
+  land_fill(l.grass, n * n, 0)
   for c in LAND_COLORS then
     append_list(l.colors, copy_list(c))
   end
@@ -74,6 +81,9 @@ fn color_row(c) then
 end
 fn land_text(l) then
   var out = ["arcade-land 1", "squares " + to_string(l.n), "size " + color_row(l.size), "slope " + num(l.slope), "wind " + num(l.wind), "leaves " + color_row(l.leaves)]
+  if l.exact then
+    append_list(out, "exact")
+  end
   for i in range(0, 5) then
     append_list(out, "color " + to_string(i) + " " + color_row(l.colors[i]))
   end
@@ -98,8 +108,11 @@ fn land_text(l) then
 end
 fn numbers_into(list, words, from, over_by) then
   var n = clamp(len_of(words) - from, 0, len_of(list))
-  for i in range(0, n) then
-    list[i] = to_int(words[i + from]) / over_by
+  for a in range(0, to_int(n / 4096) + 1) then
+    for i in range(a * 4096, clamp(a * 4096 + 4096, 0, n)) then
+      list[i] = to_int(words[i + from]) / over_by
+    end
+    breathe()
   end
 end
 fn read_land(l, text) then       # fills l with what the text says
@@ -108,27 +121,35 @@ fn read_land(l, text) then       # fills l with what the text says
     print(l.name + " is not a terrain of this version.")
     return null
   end
-  var made = fresh_land(clamp(to_int(split_string(rows[1], " ")[1]), 16, 512), 0.25)
+  var made = fresh_land(clamp(to_int(split_string(rows[1], " ")[1]), 16, 2048), 0.25)
   l.n = made.n
   l.high = made.high
   l.paint = made.paint
   l.grass = made.grass
   l.colors = made.colors
   l.plants = []
+  l.exact = false
   for row in rows then
     var w = split_string(row, " ")
     var what = w[0]
-    if what == "plant" then
+    if what == "exact" then
+      l.exact = true
+    elif what == "plant" then
       if plant_facts(w[1]) != null then
         append_list(l.plants, [w[1], to_int(w[2]) / 100000.0, to_int(w[3]) / 100000.0, to_float(w[4]), to_float(w[5])])
       end
+      breathe()
     elif what == "heights" then
       numbers_into(l.high, w, 1, LAND_MAX)
     elif what == "paint" then
       numbers_into(l.paint[to_int(w[1])], w, 2, 100.0)
     elif what == "grass" then
-      for i in range(0, clamp(len_of(w) - 1, 0, len_of(l.grass))) then
-        l.grass[i] = to_int(w[i + 1])
+      var n = clamp(len_of(w) - 1, 0, len_of(l.grass))
+      for a in range(0, to_int(n / 4096) + 1) then
+        for i in range(a * 4096, clamp(a * 4096 + 4096, 0, n)) then
+          l.grass[i] = to_int(w[i + 1])
+        end
+        breathe()
       end
     elif what == "size" then
       l.size = [clamp(to_float(w[1]), 0.01, 100000), clamp(to_float(w[2]), 0.01, 100000), clamp(to_float(w[3]), 0.01, 100000)]
@@ -147,8 +168,6 @@ fn read_land(l, text) then       # fills l with what the text says
   return l
 end
 fn load_land(name) then          # gives a Model like load_mesh
-  var m = new_shape(name)
-  end_list()
   var l = Land()
   l.name = name
   var good = false
@@ -166,6 +185,8 @@ fn load_land(name) then          # gives a Model like load_mesh
     l.name = name
     l.stale = [0, l.n]
   end
+  var m = new_shape(name)
+  end_list()
   m.land = l
   m.size = l.size
   m.tris = l.n * l.n * 2
@@ -280,7 +301,7 @@ fn land_ray(l, x, y, z, dx, dy, dz, far, sx, sy, sz) then
 end
 
 # ---- to the graphics card ----
-var LAND_NAMES = ["uLand", "uLandSize", "uCells", "uTile", "uWind", "uGrassEye", "uGrassFar", "uLayers[0]", "uLayers[1]", "uLayers[2]", "uLayers[3]", "uLayers[4]", "uLayerMore", "uLeaves"]
+var LAND_NAMES = ["uLand", "uLandSize", "uCells", "uTile", "uWind", "uGrassEye", "uGrassFar", "uLayers[0]", "uLayers[1]", "uLayers[2]", "uLayers[3]", "uLayers[4]", "uLayerMore", "uLeaves", "uLandStep", "uBoardFar"]
 var land_uniforms = []           # [program, places]
 fn land_u() then
   for u in land_uniforms then
@@ -326,9 +347,13 @@ fn send_land(l) then
     var at = 0
     var from = a * (n + 1)
     var high = l.high
-    for i in range(from, from + (n + 1) * rows) then
-      put_int(offset(buf, at), to_int(high[i] * 2000000000))
-      at = at + 8
+    var whole = [2000000000, 2147483647][l.exact or n > LAND_FINE]
+    for k in range(0, rows) then
+      for i in range(from + k * (n + 1), from + (k + 1) * (n + 1)) then
+        put_int(offset(buf, at), to_int(high[i] * whole))
+        at = at + 8
+      end
+      breathe()
     end
     for k in range(a, clamp(a + rows, 0, n)) then              # the last row and column have no square of their own
       at = (k - a) * (n + 1) * 8 + 4
@@ -336,6 +361,7 @@ fn send_land(l) then
         put_int(offset(buf, at), l.grass[i] * 1000000)
         at = at + 8
       end
+      breathe()
     end
     gl_ii("glBindTexture", 3553, l.tex[0])
     call(gl, "glTexSubImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, 0, a, n + 1, rows, 33319, 5124, buf])
@@ -344,9 +370,12 @@ fn send_land(l) then
     var p2 = l.paint[2]
     var p3 = l.paint[3]
     at = 0
-    for i in range(from, from + (n + 1) * rows) then
-      put_int(offset(buf, at), to_int(p0[i] * 255) + to_int(p1[i] * 255) * 256 + to_int(p2[i] * 255) * 65536 + to_int(p3[i] * 127) * 16777216 * 2)
-      at = at + 4
+    for k in range(0, rows) then
+      for i in range(from + k * (n + 1), from + (k + 1) * (n + 1)) then
+        put_int(offset(buf, at), to_int(p0[i] * 255) + to_int(p1[i] * 255) * 256 + to_int(p2[i] * 255) * 65536 + to_int(p3[i] * 127) * 16777216 * 2)
+        at = at + 4
+      end
+      breathe()
     end
     gl_ii("glBindTexture", 3553, l.tex[1])
     call(gl, "glTexSubImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, 0, a, n + 1, rows, 6408, 5121, buf])
@@ -365,12 +394,23 @@ fn send_land(l) then
       for ti in range(0, wide) then
         l.grown[tk * wide + ti] = grass_in(l, ti, tk)
       end
+      breathe()
     end
+    land_measure(l, l.stale[0], l.stale[1])
     l.stale = null
   end
   if l.plants_stale then
     l.plants_stale = false
-    sort_plants(l)
+    l.kinds_here = []
+    for i in range(0, len_of(LAND_PLANTS)) then
+      for p in l.plants then
+        if p[0] == LAND_PLANTS[i][0] then
+          append_list(l.kinds_here, i)
+          break
+        end
+      end
+    end
+    sort_plants(l)                 # in far_land.arc
   end
 end
 fn tiles_along(l) then
@@ -398,50 +438,6 @@ fn grass_in(l, ti, tk) then      # bits: 1 = kind 1, 2 = kind 2, 4 = kind 3, 8 =
   end
   return out
 end
-# Plants of the same kind in the same tile stand next to each other in the texture, so one call draws them all.
-fn sort_plants(l) then
-  l.groups = []
-  var count = len_of(l.plants)
-  if count == 0 then
-    return 0
-  end
-  var wide = tiles_along(l)
-  var rows = to_int((count + 1023) / 1024)
-  var buf = alloc(rows * 1024 * 16)
-  var at = 0
-  for f in LAND_PLANTS then
-    var boxes = []
-    for i in range(0, wide * wide) then
-      append_list(boxes, null)
-    end
-    for p in l.plants then
-      if p[0] == f[0] then
-        var i = clamp(to_int(p[2] * l.n / LAND_TILE), 0, wide - 1) * wide + clamp(to_int(p[1] * l.n / LAND_TILE), 0, wide - 1)
-        if boxes[i] == null then
-          boxes[i] = [p]
-        else
-          append_list(boxes[i], p)
-        end
-      end
-    end
-    for i in range(0, wide * wide) then
-      if boxes[i] != null then
-        append_list(l.groups, [f[0], i, at, len_of(boxes[i])])
-        for p in boxes[i] then
-          put_int(offset(buf, at * 16), to_int(p[1] * 1000000000))
-          put_int(offset(buf, at * 16 + 4), to_int(p[2] * 1000000000))
-          put_int(offset(buf, at * 16 + 8), to_int(p[3] * 50000000))
-          put_int(offset(buf, at * 16 + 12), to_int(p[4] * 1000000000))
-          at = at + 1
-        end
-      end
-    end
-  end
-  tex_image(l.tex[2], 34836, 1024, rows, 6408, 5124, null)
-  call(gl, "glTexSubImage2D", [V, I, I, I, I, I, I, I, I, P], [3553, 0, 0, 0, 1024, rows, 6408, 5124, buf])
-  call(libc, "free", [V, P], [buf])
-end
-
 # ---- drawing ----
 var land_tile_list = 0
 var land_see = null              # what the light or camera that draws now can see, see land_visible
@@ -463,28 +459,15 @@ fn land_tile_shape() then
   return land_tile_list
 end
 fn land_visible(x, y, z, r) then
-  var s = land_see
-  if s == null then
-    return 1
-  end
-  var m = s[1]
-  x = x - s[2]
-  y = y - s[3]
-  z = z - s[4]
-  var a = abs(x * m[0][0] + y * m[0][1] + z * m[0][2])
-  var b = abs(x * m[1][0] + y * m[1][1] + z * m[1][2])
-  var c = x * m[2][0] + y * m[2][1] + z * m[2][2]
-  if s[0] == "sun" then
-    r = r + s[5]
-    return a < r and b < r and c < r and c > 0 - r - s[6]
-  end
-  c = 0 - c
-  return c > 0 - r and c < s[7] + r and a < c * s[5] + r * (1 + s[5] * s[5]) ^ 0.5 and b < c * s[6] + r * (1 + s[6] * s[6]) ^ 0.5
+  return land_where(x, y, z, r) > 0
 end
 var instanced_f = glf("glDrawArraysInstanced")
 # more: also what grows on it. That cannot be kept in a display list, so baked light only knows the ground.
 fn draw_land(t, m, more) then
   var l = m.land
+  if l.in_order != land_wants_order(l) then
+    l.plants_stale = true
+  end
   if l.stale != null or l.plants_stale or l.tex == null then
     if not more then
       return 0
@@ -496,26 +479,9 @@ fn draw_land(t, m, more) then
     bind_texture(15 + i, l.tex[i])
   end
   var n = l.n
-  var wide = tiles_along(l)
   var d = axes(t.rx, t.ry, t.rz)
-  var tx = t.sx / n * LAND_TILE
-  var tz = t.sz / n * LAND_TILE
-  var r = (tx * tx + tz * tz + t.sy * t.sy) ^ 0.5 / 2 + 5
-  var shown = []
-  var see = []
-  for k in range(0, wide) then
-    for i in range(0, wide) then
-      var a = (i + 0.5) * tx - t.sx / 2
-      var b = (k + 0.5) * tz - t.sz / 2
-      var ok = 1
-      if more then
-        ok = land_visible(t.x + d[0][0] * a + d[2][0] * b, t.y + d[0][1] * a + d[2][1] * b, t.z + d[0][2] * a + d[2][2] * b, r)
-      end
-      append_list(see, ok)
-      if ok then
-        append_list(shown, [i, k, a, b])
-      end
-    end
+  if more then
+    land_walk(l, t, d)
   end
   push()
   place_thing(t)
@@ -524,7 +490,6 @@ fn draw_land(t, m, more) then
   set1(u[0], 1)
   set3(u[1], t.sx, t.sy, t.sz)
   set3(u[2], n, n, LAND_TILE)
-  var tile = land_tile_shape()
   var picture = prog_now == scene_prog
   if picture then
     for i in range(0, 5) then
@@ -533,9 +498,18 @@ fn draw_land(t, m, more) then
     end
     set3(u[12], l.slope, 0, 0)
   end
-  for s in shown then
-    c_run(uniform3f_f, SIG_IFFF, [u[3], s[0] * LAND_TILE, s[1] * LAND_TILE, 0])
-    c_run(calllist_f, SIG_I, [tile])
+  if more then
+    set3(u[5], walk_x, walk_y, walk_z)
+    draw_ground(u)
+  else
+    var tile = land_tile_shape()
+    var wide = tiles_along(l)
+    for k in range(0, wide) then
+      for i in range(0, wide) then
+        c_run(uniform3f_f, SIG_IFFF, [u[3], i * LAND_TILE, k * LAND_TILE, 0])
+        c_run(calllist_f, SIG_I, [tile])
+      end
+    end
   end
   if more and t.sx > 1.5 then                  # a small picture of the file shows only the ground
     var turn = land_turn(t)
@@ -543,23 +517,12 @@ fn draw_land(t, m, more) then
     material(t.glow, 96)
     set_v(u[13], l.leaves)
     set1(u[0], 2)
-    var mesh = null
-    for g in l.groups then
-      if see[g[1]] then
-        if mesh == null then
-          mesh = plant_mesh(g[0])
-          gl_i("glBindVertexArray", mesh[1])
-        elif mesh[0] != g[0] then
-          mesh = plant_mesh(g[0])
-          gl_i("glBindVertexArray", mesh[1])
-        end
-        c_run(uniform3f_f, SIG_IFFF, [u[3], g[2], 0, 0])
-        c_run(instanced_f, SIG_IIII, [4, 0, mesh[2], g[3]])
-        drawn_tris = drawn_tris + mesh[2] / 3 * g[3]
-      end
+    draw_plants(u)
+    if picture then
+      draw_boards(l, u)
     end
     if picture and LAND_GRASS_ON and land_see != null then
-      draw_grass(t, l, u, shown, wide, d)
+      draw_grass(t, l, u, d)
     end
     gl_i("glBindVertexArray", 0)
   end
@@ -570,7 +533,7 @@ end
 fn land_turn(t) then              # the wind blows the same way over a terrain that is turned around
   return [cos(t.ry * PI / 180), 0 - sin(t.ry * PI / 180), sin(t.ry * PI / 180), cos(t.ry * PI / 180)]
 end
-fn draw_grass(t, l, u, shown, wide, d) then
+fn draw_grass(t, l, u, d) then
   var ex = land_see[2] - t.x
   var ey = land_see[3] - t.y
   var ez = land_see[4] - t.z
@@ -582,13 +545,31 @@ fn draw_grass(t, l, u, shown, wide, d) then
   var c = l.colors[0]
   set3(u[13], c[0] * 1.12 * l.leaves[0], c[1] * 1.12 * l.leaves[1], c[2] * l.leaves[2])
   var reach = (t.sx / l.n + t.sz / l.n) * LAND_TILE * 0.36
+  var wide = tiles_along(l)
+  var tx = t.sx / l.n * LAND_TILE
+  var tz = t.sz / l.n * LAND_TILE
+  var far = LAND_GRASS_FAR + reach
+  var shown = []
+  for k in range(clamp(floor((z - far + t.sz / 2) / tz), 0, wide), clamp(floor((z + far + t.sz / 2) / tz) + 1, 0, wide)) then
+    for i in range(clamp(floor((x - far + t.sx / 2) / tx), 0, wide), clamp(floor((x + far + t.sx / 2) / tx) + 1, 0, wide)) then
+      if l.grown[k * wide + i] != 0 then
+        var a = (i + 0.5) * tx - t.sx / 2
+        var b = (k + 0.5) * tz - t.sz / 2
+        var o = l.leaves_by_tile[k * wide + i]
+        var h = ((o.low + o.top) * 0.5 - 0.5) * t.sy
+        if land_visible(t.x + d[0][0] * a + d[1][0] * h + d[2][0] * b, t.y + d[0][1] * a + d[1][1] * h + d[2][1] * b, t.z + d[0][2] * a + d[1][2] * h + d[2][2] * b, (tx * tx + tz * tz + ((o.top - o.low) * t.sy) ^ 2) ^ 0.5 / 2 + 2) then
+          append_list(shown, [i, k, a, b])
+        end
+      end
+    end
+  end
   for kind in range(1, 5) then
     var mesh = null
     for s in shown then
       var kinds = l.grown[s[1] * wide + s[0]]
       if kinds != 0 then
         if contains(kinds, kind) then
-          var far = ((s[2] - x) ^ 2 + (s[3] - z) ^ 2) ^ 0.5 - reach
+          far = ((s[2] - x) ^ 2 + (s[3] - z) ^ 2) ^ 0.5 - reach
           if far < LAND_GRASS_FAR then
             if mesh == null then
               mesh = plant_mesh(LAND_GRASS[kind - 1])
@@ -605,10 +586,12 @@ fn draw_grass(t, l, u, shown, wide, d) then
   end
 end
 
-# ---- the shapes of plants, made once each: [kind, vertex array, corners, blades, corners per blade] ----
+# ---- the shapes of plants, made once each: [kind, vertex array, corners, blades, corners per blade, reach to the side, height] ----
 var plant_meshes = []
 var pm_buf = null
 var pm_n = 0
+var pm_wide = 0.0                # how far it reaches to the side, and how high
+var pm_high = 0.0
 var PM_MOST = 30000
 var pm_seed = 1
 fn pm_dice() then                # the same numbers every time, so a plant never changes its form
@@ -640,6 +623,8 @@ fn pm_corner(p, n, c, sway, rank) then
   if pm_n >= PM_MOST then
     return 0
   end
+  pm_wide = clamp(pm_wide, clamp(abs(p[0]), abs(p[2]), 1000), 1000)
+  pm_high = clamp(pm_high, p[1], 1000)
   var at = offset(pm_buf, pm_n * 16)
   put_int(at, small_int(low_half(p[0] * 1000) + low_half(p[1] * 1000) * 65536))
   put_int(offset(at, 4), small_int(low_half(p[2] * 1000) + low_half(rank * 1000) * 65536))
@@ -798,6 +783,8 @@ fn plant_mesh(kind) then
   end
   pm_buf = alloc(PM_MOST * 16)
   pm_n = 0
+  pm_wide = 0.0
+  pm_high = 0.0
   pm_seed = 77
   var blades = 0
   var GREEN = [0.27, 0.42, 0.13]
@@ -964,7 +951,7 @@ fn plant_mesh(kind) then
   gl_i("glBindVertexArray", 0)
   gl_ii("glBindBuffer", 34962, 0)
   call(libc, "free", [V, P], [pm_buf])
-  append_list(plant_meshes, [kind, vao, pm_n, blades, 0])
+  append_list(plant_meshes, [kind, vao, pm_n, blades, 0, pm_wide, pm_high])
   var made = plant_meshes[len_of(plant_meshes) - 1]
   if blades > 0 then
     made[4] = to_int(pm_n / blades)

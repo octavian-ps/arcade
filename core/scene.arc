@@ -3,7 +3,7 @@ import "./draw.arc"
 import "./sound.arc"
 import "./settings.arc"
 
-var LOOKS = ["plain", "metal", "wood", "stone", "grass", "checks", "brick", "concrete", "rust", "tiles", "water", "marble", "glass"]
+var LOOKS = ["plain", "metal", "wood", "stone", "grass", "checks", "brick", "concrete", "rust", "tiles", "water", "marble", "glass", "skin", "cloth", "car paint"]
 var ROOT = getenv("ENGINE_ROOT")         # where the engine lives
 var PROJECT = getenv("ENGINE_PROJECT")   # where the open project lives
 var SAVES = getenv("ENGINE_SAVES")       # what the player keeps. A built game has a folder of its own for it
@@ -11,10 +11,17 @@ if SAVES == "" then
   SAVES = PROJECT
 end
 
-class Thing
+class Thing                        # the first 24 stand in this order for peek.arc, which reads them straight from memory
   var id = 0
   var name = ""
   var shape = "box"
+  var look = "plain"
+  var parent = 0                   # id of the thing it hangs on, 0 = none
+  var active = 1
+  var gone = 0
+  var casts = 1                    # its shadow falls on others
+  var on = 1                       # active, and all its parents too, see link_things()
+  var visible = 1
   var x = 0.0
   var y = 0.0
   var z = 0.0
@@ -27,25 +34,24 @@ class Thing
   var r = 0.8
   var g = 0.8
   var b = 0.8
-  var look = "plain"
   var glow = 0.0
+  var look_n = 0                   # the number of its look, see dress()
   var parts = []                   # its components, see Part
-  var parent = 0                   # id of the thing it hangs on, 0 = none
   var prefab = "-"                 # the prefab this was made from
-  var active = 1
   # worked out by link_things()
   var kids = []
-  var on = 1                       # active, and all its parents too
   var last = null
+  var rank = 0                     # its place in the scene, see many.arc
+  var listed = false
   var active_was = 1
   var parent_was = 0
   # only used while playing
-  var visible = 1
-  var gone = 0
   var speed_x = 0.0                # metres per second, for things with a Physics Body
   var speed_y = 0.0
   var speed_z = 0.0
   var on_ground = 0
+  var area = 0                     # belongs to a World Area
+  var stays = 0                    # it does not go when its World Area goes, see stream.arc
   var brain = null                 # the first of its own scripts while the game runs
   var awake = 0                    # its components have been started
   var feels = 0                    # one of them wants to know about touches
@@ -60,7 +66,6 @@ class Thing
   var shape_was = ""
   var look_was = ""
   var model = null
-  var look_n = 0
   var pic = 0
   var mat = null                   # its material made of blocks, see material.arc
   var sheer = false                # and whether one can see through it
@@ -76,9 +81,19 @@ class Thing
   var moves = null                 # animated models: [movement, pose, speed, seconds, pose before], see animate()
   var motion = null                # a clip that plays on it, see motion.arc
   var pose = null                  # animated models: [pose, next pose, how far between them]
+  var fig = null                   # what its bones do, see bones.arc
   var lod = 0                      # how coarse it is drawn, see lod.arc
   var lod_turn = -1
+  var flat = null                  # draws it among the sprites, see flat.arc
   var hid = false                  # it was behind something in the last picture, see occlusion.arc
+  # its place in a big scene, see crowd.arc
+  var slot = -1
+  var crowd_kind = null            # what it is drawn together with, null = on its own
+  var crowd_cell = null            # and where, null = it moves
+  var crowd_at = 0
+  var crowd_role = 0               # 1 drawn on its own, 2 a lamp
+  var crowd_turn = 0
+  var crowd_fresh = false
 end
 # One component of a thing. kind is the name of its file without .arc
 class Part
@@ -87,6 +102,7 @@ class Part
   var vals = []                    # values that differ from the file: [name, text]
   var brain = null                 # the running script object
   var hooks = null
+  var flat = null                # its values for the 2D drawing in the editor, see flat.arc
   var cost = 0.0                 # only for the Profiler, see profile.arc
   var cost_turn = -1
   var cost_top = false
@@ -118,6 +134,9 @@ fn new_thing(name, shape) then
   return t
 end
 fn thing_by_id(id) then
+  if many_on and id >= 0 and id < len_of(many_ids) then
+    return many_ids[id]
+  end
   for t in things then
     if t.id == id then
       return t
@@ -129,6 +148,9 @@ end
 # ---- families ----
 # Finds everyone's children. Run it after things were added, removed or moved to another parent.
 fn link_things() then
+  if many_on then
+    return many_relink()
+  end
   var index = []
   for i in range(0, next_id + 1) then
     append_list(index, null)
@@ -150,6 +172,42 @@ fn link_things() then
     if len_of(t.kids) == 0 then
       t.last = null                # a later child must not be moved by old changes
     elif t.last == null then
+      t.last = placement(t)
+    end
+    if t.parent == 0 then
+      switch_on(t, t.active)
+    end
+  end
+end
+# What link_things() does, for a family that was just made. The others only have to be looked at when one of them was switched or
+# hung somewhere else since the last time. That matters when hundreds are spawned at once.
+fn link_family(made) then
+  if many_on then
+    return many_link()
+  end
+  if len_of(made) == 0 then
+    return 0
+  end
+  for t in things then
+    if t.active != t.active_was or t.parent != t.parent_was then
+      if t.id < made[0].id then
+        return link_things()
+      end
+    end
+  end
+  for t in made then
+    t.kids = []
+  end
+  for t in made then
+    if t.parent != 0 then
+      append_list(made[t.parent - made[0].id].kids, t)
+    end
+  end
+  for t in made then
+    t.active_was = t.active
+    t.parent_was = t.parent
+    t.last = null
+    if len_of(t.kids) > 0 then
       t.last = placement(t)
     end
     if t.parent == 0 then
@@ -417,7 +475,7 @@ fn thing_line(t, parent) then
     end
     t.said = [v, s, num(v[12])]
   end
-  return "thing\t" + t.name + "\t" + t.shape + t.said[1] + "\t" + t.look + "\t" + t.said[2] + "\tnone\t-\t" + to_string(parent) + "\t" + t.prefab + "\t" + to_string(t.active) + "\t-\t" + parts_text(t) + "\n"
+  return "thing\t" + t.name + "\t" + t.shape + t.said[1] + "\t" + t.look + "\t" + t.said[2] + "\tnone\t-\t" + to_string(parent) + "\t" + t.prefab + "\t" + to_string(t.active) + ["\tnoshadow\t", "\t-\t"][t.casts != 0] + parts_text(t) + "\n"
 end
 fn lines_for(list) then
   var place = []
@@ -458,6 +516,7 @@ fn thing_from(p) then             # p has at least 19 fields, things_from looks 
     t.active = [1, 0][p[21] == "0"]
   end
   if len_of(p) > 23 then
+    t.casts = 0 + (p[22] != "noshadow")
     parts_from(t, p[23])
   elif len_of(p) > 22 then
     parts_from_old(t, p[17], p[18], p[22])
@@ -470,6 +529,11 @@ end
 # A file that was damaged never stops anything: a broken line is left out with a note, and a thing that would be
 # its own ancestor loses that parent.
 fn things_from(text, ids) then
+  var made = rows_from(text, ids)
+  link_things()
+  return made
+end
+fn rows_from(text, ids) then     # the same, but they are not linked with their parents yet
   if find_in(text, "\r") >= 0 then           # line ends from Windows
     text = join(split_string(text, "\r"), "")
   end
@@ -485,6 +549,7 @@ fn things_from(text, ids) then
         append_list(made, thing_from(p))
         append_list(rows, made[len_of(made) - 1])
       end
+      breathe()
     end
   end
   if ids != null then
@@ -507,6 +572,7 @@ fn things_from(text, ids) then
     end
     append_list(up, to)
     append_list(state, [0, -1][t == null])
+    breathe()
   end
   append_list(state, -1)
   for i in range(0, n) then
@@ -524,6 +590,7 @@ fn things_from(text, ids) then
       state[j] = -1
       j = up[j]
     end
+    breathe()
   end
   for i in range(0, n) then
     if rows[i] != null then
@@ -533,7 +600,6 @@ fn things_from(text, ids) then
       end
     end
   end
-  link_things()
   return made
 end
 fn scene_text() then
@@ -606,7 +672,8 @@ fn prefab_path(name) then
 end
 # Copies a whole family to a new place and returns the copy of the topmost thing.
 fn copy_family(t, x, y, z) then
-  var made = things_from(lines_for(branch(t)), null)
+  var made = rows_from(lines_for(branch(t)), null)
+  link_family(made)
   shift_family(made, x - t.x, y - t.y, z - t.z)
   return made[0]
 end
@@ -619,11 +686,27 @@ fn shift_family(list, dx, dy, dz) then
     measure(m)
   end
 end
-fn add_prefab(name, x, y, z) then
+var prefab_texts = null          # [name, text], only while playing: the editor writes these files
+fn prefab_text(name) then
+  if prefab_texts != null then
+    for p in prefab_texts then
+      if p[0] == name then
+        return p[1]
+      end
+    end
+  end
   if not exists(prefab_path(name)) then
     RuntimeError("Prefab not found: " + name)
   end
-  var made = things_from(read_text(prefab_path(name)), null)
+  var text = read_text(prefab_path(name))
+  if prefab_texts != null then
+    append_list(prefab_texts, [name, text])
+  end
+  return text
+end
+fn add_prefab(name, x, y, z) then
+  var made = rows_from(prefab_text(name), null)
+  link_family(made)
   shift_family(made, x - made[0].x, y - made[0].y, z - made[0].z)
   made[0].prefab = name
   return made[0]

@@ -97,6 +97,6 @@ fn draw_unhidden(list, cam) then
   end
   drawn_tris = tris
   drawn = drawn - len_of(maybe)
-  drawn_not = len_of(maybe)
+  drawn_not = len_of(maybe) + crowd_not
   occ_every = [40, 8][len_of(maybe) * 20 > len_of(list)]
 end

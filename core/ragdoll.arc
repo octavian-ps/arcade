@@ -1,7 +1,8 @@
 # Character joints (a ball joint with limits) and ragdolls: a figure that goes limp.
-# Models have no bones here, only poses. So a figure is cut once into head, chest, hips, arms and legs, by looking at its triangles.
+# Models with bones fall as they are, see limp.arc. Older ones have only poses. So such a figure is cut once into head, chest, hips, arms and legs, by looking at its triangles.
 # Every piece shows its part of the model in the pose of that moment, and is a body of its own from then on.
 import "./physics.arc"
+import "./limp.arc"
 
 # ---- the ball joint with limits ----
 class Ball
@@ -383,7 +384,7 @@ fn doll_model(shape, neck, hips, knees, rest) then
     end
   end
   var m = model_of(shape)
-  if m.size == null or m.land != null then
+  if m.size == null or m.land != null or m.kit != null then
     return null
   end
   var d = DollModel()
@@ -1073,6 +1074,24 @@ end
 fn between_points(a, b) then
   return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
 end
+fn limp_seen(t) then               # the same for a model with bones, without waking its bones up in the editor
+  var ghost = Thing()
+  ghost.shape = t.shape
+  ghost.x = t.x
+  ghost.y = t.y
+  ghost.z = t.z
+  ghost.rx = t.rx
+  ghost.ry = t.ry
+  ghost.rz = t.rz
+  ghost.sx = t.sx
+  ghost.sy = t.sy
+  ghost.sz = t.sz
+  var out = limp_bones(ghost)
+  if out == null then
+    return []
+  end
+  return out
+end
 fn doll_bones(d, t) then           # a list with a DollBone or null for each of the 11 pieces
   var rings = []
   var ends = []
@@ -1279,7 +1298,11 @@ fn piece_body(t, kind, b, mass) then
   g.skips = []
 end
 fn bone_piece(o, fig, d, wish) then     # one piece of a model as a thing with a body
-  var t = new_piece(PIECE_NAMES[o.region], d.models[o.region].name, fig)
+  var shape = "empty"
+  if d != null then
+    shape = d.models[o.region].name
+  end
+  var t = new_piece(PIECE_NAMES[o.region], shape, fig)
   t.x = o.c[0]
   t.y = o.c[1]
   t.z = o.c[2]
@@ -1302,7 +1325,9 @@ fn bone_piece(o, fig, d, wish) then     # one piece of a model as a thing with a
     pose = [fig.pose[0], fig.pose[1], fig.pose[2]]
   end
   append_list(pose, [dot(e, o.m[0]) / k, dot(e, o.m[1]) / k, dot(e, o.m[2]) / k, a.rx, a.ry, a.rz, fig.sx / k, fig.sy / k, fig.sz / k])
-  t.pose = pose
+  if d != null then
+    t.pose = pose
+  end
   var b = DollBody()
   if o.flat then
     b.size = [o.hx * 2 / k, o.hy * 2 / k, o.hz * 2 / k]
@@ -1329,11 +1354,15 @@ fn angle_of(a, b) then
   return from_cos(clamp(dot(a, b), -1, 1))
 end
 fn doll_from_model(fig, wish, all) then
-  var d = doll_model(fig.shape, wish.neck, wish.hips, wish.knees, wish.rest_move)
-  if d == null then
-    return false
+  var bones = limp_bones(fig)      # a model with bones, see limp.arc
+  var d = null
+  if bones == null then
+    d = doll_model(fig.shape, wish.neck, wish.hips, wish.knees, wish.rest_move)
+    if d == null then
+      return false
+    end
+    bones = doll_bones(d, fig)
   end
-  var bones = doll_bones(d, fig)
   var got = []
   for o in bones then
     if o == null then
@@ -1378,6 +1407,9 @@ fn doll_from_model(fig, wish, all) then
         add_ball(a, b, o.joint, down, rest, clamp(angle_of(down, rest) + 0.05, deg(most), 3), deg([25, 40][r < 7]), wish.stiff)
       end
     end
+  end
+  if d == null then
+    limp_figure(fig, bones, got, all)
   end
   return true
 end
@@ -1725,6 +1757,9 @@ fn doll_update(dt) then            # once per picture
         send(t, "up", 0)
       end
     end
+    for t in d.pieces then
+      limp_follow(t)
+    end
     over = over or d.state == "over"
   end
   if over then
@@ -1838,6 +1873,9 @@ fn ragdoll_lines(t, p) then
   if doll_seen[0] != key then
     var d = doll_model(fig.shape, wish.neck, wish.hips, wish.knees, wish.rest_move)
     doll_seen = [key, []]
+    if model_of(fig.shape).kit != null then
+      doll_seen[1] = limp_seen(fig)
+    end
     if d != null then
       doll_seen[1] = doll_bones(d, fig)
     end

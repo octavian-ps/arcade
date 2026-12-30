@@ -20,6 +20,7 @@ void main() {
   else if (kind == 10) { k = smoothstep(1.0, 0.94, r) * (0.12 + 0.75 * pow(r, 5.0)); float s = smoothstep(0.24, 0.12, length(q - vec2(-0.4, 0.45))); k = max(k, s); col = mix(col, vec3(1.0), s); }
   else { vec4 s = vec4(uP[9]) * 0.001; vec2 u = q * vec2(0.5, -0.5) + 0.5; vec4 t = texture2D(uOwn, (u + vec2(mod(vMore.z, s.x), floor(vMore.z / s.x))) / s.xy); k = t.a; col *= t.rgb; }
   float d = texture2D(uDeep, (gl_FragCoord.xy - uView.xy) / vec2(textureSize(uDeep, 0))).r;       // soft where it goes into the floor or a wall
-  d = 30.0 / (600.0 - d * 599.95); k *= clamp((d - vDeep.x) / vDeep.y, 0.0, 1.0);
+  mat4 P = gl_ProjectionMatrix; d = abs(P[0][3]) + abs(P[1][3]) + abs(P[2][3]) < 0.5 ? d * 600.0 : 30.0 / (600.0 - d * 599.95); k *= clamp((d - vDeep.x) / vDeep.y, 0.0, 1.0);
+  if (uView.z > 0.5) col = pow(max(col, 0.0), vec3(2.2)) * 1.4;                                  // Graphics: Modern counts in light, not in colours of the screen
   gl_FragColor = vec4(col, vInk.a * k);
 }

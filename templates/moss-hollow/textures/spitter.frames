@@ -1,0 +1,13 @@
+arcade-frames 1
+picture spitter.png
+pixels 96
+normal spitter_n.png
+part 0 0 160 176 0.48 0
+part 160 0 160 176 0.48 0
+part 320 0 160 176 0.48 0
+part 480 0 160 176 0.48 0
+part 640 0 160 176 0.48 0
+move 3 back 0,1 stand
+move 5 once 3 aim
+move 12 once 2,2,1,0 spit
+move 1 once 4 flat
